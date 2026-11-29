@@ -92,8 +92,6 @@ jobs:
       - name: Run h3nc4/dev-image-action/share
         id: dev
         uses: h3nc4/dev-image-action/share@f7c620dd589b7ee84c3dcadce0334b43a5ac1ac3 # v3
-        with:
-          image-inputs: .github/workflows/e2e.yaml
 
   shards:
     name: Gesture suites ${{ matrix.shard }} (${{ matrix.suites }})
@@ -118,9 +116,6 @@ jobs:
           - shard: 5
             suites: back-revert stop-notice keyguard
     steps:
-      - name: Fail the first attempt of shard 1
-        if: github.run_attempt == 1 && matrix.shard == 1
-        run: exit 1
       - name: Run actions/checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Pull the dev image while the cache restores
