@@ -116,13 +116,13 @@ jobs:
           - shard: 5
             suites: back-revert stop-notice keyguard
     steps:
-      - name: Run actions/checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Pull the dev image while the cache restores
+      - name: Pull the dev image while the checkout and the cache restore
         if: needs.dev-image.outputs.artifact == ''
         env:
           IMAGE: ${{ needs.dev-image.outputs.image }}
         run: (docker pull -q "${IMAGE}" >/dev/null 2>&1 &)
+      - name: Run actions/checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Run actions/cache/restore
         id: gradle-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
