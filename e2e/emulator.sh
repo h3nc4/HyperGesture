@@ -68,6 +68,11 @@ if ! timeout 180 "${ADB_BIN}" wait-for-device; then
   exit 1
 fi
 
+# System UI often hangs during boot and its ANR dialog covers the app until the run ends. Hidden,
+# an ANR kills the hung app instead. A dialog already up stays, so this goes in once settings answers.
+timeout 120 "${ADB_BIN}" shell 'until settings put global hide_error_dialogs 1 2>/dev/null; do sleep 1; done' ||
+  echo "   could not hide error dialogs, so an ANR may cover the app" >&2
+
 echo "== waiting for boot ==" >&2
 # shellcheck disable=SC2016 # getprop must run on the device, not expand here.
 if ! timeout 300 "${ADB_BIN}" shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'; then
