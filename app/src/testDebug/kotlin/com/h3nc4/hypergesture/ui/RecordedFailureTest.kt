@@ -18,7 +18,7 @@
 package com.h3nc4.hypergesture.ui
 
 import android.content.ClipboardManager
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import org.junit.Assert.assertEquals
