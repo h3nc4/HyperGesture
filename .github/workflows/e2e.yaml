@@ -106,15 +106,19 @@ jobs:
       matrix:
         include:
           - shard: 1
-            suites: navigation-keeper service-restore
+            suites: service-restore
           - shard: 2
-            suites: status-refresh other-edges
+            suites: navigation-keeper app-switch screen-repair
           - shard: 3
-            suites: circle-to-search app-switch screen-repair
+            suites: circle-to-search
           - shard: 4
-            suites: navigation landscape-confirm recents-lock
+            suites: back-revert keyguard
           - shard: 5
-            suites: back-revert stop-notice keyguard
+            suites: status-refresh other-edges
+          - shard: 6
+            suites: recents-lock landscape-confirm
+          - shard: 7
+            suites: navigation stop-notice
     steps:
       - name: Pull the dev image while the checkout and the cache restore
         if: needs.dev-image.outputs.artifact == ''
@@ -153,7 +157,7 @@ jobs:
       - name: Build the debug APK while the emulator boots, then run the gesture E2E suites
         run: $DEV_RUN -c './e2e/run.sh -b ${{ matrix.suites }}'
       - name: Save the Gradle cache of the debug build
-        if: matrix.shard == 5 && steps.gradle-cache.outputs.cache-hit != 'true'
+        if: matrix.shard == 7 && steps.gradle-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
