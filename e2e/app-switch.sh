@@ -55,38 +55,21 @@ echo >&2
 echo "== a sideways swipe that drifts upward first is still a switch ==" >&2
 # Discrete motionevents, because `input swipe` interpolates and never drifts: the upward
 # drift has to arm Home first, so that carrying on sideways must re-arm.
-verdict() {
-  if log_has "GESTURE_FIRED BOTTOM Recents"; then echo recents; elif log_has "GESTURE_FIRED BOTTOM PreviousApp"; then echo previous; else echo none; fi
-}
-n=1
-while [ "${n}" -le 8 ]; do
+# A release build keeps the 100 ms Recents hold, and an emulator input stall between the two
+# MOVEs outlasts it about one time in six. Recents is then right, so only a stall-free try counts.
+drift_try=1
+while [ "${drift_try}" -le 3 ]; do
   open_test_app
   reset_log
-  "${ADB_BIN}" shell input motionevent DOWN 300 "${BOTTOM_Y}" >/dev/null
-  "${ADB_BIN}" shell input motionevent MOVE 310 $((BOTTOM_Y - 40)) >/dev/null
-  a=$(date +%s%3N)
-  "${ADB_BIN}" shell input motionevent MOVE 800 $((BOTTOM_Y - 30)) >/dev/null
-  b=$(date +%s%3N)
-  "${ADB_BIN}" shell input motionevent UP 800 $((BOTTOM_Y - 30)) >/dev/null
+  "${ADB_BIN}" shell "input motionevent DOWN 300 ${BOTTOM_Y}; input motionevent MOVE 310 $((BOTTOM_Y - 40)); input motionevent MOVE 800 $((BOTTOM_Y - 30)); input motionevent UP 800 $((BOTTOM_Y - 30))" >/dev/null
   sleep 2
-  echo "   DIAG separate gap=$((b - a))ms $(verdict)" >&2
-  n=$((n + 1))
+  # shellcheck disable=SC2310 # a match is the retry signal, not an error
+  if ! log_has "GESTURE_FIRED BOTTOM Recents"; then
+    break
+  fi
+  echo "   the stream stalled into the Recents hold on try ${drift_try}" >&2
+  drift_try=$((drift_try + 1))
 done
-n=1
-while [ "${n}" -le 8 ]; do
-  open_test_app
-  reset_log
-  t="$("${ADB_BIN}" shell "input motionevent DOWN 300 ${BOTTOM_Y}; input motionevent MOVE 310 $((BOTTOM_Y - 40)); a=\$(date +%s%N); input motionevent MOVE 800 $((BOTTOM_Y - 30)); b=\$(date +%s%N); input motionevent UP 800 $((BOTTOM_Y - 30)); echo \$(((b - a) / 1000000))" | tr -d '\r')"
-  sleep 2
-  echo "   DIAG one-shell gap=${t}ms $(verdict)" >&2
-  n=$((n + 1))
-done
-# One shell for the whole stream. A release build keeps the 100 ms Recents hold, which an
-# adb round trip between the two MOVEs can outlast.
-open_test_app
-reset_log
-"${ADB_BIN}" shell "input motionevent DOWN 300 ${BOTTOM_Y}; input motionevent MOVE 310 $((BOTTOM_Y - 40)); input motionevent MOVE 800 $((BOTTOM_Y - 30)); input motionevent UP 800 $((BOTTOM_Y - 30))" >/dev/null
-sleep 2
 assert_log "an upward drift then sideways fires PreviousApp" "GESTURE_FIRED BOTTOM PreviousApp"
 assert_no_log "the pending Recents hold did not fire under it" "GESTURE_FIRED BOTTOM Recents"
 
