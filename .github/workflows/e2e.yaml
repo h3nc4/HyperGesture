@@ -246,7 +246,7 @@ jobs:
   dev-image-cleanup:
     name: Delete the shared dev image
     needs: [dev-image, shards, release]
-    if: always() && needs.dev-image.outputs.artifact != ''
+    if: always() && needs.dev-image.outputs.artifact != '' && !contains(needs.*.result, 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
