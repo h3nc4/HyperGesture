@@ -115,19 +115,21 @@ jobs:
       matrix:
         include:
           - shard: 1
-            suites: service-restore
+            suites: landscape-confirm service-restore
           - shard: 2
-            suites: navigation-keeper app-switch screen-repair
+            suites: service-restore-on
           - shard: 3
-            suites: circle-to-search
+            suites: recents-lock
           - shard: 4
-            suites: back-revert keyguard
+            suites: circle-to-search
           - shard: 5
-            suites: status-refresh other-edges
+            suites: status-refresh
           - shard: 6
-            suites: recents-lock landscape-confirm
+            suites: navigation-keeper screen-repair
           - shard: 7
-            suites: navigation stop-notice
+            suites: navigation app-switch stop-notice
+          - shard: 8
+            suites: back-revert keyguard other-edges
     steps:
       - name: Run actions/checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -166,7 +168,7 @@ jobs:
       - name: Build the debug APK while the emulator boots, then run the gesture E2E suites
         run: $DEV_RUN -c './e2e/run.sh -b ${{ matrix.suites }}'
       - name: Save the Gradle cache of the debug build
-        if: matrix.shard == 7 && steps.gradle-cache.outputs.cache-hit != 'true'
+        if: matrix.shard == 4 && steps.gradle-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
