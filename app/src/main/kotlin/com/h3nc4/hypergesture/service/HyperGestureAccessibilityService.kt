@@ -521,7 +521,8 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
          */
         private const val WINDOW_SETTLE_MS = 65L
 
-        private const val FINISH_GRACE_MS = 1_000L
+        // A busy system began a queued replay up to 3.4 s late, and strips back before its DOWN catch it themselves.
+        private const val FINISH_GRACE_MS = 5_000L
 
         private val INSTALL_RETRY_TOKEN = Any()
 
