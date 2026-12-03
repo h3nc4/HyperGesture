@@ -73,15 +73,6 @@ fi
 timeout 120 "${ADB_BIN}" shell 'until settings put global hide_error_dialogs 1 2>/dev/null; do sleep 1; done' ||
   echo "   could not hide error dialogs, so an ANR may cover the app" >&2
 
-echo "== waiting for boot ==" >&2
-# shellcheck disable=SC2016 # getprop must run on the device, not expand here.
-if ! timeout 300 "${ADB_BIN}" shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'; then
-  echo "Boot never completed. See ${LOG_DIR}/emulator.log" >&2
-  exit 1
-fi
-"${ADB_BIN}" shell settings put global window_animation_scale 0 >/dev/null 2>&1 || true
-"${ADB_BIN}" shell settings put global transition_animation_scale 0 >/dev/null 2>&1 || true
-
 # Gestural mode puts the gesture bar over our bottom strip and satisfies tests our service
 # did nothing for. The mode comes from an overlay, so the secure setting alone does nothing.
 force_three_button() {
@@ -94,11 +85,24 @@ force_three_button() {
     com.android.internal.systemui.navbar.threebutton >/dev/null 2>&1 || true
 }
 
-nav_mode=''
+# Switched as soon as the overlay service answers, before System UI starts and reads it. A switch
+# after boot took System UI up to 35 s to notice.
+timeout 120 "${ADB_BIN}" shell 'until cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton >/dev/null 2>&1; do sleep 1; done' ||
+  echo "   could not switch to three-button navigation before boot" >&2
+
+echo "== waiting for boot ==" >&2
+# shellcheck disable=SC2016 # getprop must run on the device, not expand here.
+if ! timeout 300 "${ADB_BIN}" shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'; then
+  echo "Boot never completed. See ${LOG_DIR}/emulator.log" >&2
+  exit 1
+fi
+"${ADB_BIN}" shell settings put global window_animation_scale 0 >/dev/null 2>&1 || true
+"${ADB_BIN}" shell settings put global transition_animation_scale 0 >/dev/null 2>&1 || true
+
+nav_mode="$("${ADB_BIN}" shell settings get secure navigation_mode 2>/dev/null | tr -d '\r')"
 attempt=1
-# The first switch after boot often does not take, and a switch that does lands in about 3 s,
-# so each attempt waits 5 s before it switches again.
-while [ "${attempt}" -le 12 ]; do
+while [ "${nav_mode}" != '0' ] && [ "${attempt}" -le 12 ]; do
+  echo "   navigation_mode=${nav_mode}, switching the overlay again (attempt ${attempt} of 12)" >&2
   force_three_button
   waited=1
   while [ "${waited}" -le 5 ]; do
@@ -109,10 +113,6 @@ while [ "${attempt}" -le 12 ]; do
     sleep 1
     waited=$((waited + 1))
   done
-  if [ "${nav_mode}" = '0' ]; then
-    break
-  fi
-  echo "   navigation_mode=${nav_mode}, retrying the overlay switch (attempt ${attempt} of 12)" >&2
   attempt=$((attempt + 1))
 done
 if [ "${nav_mode}" != '0' ]; then

@@ -50,6 +50,7 @@ jobs:
       pull-requests: read
     outputs:
       code: ${{ steps.diff.outputs.code }}
+      pinned: ${{ steps.diff.outputs.pinned }}
     steps:
       - name: List the pull request's files
         id: diff
@@ -60,25 +61,31 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           code=true
+          pinned=false
           if [ "${EVENT}" = pull_request ]; then
             files="$(gh api --paginate "repos/${REPO}/pulls/${PR}/files" --jq '.[].filename')"
             if [ -n "${files}" ]; then
               code=false
+              pinned=true
               while IFS= read -r path; do
                 case "${path}" in
                   site/* | *.md | LICENSE | .github/workflows/site.yaml) ;;
+                  docker/dev.Dockerfile) code=true pinned=false ;;
                   *) code=true ;;
                 esac
               done <<<"${files}"
             fi
           fi
-          echo "code: ${code}"
-          echo "code=${code}" >>"${GITHUB_OUTPUT}"
+          echo "code: ${code}, pinned: ${pinned}"
+          {
+            echo "code=${code}"
+            echo "pinned=${pinned}"
+          } >>"${GITHUB_OUTPUT}"
 
   dev-image:
     name: Resolve the dev image
     needs: [changes]
-    if: needs.changes.outputs.code != 'false'
+    if: needs.changes.outputs.code != 'false' && needs.changes.outputs.pinned != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
@@ -95,8 +102,10 @@ jobs:
 
   shards:
     name: Gesture suites ${{ matrix.shard }} (${{ matrix.suites }})
-    needs: [dev-image]
-    if: github.event_name != 'schedule'
+    needs: [changes, dev-image]
+    if: >-
+      !cancelled() && github.event_name != 'schedule' && needs.changes.outputs.code != 'false' &&
+      (needs.dev-image.result == 'success' || (needs.dev-image.result == 'skipped' && needs.changes.outputs.pinned == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -120,13 +129,13 @@ jobs:
           - shard: 7
             suites: navigation stop-notice
     steps:
-      - name: Pull the dev image while the checkout and the cache restore
+      - name: Run actions/checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Pull the dev image while the cache restores
         if: needs.dev-image.outputs.artifact == ''
         env:
           IMAGE: ${{ needs.dev-image.outputs.image }}
-        run: (docker pull -q "${IMAGE}" >/dev/null 2>&1 &)
-      - name: Run actions/checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        run: (docker pull -q "${IMAGE:-$(scripts/devcontainer-image.sh)}" >/dev/null 2>&1 &)
       - name: Run actions/cache/restore
         id: gradle-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
@@ -235,17 +244,23 @@ jobs:
       - name: Require every shard to pass
         env:
           CODE: ${{ needs.changes.outputs.code }}
+          PINNED: ${{ needs.changes.outputs.pinned }}
           CHANGES: ${{ needs.changes.result }}
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+          DEV_IMAGE: ${{ needs.dev-image.result }}
+          SHARDS: ${{ needs.shards.result }}
         run: |
-          echo "results: ${RESULTS}"
-          if [ "${CHANGES}" = success ] && [ "${CODE}" = false ]; then
+          echo "changes: ${CHANGES}, dev-image: ${DEV_IMAGE}, shards: ${SHARDS}"
+          [ "${CHANGES}" = success ] || exit 1
+          if [ "${CODE}" = false ]; then
             echo "only the site or prose changed, so the shards did not run"
             exit 0
           fi
-          for result in ${RESULTS}; do
-            [ "${result}" = success ] || exit 1
-          done
+          if [ "${PINNED}" = true ]; then
+            [ "${DEV_IMAGE}" = skipped ] || exit 1
+          else
+            [ "${DEV_IMAGE}" = success ] || exit 1
+          fi
+          [ "${SHARDS}" = success ]
 
   dev-image-cleanup:
     name: Delete the shared dev image
