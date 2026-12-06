@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026  Henrique Almeida <me@h3nc4.com>
+
+  This file is part of HyperGesture.
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<!-- Translated with DeepL. Native speakers are welcome to review it and contribute. -->
+<resources>
+    <string name="app_name">HyperGesture</string>
+
+    <!-- Shown by the system in the accessibility settings list. -->
+    <string name="accessibility_service_description">ระบบจะตรวจจับการปัดจากขอบหน้าจอและดำเนินการกลับ, หน้าหลัก และรายการล่าสุด บริการนี้ใช้เพื่อการนำทางเท่านั้น และไม่อ่านเนื้อหาบนหน้าจอหรือการกดปุ่ม รวมถึงไม่ส่งข้อมูลใดๆ ออกจากอุปกรณ์ของคุณ แอปนี้จะติดต่อกับ GitHub เฉพาะเมื่อคุณเปิดการตรวจสอบการอัปเดตเท่านั้น</string>
+    <string name="accessibility_service_summary">การนำทางด้วยท่าทางบนขอบหน้าจอ</string>
+
+    <!-- Status, the first thing on home, and the tile's subtitle. -->
+    <string name="status_off">การเคลื่อนไหวถูกปิด</string>
+    <string name="status_off_body">เปิด HyperGesture ในส่วน \"ความสะดวกในการใช้งาน\" เพื่อเริ่มต้น</string>
+    <string name="status_restricted_hint">ปุ่มสวิตช์ถูกทำให้เป็นสีเทา? ให้เปิดการตั้งค่าที่ถูกจำกัดในข้อมูลแอปก่อน</string>
+    <string name="status_stopped">ท่าทางหยุดลงแล้ว</string>
+    <string name="status_stopped_body">สวิตช์เปิดอยู่ แต่บริการยังไม่ทำงาน โปรดปิดแล้วเปิดใหม่</string>
+    <string name="status_degraded">ท่าทางยังไม่พร้อม</string>
+    <string name="status_degraded_body">บริการกำลังทำงานอยู่ แต่ Android ไม่ยอมรับแถบขอบของมัน หากแถบขอบยังคงไม่ปรากฏ ให้ปิดบริการแล้วเปิดใหม่</string>
+    <string name="status_working">เปิดใช้งานท่าทางแล้ว</string>
+    <string name="status_working_body">จากด้านข้าง, หน้าหลัก และรายการล่าสุด จากด้านล่าง</string>
+    <string name="status_working_body_left">จากด้านซ้าย, ปุ่ม \"หน้าหลัก\" และ \"รายการล่าสุด\" จากด้านล่าง</string>
+    <string name="status_working_body_right">จากด้านขวา, ปุ่ม \"หน้าหลัก\" และ \"รายการล่าสุด\" จากด้านล่าง</string>
+    <string name="status_working_body_bottom">หน้าหลักและรายการล่าสุดจากด้านล่าง</string>
+    <string name="action_turn_on">เปิด</string>
+    <string name="action_fix">แก้ไข</string>
+
+    <!-- Setup checklist. -->
+    <string name="section_setup">การตั้งค่า</string>
+    <plurals name="setup_progress">
+        <item quantity="other">การตั้งค่า, เสร็จแล้ว %1$d%2$d</item>
+    </plurals>
+    <plurals name="setup_recommended_left">
+        <item quantity="other">เหลือ %1$d ขั้นตอนที่แนะนำ</item>
+    </plurals>
+    <string name="setup_group_required">จำเป็น</string>
+    <string name="setup_group_recommended">แนะนำ</string>
+    <string name="setup_footer_hyperos">HyperOS จะหยุดแอปที่ทำงานในพื้นหลังซึ่งระบบไม่รู้จัก ขั้นตอนต่อไปนี้จะช่วยให้ HyperGesture ยังคงทำงานต่อไป</string>
+    <string name="setup_footer">ขั้นตอนเหล่านี้ช่วยให้ HyperGesture ทำงานได้อย่างต่อเนื่อง</string>
+    <string name="chip_done">เสร็จแล้ว</string>
+    <string name="chip_to_do">สิ่งที่ต้องทำ</string>
+    <string name="chip_check">ตรวจสอบ</string>
+    <string name="chip_locked">ถูกล็อก</string>
+    <string name="chip_unavailable">ไม่มีให้บริการ</string>
+    <string name="action_i_did_it">ฉันทำสำเร็จแล้ว</string>
+    <string name="step_confirmed">คุณได้ทำเครื่องหมายว่าเสร็จแล้ว</string>
+    <string name="action_undo">ยกเลิก</string>
+    <string name="step_waits_on_accessibility">เปิดฟังก์ชันการเข้าถึงก่อน</string>
+    <string name="step_waits_on_tile">ใส่กระเบื้องก่อน</string>
+    <string name="step_restricted">อนุญาตให้ใช้การตั้งค่าที่ถูกจำกัด</string>
+    <string name="step_restricted_body">ในส่วนข้อมูลแอป ให้เปิดเมนูและอนุญาตการตั้งค่าที่จำกัด สวิตช์ \"การเข้าถึง\" จะถูกทำให้เป็นสีเทาจนกว่าจะดำเนินการดังกล่าว</string>
+    <string name="step_accessibility">เปิดฟังก์ชันการเข้าถึง</string>
+    <string name="step_accessibility_body">จำเป็นสำหรับทุกท่าทาง</string>
+    <string name="step_accessibility_stopped">กำลังทำงานอยู่ แต่หยุดแล้ว</string>
+    <string name="step_accessibility_done">กำลังทำงานอยู่</string>
+    <string name="step_battery">แบตเตอรี่: ไม่มีข้อจำกัด</string>
+    <string name="step_battery_body">ตั้งค่า \"Power\" หรือ \"Battery\" เป็น \"No restrictions\" ในส่วนข้อมูลแอป</string>
+    <string name="step_autostart">เปิดอัตโนมัติ</string>
+    <string name="step_autostart_body">ให้ HyperOS เริ่มใช้ท่าทางอีกครั้งหลังจากรีบูต</string>
+    <string name="action_open_autostart">เปิดอัตโนมัติ</string>
+    <string name="step_recents_lock">ล็อกรายการล่าสุด</string>
+    <string name="step_recents_lock_body">HyperOS จะปิดแอปที่ไม่ได้ล็อคไว้ เปิดหน้า \"แอปที่เปิดล่าสุด\" กดค้างหรือลากการ์ด HyperGesture ลงมา แล้วแตะที่ไอคอนล็อค</string>
+    <string name="action_open_app_info">ข้อมูลแอป</string>
+
+    <!-- Capability 2: the HyperOS navigation integration. -->
+    <string name="step_navigation_bar">ซ่อนแถบนำทาง</string>
+    <string name="step_navigation_bar_body">คืนพื้นที่บนหน้าจอให้ตัวเอง การใช้ท่าทางสามารถทำได้ทั้งสองทาง</string>
+    <string name="step_navigation_bar_done">ซ่อน</string>
+    <string name="status_navigation_unavailable_body">อุปกรณ์นี้ไม่สนับสนุนให้แอปสามารถปรับเปลี่ยนแถบนำทางได้ แต่การควบคุมด้วยท่าทางของคุณยังคงทำงานได้ตามปกติ</string>
+    <string name="action_open_navigation_settings">เปิดการตั้งค่าการนำทาง</string>
+    <string name="outcome_launched">เปิดการตั้งค่าการนำทางแล้ว เลือกการนำทางด้วยท่าทางเพื่อซ่อนแถบนำทาง</string>
+    <string name="outcome_unsupported">ไม่รองรับบนอุปกรณ์นี้ นี่เป็นข้อจำกัดของแพลตฟอร์ม ไม่ใช่ปัญหาของ HyperGesture</string>
+    <string name="outcome_failed">ไม่สามารถเปิดหน้าจอได้: %1$s</string>
+    <string name="label_keep_navigation">ซ่อนแถบไว้</string>
+    <string name="keep_navigation_body">HyperOS จะแสดงแถบขึ้นอีกครั้งหลังจากรีบูตหรือเปลี่ยนโปรแกรมเปิดแอป ซึ่งจะทำให้แถบนั้นถูกซ่อนไปอีกครั้งทุกครั้ง ขณะที่บริการนี้กำลังทำงานอยู่</string>
+    <string name="keep_navigation_grant_body">HyperOS จะแสดงแถบขึ้นอีกครั้งหลังจากรีบูตหรือเปลี่ยนตัวเปิดแอป เพื่อให้ HyperGesture สามารถซ่อนแถบนั้นได้อีกครั้ง ให้รันคำสั่งนี้หนึ่งครั้งจากคอมพิวเตอร์ที่เปิดโหมดดีบัก USB ไว้ Xiaomi ก็ต้องเปิดโหมดดีบัก USB (ในส่วนการตั้งค่าความปลอดภัย) ไว้ด้วย</string>
+    <string name="label_restore_service">เปิดใช้งานท่าทางอีกครั้ง</string>
+    <string name="restore_service_body">HyperOS สามารถปิด HyperGesture ได้ในส่วน \"การเข้าถึง\" (Accessibility) เช่น ในโหมด Ultra Battery Saver การทำเช่นนี้จะเปิด HyperGesture กลับขึ้นมาอีกครั้ง หากต้องการปิดท่าทางด้วยตนเอง ให้ปิดตัวเลือกนี้ก่อน หรือปิด HyperGesture สองครั้งภายในหนึ่งนาที</string>
+
+    <!-- Control Center tile. -->
+    <string name="step_tile">ไทล์ศูนย์ควบคุม</string>
+    <string name="step_tile_body">ทางกลับของคุณหากสัญญาณหยุดลง</string>
+    <string name="step_tile_done">ในศูนย์ควบคุม</string>
+    <string name="action_add_tile">เพิ่ม</string>
+    <string name="tile_add_added">เพิ่มไอคอนเข้าไปในศูนย์ควบคุม</string>
+    <string name="tile_add_already">ไอคอนนี้อยู่ในศูนย์ควบคุมแล้ว</string>
+    <string name="tile_add_dismissed">ไอคอนนี้ยังไม่ได้เพิ่มเข้าไป ให้แตะ “เพิ่ม” อีกครั้ง หรือเพิ่มโดยแก้ไขศูนย์ควบคุม</string>
+    <string name="tile_add_refused">อุปกรณ์นี้ไม่สามารถเพิ่มไทล์ได้ (รหัส%1$d) โปรดเพิ่มโดยปรับแต่งศูนย์ควบคุม</string>
+    <string name="tile_add_failed">ไม่สามารถขอเพิ่มไทล์: %1$s ได้ โปรดเพิ่มโดยแก้ไขใน Control Center</string>
+    <string name="tile_add_unsupported">เวอร์ชัน Android นี้ไม่สามารถเสนอให้เพิ่มไทล์ได้ โปรดเพิ่มไทล์โดยปรับแต่งศูนย์ควบคุม</string>
+
+    <!-- The stop notice in the shade, a second way back beside the tile. -->
+    <string name="step_notifications">การแจ้งเตือน</string>
+    <string name="step_notifications_body">แจ้งให้ทราบเมื่อการเคลื่อนไหวหยุดลง</string>
+    <string name="step_notifications_done">ได้รับอนุญาต</string>
+    <string name="action_allow">อนุญาต</string>
+    <string name="action_open_notification_settings">การตั้งค่าการแจ้งเตือน</string>
+    <string name="notifications_refused">ไม่ได้รับอนุญาต การใช้ท่าทางสามารถทำงานได้โดยไม่ต้องใช้มัน</string>
+    <string name="notice_channel">ท่าทางหยุดลงแล้ว</string>
+    <string name="notice_stopped_title">ท่าทางหยุดลงแล้ว</string>
+    <string name="notice_stopped_body">แตะเพื่อเปิดใช้งานอีกครั้งในส่วน \"ความสะดวกในการใช้งาน\"</string>
+
+    <!-- Home. -->
+    <string name="section_features">คุณสมบัติ</string>
+    <string name="section_more">เพิ่มเติม</string>
+    <string name="feature_on">ที่</string>
+    <string name="feature_off">ปิด</string>
+    <string name="feature_needs_usage_access">ต้องการสิทธิ์การเข้าถึงเพื่อใช้งาน</string>
+    <string name="feature_needs_assistant">ต้องการ Google เป็นผู้ช่วย</string>
+    <string name="action_navigate_up">กลับ</string>
+
+    <!-- App switching. -->
+    <string name="section_app_switch">การเปลี่ยนแอป</string>
+    <string name="label_app_switch">ใช้การเปลี่ยนแอป</string>
+    <string name="section_app_switch_body">ปัดนิ้วไปทางข้างตามขอบล่างเพื่อเปลี่ยนระหว่างแอปที่ใช้ล่าสุด</string>
+    <string name="label_usage_access">สิทธิ์การใช้งาน</string>
+    <string name="label_usage_access_granted">ได้รับแล้ว</string>
+    <string name="label_usage_access_missing">ต้องเปลี่ยนแอป</string>
+    <string name="action_grant_usage_access">เงินอุดหนุน</string>
+    <string name="section_needs">ความต้องการ</string>
+    <string name="section_timing">เวลา</string>
+    <string name="section_gestures_it_adds">ท่าทางที่เพิ่มเข้ามา</string>
+    <string name="label_last_problem">ปัญหาสุดท้าย</string>
+
+    <!-- Circle to Search. -->
+    <string name="section_circle_to_search">วงกลมเพื่อค้นหา</string>
+    <string name="label_circle_to_search">ใช้ Circle เพื่อค้นหา</string>
+    <string name="section_circle_to_search_body">จับให้มั่นคงที่ส่วนกลางของขอบล่าง เหมือนกับที่จับสำหรับท่าทางในระบบ</string>
+    <string name="label_circle_to_search_system_timing">ใช้การหน่วงเวลาของระบบ</string>
+    <string name="label_circle_to_search_hold">เวลาถือ</string>
+    <string name="label_assistant">Google ในฐานะผู้ช่วย</string>
+    <string name="assistant_google">ตั้งค่า</string>
+    <string name="assistant_other">ยังไม่ได้กำหนด</string>
+    <string name="label_circle_to_search_assistant">ต้องใช้ Google เป็นแอปผู้ช่วยดิจิทัลแบบเริ่มต้น</string>
+    <string name="action_open_assistant_settings">การตั้งค่าผู้ช่วย</string>
+    <string name="toast_circle_to_search_failed">Circle to Search ไม่เปิดได้ โปรดตรวจสอบว่า Google เป็นแอปผู้ช่วยดิจิทัลที่ตั้งเป็นค่าเริ่มต้น</string>
+
+    <!-- Gesture settings. -->
+    <string name="section_gestures">การตั้งค่าท่าทาง</string>
+    <string name="gesture_settings_summary">ด้านข้าง %1$d dp, ด้านข้าง %2$d dp, ด้านล่าง %3$d dp</string>
+    <string name="gestures_title">ท่าทางของคุณ</string>
+    <string name="gesture_back_name">กลับ</string>
+    <string name="gesture_back_how">ปัดเข้ามาจากด้านใดก็ได้</string>
+    <string name="gesture_back_left_how">ปัดจากด้านซ้ายเข้ามา</string>
+    <string name="gesture_back_right_how">ปัดจากด้านขวาเข้ามา</string>
+    <string name="gesture_home_recents_name">หน้าหลักและรายการล่าสุด</string>
+    <string name="gesture_home_recents_how">ปัดขึ้นจากด้านล่าง หรือปัดขึ้นแล้วกดค้าง</string>
+    <string name="gesture_switch_apps_name">แอปก่อนหน้าและแอปถัดไป</string>
+    <string name="gesture_switch_apps_how">ปัดไปทางขวาหรือทางซ้ายตามขอบล่าง</string>
+    <string name="gesture_previous_app_name">แอปก่อนหน้านี้</string>
+    <string name="gesture_previous_app_how">ปัดไปทางขวาตามขอบด้านล่าง</string>
+    <string name="gesture_next_app_name">แอปถัดไป</string>
+    <string name="gesture_next_app_how">ปัดไปทางซ้ายตามขอบด้านล่าง</string>
+    <string name="gesture_circle_to_search_name">วงกลมเพื่อค้นหา</string>
+    <string name="gesture_circle_to_search_how">จับให้มั่นคงไว้ตรงกลางของขอบล่าง</string>
+    <string name="section_edges">ขอบ</string>
+    <string name="label_edge_width">ความกว้างของขอบ</string>
+    <string name="label_left_edge_back">ขอบซ้าย</string>
+    <string name="label_right_edge_back">ขอบขวา</string>
+    <string name="label_landscape_confirm">ยืนยันในโหมดแนวนอน</string>
+    <string name="label_landscape_confirm_body">ปัดขึ้นสองครั้งเพื่อออกจากแอปที่แสดงในโหมดแนวนอน</string>
+    <string name="section_distance_and_timing">ระยะทางและเวลา</string>
+    <string name="label_side_distance">ปัดจากด้านข้าง</string>
+    <string name="label_bottom_distance">ปัดจากด้านล่าง</string>
+    <string name="label_recents_hold">รอเพื่อดูรายการล่าสุด</string>
+    <string name="label_maximum_duration">ถึงเวลาเริ่มสไลด์แล้ว</string>
+    <string name="section_feedback">ความคิดเห็น</string>
+    <string name="label_haptics">สั่น</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_ms">%1$d มิลลิวินาที</string>
+    <string name="action_reset_defaults">ตั้งกลับเป็นค่าเริ่มต้น</string>
+    <string name="snackbar_reset">ตั้งค่าท่าทางกลับสู่ค่าเริ่มต้น</string>
+
+    <!-- Update check. Off by default, and the only code that touches the network. -->
+    <string name="update_switch">ตรวจสอบการอัปเดต</string>
+    <string name="update_switch_body">จะขอข้อมูลเวอร์ชันล่าสุดจาก GitHub วันละครั้งเมื่อคุณเปิดแอป</string>
+    <string name="section_updates">ข่าวล่าสุด</string>
+    <string name="update_summary_up_to_date">ล่าสุด</string>
+    <string name="update_summary_available">มีอัปเดตพร้อมใช้งาน (%1$s)</string>
+    <string name="update_summary_checking">กำลังตรวจสอบ…</string>
+    <string name="update_summary_no_network">ไม่มีการเชื่อมต่อ</string>
+    <string name="update_summary_rate_limited">GitHub กำลังจำกัดจำนวนคำขอ</string>
+    <string name="update_summary_http_error">GitHub ได้ตอบ HTTP %1$d</string>
+    <string name="update_summary_bad_response">คำตอบจาก GitHub ที่อ่านไม่ได้</string>
+    <string name="update_summary_check_failed">การตรวจสอบไม่สำเร็จ</string>
+    <string name="update_summary_no_apk">%1$s ยังไม่มีไฟล์ APK</string>
+    <string name="update_summary_nothing_published">ยังไม่มีข้อมูลการปล่อยออกมา</string>
+    <string name="update_summary_unreadable_version">ไม่สามารถเปรียบเทียบเวอร์ชันได้</string>
+    <string name="update_status">เวอร์ชันล่าสุด</string>
+    <string name="update_not_checked">ยังไม่ได้ตรวจสอบ</string>
+    <string name="update_check_now">ตรวจสอบทันที</string>
+    <string name="update_download_install">ดาวน์โหลดและติดตั้ง</string>
+    <string name="update_allow_installs">อนุญาตให้ติดตั้ง</string>
+    <string name="update_last_checked">ตรวจสอบครั้งสุดท้ายเมื่อ%1$s</string>
+    <string name="update_checking">กำลังตรวจสอบ GitHub เพื่อหาเวอร์ชันล่าสุด…</string>
+    <string name="update_up_to_date">อัปเดตแล้ว คุณมีเวอร์ชัน%1$s และเวอร์ชันล่าสุดคือ%2$s</string>
+    <string name="update_available">%1$s มีอยู่ คุณมี %2$s</string>
+    <string name="update_no_apk">เวอร์ชัน%1$s ไม่มีไฟล์ APK แนบมาด้วย ดังนั้นยังไม่มีอะไรที่จะติดตั้งได้</string>
+    <string name="update_nothing_published">GitHub ยังไม่แสดงเวอร์ชันที่เผยแพร่แล้ว</string>
+    <string name="update_unreadable_version">ไม่สามารถเปรียบเทียบเวอร์ชันได้ เนื่องจาก %1$s ไม่ใช่หมายเลขเวอร์ชัน</string>
+    <string name="update_no_network">ไม่สามารถเชื่อมต่อกับ GitHub (%1$s) ได้ โปรดตรวจสอบการเชื่อมต่อและลองอีกครั้ง</string>
+    <string name="update_rate_limited">GitHub กำลังจำกัดจำนวนคำขอจากเครือข่ายนี้ โปรดลองอีกครั้งในภายหลัง</string>
+    <string name="update_rate_limited_until">GitHub กำลังจำกัดจำนวนคำขอจากเครือข่ายนี้ โปรดลองอีกครั้งหลังจาก%1$s</string>
+    <string name="update_http_error">GitHub ตอบด้วย HTTP %1$d โปรดลองอีกครั้งในภายหลัง</string>
+    <string name="update_bad_response">GitHub ได้ส่งคำตอบที่แอปนี้ไม่สามารถอ่านได้ (%1$s).</string>
+    <string name="update_check_failed">การตรวจสอบไม่สำเร็จ (%1$s). โปรดลองอีกครั้ง</string>
+    <string name="update_downloading">กำลังดาวน์โหลด%1$s…</string>
+    <string name="update_permission_needed">ระบบ Android ต้องได้รับอนุญาตจากคุณก่อนที่ HyperGesture จะสามารถติดตั้งการอัปเดตได้ โปรดอนุญาต แล้วกลับมาที่นี่อีกครั้ง การดาวน์โหลดจะเริ่มขึ้น</string>
+    <string name="update_confirming">ยืนยันการอัปเดตในข้อความแจ้งเตือนของระบบ</string>
+    <string name="update_checksum_mismatch">ไฟล์ที่ดาวน์โหลดมาไม่ตรงกับค่า checksum ที่ GitHub ได้เผยแพร่ จึงถูกลบไป และไม่มีการติดตั้งอะไรทั้งสิ้น</string>
+    <string name="update_unverified">GitHub ไม่ได้เผยแพร่ค่า checksum สำหรับ APK นี้ จึงไม่สามารถตรวจสอบได้ และไม่มีอะไรถูกติดตั้ง</string>
+    <string name="update_blocked_host">การดาวน์โหลดถูกเปลี่ยนเส้นทางไปยัง %1$s ซึ่งไม่ใช่เซิร์ฟเวอร์ของ GitHub จึงถูกหยุดลง</string>
+    <string name="update_download_failed">การดาวน์โหลดไม่สำเร็จ (%1$s) โปรดลองอีกครั้ง</string>
+    <string name="update_install_failed">การอัปเดตไม่สำเร็จ (%1$s).</string>
+    <string name="update_signature_conflict">Android ปฏิเสธการอัปเดต เนื่องจากไฟล์นี้ถูกลงนามด้วยกุญแจที่ต่างจากสำเนานี้ (%1$s)</string>
+    <string name="update_declined">การอัปเดตได้ถูกยกเลิกในข้อความแจ้งเตือนของระบบ และสำเนานี้ยังคงอยู่ในสภาพเดิม</string>
+    <string name="update_installed">การอัปเดตได้ติดตั้งเรียบร้อยแล้ว</string>
+
+    <!-- Troubleshooting. Local only, never transmitted. -->
+    <string name="section_troubleshooting">การแก้ไขปัญหา</string>
+    <string name="section_known_fixes">การแก้ไขที่ทราบแล้ว</string>
+    <string name="fix_stopped_title">การเคลื่อนไหวหยุดลงหลังจากอัปเดต</string>
+    <string name="fix_stopped_body">ปิดและเปิดบริการ</string>
+    <string name="fix_greyed_out_title">ปุ่มสวิตช์ถูกทำให้เป็นสีเทา</string>
+    <string name="fix_greyed_out_body">อนุญาตให้ใช้การตั้งค่าที่จำกัด</string>
+    <string name="action_open">เปิด</string>
+    <string name="section_adb_grants">เงินช่วยเหลือจากธนาคารพัฒนาเอเชีย (ADB)</string>
+    <string name="adb_grants_intro">เรียกใช้คำสั่งจากคอมพิวเตอร์ที่เปิดโหมดดีบัก USB ไว้ Xiaomi ก็ต้องเปิดโหมดดีบัก USB (ในส่วนการตั้งค่าความปลอดภัย) ไว้ด้วย</string>
+    <string name="grant_secure_settings_title">เขียนการตั้งค่าความปลอดภัย</string>
+    <string name="grant_secure_settings_body">ให้ซ่อนแถบไว้ และซ่อนมันไปอีกครั้งหลังจากที่ HyperOS นำมันกลับมา</string>
+    <string name="grant_usage_access_body">ให้ฟังก์ชันการสลับแอปค้นหาแอปที่ใช้ก่อนหน้านี้ การตั้งค่าในส่วน \"การใช้งาน\" ก็ให้ผลลัพธ์ที่เหมือนกัน</string>
+    <string name="chip_granted">ได้รับแล้ว</string>
+    <string name="chip_missing">หาย</string>
+    <string name="action_copy_command">คัดลอก</string>
+    <string name="action_command_copied">คัดลอกแล้ว</string>
+    <string name="clip_label_adb_command">คำสั่ง adb ของ HyperGesture</string>
+    <string name="section_this_device">อุปกรณ์นี้</string>
+    <string name="section_last_problems">ปัญหาล่าสุด</string>
+    <string name="action_refresh_diagnostics">รีเฟรช</string>
+    <string name="action_clear_failure">ล้าง</string>
+    <string name="action_copy_failure">คัดลอกบันทึก</string>
+    <string name="clip_label_failure">บันทึกข้อผิดพลาดของ HyperGesture</string>
+    <string name="snackbar_failure_copied">บันทึกถูกคัดลอกแล้ว</string>
+    <string name="diag_android_version">เวอร์ชัน Android</string>
+    <string name="diag_device">อุปกรณ์</string>
+    <string name="diag_hyperos">เวอร์ชัน HyperOS / MIUI</string>
+    <string name="diag_navigation_mode">โหมดการนำทาง</string>
+    <string name="diag_service_enabled">บริการได้เปิดใช้งานแล้ว</string>
+    <string name="diag_service_bound">ผูกกับบริการ</string>
+    <string name="diag_service_running">บริการกำลังทำงาน</string>
+    <string name="diag_strips_attached">ติดแถบขอบแล้ว</string>
+    <string name="diag_integration">การบูรณาการระบบนำทาง</string>
+    <string name="diag_last_failure">ความล้มเหลวครั้งล่าสุด</string>
+    <string name="label_last_app_switch_failure">ปัญหาการเปลี่ยนแอปครั้งสุดท้าย</string>
+    <string name="diag_last_circle_to_search_failure">ปัญหา \"วงสุดท้ายที่ต้องค้นหา\"</string>
+    <string name="diag_last_stuck_stream">การสัมผัสครั้งสุดท้ายที่ติดค้าง</string>
+    <string name="diag_stop_history">จุดหยุดและการเปลี่ยนแปลงเส้นทาง</string>
+    <string name="diag_recorded_failure">ความผิดพลาดที่บันทึกไว้</string>
+    <string name="diag_none">ไม่มี</string>
+    <string name="diag_unknown">ไม่ทราบ</string>
+    <string name="value_yes">ใช่</string>
+    <string name="value_no">ไม่</string>
+    <string name="value_android_version">%1$s (API %2$d)</string>
+    <string name="value_navigation_gestural">ท่าทาง</string>
+    <string name="value_navigation_buttons">ปุ่ม</string>
+    <string name="integration_hyperos">HyperOS</string>
+    <string name="integration_generic">Android แบบทั่วไป</string>
+    <string name="diag_local_only">ข้อมูลทั้งหมดที่นี่จะถูกเก็บไว้บนอุปกรณ์ของคุณ</string>
+
+    <!-- About. -->
+    <string name="section_about">เกี่ยวกับ</string>
+    <string name="about_version">เวอร์ชัน</string>
+    <string name="about_version_summary">เวอร์ชัน %1$s</string>
+    <string name="about_website">เว็บไซต์</string>
+    <string name="about_source">รหัสแหล่ง</string>
+    <string name="diag_license">ใบอนุญาต</string>
+    <string name="section_credits">รายชื่อผู้มีส่วนร่วม</string>
+    <string name="credit_victor_body">วงกลมเพื่อค้นหา, ช่อง Control Center</string>
+    <string name="credit_cts_body">วิธีเริ่มต้นใช้ Circle to Search</string>
+</resources>

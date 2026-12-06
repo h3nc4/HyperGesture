@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026  Henrique Almeida <me@h3nc4.com>
+
+  This file is part of HyperGesture.
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<!-- Translated with DeepL. Native speakers are welcome to review it and contribute. -->
+<resources>
+    <string name="app_name">HyperGesture</string>
+
+    <!-- Shown by the system in the accessibility settings list. -->
+    <string name="accessibility_service_description">Rozpoznává gesta přejetí od okrajů obrazovky a spouští funkce „Zpět“, „Domů“ a „Nedávné“. Tato služba slouží výhradně k navigaci a nečte obsah obrazovky ani stisky kláves, ani z vašeho zařízení nic neodesílá. Samotná aplikace se spojuje s GitHubem pouze v případě, že zapnete kontrolu aktualizací.</string>
+    <string name="accessibility_service_summary">Navigace pomocí gest na okraji displeje</string>
+
+    <!-- Status, the first thing on home, and the tile's subtitle. -->
+    <string name="status_off">Gesta jsou vypnutá</string>
+    <string name="status_off_body">Nejprve zapněte funkci HyperGesture v nastavení usnadnění přístupu.</string>
+    <string name="status_restricted_hint">Je přepínač zašedlý? Nejprve povolte omezená nastavení v sekci „Informace o aplikaci“.</string>
+    <string name="status_stopped">Gesta ustala</string>
+    <string name="status_stopped_body">Přepínač je zapnutý, ale služba neběží. Vypněte jej a znovu zapněte.</string>
+    <string name="status_degraded">Gesta ještě nejsou připravena</string>
+    <string name="status_degraded_body">Služba běží, ale systém Android odmítl její okrajové pruhy. Pokud se stále nezobrazují, službu vypněte a znovu zapněte.</string>
+    <string name="status_working">Gesta jsou zapnutá</string>
+    <string name="status_working_body">Z bočních stran zpět, „Domů“ a „Poslední“ ze spodní části.</string>
+    <string name="status_working_body_left">Zpět z levé strany, Domů a Poslední z dolní části.</string>
+    <string name="status_working_body_right">Zpět z pravé strany, Domů a Nedávné z dolní části.</string>
+    <string name="status_working_body_bottom">Domovská stránka a Poslední položky ze spodní části obrazovky.</string>
+    <string name="action_turn_on">Zapnout</string>
+    <string name="action_fix">Opravit</string>
+
+    <!-- Setup checklist. -->
+    <string name="section_setup">Nastavení</string>
+    <plurals name="setup_progress">
+        <item quantity="one">Instalace, hotovo %1$d z %2$d</item>
+        <item quantity="few">Instalace, hotovo %1$d z %2$d</item>
+        <item quantity="many">Instalace, hotovo %1$d z %2$d</item>
+        <item quantity="other">Instalace, hotovo %1$d z %2$d</item>
+    </plurals>
+    <plurals name="setup_recommended_left">
+        <item quantity="one">Zbývá %1$d doporučený krok</item>
+        <item quantity="few">Zbývají ještě %1$d doporučené kroky</item>
+        <item quantity="many">Zbývá %1$d doporučených kroků</item>
+        <item quantity="other">Zbývá %1$d doporučených kroků</item>
+    </plurals>
+    <string name="setup_group_required">Povinné</string>
+    <string name="setup_group_recommended">Doporučeno</string>
+    <string name="setup_footer_hyperos">HyperOS zastavuje neznámé aplikace běžící na pozadí. Pomocí těchto kroků zajistíte, aby aplikace HyperGesture zůstala spuštěná.</string>
+    <string name="setup_footer">Díky těmto krokům zůstává HyperGesture v provozu.</string>
+    <string name="chip_done">Hotovo</string>
+    <string name="chip_to_do">Co je třeba udělat</string>
+    <string name="chip_check">Zkontrolovat</string>
+    <string name="chip_locked">Zamčeno</string>
+    <string name="chip_unavailable">Není k dispozici</string>
+    <string name="action_i_did_it">Zvládl jsem to</string>
+    <string name="step_confirmed">Označeno jako hotové vámi</string>
+    <string name="action_undo">Zpět</string>
+    <string name="step_waits_on_accessibility">Nejprve zapněte funkce usnadnění přístupu</string>
+    <string name="step_waits_on_tile">Nejprve přidejte dlaždici</string>
+    <string name="step_restricted">Povolit omezená nastavení</string>
+    <string name="step_restricted_body">V části „Informace o aplikaci“ otevřete nabídku a povolte omezená nastavení. Do té doby bude přepínač „Přístupnost“ zašedlý.</string>
+    <string name="step_accessibility">Zapnout funkce usnadnění přístupu</string>
+    <string name="step_accessibility_body">Nezbytné pro každý pohyb</string>
+    <string name="step_accessibility_stopped">Zapnuto, ale zastaveno</string>
+    <string name="step_accessibility_done">V plném proudu</string>
+    <string name="step_battery">Baterie: bez omezení</string>
+    <string name="step_battery_body">V části „Informace o aplikaci“ nastavte u položky „Napájení“ nebo „Baterie“ možnost „Bez omezení“.</string>
+    <string name="step_autostart">Automatické spuštění</string>
+    <string name="step_autostart_body">Umožní, aby systém HyperOS po restartu znovu spustil gesta.</string>
+    <string name="action_open_autostart">Automatické spuštění</string>
+    <string name="step_recents_lock">Uložit do seznamu naposledy použitých</string>
+    <string name="step_recents_lock_body">HyperOS zavírá aplikace, které nejsou uzamčené. Otevřete seznam nedávno spuštěných aplikací, dlouze stiskněte nebo přetáhněte dolů kartu HyperGesture a klepněte na zámek.</string>
+    <string name="action_open_app_info">Informace o aplikaci</string>
+
+    <!-- Capability 2: the HyperOS navigation integration. -->
+    <string name="step_navigation_bar">Skrýt navigační lištu</string>
+    <string name="step_navigation_bar_body">Znovu si zabírá místo na obrazovce. Gesta fungují v obou směrech.</string>
+    <string name="step_navigation_bar_done">Skryté</string>
+    <string name="status_navigation_unavailable_body">Toto zařízení neumožňuje aplikacím měnit navigační lištu. Vaše gesta však fungují bez ohledu na to.</string>
+    <string name="action_open_navigation_settings">Otevřít nastavení navigace</string>
+    <string name="outcome_launched">Otevřete nastavení navigace. Chcete-li lištu skrýt, vyberte možnost navigace pomocí gest.</string>
+    <string name="outcome_unsupported">Na tomto zařízení není tato funkce podporována. Jedná se o omezení dané platformou, nikoli o problém aplikace HyperGesture.</string>
+    <string name="outcome_failed">Nelze otevřít obrazovku: %1$s</string>
+    <string name="label_keep_navigation">Skrýt lištu</string>
+    <string name="keep_navigation_body">HyperOS po restartu nebo změně spouštěče lištu znovu zobrazí. Tím se lišta pokaždé znovu skryje, dokud služba běží.</string>
+    <string name="keep_navigation_grant_body">HyperOS zobrazí lištu znovu po restartu nebo po změně spouštěče. Chcete-li, aby ji HyperGesture opět skryl, spusťte tento příkaz jednou z počítače, na kterém je zapnuto ladění přes USB. U zařízení Xiaomi musí být rovněž zapnuto ladění přes USB (v nastavení zabezpečení).</string>
+    <string name="label_restore_service">Znovu zapnout gesta</string>
+    <string name="restore_service_body">Systém HyperOS může funkci HyperGesture vypnout v nastavení usnadnění přístupu, například v režimu Ultra Battery Saver. Tímto krokem ji znovu zapnete. Chcete-li gesta vypnout sami, nejprve tuto funkci deaktivujte, nebo funkci HyperGesture dvakrát během jedné minuty vypněte.</string>
+
+    <!-- Control Center tile. -->
+    <string name="step_tile">Dlaždice „Control Center“</string>
+    <string name="step_tile_body">Cesta zpět, pokud gesta přestanou fungovat</string>
+    <string name="step_tile_done">V Ovládacím centru</string>
+    <string name="action_add_tile">Přidat</string>
+    <string name="tile_add_added">Do Ovládacího centra byla přidána dlaždice.</string>
+    <string name="tile_add_already">Tato dlaždice se již nachází v Ovládacím centru.</string>
+    <string name="tile_add_dismissed">Tato dlaždice nebyla zařazena. Klepněte znovu na „Přidat“ nebo ji přidejte úpravou Ovládacího centra.</string>
+    <string name="tile_add_refused">Toto zařízení odmítlo přidat dlaždici (kód %1$d). Přidejte ji úpravou v Ovládacím centru.</string>
+    <string name="tile_add_failed">Nepodařilo se požádat o přidání dlaždice: %1$s. Přidej ji úpravou v Ovládacím centru.</string>
+    <string name="tile_add_unsupported">Tato verze systému Android neumožňuje přidání dlaždice. Přidejte ji úpravou nastavení Ovládacího centra.</string>
+
+    <!-- The stop notice in the shade, a second way back beside the tile. -->
+    <string name="step_notifications">Oznámení</string>
+    <string name="step_notifications_body">Upozorní vás, pokud se gesta zastaví</string>
+    <string name="step_notifications_done">Povoleno</string>
+    <string name="action_allow">Povolit</string>
+    <string name="action_open_notification_settings">Nastavení oznámení</string>
+    <string name="notifications_refused">To není povoleno. Gesta fungují i bez toho.</string>
+    <string name="notice_channel">Gesta ustala</string>
+    <string name="notice_stopped_title">Gesta ustala</string>
+    <string name="notice_stopped_body">Klepnutím je můžete znovu zapnout v nastavení „Přístupnost“.</string>
+
+    <!-- Home. -->
+    <string name="section_features">Funkce</string>
+    <string name="section_more">Více</string>
+    <string name="feature_on">Dne</string>
+    <string name="feature_off">Vypnuto</string>
+    <string name="feature_needs_usage_access">Vyžaduje přístup k používání</string>
+    <string name="feature_needs_assistant">Vyžaduje Google jako asistenta</string>
+    <string name="action_navigate_up">Zpět</string>
+
+    <!-- App switching. -->
+    <string name="section_app_switch">Přepínání mezi aplikacemi</string>
+    <string name="label_app_switch">Použít přepínání mezi aplikacemi</string>
+    <string name="section_app_switch_body">Přejeďte prstem do strany podél spodního okraje, abyste se přepínali mezi nedávno spuštěnými aplikacemi.</string>
+    <string name="label_usage_access">Přístup k používání</string>
+    <string name="label_usage_access_granted">Jistě</string>
+    <string name="label_usage_access_missing">Bylo nutné přepnout mezi aplikacemi</string>
+    <string name="action_grant_usage_access">Grant</string>
+    <string name="section_needs">Potřeby</string>
+    <string name="section_timing">Načasování</string>
+    <string name="section_gestures_it_adds">Gesta, která přidává</string>
+    <string name="label_last_problem">Poslední úloha</string>
+
+    <!-- Circle to Search. -->
+    <string name="section_circle_to_search">Kruh pro vyhledávání</string>
+    <string name="label_circle_to_search">Vyhledávání pomocí kruhu</string>
+    <string name="section_circle_to_search_body">Držte pevně uprostřed spodního okraje, stejně jako u ovládacího prvku pro gesta.</string>
+    <string name="label_circle_to_search_system_timing">Použít systémové zpoždění</string>
+    <string name="label_circle_to_search_hold">Doba držení</string>
+    <string name="label_assistant">Google jako asistent</string>
+    <string name="assistant_google">Sada</string>
+    <string name="assistant_other">Není nastaveno</string>
+    <string name="label_circle_to_search_assistant">Vyžaduje, aby byla aplikace Google nastavena jako výchozí digitální asistent.</string>
+    <string name="action_open_assistant_settings">Nastavení asistenta</string>
+    <string name="toast_circle_to_search_failed">Aplikace „Circle to Search“ se nespustila. Zkontrolujte, zda je Google nastaven jako výchozí aplikace pro digitálního asistenta.</string>
+
+    <!-- Gesture settings. -->
+    <string name="section_gestures">Nastavení gest</string>
+    <string name="gesture_settings_summary">Okraj %1$d dp, strana %2$d dp, spodní hrana %3$d dp</string>
+    <string name="gestures_title">Vaše gesta</string>
+    <string name="gesture_back_name">Zpět</string>
+    <string name="gesture_back_how">Přejeďte prstem z kterékoli strany</string>
+    <string name="gesture_back_left_how">Přejeďte prstem od levého okraje</string>
+    <string name="gesture_back_right_how">Přejeďte prstem z pravé strany</string>
+    <string name="gesture_home_recents_name">Domovská stránka a Poslední položky</string>
+    <string name="gesture_home_recents_how">Přejeďte prstem nahoru od spodního okraje nebo přejeďte prstem nahoru a podržte</string>
+    <string name="gesture_switch_apps_name">Předchozí a následující aplikace</string>
+    <string name="gesture_switch_apps_how">Přejeďte prstem doprava nebo doleva podél spodního okraje</string>
+    <string name="gesture_previous_app_name">Předchozí aplikace</string>
+    <string name="gesture_previous_app_how">Přejeďte prstem doprava podél spodního okraje</string>
+    <string name="gesture_next_app_name">Další aplikace</string>
+    <string name="gesture_next_app_how">Přejeďte prstem doleva podél spodního okraje</string>
+    <string name="gesture_circle_to_search_name">Kruh pro vyhledávání</string>
+    <string name="gesture_circle_to_search_how">Držte pevně uprostřed spodního okraje</string>
+    <string name="section_edges">Hrany</string>
+    <string name="label_edge_width">Šířka hrany</string>
+    <string name="label_left_edge_back">Levý okraj</string>
+    <string name="label_right_edge_back">Pravý okraj</string>
+    <string name="label_landscape_confirm">Potvrďte v režimu na šířku</string>
+    <string name="label_landscape_confirm_body">Dvakrát přejeďte prstem nahoru, abyste opustili aplikaci v režimu na šířku</string>
+    <string name="section_distance_and_timing">Vzdálenost a čas</string>
+    <string name="label_side_distance">Úder z boku</string>
+    <string name="label_bottom_distance">Přejetí prstem dolů</string>
+    <string name="label_recents_hold">Podržte pro nedávné položky</string>
+    <string name="label_maximum_duration">Je čas začít s přejetím prstem</string>
+    <string name="section_feedback">Zpětná vazba</string>
+    <string name="label_haptics">Vibrovat</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_ms">%1$d ms</string>
+    <string name="action_reset_defaults">Obnovit výchozí nastavení</string>
+    <string name="snackbar_reset">Obnovení nastavení gest</string>
+
+    <!-- Update check. Off by default, and the only code that touches the network. -->
+    <string name="update_switch">Zkontrolujte, zda jsou k dispozici aktualizace</string>
+    <string name="update_switch_body">Při každém spuštění aplikace jednou denně vyžádá od GitHubu nejnovější verzi.</string>
+    <string name="section_updates">Aktualizace</string>
+    <string name="update_summary_up_to_date">Aktuální</string>
+    <string name="update_summary_available">K dispozici je aktualizace (%1$s)</string>
+    <string name="update_summary_checking">Kontrola…</string>
+    <string name="update_summary_no_network">Žádné připojení</string>
+    <string name="update_summary_rate_limited">GitHub omezuje počet požadavků</string>
+    <string name="update_summary_http_error">GitHub odpověděl HTTP %1$d</string>
+    <string name="update_summary_bad_response">Nečitelná odpověď z GitHubu</string>
+    <string name="update_summary_check_failed">Kontrola se nezdařila</string>
+    <string name="update_summary_no_apk">%1$s zatím nemá APK</string>
+    <string name="update_summary_nothing_published">Zatím nebylo vydáno</string>
+    <string name="update_summary_unreadable_version">Nepodařilo se porovnat verze</string>
+    <string name="update_status">Nejnovější verze</string>
+    <string name="update_not_checked">Ještě nebylo zkontrolováno</string>
+    <string name="update_check_now">Podívejte se hned</string>
+    <string name="update_download_install">Stáhnout a nainstalovat</string>
+    <string name="update_allow_installs">Povolit instalace</string>
+    <string name="update_last_checked">Naposledy zkontrolováno %1$s</string>
+    <string name="update_checking">Žádám GitHub o nejnovější verzi…</string>
+    <string name="update_up_to_date">Aktuální verze. Máte verzi %1$s a nejnovější verze je %2$s.</string>
+    <string name="update_available">K dispozici je %1$s. Máte %2$s.</string>
+    <string name="update_no_apk">K verzi %1$s není připojen žádný soubor APK, takže zatím není co nainstalovat.</string>
+    <string name="update_nothing_published">GitHub zatím neuvádí žádnou zveřejněnou verzi.</string>
+    <string name="update_unreadable_version">Verze nebylo možné porovnat, protože %1$s není číslo verze.</string>
+    <string name="update_no_network">Nelze se připojit k GitHubu (%1$s). Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="update_rate_limited">GitHub omezuje počet požadavků z této sítě. Zkuste to prosím později.</string>
+    <string name="update_rate_limited_until">GitHub omezuje počet požadavků z této sítě. Zkuste to znovu za %1$s.</string>
+    <string name="update_http_error">GitHub vrátil odpověď HTTP %1$d. Zkuste to později znovu.</string>
+    <string name="update_bad_response">GitHub odeslal odpověď, kterou tato aplikace nedokázala přečíst (%1$s).</string>
+    <string name="update_check_failed">Kontrola se nezdařila (%1$s). Zkuste to znovu.</string>
+    <string name="update_downloading">Stahování %1$s…</string>
+    <string name="update_permission_needed">Aby aplikace HyperGesture mohla nainstalovat aktualizaci, musí Android nejprve získat vaše svolení. Udělejte to, vraťte se sem a stahování se spustí.</string>
+    <string name="update_confirming">Potvrďte aktualizaci v systémovém dialogovém okně.</string>
+    <string name="update_checksum_mismatch">Stažený soubor neodpovídal kontrolnímu součtu zveřejněnému na GitHubu, proto byl smazán a nic se nenainstalovalo.</string>
+    <string name="update_unverified">GitHub nezveřejnil žádný kontrolní součet pro tento soubor APK, takže nebylo možné jej ověřit a nic se nenainstalovalo.</string>
+    <string name="update_blocked_host">Stahování bylo přesměrováno na %1$s, což není server GitHub, a proto bylo zastaveno.</string>
+    <string name="update_download_failed">Stahování se nezdařilo (%1$s). Zkuste to znovu.</string>
+    <string name="update_install_failed">Aktualizace se nepodařilo nainstalovat (%1$s).</string>
+    <string name="update_signature_conflict">Systém Android aktualizaci odmítl, protože je podepsána jiným klíčem než tato kopie (%1$s).</string>
+    <string name="update_declined">Aktualizace byla v systémovém dialogovém okně zrušena a tato kopie zůstává beze změny.</string>
+    <string name="update_installed">Aktualizace byla nainstalována.</string>
+
+    <!-- Troubleshooting. Local only, never transmitted. -->
+    <string name="section_troubleshooting">Řešení problémů</string>
+    <string name="section_known_fixes">Známé opravy</string>
+    <string name="fix_stopped_title">Po aktualizaci přestala fungovat gesta</string>
+    <string name="fix_stopped_body">Vypněte a znovu zapněte službu</string>
+    <string name="fix_greyed_out_title">Přepínač je zašedlý</string>
+    <string name="fix_greyed_out_body">Povolit omezená nastavení</string>
+    <string name="action_open">Otevřít</string>
+    <string name="section_adb_grants">Granty ADB</string>
+    <string name="adb_grants_intro">Spusťte příkaz na počítači, na kterém je zapnuto ladění přes USB. U zařízení Xiaomi musí být rovněž zapnuto ladění přes USB (v nastavení zabezpečení).</string>
+    <string name="grant_secure_settings_title">Zapsat zabezpečené nastavení</string>
+    <string name="grant_secure_settings_body">Nechme lištu skrytou – schovejme ji znovu, jakmile ji HyperOS znovu zobrazí.</string>
+    <string name="grant_usage_access_body">Nechme funkci přepínání aplikací vyhledat předchozí aplikaci. Stejný výsledek poskytuje i položka „Nastavení“ v části „Využití“.</string>
+    <string name="chip_granted">Jistě</string>
+    <string name="chip_missing">Chybí</string>
+    <string name="action_copy_command">Kopírovat</string>
+    <string name="action_command_copied">Zkopírováno</string>
+    <string name="clip_label_adb_command">Příkaz adb pro HyperGesture</string>
+    <string name="section_this_device">Toto zařízení</string>
+    <string name="section_last_problems">Poslední problémy</string>
+    <string name="action_refresh_diagnostics">Obnovit</string>
+    <string name="action_clear_failure">Vymazat</string>
+    <string name="action_copy_failure">Zkopírovat protokol</string>
+    <string name="clip_label_failure">Protokol chyb aplikace HyperGesture</string>
+    <string name="snackbar_failure_copied">Záznam zkopírován</string>
+    <string name="diag_android_version">Verze pro Android</string>
+    <string name="diag_device">Zařízení</string>
+    <string name="diag_hyperos">Verze HyperOS / MIUI</string>
+    <string name="diag_navigation_mode">Režim navigace</string>
+    <string name="diag_service_enabled">Služba byla aktivována</string>
+    <string name="diag_service_bound">Vázáno na službu</string>
+    <string name="diag_service_running">Služba běží</string>
+    <string name="diag_strips_attached">Namontované okrajové lišty</string>
+    <string name="diag_integration">Integrace navigačního systému</string>
+    <string name="diag_last_failure">Poslední selhání</string>
+    <string name="label_last_app_switch_failure">Problém s posledním přepnutím aplikace</string>
+    <string name="diag_last_circle_to_search_failure">Úloha „Poslední kruh k prohledání“</string>
+    <string name="diag_last_stuck_stream">Poslední dotyk, při kterém se zařízení zaseklo</string>
+    <string name="diag_stop_history">Zastávky a změny trasy</string>
+    <string name="diag_recorded_failure">Zaznamenaná porucha</string>
+    <string name="diag_none">Žádné</string>
+    <string name="diag_unknown">Neznámé</string>
+    <string name="value_yes">Ano</string>
+    <string name="value_no">Ne</string>
+    <string name="value_android_version">%1$s (API %2$d)</string>
+    <string name="value_navigation_gestural">Gesta</string>
+    <string name="value_navigation_buttons">Tlačítka</string>
+    <string name="integration_hyperos">HyperOS</string>
+    <string name="integration_generic">Obecný Android</string>
+    <string name="diag_local_only">Všechno zde zůstává ve vašem zařízení.</string>
+
+    <!-- About. -->
+    <string name="section_about">O nás</string>
+    <string name="about_version">Verze</string>
+    <string name="about_version_summary">Verze %1$s</string>
+    <string name="about_website">Webové stránky</string>
+    <string name="about_source">Zdrojový kód</string>
+    <string name="diag_license">Licence</string>
+    <string name="section_credits">Závěrečné titulky</string>
+    <string name="credit_victor_body">Kruh pro vyhledávání, dlaždice Ovládacího centra</string>
+    <string name="credit_cts_body">Jak se spouští funkce „Circle to Search“</string>
+</resources>

@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026  Henrique Almeida <me@h3nc4.com>
+
+  This file is part of HyperGesture.
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<!-- Translated with DeepL. Native speakers are welcome to review it and contribute. -->
+<resources>
+    <string name="app_name">HyperGesture</string>
+
+    <!-- Shown by the system in the accessibility settings list. -->
+    <string name="accessibility_service_description">Ekran kenarlarından yapılan kaydırma hareketlerini algılar ve Geri, Ana Sayfa ve Son Kullanılanlar işlevlerini yerine getirir. Bu hizmet yalnızca gezinme amaçlıdır; ekran içeriğini veya tuş vuruşlarını okumaz ya da cihazınızdan herhangi bir bilgi göndermez. Uygulama, yalnızca güncelleme kontrolü özelliğini etkinleştirdiğinizde GitHub ile bağlantı kurar.</string>
+    <string name="accessibility_service_summary">Kenar hareketleriyle gezinme</string>
+
+    <!-- Status, the first thing on home, and the tile's subtitle. -->
+    <string name="status_off">Hareketler devre dışı</string>
+    <string name="status_off_body">Başlamak için Erişilebilirlik bölümünden HyperGesture özelliğini etkinleştirin.</string>
+    <string name="status_restricted_hint">Anahtar gri mi görünüyor? Öncelikle Uygulama bilgileri bölümünden kısıtlanmış ayarları etkinleştirin.</string>
+    <string name="status_stopped">Hareketler durdu</string>
+    <string name="status_stopped_body">Anahtar açık durumda, ancak hizmet çalışmıyor. Anahtarı kapatıp tekrar açın.</string>
+    <string name="status_degraded">Hareketler henüz hazır değil</string>
+    <string name="status_degraded_body">Hizmet çalışıyor, ancak Android kenar şeritlerini kabul etmedi. Eğer hâlâ görünmüyorlarsa, hizmeti kapatıp yeniden başlatın.</string>
+    <string name="status_working">Hareket algılama özelliği açık</string>
+    <string name="status_working_body">Kenarlardan geri dön, alt kısımdan “Ana Sayfa” ve “Sonlar”.</string>
+    <string name="status_working_body_left">Sol taraftan geri dön, alt kısımdan Ana Sayfa ve Son Kullanılanlar.</string>
+    <string name="status_working_body_right">Sağ taraftan geri dön, alt kısımdan “Ana Sayfa” ve “Son Kullanılanlar”.</string>
+    <string name="status_working_body_bottom">Alt kısımdan “Ana Sayfa” ve “Son Kullanılanlar”.</string>
+    <string name="action_turn_on">Aç</string>
+    <string name="action_fix">Düzelt</string>
+
+    <!-- Setup checklist. -->
+    <string name="section_setup">Kurulum</string>
+    <plurals name="setup_progress">
+        <item quantity="one">Kurulum, %2$d\'nin %1$d\'i tamamlandı</item>
+        <item quantity="other">Kurulum, %%2$d\'sinin %1$d\'i tamamlandı</item>
+    </plurals>
+    <plurals name="setup_recommended_left">
+        <item quantity="one">Geriye %1$d önerilen adım kaldı</item>
+        <item quantity="other">Kalan %1$d önerilen adım</item>
+    </plurals>
+    <string name="setup_group_required">Zorunlu</string>
+    <string name="setup_group_recommended">Önerilen</string>
+    <string name="setup_footer_hyperos">HyperOS, tanımadığı arka plan uygulamalarını durdurur. Bu adımlar, HyperGesture’ın çalışmaya devam etmesini sağlar.</string>
+    <string name="setup_footer">Bu adımlar, HyperGesture\'ın çalışmaya devam etmesini sağlar.</string>
+    <string name="chip_done">Tamam</string>
+    <string name="chip_to_do">Yapılacaklar</string>
+    <string name="chip_check">Kontrol et</string>
+    <string name="chip_locked">Kilitli</string>
+    <string name="chip_unavailable">Mevcut değil</string>
+    <string name="action_i_did_it">Başardım</string>
+    <string name="step_confirmed">Sizin tarafınızdan tamamlandı olarak işaretlendi</string>
+    <string name="action_undo">Geri Al</string>
+    <string name="step_waits_on_accessibility">Öncelikle erişilebilirlik özelliğini etkinleştirin</string>
+    <string name="step_waits_on_tile">Önce döşemeyi ekleyin</string>
+    <string name="step_restricted">Kısıtlı ayarlara izin ver</string>
+    <string name="step_restricted_body">Uygulama bilgileri bölümünde menüyü açın ve kısıtlı ayarlara izin verin. O ana kadar Erişilebilirlik anahtarı gri renkte görünür.</string>
+    <string name="step_accessibility">Erişilebilirlik özelliğini etkinleştir</string>
+    <string name="step_accessibility_body">Her hareket için gereklidir</string>
+    <string name="step_accessibility_stopped">Çalışıyor, ama durdu</string>
+    <string name="step_accessibility_done">Çalışıyor</string>
+    <string name="step_battery">Pil: herhangi bir kısıtlama yok</string>
+    <string name="step_battery_body">Uygulama bilgileri bölümünde “Güç” veya “Pil” seçeneğini “Kısıtlama yok” olarak ayarlayın.</string>
+    <string name="step_autostart">Otomatik Başlatma</string>
+    <string name="step_autostart_body">HyperOS’un yeniden başlatmanın ardından hareketleri yeniden başlatmasını sağlayalım.</string>
+    <string name="action_open_autostart">Otomatik Başlatma</string>
+    <string name="step_recents_lock">Son Kullanılanları Sabitle</string>
+    <string name="step_recents_lock_body">HyperOS, kilitlenmemiş uygulamaları kapatır. Son Kullanılanlar’ı açın, HyperGesture kartına uzun basın veya aşağı doğru çekin ve kilit simgesine dokunun.</string>
+    <string name="action_open_app_info">Uygulama bilgileri</string>
+
+    <!-- Capability 2: the HyperOS navigation integration. -->
+    <string name="step_navigation_bar">Gezinme çubuğunu gizle</string>
+    <string name="step_navigation_bar_body">Ekran alanını geri kazanır. Hareketler her iki yönde de çalışır.</string>
+    <string name="step_navigation_bar_done">Gizli</string>
+    <string name="status_navigation_unavailable_body">Bu cihazda, uygulamaların gezinme çubuğunu değiştirmesine olanak tanınmamaktadır. Yine de hareketleriniz çalışır.</string>
+    <string name="action_open_navigation_settings">Gezinme ayarlarını aç</string>
+    <string name="outcome_launched">Navigasyon ayarları açıldı. Çubuğu gizlemek için hareketle navigasyonu seçin.</string>
+    <string name="outcome_unsupported">Bu cihazda desteklenmiyor. Bu, bir platform kısıtlamasıdır; HyperGesture ile ilgili bir sorun değildir.</string>
+    <string name="outcome_failed">Ekran açılamadı: %1$s</string>
+    <string name="label_keep_navigation">Çubuğu gizli tutun</string>
+    <string name="keep_navigation_body">HyperOS, sistemin yeniden başlatılmasından veya başlatıcı değiştirilmesinden sonra çubuğu tekrar gösterir. Bu işlem, hizmet çalışır durumdayken her seferinde çubuğu tekrar gizler.</string>
+    <string name="keep_navigation_grant_body">HyperOS, yeniden başlatma veya başlatıcı değişikliğinden sonra çubuğu tekrar gösterir. HyperGesture’ın çubuğu tekrar gizlemesini sağlamak için, USB hata ayıklama özelliğinin açık olduğu bir bilgisayardan bu komutu bir kez çalıştırın. Xiaomi cihazında da USB hata ayıklama özelliğinin (Güvenlik ayarları) açık olması gerekir.</string>
+    <string name="label_restore_service">Hareketleri yeniden etkinleştir</string>
+    <string name="restore_service_body">HyperOS, Erişilebilirlik bölümünden (örneğin Ultra Pil Tasarrufu modunda) HyperGesture özelliğini devre dışı bırakabilir. Bu işlem, özelliği tekrar etkinleştirir. Hareketleri kendiniz devre dışı bırakmak istiyorsanız, önce bu özelliği kapatın ya da bir dakika içinde HyperGesture özelliğini iki kez devre dışı bırakın.</string>
+
+    <!-- Control Center tile. -->
+    <string name="step_tile">Kontrol Merkezi kutucuğu</string>
+    <string name="step_tile_body">Hareketler durursa geri dönüş yolunuz</string>
+    <string name="step_tile_done">Kontrol Merkezi\'nde</string>
+    <string name="action_add_tile">Ekle</string>
+    <string name="tile_add_added">Kontrol Merkezi’ne bir kutucuk eklendi.</string>
+    <string name="tile_add_already">Bu simge zaten Kontrol Merkezi’nde bulunuyor.</string>
+    <string name="tile_add_dismissed">Bu simge eklenmemiş. Tekrar “Ekle”ye dokunun ya da Kontrol Merkezi’ni düzenleyerek simgeyi ekleyin.</string>
+    <string name="tile_add_refused">Bu cihaz, döşemeyi eklemeyi reddetti (kod %1$d). Kontrol Merkezi’ni düzenleyerek ekleyin.</string>
+    <string name="tile_add_failed">%1$s döşemesini ekleme isteği gönderilemedi. Kontrol Merkezi’ni düzenleyerek ekleyin.</string>
+    <string name="tile_add_unsupported">Bu Android sürümü, döşemeyi ekleme seçeneği sunmamaktadır. Kontrol Merkezi’ni düzenleyerek ekleyebilirsiniz.</string>
+
+    <!-- The stop notice in the shade, a second way back beside the tile. -->
+    <string name="step_notifications">Bildirimler</string>
+    <string name="step_notifications_body">Hareketlerin durup durmadığını bildirir</string>
+    <string name="step_notifications_done">İzin Verilen</string>
+    <string name="action_allow">İzin ver</string>
+    <string name="action_open_notification_settings">Bildirim ayarları</string>
+    <string name="notifications_refused">İzin verilmiyor. Jestler bu olmadan da çalışıyor.</string>
+    <string name="notice_channel">Hareketler durdu</string>
+    <string name="notice_stopped_title">Hareketler durdu</string>
+    <string name="notice_stopped_body">Erişilebilirlik bölümünde bunları yeniden etkinleştirmek için dokunun.</string>
+
+    <!-- Home. -->
+    <string name="section_features">Özellikler</string>
+    <string name="section_more">Daha fazlası</string>
+    <string name="feature_on">Tarih:</string>
+    <string name="feature_off">Kapalı</string>
+    <string name="feature_needs_usage_access">Kullanım erişimi gerektirir</string>
+    <string name="feature_needs_assistant">Google\'ın asistan olarak kullanılması gerekiyor</string>
+    <string name="action_navigate_up">Geri</string>
+
+    <!-- App switching. -->
+    <string name="section_app_switch">Uygulama arasında geçiş</string>
+    <string name="label_app_switch">Uygulama arasında geçiş yapma</string>
+    <string name="section_app_switch_body">Son kullanılan uygulamalar arasında geçiş yapmak için alt kenar boyunca yana doğru kaydırın.</string>
+    <string name="label_usage_access">Kullanım erişimi</string>
+    <string name="label_usage_access_granted">Kabul edildi</string>
+    <string name="label_usage_access_missing">Uygulamalar arasında geçiş yapmak gerekiyordu</string>
+    <string name="action_grant_usage_access">Hibe</string>
+    <string name="section_needs">İhtiyaçlar</string>
+    <string name="section_timing">Zamanlama</string>
+    <string name="section_gestures_it_adds">Eklediği hareketler</string>
+    <string name="label_last_problem">Son sorun</string>
+
+    <!-- Circle to Search. -->
+    <string name="section_circle_to_search">Arama için daireyi işaretleyin</string>
+    <string name="label_circle_to_search">Arama için Circle\'ı kullanın</string>
+    <string name="section_circle_to_search_body">Sistem hareket kolunda olduğu gibi, alt kenarın ortasından sabit tutun.</string>
+    <string name="label_circle_to_search_system_timing">Sistem gecikmesini kullan</string>
+    <string name="label_circle_to_search_hold">Bekletme süresi</string>
+    <string name="label_assistant">Google\'ı asistan olarak kullanma</string>
+    <string name="assistant_google">Set</string>
+    <string name="assistant_other">Ayarlanmadı</string>
+    <string name="label_circle_to_search_assistant">Varsayılan dijital asistan uygulaması olarak Google’ın kullanılması gerekir.</string>
+    <string name="action_open_assistant_settings">Yardımcı ayarları</string>
+    <string name="toast_circle_to_search_failed">\"Circle to Search\" uygulaması başlatılamadı. Google\'ın varsayılan dijital asistan uygulaması olup olmadığını kontrol edin.</string>
+
+    <!-- Gesture settings. -->
+    <string name="section_gestures">Hareket ayarları</string>
+    <string name="gesture_settings_summary">Kenar %1$d dp, yan %2$d dp, alt %3$d dp</string>
+    <string name="gestures_title">Hareketlerin</string>
+    <string name="gesture_back_name">Geri</string>
+    <string name="gesture_back_how">Her iki taraftan da kaydırın</string>
+    <string name="gesture_back_left_how">Sol taraftan içeriye doğru kaydırın</string>
+    <string name="gesture_back_right_how">Sağ taraftan içeriye doğru kaydırın</string>
+    <string name="gesture_home_recents_name">Ana Sayfa ve Son Görüntülenenler</string>
+    <string name="gesture_home_recents_how">Alttan yukarı kaydırın ya da yukarı kaydırıp basılı tutun</string>
+    <string name="gesture_switch_apps_name">Önceki ve sonraki uygulama</string>
+    <string name="gesture_switch_apps_how">Alt kenar boyunca sağa veya sola kaydırın</string>
+    <string name="gesture_previous_app_name">Önceki uygulama</string>
+    <string name="gesture_previous_app_how">Alt kenar boyunca sağa kaydırın</string>
+    <string name="gesture_next_app_name">Sonraki uygulama</string>
+    <string name="gesture_next_app_how">Alt kenar boyunca sola kaydırın</string>
+    <string name="gesture_circle_to_search_name">Arama için daireyi işaretleyin</string>
+    <string name="gesture_circle_to_search_how">Alt kenarın ortasından sabit tutun</string>
+    <string name="section_edges">Kenarlar</string>
+    <string name="label_edge_width">Kenar genişliği</string>
+    <string name="label_left_edge_back">Sol kenar</string>
+    <string name="label_right_edge_back">Sağ kenar</string>
+    <string name="label_landscape_confirm">Yatay modda onaylayın</string>
+    <string name="label_landscape_confirm_body">Yatay moddaki bir uygulamadan çıkmak için iki kez yukarı kaydırın</string>
+    <string name="section_distance_and_timing">Mesafe ve zamanlama</string>
+    <string name="label_side_distance">Yan kaydırma</string>
+    <string name="label_bottom_distance">Aşağı kaydırma</string>
+    <string name="label_recents_hold">Son Kullanılanlar için Beklet</string>
+    <string name="label_maximum_duration">Kaydırmaya başlama zamanı</string>
+    <string name="section_feedback">Geri Bildirim</string>
+    <string name="label_haptics">Titreşim</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_ms">%1$d ms</string>
+    <string name="action_reset_defaults">Varsayılan ayarlara sıfırla</string>
+    <string name="snackbar_reset">Hareket ayarları sıfırlandı</string>
+
+    <!-- Update check. Off by default, and the only code that touches the network. -->
+    <string name="update_switch">Güncellemeleri kontrol edin</string>
+    <string name="update_switch_body">Uygulamayı her açtığınızda GitHub’dan en son sürümü alır.</string>
+    <string name="section_updates">Güncellemeler</string>
+    <string name="update_summary_up_to_date">Güncel</string>
+    <string name="update_summary_available">Güncelleme mevcut (%1$s)</string>
+    <string name="update_summary_checking">Kontrol ediliyor…</string>
+    <string name="update_summary_no_network">Bağlantı yok</string>
+    <string name="update_summary_rate_limited">GitHub, istek sayısını sınırlıyor</string>
+    <string name="update_summary_http_error">GitHub, HTTP %1$d yanıtını verdi</string>
+    <string name="update_summary_bad_response">GitHub\'dan okunamayan yanıt</string>
+    <string name="update_summary_check_failed">Doğrulama başarısız oldu</string>
+    <string name="update_summary_no_apk">%1$s\'nin henüz bir APK\'sı yok</string>
+    <string name="update_summary_nothing_published">Henüz yayınlanmadı</string>
+    <string name="update_summary_unreadable_version">Sürümleri karşılaştırılamadı</string>
+    <string name="update_status">En son sürüm</string>
+    <string name="update_not_checked">Henüz işaretlenmemiş</string>
+    <string name="update_check_now">Şimdi kontrol edin</string>
+    <string name="update_download_install">İndir ve kur</string>
+    <string name="update_allow_installs">Yüklemelere izin ver</string>
+    <string name="update_last_checked">Son kontrol tarihi: %1$s</string>
+    <string name="update_checking">GitHub’dan en yeni sürümü istemek…</string>
+    <string name="update_up_to_date">Güncel durum. Elinizde %1$s var ve en yeni sürüm %2$s’dir.</string>
+    <string name="update_available">%1$s mevcut. Elinizde %2$s var.</string>
+    <string name="update_no_apk">%1$s sürümüne APK dosyası eklenmemiştir, bu nedenle henüz yüklenecek bir şey yoktur.</string>
+    <string name="update_nothing_published">GitHub’da henüz yayınlanmış bir sürüm listelenmiyor.</string>
+    <string name="update_unreadable_version">%1$s bir sürüm numarası olmadığı için sürümleri karşılaştırılamadı.</string>
+    <string name="update_no_network">GitHub’a (%1$s) ulaşılamadı. Bağlantıyı kontrol edin ve tekrar deneyin.</string>
+    <string name="update_rate_limited">GitHub, bu ağdan gelen istekleri sınırlandırıyor. Lütfen daha sonra tekrar deneyin.</string>
+    <string name="update_rate_limited_until">GitHub, bu ağdan gelen istekleri sınırlandırıyor. %1$s sonra tekrar deneyin.</string>
+    <string name="update_http_error">GitHub, HTTP %1$d yanıtını verdi. Daha sonra tekrar deneyin.</string>
+    <string name="update_bad_response">GitHub, bu uygulamanın okuyamadığı bir yanıt gönderdi (%1$s).</string>
+    <string name="update_check_failed">Kontrol başarısız oldu (%1$s). Lütfen tekrar deneyin.</string>
+    <string name="update_downloading">%1$s indiriliyor…</string>
+    <string name="update_permission_needed">HyperGesture\'ın bir güncellemeyi yükleyebilmesi için Android\'in izninize ihtiyacı vardır. İzin verin, buraya geri dönün; indirme işlemi başlayacaktır.</string>
+    <string name="update_confirming">Sistem uyarısında güncellemeyi onaylayın.</string>
+    <string name="update_checksum_mismatch">İndirilen dosya, GitHub tarafından yayınlanan sağlama toplamıyla uyuşmadı; bu nedenle silindi ve hiçbir şey yüklenmedi.</string>
+    <string name="update_unverified">GitHub bu APK için herhangi bir sağlama toplamı yayınlamadı; bu nedenle doğrulanamadı ve hiçbir şey yüklenmedi.</string>
+    <string name="update_blocked_host">İndirme işlemi, GitHub sunucusu olmayan %1$s adresine yönlendirildiğinden durduruldu.</string>
+    <string name="update_download_failed">İndirme işlemi başarısız oldu (%1$s). Lütfen tekrar deneyin.</string>
+    <string name="update_install_failed">Güncelleme yüklenemedi (%1$s).</string>
+    <string name="update_signature_conflict">Android, güncellemeyi reddetti; çünkü bu kopyadan (%1$s) farklı bir anahtarla imzalanmış.</string>
+    <string name="update_declined">Güncelleme, sistem uyarısında iptal edildi ve bu kopya olduğu gibi kaldı.</string>
+    <string name="update_installed">Güncelleme yüklendi.</string>
+
+    <!-- Troubleshooting. Local only, never transmitted. -->
+    <string name="section_troubleshooting">Sorun Giderme</string>
+    <string name="section_known_fixes">Bilinen düzeltmeler</string>
+    <string name="fix_stopped_title">Güncellemeden sonra hareketler durdu</string>
+    <string name="fix_stopped_body">Hizmeti kapatıp tekrar açın</string>
+    <string name="fix_greyed_out_title">Anahtar gri renkte</string>
+    <string name="fix_greyed_out_body">Kısıtlı ayarlara izin ver</string>
+    <string name="action_open">Aç</string>
+    <string name="section_adb_grants">ADB hibeleri</string>
+    <string name="adb_grants_intro">USB hata ayıklama özelliği etkin olan bir bilgisayardan bir komut çalıştırın. Xiaomi cihazında da USB hata ayıklama özelliğinin (Güvenlik ayarları) etkin olması gerekir.</string>
+    <string name="grant_secure_settings_title">Güvenli ayarları yaz</string>
+    <string name="grant_secure_settings_body">Çubuğu gizli tutalım; HyperOS onu tekrar getirdikten sonra çubuğu yeniden gizleyelim.</string>
+    <string name="grant_usage_access_body">Uygulama değiştirme işlevinin bir önceki uygulamayı bulmasını sağlayalım. Ayarlar’daki “Kullanım” bölümünden de aynı sonuca ulaşılabilir.</string>
+    <string name="chip_granted">Kabul edildi</string>
+    <string name="chip_missing">Kayıp</string>
+    <string name="action_copy_command">Kopyala</string>
+    <string name="action_command_copied">Kopyalandı</string>
+    <string name="clip_label_adb_command">HyperGesture adb komutu</string>
+    <string name="section_this_device">Bu cihaz</string>
+    <string name="section_last_problems">Son sorunlar</string>
+    <string name="action_refresh_diagnostics">Yenile</string>
+    <string name="action_clear_failure">Temizle</string>
+    <string name="action_copy_failure">Günlüğü kopyala</string>
+    <string name="clip_label_failure">HyperGesture hata günlüğü</string>
+    <string name="snackbar_failure_copied">Günlük kopyalandı</string>
+    <string name="diag_android_version">Android sürümü</string>
+    <string name="diag_device">Cihaz</string>
+    <string name="diag_hyperos">HyperOS / MIUI sürümü</string>
+    <string name="diag_navigation_mode">Gezinme modu</string>
+    <string name="diag_service_enabled">Hizmet etkinleştirildi</string>
+    <string name="diag_service_bound">Hizmet sınırlı</string>
+    <string name="diag_service_running">Hizmet çalışıyor</string>
+    <string name="diag_strips_attached">Kenar şeritleri takıldı</string>
+    <string name="diag_integration">Navigasyon entegrasyonu</string>
+    <string name="diag_last_failure">Son başarısızlık</string>
+    <string name="label_last_app_switch_failure">Son uygulama geçişi sorunu</string>
+    <string name="diag_last_circle_to_search_failure">\"Son Arama Çemberi\" problemi</string>
+    <string name="diag_last_stuck_stream">En son dokunma</string>
+    <string name="diag_stop_history">Duraklar ve güzergâh değişiklikleri</string>
+    <string name="diag_recorded_failure">Kaydedilen arıza</string>
+    <string name="diag_none">Yok</string>
+    <string name="diag_unknown">Bilinmiyor</string>
+    <string name="value_yes">Evet</string>
+    <string name="value_no">Hayır</string>
+    <string name="value_android_version">%1$s (API %2$d)</string>
+    <string name="value_navigation_gestural">Hareketler</string>
+    <string name="value_navigation_buttons">Düğmeler</string>
+    <string name="integration_hyperos">HyperOS</string>
+    <string name="integration_generic">Genel Android</string>
+    <string name="diag_local_only">Buradaki her şey cihazınızda kalır.</string>
+
+    <!-- About. -->
+    <string name="section_about">Hakkında</string>
+    <string name="about_version">Sürüm</string>
+    <string name="about_version_summary">%1$s Sürümü</string>
+    <string name="about_website">Web sitesi</string>
+    <string name="about_source">Kaynak kodu</string>
+    <string name="diag_license">Lisans</string>
+    <string name="section_credits">Kaynakça</string>
+    <string name="credit_victor_body">Arama için daire, Kontrol Merkezi kutucuğu</string>
+    <string name="credit_cts_body">\"Circle to Search\" nasıl başlatılır?</string>
+</resources>
