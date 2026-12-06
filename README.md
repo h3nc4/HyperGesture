@@ -40,7 +40,7 @@ It can't switch on HyperOS's own gesture navigation, since only the system is al
 
 HyperGesture follows your system language, or the per-app language setting, in English and Brazilian Portuguese.
 
-It also has Arabic, Chinese (Simplified), French, German, Hindi, Indonesian, Italian, Japanese, Russian, Spanish and Vietnamese, translated with DeepL. Native speakers are welcome to review them and contribute fixes to `app/src/main/res/values-<language>/strings.xml`.
+It also has Arabic, Bengali, Chinese (Simplified), Czech, Dutch, French, German, Hindi, Indonesian, Italian, Japanese, Polish, Romanian, Russian, Spanish, Thai, Turkish, Ukrainian, Urdu and Vietnamese, translated with DeepL. Native speakers are welcome to review them and contribute fixes to `app/src/main/res/values-<language>/strings.xml`.
 
 ## Contributors
 

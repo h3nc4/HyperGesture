@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026  Henrique Almeida <me@h3nc4.com>
+
+  This file is part of HyperGesture.
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<!-- Translated with DeepL. Native speakers are welcome to review it and contribute. -->
+<resources>
+    <string name="app_name">HyperGesture</string>
+
+    <!-- Shown by the system in the accessibility settings list. -->
+    <string name="accessibility_service_description">Розпізнає жести з країв екрана та виконує функції «Назад», «Головний екран» і «Останні». Ця служба призначена виключно для навігації; вона не зчитує вміст екрана, не фіксує натискання клавіш і не надсилає жодних даних з вашого пристрою. Сам додаток зв’язується з GitHub лише в тому випадку, якщо ви увімкнете перевірку оновлень.</string>
+    <string name="accessibility_service_summary">Навігація за допомогою жестів по краях екрана</string>
+
+    <!-- Status, the first thing on home, and the tile's subtitle. -->
+    <string name="status_off">Жести вимкнені</string>
+    <string name="status_off_body">Щоб почати, увімкніть функцію HyperGesture у розділі «Особливі потреби».</string>
+    <string name="status_restricted_hint">Перемикач неактивний? Спочатку увімкніть обмежені налаштування в розділі «Інформація про додаток».</string>
+    <string name="status_stopped">Жести припинилися</string>
+    <string name="status_stopped_body">Перемикач увімкнено, але служба не працює. Вимкніть її та знову увімкніть.</string>
+    <string name="status_degraded">Жести ще не готові</string>
+    <string name="status_degraded_body">Служба працює, але Android не відображає її бічні смуги. Якщо вони й надалі не відображаються, вимкніть службу та увімкніть її знову.</string>
+    <string name="status_working">Жести увімкнено</string>
+    <string name="status_working_body">З боків — «Назад», знизу — «Головна» та «Останні».</string>
+    <string name="status_working_body_left">Назад — з лівого боку, «Головна» та «Останні» — знизу.</string>
+    <string name="status_working_body_right">Назад — з правого боку, «Домашня сторінка» та «Останні» — знизу.</string>
+    <string name="status_working_body_bottom">«Додому» та «Останні» знизу.</string>
+    <string name="action_turn_on">Увімкнути</string>
+    <string name="action_fix">Виправити</string>
+
+    <!-- Setup checklist. -->
+    <string name="section_setup">Налаштування</string>
+    <plurals name="setup_progress">
+        <item quantity="one">Налаштування, виконано %1$d з %2$d</item>
+        <item quantity="few">Налаштування, виконано %1$d з %2$d</item>
+        <item quantity="many">Налаштування, виконано %1$d з %2$d</item>
+        <item quantity="other">Налаштування, виконано %1$d з %2$d</item>
+    </plurals>
+    <plurals name="setup_recommended_left">
+        <item quantity="one">Залишився %1$d рекомендований крок</item>
+        <item quantity="few">Залишилося %1$d рекомендовані кроки</item>
+        <item quantity="many">Залишилося %1$d рекомендованих кроків</item>
+        <item quantity="other">Залишилося %1$d рекомендованих кроків</item>
+    </plurals>
+    <string name="setup_group_required">Обов’язкове</string>
+    <string name="setup_group_recommended">Рекомендовано</string>
+    <string name="setup_footer_hyperos">HyperOS зупиняє невідомі йому фонові програми. Ці дії дозволяють HyperGesture продовжувати роботу.</string>
+    <string name="setup_footer">Ці кроки забезпечують безперебійну роботу HyperGesture.</string>
+    <string name="chip_done">Готово</string>
+    <string name="chip_to_do">Що потрібно зробити</string>
+    <string name="chip_check">Перевірити</string>
+    <string name="chip_locked">Заблоковано</string>
+    <string name="chip_unavailable">Недоступно</string>
+    <string name="action_i_did_it">Я це зробив</string>
+    <string name="step_confirmed">Позначено як виконане вами</string>
+    <string name="action_undo">Скасувати</string>
+    <string name="step_waits_on_accessibility">Спочатку увімкніть функції доступності</string>
+    <string name="step_waits_on_tile">Спочатку додайте плитку</string>
+    <string name="step_restricted">Дозволити обмежені налаштування</string>
+    <string name="step_restricted_body">У розділі «Інформація про додаток» відкрийте меню та увімкніть обмежені налаштування. До цього моменту перемикач «Доступність» буде неактивним.</string>
+    <string name="step_accessibility">Увімкнути функції доступності</string>
+    <string name="step_accessibility_body">Необхідно для кожного жесту</string>
+    <string name="step_accessibility_stopped">Увімкнено, але зупинено</string>
+    <string name="step_accessibility_done">У процесі роботи</string>
+    <string name="step_battery">Акумулятор: обмежень немає</string>
+    <string name="step_battery_body">У розділі «Інформація про додаток» встановіть для параметра «Живлення» або «Акумулятор» значення «Без обмежень».</string>
+    <string name="step_autostart">Автозапуск</string>
+    <string name="step_autostart_body">Дозвольте HyperOS знову запустити жести після перезавантаження.</string>
+    <string name="action_open_autostart">Автозапуск</string>
+    <string name="step_recents_lock">Зберегти в списку «Останні»</string>
+    <string name="step_recents_lock_body">HyperOS закриває додатки, які не заблоковані. Відкрийте список «Нещодавні», натисніть і утримуйте або потягніть вниз картку HyperGesture, а потім натисніть на значок блокування.</string>
+    <string name="action_open_app_info">Інформація про додаток</string>
+
+    <!-- Capability 2: the HyperOS navigation integration. -->
+    <string name="step_navigation_bar">Приховати панель навігації</string>
+    <string name="step_navigation_bar_body">Повертає собі простір на екрані. Жести працюють в обох напрямках.</string>
+    <string name="step_navigation_bar_done">Приховано</string>
+    <string name="status_navigation_unavailable_body">Цей пристрій не дозволяє додаткам змінювати вигляд навігаційної панелі. Ваші жести працюють у будь-якому разі.</string>
+    <string name="action_open_navigation_settings">Відкрити налаштування навігації</string>
+    <string name="outcome_launched">Відкрито налаштування навігації. Оберіть навігацію за допомогою жестів, щоб приховати панель.</string>
+    <string name="outcome_unsupported">Ця функція не підтримується на цьому пристрої. Це обмеження платформи, а не проблема HyperGesture.</string>
+    <string name="outcome_failed">Не вдалося відкрити вікно: %1$s</string>
+    <string name="label_keep_navigation">Приховати панель</string>
+    <string name="keep_navigation_body">HyperOS знову відображає панель після перезавантаження або зміни лаунчера. Це приховує її знову щоразу, поки служба працює.</string>
+    <string name="keep_navigation_grant_body">HyperOS знову відображає панель після перезавантаження або зміни лаунчера. Щоб HyperGesture знову її приховав, виконайте цю команду один раз на комп’ютері з увімкненим режимом налагодження через USB. На пристрої Xiaomi також має бути увімкнено режим налагодження через USB (у налаштуваннях безпеки).</string>
+    <string name="label_restore_service">Увімкнути жести знову</string>
+    <string name="restore_service_body">HyperOS може вимкнути HyperGesture в розділі «Доступність», наприклад, у режимі «Ультраекономія заряду акумулятора». Ця дія знову вмикає цю функцію. Щоб самостійно вимкнути жести, спочатку вимкніть цю функцію або двічі вимкніть HyperGesture протягом однієї хвилини.</string>
+
+    <!-- Control Center tile. -->
+    <string name="step_tile">Плитка «Центр керування»</string>
+    <string name="step_tile_body">Як повернутися, якщо жести припиняться</string>
+    <string name="step_tile_done">У «Центрі керування»</string>
+    <string name="action_add_tile">Додати</string>
+    <string name="tile_add_added">Плитка додана до «Центру керування».</string>
+    <string name="tile_add_already">Ця іконка вже є в «Центрі керування».</string>
+    <string name="tile_add_dismissed">Ця плитка була пропущена. Натисніть «Додати» ще раз або додайте її, редагуючи «Центр керування».</string>
+    <string name="tile_add_refused">Цей пристрій відмовився додати плитку (код %1$d). Додайте її, змінивши налаштування в «Центрі керування».</string>
+    <string name="tile_add_failed">Не вдалося надіслати запит на додавання плитки: %1$s. Додайте її, змінивши налаштування в «Центрі керування».</string>
+    <string name="tile_add_unsupported">Ця версія для Android не підтримує додавання цієї плитки. Додайте її, змінивши налаштування «Центру керування».</string>
+
+    <!-- The stop notice in the shade, a second way back beside the tile. -->
+    <string name="step_notifications">Повідомлення</string>
+    <string name="step_notifications_body">Повідомляє, чи припинилися жести</string>
+    <string name="step_notifications_done">Дозволено</string>
+    <string name="action_allow">Дозволити</string>
+    <string name="action_open_notification_settings">Налаштування сповіщень</string>
+    <string name="notifications_refused">Це заборонено. Жести працюють і без цього.</string>
+    <string name="notice_channel">Жести припинилися</string>
+    <string name="notice_stopped_title">Жести припинилися</string>
+    <string name="notice_stopped_body">Натисніть, щоб знову увімкнути їх у розділі «Особливі потреби».</string>
+
+    <!-- Home. -->
+    <string name="section_features">Особливості</string>
+    <string name="section_more">Більше</string>
+    <string name="feature_on">Про</string>
+    <string name="feature_off">Вимкнено</string>
+    <string name="feature_needs_usage_access">Потрібен доступ для використання</string>
+    <string name="feature_needs_assistant">Потрібен Google як помічник</string>
+    <string name="action_navigate_up">Назад</string>
+
+    <!-- App switching. -->
+    <string name="section_app_switch">Перемикання між додатками</string>
+    <string name="label_app_switch">Використовуйте перемикання між додатками</string>
+    <string name="section_app_switch_body">Проведіть пальцем убік уздовж нижнього краю, щоб переходити між нещодавно відкритими програмами.</string>
+    <string name="label_usage_access">Доступ до використання</string>
+    <string name="label_usage_access_granted">Звісно</string>
+    <string name="label_usage_access_missing">Потрібно було переключитися між додатками</string>
+    <string name="action_grant_usage_access">Грант</string>
+    <string name="section_needs">Потреби</string>
+    <string name="section_timing">Графік</string>
+    <string name="section_gestures_it_adds">Жести, які додаються</string>
+    <string name="label_last_problem">Остання задача</string>
+
+    <!-- Circle to Search. -->
+    <string name="section_circle_to_search">Наведіть курсор на коло, щоб виконати пошук</string>
+    <string name="label_circle_to_search">Використовуйте «Коло» для пошуку</string>
+    <string name="section_circle_to_search_body">Тримайте рівно посередині нижнього краю, як на ручці для жестів системи.</string>
+    <string name="label_circle_to_search_system_timing">Використовувати системну затримку</string>
+    <string name="label_circle_to_search_hold">Час витримки</string>
+    <string name="label_assistant">Google як помічник</string>
+    <string name="assistant_google">Набір</string>
+    <string name="assistant_other">Не вказано</string>
+    <string name="label_circle_to_search_assistant">Потрібно, щоб Google був встановлений як додаток-помічник за замовчуванням.</string>
+    <string name="action_open_assistant_settings">Налаштування помічника</string>
+    <string name="toast_circle_to_search_failed">Додаток «Circle to Search» не запустився. Перевірте, чи Google встановлено як додаток-помічник за замовчуванням.</string>
+
+    <!-- Gesture settings. -->
+    <string name="section_gestures">Налаштування жестів</string>
+    <string name="gesture_settings_summary">Край %1$d dp, бічна сторона %2$d dp, низ %3$d dp</string>
+    <string name="gestures_title">Ваші жести</string>
+    <string name="gesture_back_name">Назад</string>
+    <string name="gesture_back_how">Проведіть пальцем з будь-якого боку</string>
+    <string name="gesture_back_left_how">Проведіть пальцем з лівого краю</string>
+    <string name="gesture_back_right_how">Проведіть пальцем з правого краю</string>
+    <string name="gesture_home_recents_name">Головна та Останні</string>
+    <string name="gesture_home_recents_how">Проведіть пальцем вгору від нижнього краю екрана або проведіть пальцем вгору й утримуйте</string>
+    <string name="gesture_switch_apps_name">Попередній та наступний додаток</string>
+    <string name="gesture_switch_apps_how">Проведіть пальцем вправо або вліво вздовж нижнього краю</string>
+    <string name="gesture_previous_app_name">Попередній додаток</string>
+    <string name="gesture_previous_app_how">Проведіть пальцем вправо вздовж нижнього краю</string>
+    <string name="gesture_next_app_name">Наступний додаток</string>
+    <string name="gesture_next_app_how">Проведіть пальцем вліво вздовж нижнього краю</string>
+    <string name="gesture_circle_to_search_name">Наведіть курсор на коло, щоб виконати пошук</string>
+    <string name="gesture_circle_to_search_how">Тримайте нерухомо посередині нижнього краю</string>
+    <string name="section_edges">Краї</string>
+    <string name="label_edge_width">Ширина кромки</string>
+    <string name="label_left_edge_back">Лівий край</string>
+    <string name="label_right_edge_back">Правий край</string>
+    <string name="label_landscape_confirm">Підтвердити в альбомній орієнтації</string>
+    <string name="label_landscape_confirm_body">Двічі проведіть пальцем вгору, щоб вийти з програми в альбомному режимі</string>
+    <string name="section_distance_and_timing">Відстань і час</string>
+    <string name="label_side_distance">Бічний удар</string>
+    <string name="label_bottom_distance">Проведення пальцем вниз</string>
+    <string name="label_recents_hold">Утримуйте, щоб переглянути останні</string>
+    <string name="label_maximum_duration">Час почати гортати</string>
+    <string name="section_feedback">Відгуки</string>
+    <string name="label_haptics">Вібрація</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_ms">%1$d мс</string>
+    <string name="action_reset_defaults">Скинути до заводських налаштувань</string>
+    <string name="snackbar_reset">Скидання налаштувань жестів</string>
+
+    <!-- Update check. Off by default, and the only code that touches the network. -->
+    <string name="update_switch">Перевірити наявність оновлень</string>
+    <string name="update_switch_body">Один раз на день, коли ви відкриваєте додаток, він запитує у GitHub останню версію.</string>
+    <string name="section_updates">Оновлення</string>
+    <string name="update_summary_up_to_date">Актуальна інформація</string>
+    <string name="update_summary_available">Доступне оновлення (%1$s)</string>
+    <string name="update_summary_checking">Перевірка…</string>
+    <string name="update_summary_no_network">З\'єднання відсутнє</string>
+    <string name="update_summary_rate_limited">GitHub обмежує кількість запитів</string>
+    <string name="update_summary_http_error">GitHub відповів на запит HTTP %1$d</string>
+    <string name="update_summary_bad_response">Нечитабельна відповідь з GitHub</string>
+    <string name="update_summary_check_failed">Перевірка не вдалася</string>
+    <string name="update_summary_no_apk">Для %1$s ще немає APK-файлу</string>
+    <string name="update_summary_nothing_published">Поки що не вийшло</string>
+    <string name="update_summary_unreadable_version">Не вдалося порівняти версії</string>
+    <string name="update_status">Остання версія</string>
+    <string name="update_not_checked">Ще не перевірено</string>
+    <string name="update_check_now">Перевірити зараз</string>
+    <string name="update_download_install">Завантажити та встановити</string>
+    <string name="update_allow_installs">Дозволити встановлення</string>
+    <string name="update_last_checked">Останнє оновлення: %1$s</string>
+    <string name="update_checking">Запитуємо у GitHub найновішу версію…</string>
+    <string name="update_up_to_date">Актуальна версія. У вас встановлено версію %1$s, а найновіша версія — %2$s.</string>
+    <string name="update_available">Доступно %1$s. У вас є %2$s.</string>
+    <string name="update_no_apk">До версії %1$s не додано APK-файлу, тому поки що немає чого встановлювати.</string>
+    <string name="update_nothing_published">На GitHub поки що немає інформації про опублікований реліз.</string>
+    <string name="update_unreadable_version">Не вдалося порівняти версії, оскільки %1$s не є номером версії.</string>
+    <string name="update_no_network">Не вдалося підключитися до GitHub (%1$s). Перевірте з’єднання та спробуйте ще раз.</string>
+    <string name="update_rate_limited">GitHub обмежує кількість запитів із цієї мережі. Спробуйте ще раз пізніше.</string>
+    <string name="update_rate_limited_until">GitHub обмежує кількість запитів із цієї мережі. Спробуйте ще раз через %1$s.</string>
+    <string name="update_http_error">GitHub відповів кодом помилки HTTP %1$d. Спробуйте ще раз пізніше.</string>
+    <string name="update_bad_response">GitHub надіслав відповідь, яку цей додаток не зміг прочитати (%1$s).</string>
+    <string name="update_check_failed">Перевірка не вдалася (%1$s). Спробуйте ще раз.</string>
+    <string name="update_downloading">Завантаження %1$s…</string>
+    <string name="update_permission_needed">Android потребує вашого дозволу, перш ніж HyperGesture зможе встановити оновлення. Надайте дозвіл, поверніться сюди — і завантаження розпочнеться.</string>
+    <string name="update_confirming">Підтвердьте оновлення у системному запиті.</string>
+    <string name="update_checksum_mismatch">Завантажений файл не збігався з контрольною сумою, опублікованою на GitHub, тому його було видалено, і нічого не було встановлено.</string>
+    <string name="update_unverified">GitHub не опублікував контрольну суму для цього APK-файлу, тому його не вдалося перевірити, і нічого не було встановлено.</string>
+    <string name="update_blocked_host">Завантаження було перенаправлено на %1$s, який не є хостом GitHub, тому його було зупинено.</string>
+    <string name="update_download_failed">Завантаження не вдалося (%1$s). Спробуйте ще раз.</string>
+    <string name="update_install_failed">Оновлення не вдалося встановити (%1$s).</string>
+    <string name="update_signature_conflict">Android відхилив оновлення, оскільки воно підписано іншим ключем, ніж ця копія (%1$s).</string>
+    <string name="update_declined">Оновлення було скасовано у системному повідомленні, і ця копія залишається без змін.</string>
+    <string name="update_installed">Оновлення встановлено.</string>
+
+    <!-- Troubleshooting. Local only, never transmitted. -->
+    <string name="section_troubleshooting">Усунення несправностей</string>
+    <string name="section_known_fixes">Відомі виправлення</string>
+    <string name="fix_stopped_title">Після оновлення жести перестали працювати</string>
+    <string name="fix_stopped_body">Вимкніть і увімкніть послугу</string>
+    <string name="fix_greyed_out_title">Перемикач неактивний (зафарбований сірим)</string>
+    <string name="fix_greyed_out_body">Дозволити обмежені налаштування</string>
+    <string name="action_open">Відкрити</string>
+    <string name="section_adb_grants">Гранти АБР</string>
+    <string name="adb_grants_intro">Виконайте команду на комп’ютері, на якому увімкнено налагодження через USB. На пристрої Xiaomi також має бути увімкнено налагодження через USB (у налаштуваннях безпеки).</string>
+    <string name="grant_secure_settings_title">Записати параметри безпеки</string>
+    <string name="grant_secure_settings_body">Давайте залишимо панель прихованою — знову приберемо її, коли HyperOS знову її відобразить.</string>
+    <string name="grant_usage_access_body">Увімкніть функцію «Перехід між програмами», щоб знайти попередню програму. Те саме можна зробити в розділі «Налаштування» — «Використання».</string>
+    <string name="chip_granted">Звісно</string>
+    <string name="chip_missing">Зниклі безвісти</string>
+    <string name="action_copy_command">Копіювати</string>
+    <string name="action_command_copied">Скопійовано</string>
+    <string name="clip_label_adb_command">Команда adb «HyperGesture»</string>
+    <string name="section_this_device">Цей пристрій</string>
+    <string name="section_last_problems">Останні проблеми</string>
+    <string name="action_refresh_diagnostics">Оновити</string>
+    <string name="action_clear_failure">Очистити</string>
+    <string name="action_copy_failure">Копіювати журнал</string>
+    <string name="clip_label_failure">Журнал помилок HyperGesture</string>
+    <string name="snackbar_failure_copied">Журнал скопійовано</string>
+    <string name="diag_android_version">Версія для Android</string>
+    <string name="diag_device">Пристрій</string>
+    <string name="diag_hyperos">Збірка HyperOS / MIUI</string>
+    <string name="diag_navigation_mode">Режим навігації</string>
+    <string name="diag_service_enabled">Послуга активована</string>
+    <string name="diag_service_bound">Прив’язаний до служби</string>
+    <string name="diag_service_running">Служба працює</string>
+    <string name="diag_strips_attached">Крайкові планки прикріплені</string>
+    <string name="diag_integration">Інтеграція навігації</string>
+    <string name="diag_last_failure">Остання невдача</string>
+    <string name="label_last_app_switch_failure">Проблема з останнім перемиканням між додатками</string>
+    <string name="diag_last_circle_to_search_failure">Задача «Останнє коло пошуку»</string>
+    <string name="diag_last_stuck_stream">Останнє натискання</string>
+    <string name="diag_stop_history">Зупинки та зміни маршруту</string>
+    <string name="diag_recorded_failure">Зареєстрована несправність</string>
+    <string name="diag_none">Немає</string>
+    <string name="diag_unknown">Невідомо</string>
+    <string name="value_yes">Так</string>
+    <string name="value_no">Ні</string>
+    <string name="value_android_version">%1$s (API %2$d)</string>
+    <string name="value_navigation_gestural">Жести</string>
+    <string name="value_navigation_buttons">Кнопки</string>
+    <string name="integration_hyperos">HyperOS</string>
+    <string name="integration_generic">Стандартна версія Android</string>
+    <string name="diag_local_only">Усе це зберігається на вашому пристрої.</string>
+
+    <!-- About. -->
+    <string name="section_about">Про</string>
+    <string name="about_version">Версія</string>
+    <string name="about_version_summary">Версія %1$s</string>
+    <string name="about_website">Веб-сайт</string>
+    <string name="about_source">Вихідний код</string>
+    <string name="diag_license">Ліцензія</string>
+    <string name="section_credits">Подяки</string>
+    <string name="credit_victor_body">Кружечок для пошуку, плитка «Центр керування»</string>
+    <string name="credit_cts_body">Як запускається функція «Circle to Search»</string>
+</resources>
