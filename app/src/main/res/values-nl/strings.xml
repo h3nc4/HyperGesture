@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026  Henrique Almeida <me@h3nc4.com>
+
+  This file is part of HyperGesture.
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<!-- Translated with DeepL. Native speakers are welcome to review it and contribute. -->
+<resources>
+    <string name="app_name">HyperGesture</string>
+
+    <!-- Shown by the system in the accessibility settings list. -->
+    <string name="accessibility_service_description">Herkent veegbewegingen vanaf de randen van het scherm en voert de functies ‘Terug’, ‘Home’ en ‘Recente apps’ uit. De dienst is uitsluitend bedoeld voor navigatie en leest geen scherminhoud of toetsaanslagen, noch verstuurt hij iets vanaf je toestel. De app zelf neemt alleen contact op met GitHub als je de update-controle inschakelt.</string>
+    <string name="accessibility_service_summary">Navigeren met gebaren langs de rand</string>
+
+    <!-- Status, the first thing on home, and the tile's subtitle. -->
+    <string name="status_off">Gebaren zijn uitgeschakeld</string>
+    <string name="status_off_body">Schakel HyperGesture eerst in onder ‘Toegankelijkheid’ om te beginnen.</string>
+    <string name="status_restricted_hint">Is de schakelaar grijs? Schakel dan eerst de beperkte instellingen in onder ‘App-info’.</string>
+    <string name="status_stopped">De gebaren zijn gestopt</string>
+    <string name="status_stopped_body">De schakelaar staat aan, maar de dienst draait niet. Zet hem even uit en weer aan.</string>
+    <string name="status_degraded">De gebaren zijn nog niet klaar</string>
+    <string name="status_degraded_body">De service draait, maar Android heeft de randstroken geweigerd. Als ze nog steeds ontbreken, zet de service dan even uit en weer aan.</string>
+    <string name="status_working">Gebaren zijn ingeschakeld</string>
+    <string name="status_working_body">Terug vanaf de zijkanten, ‘Home’ en ‘Recents’ vanaf de onderkant.</string>
+    <string name="status_working_body_left">Terug vanaf de linkerkant, ‘Home’ en ‘Recents’ vanaf de onderkant.</string>
+    <string name="status_working_body_right">Terug vanaf de rechterkant, ‘Home’ en ‘Recents’ vanaf de onderkant.</string>
+    <string name="status_working_body_bottom">Home en Recente items vanaf de onderkant.</string>
+    <string name="action_turn_on">Zet aan</string>
+    <string name="action_fix">Oplossing</string>
+
+    <!-- Setup checklist. -->
+    <string name="section_setup">Installatie</string>
+    <plurals name="setup_progress">
+        <item quantity="one">Installatie, %1$d van %2$d voltooid</item>
+        <item quantity="other">Installatie, %1$d van %2$d% voltooid</item>
+    </plurals>
+    <plurals name="setup_recommended_left">
+        <item quantity="one">Nog %1$d aanbevolen stap te gaan</item>
+        <item quantity="other">Nog %1$d aanbevolen stappen te gaan</item>
+    </plurals>
+    <string name="setup_group_required">Verplicht</string>
+    <string name="setup_group_recommended">Aanbevolen</string>
+    <string name="setup_footer_hyperos">HyperOS stopt apps op de achtergrond die het niet herkent. Met deze stappen zorg je ervoor dat HyperGesture blijft draaien.</string>
+    <string name="setup_footer">Deze stappen zorgen ervoor dat HyperGesture blijft werken.</string>
+    <string name="chip_done">Klaar</string>
+    <string name="chip_to_do">Te doen</string>
+    <string name="chip_check">Controleer</string>
+    <string name="chip_locked">Vergrendeld</string>
+    <string name="chip_unavailable">Niet beschikbaar</string>
+    <string name="action_i_did_it">Het is me gelukt</string>
+    <string name="step_confirmed">Door jou als \'klaar\' gemarkeerd</string>
+    <string name="action_undo">Ongedaan maken</string>
+    <string name="step_waits_on_accessibility">Zet eerst de toegankelijkheidsfuncties aan</string>
+    <string name="step_waits_on_tile">Voeg eerst de tegel toe</string>
+    <string name="step_restricted">Beperkte instellingen toestaan</string>
+    <string name="step_restricted_body">Open in ‘App-info’ het menu en schakel ‘Beperkte instellingen’ in. De schakelaar voor ‘Toegankelijkheid’ is tot dan toe grijs.</string>
+    <string name="step_accessibility">Schakel toegankelijkheidsfuncties in</string>
+    <string name="step_accessibility_body">Onmisbaar bij elk gebaar</string>
+    <string name="step_accessibility_stopped">Aan, maar gestopt</string>
+    <string name="step_accessibility_done">Het is begonnen en het gaat door</string>
+    <string name="step_battery">Accu: geen beperkingen</string>
+    <string name="step_battery_body">Stel ‘Stroom’ of ‘Batterij’ in op ‘Geen beperkingen’ in de app-info.</string>
+    <string name="step_autostart">Autostart</string>
+    <string name="step_autostart_body">Zorg ervoor dat HyperOS de gebaren na een herstart weer activeert.</string>
+    <string name="action_open_autostart">Autostart</string>
+    <string name="step_recents_lock">\'Recents\' vastzetten</string>
+    <string name="step_recents_lock_body">HyperOS sluit apps die niet vergrendeld zijn. Open ‘Recents’, druk lang op de HyperGesture-kaart of trek deze naar beneden, en tik op het slotje.</string>
+    <string name="action_open_app_info">App-info</string>
+
+    <!-- Capability 2: the HyperOS navigation integration. -->
+    <string name="step_navigation_bar">Navigatiebalk verbergen</string>
+    <string name="step_navigation_bar_body">Neemt zijn schermruimte weer in beslag. Gebaren werken in beide richtingen.</string>
+    <string name="step_navigation_bar_done">Verborgen</string>
+    <string name="status_navigation_unavailable_body">Op dit toestel kan een app de navigatiebalk niet aanpassen. Je gebaren werken hoe dan ook.</string>
+    <string name="action_open_navigation_settings">Navigatie-instellingen openen</string>
+    <string name="outcome_launched">De navigatie-instellingen zijn geopend. Kies voor navigatie met gebaren om de balk te verbergen.</string>
+    <string name="outcome_unsupported">Wordt op dit apparaat niet ondersteund. Dit is een beperking van het platform, geen probleem met HyperGesture.</string>
+    <string name="outcome_failed">Het scherm kon niet worden geopend: %1$s</string>
+    <string name="label_keep_navigation">Houd de balk verborgen</string>
+    <string name="keep_navigation_body">HyperOS laat de balk weer zien na een herstart of als je van launcher wisselt. Hierdoor wordt hij elke keer weer verborgen, zolang de service draait.</string>
+    <string name="keep_navigation_grant_body">HyperOS laat de balk weer zien na een herstart of als je van launcher wisselt. Om HyperGesture de balk weer te laten verbergen, voer je dit eenmalig uit op een computer waarop USB-foutopsporing is ingeschakeld. Bij Xiaomi moet USB-foutopsporing (Beveiligingsinstellingen) ook zijn ingeschakeld.</string>
+    <string name="label_restore_service">Gebaren weer inschakelen</string>
+    <string name="restore_service_body">HyperOS kan HyperGesture uitschakelen via ‘Toegankelijkheid’, bijvoorbeeld in de modus ‘Ultra-batterijbesparing’. Hiermee schakel je het weer in. Als je de gebaren zelf wilt uitschakelen, schakel je dit eerst uit, of schakel je HyperGesture twee keer binnen een minuut uit.</string>
+
+    <!-- Control Center tile. -->
+    <string name="step_tile">Tegel ‘Control Center’</string>
+    <string name="step_tile_body">Hoe kom je terug als de gebaren stoppen?</string>
+    <string name="step_tile_done">In het Control Center</string>
+    <string name="action_add_tile">Toevoegen</string>
+    <string name="tile_add_added">Tegel toegevoegd aan het Controlecentrum.</string>
+    <string name="tile_add_already">De tegel staat al in het Control Center.</string>
+    <string name="tile_add_dismissed">De tegel is weggelaten. Tik nogmaals op ‘Toevoegen’, of voeg hem toe door het Control Center te bewerken.</string>
+    <string name="tile_add_refused">Dit apparaat wilde de tegel niet toevoegen (code %1$d). Voeg hem toe door het Controlecentrum aan te passen.</string>
+    <string name="tile_add_failed">Het is niet gelukt om de tegel %1$s toe te voegen. Voeg deze toe door het Configuratiecentrum te bewerken.</string>
+    <string name="tile_add_unsupported">In deze Android-versie kun je de tegel niet toevoegen. Voeg hem toe door het Control Center aan te passen.</string>
+
+    <!-- The stop notice in the shade, a second way back beside the tile. -->
+    <string name="step_notifications">Meldingen</string>
+    <string name="step_notifications_body">Laat je weten of de gebaren stoppen</string>
+    <string name="step_notifications_done">Toegestaan</string>
+    <string name="action_allow">Toestaan</string>
+    <string name="action_open_notification_settings">Meldingsinstellingen</string>
+    <string name="notifications_refused">Dat mag niet. De gebaren werken ook zonder.</string>
+    <string name="notice_channel">De gebaren zijn gestopt</string>
+    <string name="notice_stopped_title">De gebaren hielden op</string>
+    <string name="notice_stopped_body">Tik erop om ze weer in te schakelen in ‘Toegankelijkheid’.</string>
+
+    <!-- Home. -->
+    <string name="section_features">Kenmerken</string>
+    <string name="section_more">Meer</string>
+    <string name="feature_on">Op</string>
+    <string name="feature_off">Uit</string>
+    <string name="feature_needs_usage_access">Toegang voor gebruik nodig</string>
+    <string name="feature_needs_assistant">Heeft Google nodig als assistent</string>
+    <string name="action_navigate_up">Terug</string>
+
+    <!-- App switching. -->
+    <string name="section_app_switch">Van app wisselen</string>
+    <string name="label_app_switch">Schakel tussen apps</string>
+    <string name="section_app_switch_body">Veeg zijdelings langs de onderrand om tussen recente apps te schakelen.</string>
+    <string name="label_usage_access">Toegang tot het gebruik</string>
+    <string name="label_usage_access_granted">Oké</string>
+    <string name="label_usage_access_missing">Ik moest van app wisselen</string>
+    <string name="action_grant_usage_access">Grant</string>
+    <string name="section_needs">Behoeften</string>
+    <string name="section_timing">Tijdstip</string>
+    <string name="section_gestures_it_adds">Gebaren die het toevoegt</string>
+    <string name="label_last_problem">Laatste probleem</string>
+
+    <!-- Circle to Search. -->
+    <string name="section_circle_to_search">Cirkel om te zoeken</string>
+    <string name="label_circle_to_search">Gebruik de cirkel om te zoeken</string>
+    <string name="section_circle_to_search_body">Houd het vast in het midden van de onderrand, net zoals bij de bedieningshendel van het systeem.</string>
+    <string name="label_circle_to_search_system_timing">Gebruik de systeemvertraging</string>
+    <string name="label_circle_to_search_hold">Wachtduur</string>
+    <string name="label_assistant">Google als assistent</string>
+    <string name="assistant_google">Set</string>
+    <string name="assistant_other">Niet ingesteld</string>
+    <string name="label_circle_to_search_assistant">Google moet de standaardapp voor digitale assistenten zijn.</string>
+    <string name="action_open_assistant_settings">Instellingen voor de assistent</string>
+    <string name="toast_circle_to_search_failed">\'Circle to Search\' is niet gestart. Controleer of Google de standaardapp voor digitale assistenten is.</string>
+
+    <!-- Gesture settings. -->
+    <string name="section_gestures">Instellingen voor gebaren</string>
+    <string name="gesture_settings_summary">Rand %1$d dp, zijkant %2$d dp, onderkant %3$d dp</string>
+    <string name="gestures_title">Je gebaren</string>
+    <string name="gesture_back_name">Terug</string>
+    <string name="gesture_back_how">Veeg vanaf een van beide kanten naar binnen</string>
+    <string name="gesture_back_left_how">Veeg vanaf de linkerkant naar binnen</string>
+    <string name="gesture_back_right_how">Veeg vanaf de rechterkant naar binnen</string>
+    <string name="gesture_home_recents_name">Home en Recente items</string>
+    <string name="gesture_home_recents_how">Veeg vanaf de onderkant omhoog, of veeg omhoog en houd je vinger vast</string>
+    <string name="gesture_switch_apps_name">Vorige en volgende app</string>
+    <string name="gesture_switch_apps_how">Veeg naar rechts of naar links langs de onderrand</string>
+    <string name="gesture_previous_app_name">Vorige app</string>
+    <string name="gesture_previous_app_how">Veeg naar rechts langs de onderrand</string>
+    <string name="gesture_next_app_name">Volgende app</string>
+    <string name="gesture_next_app_how">Veeg naar links langs de onderrand</string>
+    <string name="gesture_circle_to_search_name">Cirkel om te zoeken</string>
+    <string name="gesture_circle_to_search_how">Houd het stevig vast in het midden van de onderrand</string>
+    <string name="section_edges">Randen</string>
+    <string name="label_edge_width">Randbreedte</string>
+    <string name="label_left_edge_back">Linkerrand</string>
+    <string name="label_right_edge_back">Rechterrand</string>
+    <string name="label_landscape_confirm">Bevestig in liggende stand</string>
+    <string name="label_landscape_confirm_body">Veeg twee keer omhoog om een app in liggende modus te verlaten</string>
+    <string name="section_distance_and_timing">Afstand en timing</string>
+    <string name="label_side_distance">Zijwaartse veegbeweging</string>
+    <string name="label_bottom_distance">Veeg naar beneden</string>
+    <string name="label_recents_hold">Even vasthouden voor recente apps</string>
+    <string name="label_maximum_duration">Tijd om te swipen</string>
+    <string name="section_feedback">Feedback</string>
+    <string name="label_haptics">Trillen</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_ms">%1$d ms</string>
+    <string name="action_reset_defaults">Terugzetten naar standaardinstellingen</string>
+    <string name="snackbar_reset">Instellingen voor gebaren opnieuw instellen</string>
+
+    <!-- Update check. Off by default, and the only code that touches the network. -->
+    <string name="update_switch">Kijk of er updates zijn</string>
+    <string name="update_switch_body">Vraagt GitHub één keer per dag om de nieuwste versie zodra je de app opent.</string>
+    <string name="section_updates">Updates</string>
+    <string name="update_summary_up_to_date">Up-to-date</string>
+    <string name="update_summary_available">Er is een update beschikbaar (%1$s)</string>
+    <string name="update_summary_checking">Even controleren…</string>
+    <string name="update_summary_no_network">Geen verbinding</string>
+    <string name="update_summary_rate_limited">GitHub beperkt het aantal verzoeken</string>
+    <string name="update_summary_http_error">GitHub heeft HTTP %1$d beantwoord</string>
+    <string name="update_summary_bad_response">Onleesbaar antwoord van GitHub</string>
+    <string name="update_summary_check_failed">Controle mislukt</string>
+    <string name="update_summary_no_apk">%1$s heeft nog geen APK</string>
+    <string name="update_summary_nothing_published">Nog niet uitgebracht</string>
+    <string name="update_summary_unreadable_version">Versies konden niet worden vergeleken</string>
+    <string name="update_status">Nieuwste versie</string>
+    <string name="update_not_checked">Nog niet aangevinkt</string>
+    <string name="update_check_now">Kijk nu even</string>
+    <string name="update_download_install">Downloaden en installeren</string>
+    <string name="update_allow_installs">Installaties toestaan</string>
+    <string name="update_last_checked">Laatst gecontroleerd %1$s</string>
+    <string name="update_checking">Ik vraag GitHub om de nieuwste release…</string>
+    <string name="update_up_to_date">Up-to-date. Je hebt %1$s en de nieuwste versie is %2$s.</string>
+    <string name="update_available">%1$s is beschikbaar. Je hebt %2$s.</string>
+    <string name="update_no_apk">Bij release %1$s zit geen APK bij, dus er valt nog niets te installeren.</string>
+    <string name="update_nothing_published">Op GitHub staat nog geen gepubliceerde release vermeld.</string>
+    <string name="update_unreadable_version">Ik kon de versies niet vergelijken, omdat %1$s geen versienummer is.</string>
+    <string name="update_no_network">GitHub (%1$s) kon niet worden bereikt. Controleer de verbinding en probeer het nog eens.</string>
+    <string name="update_rate_limited">GitHub beperkt het aantal verzoeken vanuit dit netwerk. Probeer het later nog eens.</string>
+    <string name="update_rate_limited_until">GitHub beperkt het aantal verzoeken vanuit dit netwerk. Probeer het over %1$s nog eens.</string>
+    <string name="update_http_error">GitHub heeft een HTTP-fout %1$d teruggestuurd. Probeer het later nog eens.</string>
+    <string name="update_bad_response">GitHub heeft een antwoord gestuurd dat deze app niet kon lezen (%1$s).</string>
+    <string name="update_check_failed">De controle is mislukt (%1$s). Probeer het nog eens.</string>
+    <string name="update_downloading">%1$s wordt gedownload…</string>
+    <string name="update_permission_needed">Android vraagt je toestemming voordat HyperGesture een update kan installeren. Geef toestemming, kom dan terug naar deze pagina en het downloaden begint.</string>
+    <string name="update_confirming">Bevestig de update in het systeemvenster.</string>
+    <string name="update_checksum_mismatch">De download kwam niet overeen met de checksum die GitHub had gepubliceerd, dus is hij verwijderd en is er niets geïnstalleerd.</string>
+    <string name="update_unverified">GitHub heeft geen checksum voor deze APK gepubliceerd, dus deze kon niet worden geverifieerd en er is niets geïnstalleerd.</string>
+    <string name="update_blocked_host">De download werd doorgestuurd naar %1$s, wat geen GitHub-host is, dus is hij gestopt.</string>
+    <string name="update_download_failed">Het downloaden is mislukt (%1$s). Probeer het nog eens.</string>
+    <string name="update_install_failed">De update is niet geïnstalleerd (%1$s).</string>
+    <string name="update_signature_conflict">Android heeft de update geweigerd, omdat deze is ondertekend met een andere sleutel dan deze kopie (%1$s).</string>
+    <string name="update_declined">De update is in het systeemvenster geannuleerd, en deze kopie blijft zoals hij was.</string>
+    <string name="update_installed">Update geïnstalleerd.</string>
+
+    <!-- Troubleshooting. Local only, never transmitted. -->
+    <string name="section_troubleshooting">Problemen oplossen</string>
+    <string name="section_known_fixes">Bekende oplossingen</string>
+    <string name="fix_stopped_title">De gebaren werken niet meer na een update</string>
+    <string name="fix_stopped_body">Schakel de dienst uit en weer in</string>
+    <string name="fix_greyed_out_title">De schakelaar is grijs weergegeven</string>
+    <string name="fix_greyed_out_body">Beperkte instellingen toestaan</string>
+    <string name="action_open">Open</string>
+    <string name="section_adb_grants">ADB-subsidies</string>
+    <string name="adb_grants_intro">Voer een commando uit vanaf een computer waarop USB-foutopsporing is ingeschakeld. Bij Xiaomi moet USB-foutopsporing (Beveiligingsinstellingen) ook zijn ingeschakeld.</string>
+    <string name="grant_secure_settings_title">Veilige instellingen opslaan</string>
+    <string name="grant_secure_settings_body">Laten we de balk verborgen houden en hem weer wegzetten nadat HyperOS hem weer tevoorschijn heeft gehaald.</string>
+    <string name="grant_usage_access_body">Laat de app-wisselfunctie de vorige app zoeken. Onder ‘Instellingen’ &amp;gt; ‘Gebruik’ vind je hetzelfde.</string>
+    <string name="chip_granted">Oké</string>
+    <string name="chip_missing">Ontbreekt</string>
+    <string name="action_copy_command">Kopiëren</string>
+    <string name="action_command_copied">Gekopieerd</string>
+    <string name="clip_label_adb_command">HyperGesture adb-commando</string>
+    <string name="section_this_device">Dit apparaat</string>
+    <string name="section_last_problems">Laatste problemen</string>
+    <string name="action_refresh_diagnostics">Vernieuwen</string>
+    <string name="action_clear_failure">Wissen</string>
+    <string name="action_copy_failure">Logboek kopiëren</string>
+    <string name="clip_label_failure">Foutenlogboek van HyperGesture</string>
+    <string name="snackbar_failure_copied">Logboek gekopieerd</string>
+    <string name="diag_android_version">Android-versie</string>
+    <string name="diag_device">Apparaat</string>
+    <string name="diag_hyperos">HyperOS / MIUI-build</string>
+    <string name="diag_navigation_mode">Navigatiemodus</string>
+    <string name="diag_service_enabled">De dienst is geactiveerd</string>
+    <string name="diag_service_bound">Servicegebonden</string>
+    <string name="diag_service_running">De dienst is in bedrijf</string>
+    <string name="diag_strips_attached">Randstrips aangebracht</string>
+    <string name="diag_integration">Integratie van navigatiesystemen</string>
+    <string name="diag_last_failure">Laatste mislukking</string>
+    <string name="label_last_app_switch_failure">Probleem met het wisselen naar de laatste app</string>
+    <string name="diag_last_circle_to_search_failure">Het \'Last Circle to Search\'-probleem</string>
+    <string name="diag_last_stuck_stream">Laatste aanraking waarbij het scherm vastliep</string>
+    <string name="diag_stop_history">Haltes en wijzigingen in de route</string>
+    <string name="diag_recorded_failure">Geregistreerde storing</string>
+    <string name="diag_none">Geen</string>
+    <string name="diag_unknown">Onbekend</string>
+    <string name="value_yes">Ja</string>
+    <string name="value_no">Nee</string>
+    <string name="value_android_version">%1$s (API %2$d)</string>
+    <string name="value_navigation_gestural">Gebaren</string>
+    <string name="value_navigation_buttons">Knoppen</string>
+    <string name="integration_hyperos">HyperOS</string>
+    <string name="integration_generic">Standaard Android</string>
+    <string name="diag_local_only">Alles blijft hier op je apparaat staan.</string>
+
+    <!-- About. -->
+    <string name="section_about">Over</string>
+    <string name="about_version">Versie</string>
+    <string name="about_version_summary">Versie %1$s</string>
+    <string name="about_website">Website</string>
+    <string name="about_source">Broncode</string>
+    <string name="diag_license">Licentie</string>
+    <string name="section_credits">Colofon</string>
+    <string name="credit_victor_body">Cirkel om te zoeken, tegel in het Bedieningscentrum</string>
+    <string name="credit_cts_body">Hoe je Circle to Search start</string>
+</resources>

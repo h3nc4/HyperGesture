@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026  Henrique Almeida <me@h3nc4.com>
+
+  This file is part of HyperGesture.
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<!-- Translated with DeepL. Native speakers are welcome to review it and contribute. -->
+<resources>
+    <string name="app_name">HyperGesture</string>
+
+    <!-- Shown by the system in the accessibility settings list. -->
+    <string name="accessibility_service_description">Recunoaște gesturile de glisare de la marginile ecranului și execută acțiunile „Înapoi”, „Acasă” și „Aplicații recente”. Serviciul este destinat exclusiv navigării și nu citește conținutul ecranului sau apăsările de taste și nu trimite nimic de pe dispozitivul tău. Aplicația în sine se conectează la GitHub doar dacă activezi opțiunea de verificare a actualizărilor.</string>
+    <string name="accessibility_service_summary">Navigare prin gesturi pe marginea ecranului</string>
+
+    <!-- Status, the first thing on home, and the tile's subtitle. -->
+    <string name="status_off">Gesturile sunt dezactivate</string>
+    <string name="status_off_body">Pentru a începe, activează HyperGesture din meniul „Accesibilitate”.</string>
+    <string name="status_restricted_hint">Butonul este dezactivat? Trebuie mai întâi să permiteți setările restricționate din secțiunea „Informații despre aplicație”.</string>
+    <string name="status_stopped">Gesturile s-au oprit</string>
+    <string name="status_stopped_body">Comutatorul este pornit, dar serviciul nu funcționează. Opriți-l și porniți-l din nou.</string>
+    <string name="status_degraded">Gesturile nu sunt gata</string>
+    <string name="status_degraded_body">Serviciul funcționează, dar Android nu a acceptat benzile laterale. Dacă acestea continuă să lipsească, opriți și reporniți serviciul.</string>
+    <string name="status_working">Gesturile sunt activate</string>
+    <string name="status_working_body">Înapoi din colțuri, „Acasă” și „Recente” din partea de jos.</string>
+    <string name="status_working_body_left">Înapoi din partea stângă, Acasă și Recente din partea de jos.</string>
+    <string name="status_working_body_right">Înapoi din partea dreaptă, „Acasă” și „Recente” din partea de jos.</string>
+    <string name="status_working_body_bottom">„Acasă” și „Recente” din partea de jos.</string>
+    <string name="action_turn_on">Pornește</string>
+    <string name="action_fix">Remediere</string>
+
+    <!-- Setup checklist. -->
+    <string name="section_setup">Configurare</string>
+    <plurals name="setup_progress">
+        <item quantity="one">Configurare, %1$d din %2$d finalizat</item>
+        <item quantity="few">Configurare, %1$d d%2$d finalizate</item>
+        <item quantity="other">Configurare, %1$d%2$d finalizat</item>
+    </plurals>
+    <plurals name="setup_recommended_left">
+        <item quantity="one">Mai rămâne un singur pas recomandat</item>
+        <item quantity="few">Mai sunt %1$d pași recomandați</item>
+        <item quantity="other">Au mai rămas %1$d de pași recomandați</item>
+    </plurals>
+    <string name="setup_group_required">Obligatoriu</string>
+    <string name="setup_group_recommended">Recomandat</string>
+    <string name="setup_footer_hyperos">HyperOS oprește aplicațiile care rulează în fundal și pe care nu le recunoaște. Acești pași asigură funcționarea continuă a HyperGesture.</string>
+    <string name="setup_footer">Acești pași asigură funcționarea continuă a HyperGesture.</string>
+    <string name="chip_done">Gata</string>
+    <string name="chip_to_do">De făcut</string>
+    <string name="chip_check">Verificați</string>
+    <string name="chip_locked">Blocat</string>
+    <string name="chip_unavailable">Nu este disponibil</string>
+    <string name="action_i_did_it">Am reușit</string>
+    <string name="step_confirmed">Marcat ca fiind finalizat de tine</string>
+    <string name="action_undo">Anulează</string>
+    <string name="step_waits_on_accessibility">Activați mai întâi funcțiile de accesibilitate</string>
+    <string name="step_waits_on_tile">Adaugă mai întâi plăcile</string>
+    <string name="step_restricted">Permite setările restricționate</string>
+    <string name="step_restricted_body">În secțiunea „Informații despre aplicație”, deschide meniul și activează setările restricționate. Până atunci, comutatorul „Accesibilitate” este dezactivat.</string>
+    <string name="step_accessibility">Activează funcțiile de accesibilitate</string>
+    <string name="step_accessibility_body">Necesar pentru fiecare gest</string>
+    <string name="step_accessibility_stopped">Da, dar s-a oprit</string>
+    <string name="step_accessibility_done">În plină desfășurare</string>
+    <string name="step_battery">Baterie: fără restricții</string>
+    <string name="step_battery_body">Setați opțiunea „Alimentare” sau „Baterie” la „Fără restricții” în secțiunea „Informații despre aplicație”.</string>
+    <string name="step_autostart">Pornire automată</string>
+    <string name="step_autostart_body">Permite sistemului HyperOS să reia funcționarea gesturilor după o repornire.</string>
+    <string name="action_open_autostart">Pornire automată</string>
+    <string name="step_recents_lock">Salvează în „Recente”</string>
+    <string name="step_recents_lock_body">HyperOS închide aplicațiile care nu sunt blocate. Deschideți secțiunea „Recente”, apăsați lung sau trageți în jos cardul HyperGesture, apoi atingeți pictograma de blocare.</string>
+    <string name="action_open_app_info">Informații despre aplicație</string>
+
+    <!-- Capability 2: the HyperOS navigation integration. -->
+    <string name="step_navigation_bar">Ascunde bara de navigare</string>
+    <string name="step_navigation_bar_body">Își recuperează spațiul pe ecran. Gesturile funcționează în ambele sensuri.</string>
+    <string name="step_navigation_bar_done">Ascuns</string>
+    <string name="status_navigation_unavailable_body">Acest dispozitiv nu permite unei aplicații să modifice bara de navigare. Gesturile tale funcționează oricum.</string>
+    <string name="action_open_navigation_settings">Deschide setările de navigare</string>
+    <string name="outcome_launched">Deschideți setările de navigare. Alegeți opțiunea de navigare prin gesturi pentru a ascunde bara.</string>
+    <string name="outcome_unsupported">Nu este acceptat pe acest dispozitiv. Aceasta este o restricție a platformei, nu o problemă legată de HyperGesture.</string>
+    <string name="outcome_failed">Nu s-a putut deschide ecranul: %1$s</string>
+    <string name="label_keep_navigation">Menține bara ascunsă</string>
+    <string name="keep_navigation_body">HyperOS afișează din nou bara după o repornire sau o schimbare a lansatorului. Aceasta o ascunde din nou de fiecare dată, atâta timp cât serviciul rulează.</string>
+    <string name="keep_navigation_grant_body">HyperOS afișează din nou bara după o repornire sau o schimbare a lansatorului. Pentru ca HyperGesture să o ascundă din nou, executați această comandă o singură dată de pe un computer pe care este activată depanarea USB. De asemenea, pe dispozitivul Xiaomi trebuie să fie activată depanarea USB (Setări de securitate).</string>
+    <string name="label_restore_service">Reactivează gesturile</string>
+    <string name="restore_service_body">HyperOS poate dezactiva HyperGesture din secțiunea „Accesibilitate”, de exemplu în modul „Ultra Battery Saver”. Această acțiune îl reactivează. Pentru a dezactiva gesturile manual, dezactivați mai întâi această opțiune sau dezactivați HyperGesture de două ori în decurs de un minut.</string>
+
+    <!-- Control Center tile. -->
+    <string name="step_tile">Caseta „Centru de control”</string>
+    <string name="step_tile_body">Drumul tău de întoarcere, dacă gesturile încetează</string>
+    <string name="step_tile_done">În Centrul de control</string>
+    <string name="action_add_tile">Adaugă</string>
+    <string name="tile_add_added">S-a adăugat o pictogramă în Centrul de control.</string>
+    <string name="tile_add_already">Pictograma se află deja în Centrul de control.</string>
+    <string name="tile_add_dismissed">Aplicația nu a fost inclusă. Atinge din nou „Adăugare” sau adaug-o modificând Centrul de control.</string>
+    <string name="tile_add_refused">Acest dispozitiv a refuzat să adauge pictograma (cod %1$d). Adăugați-o modificând setările din Centrul de control.</string>
+    <string name="tile_add_failed">Nu s-a putut solicita adăugarea plăcii: %1$s. Adăugați-o modificând Centrul de control.</string>
+    <string name="tile_add_unsupported">Această versiune Android nu permite adăugarea acestei pictograme. Adăugați-o modificând Centrul de control.</string>
+
+    <!-- The stop notice in the shade, a second way back beside the tile. -->
+    <string name="step_notifications">Notificări</string>
+    <string name="step_notifications_body">Îți indică dacă gesturile se opresc</string>
+    <string name="step_notifications_done">Permis</string>
+    <string name="action_allow">Permiteți</string>
+    <string name="action_open_notification_settings">Setări de notificare</string>
+    <string name="notifications_refused">Nu este permis. Gesturile funcționează și fără asta.</string>
+    <string name="notice_channel">Gesturile s-au oprit</string>
+    <string name="notice_stopped_title">Gesturile s-au oprit</string>
+    <string name="notice_stopped_body">Atingeți pentru a le reactiva din meniul „Accesibilitate”.</string>
+
+    <!-- Home. -->
+    <string name="section_features">Caracteristici</string>
+    <string name="section_more">Mai mult</string>
+    <string name="feature_on">Pe</string>
+    <string name="feature_off">Oprit</string>
+    <string name="feature_needs_usage_access">Este necesar accesul la utilizare</string>
+    <string name="feature_needs_assistant">Necesită Google ca asistent</string>
+    <string name="action_navigate_up">Înapoi</string>
+
+    <!-- App switching. -->
+    <string name="section_app_switch">Comutarea între aplicații</string>
+    <string name="label_app_switch">Utilizați comutarea între aplicații</string>
+    <string name="section_app_switch_body">Glisează lateral de-a lungul marginii inferioare pentru a comuta între aplicațiile recente.</string>
+    <string name="label_usage_access">Accesul la utilizare</string>
+    <string name="label_usage_access_granted">De acord</string>
+    <string name="label_usage_access_missing">Era necesar să schimb aplicația</string>
+    <string name="action_grant_usage_access">Subvenție</string>
+    <string name="section_needs">Nevoile</string>
+    <string name="section_timing">Sincronizare</string>
+    <string name="section_gestures_it_adds">Gesturi pe care le adaugă</string>
+    <string name="label_last_problem">Ultima problemă</string>
+
+    <!-- Circle to Search. -->
+    <string name="section_circle_to_search">Cerc pentru căutare</string>
+    <string name="label_circle_to_search">Folosește cercul pentru a căuta</string>
+    <string name="section_circle_to_search_body">Țineți ferm de mijlocul marginii inferioare, la fel ca în cazul mânerului de manevrare al sistemului.</string>
+    <string name="label_circle_to_search_system_timing">Utilizează întârzierea sistemului</string>
+    <string name="label_circle_to_search_hold">Timp de menținere</string>
+    <string name="label_assistant">Google ca asistent</string>
+    <string name="assistant_google">Set</string>
+    <string name="assistant_other">Nu este setat</string>
+    <string name="label_circle_to_search_assistant">Necesită Google ca aplicație implicită pentru asistentul digital.</string>
+    <string name="action_open_assistant_settings">Setări pentru asistenți</string>
+    <string name="toast_circle_to_search_failed">Aplicația „Circle to Search” nu s-a lansat. Verifică dacă Google este setată ca aplicație implicită pentru asistentul digital.</string>
+
+    <!-- Gesture settings. -->
+    <string name="section_gestures">Setări gesturi</string>
+    <string name="gesture_settings_summary">Margine %1$d dp, laterală %2$d dp, inferioară %3$d dp</string>
+    <string name="gestures_title">Gesturile tale</string>
+    <string name="gesture_back_name">Înapoi</string>
+    <string name="gesture_back_how">Glisează din orice parte</string>
+    <string name="gesture_back_left_how">Glisează din partea stângă</string>
+    <string name="gesture_back_right_how">Glisează din partea dreaptă</string>
+    <string name="gesture_home_recents_name">Acasă și Ultimele</string>
+    <string name="gesture_home_recents_how">Glisează în sus din partea de jos sau glisează în sus și ține apăsat</string>
+    <string name="gesture_switch_apps_name">Aplicația anterioară și cea următoare</string>
+    <string name="gesture_switch_apps_how">Glisează spre dreapta sau spre stânga de-a lungul marginii de jos</string>
+    <string name="gesture_previous_app_name">Aplicația anterioară</string>
+    <string name="gesture_previous_app_how">Glisează spre dreapta de-a lungul marginii inferioare</string>
+    <string name="gesture_next_app_name">Următoarea aplicație</string>
+    <string name="gesture_next_app_how">Glisează spre stânga de-a lungul marginii de jos</string>
+    <string name="gesture_circle_to_search_name">Cerc pentru căutare</string>
+    <string name="gesture_circle_to_search_how">Țineți ferm de mijlocul marginii inferioare</string>
+    <string name="section_edges">Margini</string>
+    <string name="label_edge_width">Lățimea muchiei</string>
+    <string name="label_left_edge_back">Marginea stângă</string>
+    <string name="label_right_edge_back">Marginea din dreapta</string>
+    <string name="label_landscape_confirm">Confirmă în modul peisaj</string>
+    <string name="label_landscape_confirm_body">Glisează de două ori în sus pentru a ieși dintr-o aplicație în modul peisaj</string>
+    <string name="section_distance_and_timing">Distanța și durata</string>
+    <string name="label_side_distance">Glisare laterală</string>
+    <string name="label_bottom_distance">Glisare în jos</string>
+    <string name="label_recents_hold">Așteaptă pentru activitățile recente</string>
+    <string name="label_maximum_duration">E timpul să începi să glisezi</string>
+    <string name="section_feedback">Comentarii</string>
+    <string name="label_haptics">Vibrație</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_ms">%1$d ms</string>
+    <string name="action_reset_defaults">Restaurare la setările implicite</string>
+    <string name="snackbar_reset">Resetarea setărilor de gesturi</string>
+
+    <!-- Update check. Off by default, and the only code that touches the network. -->
+    <string name="update_switch">Verificați dacă există actualizări</string>
+    <string name="update_switch_body">Solicită de la GitHub cea mai recentă versiune o dată pe zi, la deschiderea aplicației.</string>
+    <string name="section_updates">Actualizări</string>
+    <string name="update_summary_up_to_date">La zi</string>
+    <string name="update_summary_available">Este disponibilă o actualizare (%1$s)</string>
+    <string name="update_summary_checking">Se verifică…</string>
+    <string name="update_summary_no_network">Nu există conexiune</string>
+    <string name="update_summary_rate_limited">GitHub limitează numărul de solicitări</string>
+    <string name="update_summary_http_error">GitHub a răspuns la HTTP %1$d</string>
+    <string name="update_summary_bad_response">Răspuns ilizibil de pe GitHub</string>
+    <string name="update_summary_check_failed">Verificarea a eșuat</string>
+    <string name="update_summary_no_apk">%1$s nu are încă un fișier APK</string>
+    <string name="update_summary_nothing_published">Nu a fost încă lansat</string>
+    <string name="update_summary_unreadable_version">Nu s-au putut compara versiunile</string>
+    <string name="update_status">Ultima versiune</string>
+    <string name="update_not_checked">Nu a fost verificat încă</string>
+    <string name="update_check_now">Verifică acum</string>
+    <string name="update_download_install">Descărcați și instalați</string>
+    <string name="update_allow_installs">Permite instalările</string>
+    <string name="update_last_checked">Ultima verificare: %1$s</string>
+    <string name="update_checking">Solicitarea celei mai recente versiuni de la GitHub…</string>
+    <string name="update_up_to_date">La zi. Aveți versiunea %1$s, iar cea mai recentă versiune este %2$s.</string>
+    <string name="update_available">%1$s este disponibil. Ai %2$s.</string>
+    <string name="update_no_apk">Versiunea %1$s nu are atașat niciun fișier APK, așa că nu există încă nimic de instalat.</string>
+    <string name="update_nothing_published">GitHub nu menționează încă nicio versiune publicată.</string>
+    <string name="update_unreadable_version">Nu s-au putut compara versiunile, deoarece %1$s nu este un număr de versiune.</string>
+    <string name="update_no_network">Nu s-a putut accesa GitHub (%1$s). Verificați conexiunea și încercați din nou.</string>
+    <string name="update_rate_limited">GitHub limitează numărul de solicitări provenite din această rețea. Încearcă din nou mai târziu.</string>
+    <string name="update_rate_limited_until">GitHub limitează solicitările provenite din această rețea. Încearcă din nou după %1$s.</string>
+    <string name="update_http_error">GitHub a răspuns cu codul de eroare HTTP %1$d. Încercați din nou mai târziu.</string>
+    <string name="update_bad_response">GitHub a trimis un răspuns pe care această aplicație nu l-a putut citi (%1$s).</string>
+    <string name="update_check_failed">Verificarea a eșuat (%1$s). Încercați din nou.</string>
+    <string name="update_downloading">Se descarcă %1$s…</string>
+    <string name="update_permission_needed">Android are nevoie de permisiunea ta înainte ca HyperGesture să poată instala o actualizare. Acordă permisiunea, revino aici, iar descărcarea va începe.</string>
+    <string name="update_confirming">Confirmați actualizarea în fereastra de dialog a sistemului.</string>
+    <string name="update_checksum_mismatch">Fișierul descărcat nu corespundea cu suma de control publicată de GitHub, așa că a fost șters și nu s-a instalat nimic.</string>
+    <string name="update_unverified">GitHub nu a publicat nicio sumă de control pentru acest fișier APK, așa că nu a putut fi verificat și nu s-a instalat nimic.</string>
+    <string name="update_blocked_host">Descărcarea a fost redirecționată către %1$s, care nu este un server GitHub, așa că a fost oprită.</string>
+    <string name="update_download_failed">Descărcarea a eșuat (%1$s). Încearcă din nou.</string>
+    <string name="update_install_failed">Actualizarea nu s-a instalat (%1$s).</string>
+    <string name="update_signature_conflict">Android a refuzat actualizarea, deoarece aceasta este semnată cu o cheie diferită de cea a acestei copii (%1$s).</string>
+    <string name="update_declined">Actualizarea a fost anulată în fereastra de avertizare a sistemului, iar această copie rămâne neschimbată.</string>
+    <string name="update_installed">Actualizarea a fost instalată.</string>
+
+    <!-- Troubleshooting. Local only, never transmitted. -->
+    <string name="section_troubleshooting">Depanare</string>
+    <string name="section_known_fixes">Soluții cunoscute</string>
+    <string name="fix_stopped_title">Gesturile nu mai funcționează după o actualizare</string>
+    <string name="fix_stopped_body">Opriți și porniți serviciul</string>
+    <string name="fix_greyed_out_title">Comutatorul este dezactivat</string>
+    <string name="fix_greyed_out_body">Permite setările restricționate</string>
+    <string name="action_open">Deschideți</string>
+    <string name="section_adb_grants">Subvenții din partea ADB</string>
+    <string name="adb_grants_intro">Executați o comandă de pe un computer pe care este activată opțiunea de depanare USB. De asemenea, pe dispozitivul Xiaomi trebuie să fie activată opțiunea de depanare USB (Setări de securitate).</string>
+    <string name="grant_secure_settings_title">Salvați setările de securitate</string>
+    <string name="grant_secure_settings_body">Hai să ascundem bara și să o ascundem din nou după ce HyperOS o afișează din nou.</string>
+    <string name="grant_usage_access_body">Să lăsăm funcția de comutare între aplicații să găsească aplicația anterioară. Opțiunea „Setări”, „Utilizare” oferă același rezultat.</string>
+    <string name="chip_granted">De acord</string>
+    <string name="chip_missing">Dispărut</string>
+    <string name="action_copy_command">Copiere</string>
+    <string name="action_command_copied">Copiat</string>
+    <string name="clip_label_adb_command">Comanda adb HyperGesture</string>
+    <string name="section_this_device">Acest dispozitiv</string>
+    <string name="section_last_problems">Ultimele probleme</string>
+    <string name="action_refresh_diagnostics">Reîmprospătează</string>
+    <string name="action_clear_failure">Șterge</string>
+    <string name="action_copy_failure">Jurnal de copiere</string>
+    <string name="clip_label_failure">Jurnalul de erori HyperGesture</string>
+    <string name="snackbar_failure_copied">Jurnalul a fost copiat</string>
+    <string name="diag_android_version">Versiunea Android</string>
+    <string name="diag_device">Dispozitiv</string>
+    <string name="diag_hyperos">Versiune HyperOS / MIUI</string>
+    <string name="diag_navigation_mode">Modul de navigare</string>
+    <string name="diag_service_enabled">Serviciul a fost activat</string>
+    <string name="diag_service_bound">Legat de serviciu</string>
+    <string name="diag_service_running">Serviciul este în funcțiune</string>
+    <string name="diag_strips_attached">Benzi de margine montate</string>
+    <string name="diag_integration">Integrarea sistemului de navigație</string>
+    <string name="diag_last_failure">Ultima eroare</string>
+    <string name="label_last_app_switch_failure">Problema cu ultima aplicație comutată</string>
+    <string name="diag_last_circle_to_search_failure">Problema „Ultimul cerc de căutare”</string>
+    <string name="diag_last_stuck_stream">Ultima atingere cu blocare</string>
+    <string name="diag_stop_history">Opriri și modificări ale traseului</string>
+    <string name="diag_recorded_failure">Eșec înregistrat</string>
+    <string name="diag_none">Niciuna</string>
+    <string name="diag_unknown">Necunoscut</string>
+    <string name="value_yes">Da</string>
+    <string name="value_no">Nu</string>
+    <string name="value_android_version">%1$s (API %2$d)</string>
+    <string name="value_navigation_gestural">Gesturi</string>
+    <string name="value_navigation_buttons">Butoane</string>
+    <string name="integration_hyperos">HyperOS</string>
+    <string name="integration_generic">Android generic</string>
+    <string name="diag_local_only">Tot ce se află aici rămâne pe dispozitivul tău.</string>
+
+    <!-- About. -->
+    <string name="section_about">Despre</string>
+    <string name="about_version">Versiune</string>
+    <string name="about_version_summary">Versiunea %1$s</string>
+    <string name="about_website">Site web</string>
+    <string name="about_source">Cod sursă</string>
+    <string name="diag_license">Licență</string>
+    <string name="section_credits">Credite</string>
+    <string name="credit_victor_body">Cercul de căutare, caseta Centrului de control</string>
+    <string name="credit_cts_body">Cum se pornește funcția „Circle to Search”</string>
+</resources>
