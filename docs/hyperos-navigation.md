@@ -48,7 +48,7 @@ A removal by HyperOS and one by the user in Settings are the same write to the s
 
 `setup/ServiceRestore.kt` holds the check, which runs on the stop notice's path: as the service unbinds, at boot and on each app resume. A force stop also drops the service from the setting, and a stopped app doesn't get broadcasts until the user opens it. The restore then happens at that app resume. Each restore, and each removal the app leaves alone, goes to the failure record in Diagnostics.
 
-The emulator suite `e2e/service-restore.sh` covers the switch, a removal put back, a second removal left alone and a removal without the grant.
+The emulator suite `e2e/service-restore.sh` covers the switch shown off and a removal left alone while it is off. `e2e/service-restore-on.sh` covers a removal put back, a second removal left alone and a removal without the grant.
 
 ## TODO: apply the overlay directly
 

@@ -41,7 +41,7 @@ ARG ANDROID_EMULATOR_SHA256="cbc7c3cfb83220b8a0f9c513fdab557712e74d339ec19ddffa4
 ARG ANDROID_EMULATOR_API="36"
 ARG ANDROID_SYSTEM_IMAGE="07"
 ARG ANDROID_SYSTEM_IMAGE_SHA256="b1bb0769d0bed7698e61f203d7dc9bf6e7c37cd01a39d0d8788a11186bc78160"
-ARG ANDROID_COMPILE_SDK="37.0"
+ARG ANDROID_COMPILE_SDK="37.2"
 ARG ANDROID_BUILD_TOOLS="37.0.0"
 
 # The package mirror to build through. It answers on one network only, so
@@ -50,7 +50,7 @@ ARG APT_MIRROR="http://debian.lan.h3nc4.com"
 
 ################################################################################
 # Android SDK stage
-FROM debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS android-sdk
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS android-sdk
 ARG ANDROID_CMDLINE_TOOLS
 ARG ANDROID_CMDLINE_TOOLS_SHA256
 ARG ANDROID_PLATFORM_TOOLS
@@ -132,7 +132,7 @@ RUN mkdir -p "${ANDROID_AVD_HOME}" \
 
 ################################################################################
 # Debian main stage
-FROM h3nc4/dev-base:debian-13@sha256:80a26b3967537848ad1331b5b61b4a60ea2f918968a65918f1d86e7ed021900a AS main
+FROM h3nc4/dev-base:debian-13@sha256:c040ca0fec4d29b6cde3571d2105e53f0adfc46c148dd89b01f72294befc80ca AS main
 
 # dev-base ends as the dev user, and the steps below need root.
 USER root
@@ -170,7 +170,7 @@ RUN apt-get update -qq && apt-get install --no-install-recommends -y -qq \
 ########################################
 # Gradle. There is no committed wrapper, so the build tool comes from here.
 # Copied from the official image, so Renovate moves its version and digest as one pin.
-COPY --from=gradle:9.9.1-jdk21@sha256:607055593f1acc874a98aa7c1cb5adb414b3879bb0a5e1e7240180020fb97277 /opt/gradle /opt/gradle
+COPY --from=gradle:9.9.2-jdk21@sha256:f8c4f7de6ec4f367cbf7fc46db08129ea6a6e9487995bb705c61fbc20f3bc545 /opt/gradle /opt/gradle
 RUN ln -s /opt/gradle/bin/gradle /usr/local/bin/gradle \
   && gradle --version
 

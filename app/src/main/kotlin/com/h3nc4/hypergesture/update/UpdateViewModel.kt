@@ -20,6 +20,7 @@ package com.h3nc4.hypergesture.update
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -35,6 +36,7 @@ internal class UpdateViewModel(application: Application) : AndroidViewModel(appl
 
     // Parent of every request, so turning updates off cancels each check or download in flight.
     private val work = SupervisorJob(viewModelScope.coroutineContext[Job])
+    private val workScope = CoroutineScope(viewModelScope.coroutineContext + work)
 
     val state: StateFlow<UpdateState>
 
@@ -70,6 +72,6 @@ internal class UpdateViewModel(application: Application) : AndroidViewModel(appl
     fun onResume() = launchWork { controller.onResume() }
 
     private fun launchWork(block: suspend () -> Unit) {
-        viewModelScope.launch(work) { block() }
+        workScope.launch { block() }
     }
 }
