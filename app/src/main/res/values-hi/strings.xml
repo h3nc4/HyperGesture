@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026  Henrique Almeida <me@h3nc4.com>
+
+  This file is part of HyperGesture.
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<!-- Translated with DeepL. Native speakers are welcome to review it and contribute. -->
+<resources>
+    <string name="app_name">HyperGesture</string>
+
+    <!-- Shown by the system in the accessibility settings list. -->
+    <string name="accessibility_service_description">यह स्क्रीन के किनारों से स्वाइप को पहचानता है और बैक, होम और हाल की क्रियाएँ करता है। यह सेवा केवल नेविगेशन के लिए है, और यह स्क्रीन की सामग्री या कीस्ट्रोक्स नहीं पढ़ती है, न ही आपके डिवाइस से कुछ भी भेजती है। ऐप स्वयं केवल तभी GitHub से संपर्क करता है जब आप इसकी अपडेट जांच चालू करते हैं।</string>
+    <string name="accessibility_service_summary">किनारे पर इशारा नेविगेशन</string>
+
+    <!-- Status, the first thing on home, and the tile's subtitle. -->
+    <string name="status_off">इशारे बंद हैं</string>
+    <string name="status_off_body">शुरू करने के लिए सुलभता में HyperGesture चालू करें।</string>
+    <string name="status_restricted_hint">स्विच ग्रे क्यों हो गया है? पहले ऐप जानकारी में प्रतिबंधित सेटिंग्स की अनुमति दें।</string>
+    <string name="status_stopped">इशारे रुके</string>
+    <string name="status_stopped_body">स्विच चालू है, लेकिन सेवा चल नहीं रही है। इसे बंद करें और फिर से चालू करें।</string>
+    <string name="status_degraded">इशारे तैयार नहीं हैं</string>
+    <string name="status_degraded_body">सेवा चल रही है, लेकिन Android ने अपनी एज स्ट्रिप्स को अस्वीकार कर दिया। यदि वे गायब ही रहें, तो सेवा को बंद करके फिर से चालू करें।</string>
+    <string name="status_working">इशारे चालू हैं</string>
+    <string name="status_working_body">साइड्स से वापस, होम और हाल की से नीचे।</string>
+    <string name="status_working_body_left">बाईं ओर से वापस, नीचे से होम और हाल ही के।</string>
+    <string name="status_working_body_right">दाईं ओर से वापस, नीचे से होम और हाल ही के।</string>
+    <string name="status_working_body_bottom">नीचे से होम और हाल की वस्तुएँ।</string>
+    <string name="action_turn_on">चालू करें</string>
+    <string name="action_fix">ठीक करें</string>
+
+    <!-- Setup checklist. -->
+    <string name="section_setup">सेटअप</string>
+    <plurals name="setup_progress">
+        <item quantity="one">सेटअप, %2$d में से %1$d पूरा</item>
+        <item quantity="other">सेटअप, %2$d का %1$d किया गया</item>
+    </plurals>
+    <plurals name="setup_recommended_left">
+        <item quantity="one">%1$d अनुशंसित कदम बाईं ओर</item>
+        <item quantity="other">%1$d अनुशंसित चरण शेष</item>
+    </plurals>
+    <string name="setup_group_required">आवश्यक</string>
+    <string name="setup_group_recommended">अनुशंसित</string>
+    <string name="setup_footer_hyperos">HyperOS उन बैकग्राउंड ऐप्स को बंद कर देता है जिन्हें वह नहीं जानता। ये चरण HyperGesture को चालू रखते हैं।</string>
+    <string name="setup_footer">ये चरण HyperGesture को चलता रखते हैं।</string>
+    <string name="chip_done">हो गया</string>
+    <string name="chip_to_do">करने के लिए</string>
+    <string name="chip_check">जाँचें</string>
+    <string name="chip_locked">ताला लगा</string>
+    <string name="chip_unavailable">उपलब्ध नहीं</string>
+    <string name="action_i_did_it">मैंने कर दिखाया</string>
+    <string name="step_confirmed">आपके द्वारा पूरा किया गया</string>
+    <string name="action_undo">रद्द करें</string>
+    <string name="step_waits_on_accessibility">पहले पहुँच क्षमता चालू करें</string>
+    <string name="step_waits_on_tile">सबसे पहले टाइल जोड़ें</string>
+    <string name="step_restricted">प्रतिबंधित सेटिंग्स की अनुमति दें</string>
+    <string name="step_restricted_body">ऐप जानकारी में मेनू खोलें और प्रतिबंधित सेटिंग्स की अनुमति दें। तब तक एक्सेसिबिलिटी स्विच ग्रे आउट रहता है।</string>
+    <string name="step_accessibility">सुलभता चालू करें</string>
+    <string name="step_accessibility_body">हर इशारे के लिए आवश्यक</string>
+    <string name="step_accessibility_stopped">चालू, लेकिन रुका हुआ</string>
+    <string name="step_accessibility_done">चालू और चल रहा</string>
+    <string name="step_battery">बैटरी: कोई प्रतिबंध नहीं</string>
+    <string name="step_battery_body">ऐप जानकारी में पावर या बैटरी पर कोई प्रतिबंध न लगाएँ।</string>
+    <string name="step_autostart">स्वचालित प्रारंभ</string>
+    <string name="step_autostart_body">चलो HyperOS को रीबूट के बाद इशारों को फिर से शुरू करने दें।</string>
+    <string name="action_open_autostart">स्वचालित आरंभ</string>
+    <string name="step_recents_lock">हाल की वस्तुओं को लॉक करें</string>
+    <string name="step_recents_lock_body">HyperOS उन ऐप्स को बंद कर देता है जो लॉक नहीं हैं।  Recents खोलें, HyperGesture कार्ड पर लंबे समय तक दबाएँ या उसे नीचे खींचें, और लॉक पर टैप करें।</string>
+    <string name="action_open_app_info">ऐप जानकारी</string>
+
+    <!-- Capability 2: the HyperOS navigation integration. -->
+    <string name="step_navigation_bar">नेविगेशन बार छिपाएँ</string>
+    <string name="step_navigation_bar_body">अपनी स्क्रीन जगह वापस लेता है। इशारे दोनों तरीकों से काम करते हैं।</string>
+    <string name="step_navigation_bar_done">छिपा हुआ</string>
+    <string name="status_navigation_unavailable_body">यह डिवाइस किसी ऐप को नेविगेशन बार बदलने का कोई तरीका नहीं देता। आपके इशारे फिर भी काम करते हैं।</string>
+    <string name="action_open_navigation_settings">नेविगेशन सेटिंग्स खोलें</string>
+    <string name="outcome_launched">नेविगेशन सेटिंग्स खोलें। बार छिपाने के लिए जेस्चर नेविगेशन चुनें।</string>
+    <string name="outcome_unsupported">इस डिवाइस पर समर्थित नहीं है। यह एक प्लेटफ़ॉर्म प्रतिबंध है, HyperGesture की कोई समस्या नहीं है।</string>
+    <string name="outcome_failed">स्क्रीन नहीं खुल सकी: %1$s</string>
+    <string name="label_keep_navigation">बार को छिपाएँ</string>
+    <string name="keep_navigation_body">HyperOS रीबूट या लॉन्चर बदलने के बाद बार फिर से दिखाता है। यह सेवा चलने के दौरान हर बार इसे फिर से छिपा देता है।</string>
+    <string name="keep_navigation_grant_body">HyperOS पुनःबूट या लॉन्चर बदलने के बाद बार फिर दिखाता है। HyperGesture को इसे फिर से छिपाने देने के लिए, USB डिबगिंग चालू वाले कंप्यूटर से इसे एक बार चलाएँ। Xiaomi को भी USB डिबगिंग (सुरक्षा सेटिंग्स) चालू रखना आवश्यक है।</string>
+    <string name="label_restore_service">इशारों को फिर से चालू करें</string>
+    <string name="restore_service_body">HyperOS एक्सेसिबिलिटी में, उदाहरण के लिए अल्ट्रा बैटरी सेवर में, HyperGesture को बंद कर सकता है। यह इसे वापस चालू कर देता है। जेस्चर स्वयं बंद करने के लिए, पहले इसे बंद करें, या एक मिनट के भीतर HyperGesture को दो बार बंद करें।</string>
+
+    <!-- Control Center tile. -->
+    <string name="step_tile">कंट्रोल सेंटर टाइल</string>
+    <string name="step_tile_body">अगर इशारे रुक जाएँ तो आपका वापस जाने का रास्ता</string>
+    <string name="step_tile_done">नियंत्रण केंद्र में</string>
+    <string name="action_add_tile">जोड़ें</string>
+    <string name="tile_add_added">कंट्रोल सेंटर में टाइल जोड़ी गई।</string>
+    <string name="tile_add_already">टाइल पहले से ही कंट्रोल सेंटर में है।</string>
+    <string name="tile_add_dismissed">टाइल छूट गई थी। फिर से \'Add\' पर टैप करें, या इसे कंट्रोल सेंटर को संपादित करके जोड़ें।</string>
+    <string name="tile_add_refused">इस डिवाइस ने टाइल (कोड %1$d) जोड़ने से इनकार कर दिया। इसे कंट्रोल सेंटर को संपादित करके जोड़ें।</string>
+    <string name="tile_add_failed">टाइल जोड़ने का अनुरोध नहीं किया जा सका: %1$s। इसे कंट्रोल सेंटर को संपादित करके जोड़ें।</string>
+    <string name="tile_add_unsupported">यह Android संस्करण टाइल जोड़ने का विकल्प नहीं दे सकता। इसे कंट्रोल सेंटर को संपादित करके जोड़ें।</string>
+
+    <!-- The stop notice in the shade, a second way back beside the tile. -->
+    <string name="step_notifications">सूचनाएँ</string>
+    <string name="step_notifications_body">यह आपको बताता है कि इशारे रुकते हैं या नहीं।</string>
+    <string name="step_notifications_done">अनुमत</string>
+    <string name="action_allow">अनुमति दें</string>
+    <string name="action_open_notification_settings">सूचना सेटिंग्स</string>
+    <string name="notifications_refused">अनुमति नहीं है। इशारे इसके बिना भी काम करते हैं।</string>
+    <string name="notice_channel">इशारे रुके</string>
+    <string name="notice_stopped_title">इशारे रुके</string>
+    <string name="notice_stopped_body">एक्सेसिबिलिटी में उन्हें फिर से चालू करने के लिए टैप करें।</string>
+
+    <!-- Home. -->
+    <string name="section_features">विशेषताएँ</string>
+    <string name="section_more">और</string>
+    <string name="feature_on">पर</string>
+    <string name="feature_off">बंद</string>
+    <string name="feature_needs_usage_access">उपयोग की आवश्यकता है</string>
+    <string name="feature_needs_assistant">सहायक के रूप में गूगल की आवश्यकता</string>
+    <string name="action_navigate_up">वापस</string>
+
+    <!-- App switching. -->
+    <string name="section_app_switch">ऐप स्विचिंग</string>
+    <string name="label_app_switch">ऐप स्विचिंग का उपयोग करें</string>
+    <string name="section_app_switch_body">हाल की ऐप्स के बीच स्विच करने के लिए नीचे की किनारी पर साइड में स्वाइप करें।</string>
+    <string name="label_usage_access">उपयोग पहुँच</string>
+    <string name="label_usage_access_granted">स्वीकार्य</string>
+    <string name="label_usage_access_missing">ऐप्स बदलने की ज़रूरत थी</string>
+    <string name="action_grant_usage_access">अनुदान</string>
+    <string name="section_needs">आवश्यकताएँ</string>
+    <string name="section_timing">समय</string>
+    <string name="section_gestures_it_adds">इसमें जो इशारे जुड़ते हैं</string>
+    <string name="label_last_problem">अंतिम समस्या</string>
+
+    <!-- Circle to Search. -->
+    <string name="section_circle_to_search">सर्कल से खोजें</string>
+    <string name="label_circle_to_search">सर्कल से खोजें</string>
+    <string name="section_circle_to_search_body">नीचे की किनारी के बीच में स्थिर पकड़ें, जैसे सिस्टम जेस्चर हैंडल पर।</string>
+    <string name="label_circle_to_search_system_timing">सिस्टम विलंब का उपयोग करें</string>
+    <string name="label_circle_to_search_hold">रुकें</string>
+    <string name="label_assistant">गूगल सहायक के रूप में</string>
+    <string name="assistant_google">सेट</string>
+    <string name="assistant_other">सेट नहीं किया गया</string>
+    <string name="label_circle_to_search_assistant">डिफ़ॉल्ट डिजिटल असिस्टेंट ऐप के रूप में गूगल की आवश्यकता है।</string>
+    <string name="action_open_assistant_settings">सहायक सेटिंग्स</string>
+    <string name="toast_circle_to_search_failed">Circle to Search शुरू नहीं हुआ। जाँचें कि Google डिफ़ॉल्ट डिजिटल असिस्टेंट ऐप है।</string>
+
+    <!-- Gesture settings. -->
+    <string name="section_gestures">इशारा सेटिंग्स</string>
+    <string name="gesture_settings_summary">किनारा %1$d डीपी, साइड %2$d डीपी, नीचे %3$d डीपी</string>
+    <string name="gestures_title">आपके इशारे</string>
+    <string name="gesture_back_name">वापस</string>
+    <string name="gesture_back_how">किसी भी तरफ से स्वाइप करें</string>
+    <string name="gesture_back_left_how">बाएँ किनारे से स्वाइप करें</string>
+    <string name="gesture_back_right_how">दाईं ओर से स्वाइप करें</string>
+    <string name="gesture_home_recents_name">होम और हाल की</string>
+    <string name="gesture_home_recents_how">नीचे से ऊपर की ओर स्वाइप करें, या ऊपर की ओर स्वाइप करके रोकें</string>
+    <string name="gesture_switch_apps_name">पिछला और अगला ऐप</string>
+    <string name="gesture_switch_apps_how">नीचे की किनारी पर दाएँ या बाएँ स्वाइप करें।</string>
+    <string name="gesture_previous_app_name">पिछली ऐप</string>
+    <string name="gesture_previous_app_how">नीचे की किनारी पर दाएँ स्वाइप करें</string>
+    <string name="gesture_next_app_name">अगला ऐप</string>
+    <string name="gesture_next_app_how">नीचे की किनारी पर बाएँ ओर स्वाइप करें</string>
+    <string name="gesture_circle_to_search_name">सर्कल से खोजें</string>
+    <string name="gesture_circle_to_search_how">नीचे की किनारी के बीच में स्थिर रहें।</string>
+    <string name="section_edges">किनारे</string>
+    <string name="label_edge_width">किनारे की चौड़ाई</string>
+    <string name="label_left_edge_back">बायां किनारा</string>
+    <string name="label_right_edge_back">दाहिना किनारा</string>
+    <string name="label_landscape_confirm">लैंडस्केप में पुष्टि करें</string>
+    <string name="label_landscape_confirm_body">लैंडस्केप ऐप छोड़ने के लिए दो बार ऊपर स्वाइप करें।</string>
+    <string name="section_distance_and_timing">दूरी और समय</string>
+    <string name="label_side_distance">साइड स्वाइप</string>
+    <string name="label_bottom_distance">नीचे स्वाइप करें</string>
+    <string name="label_recents_hold">हाल की वस्तुओं के लिए दबाए रखें</string>
+    <string name="label_maximum_duration">स्वाइप शुरू करने का समय</string>
+    <string name="section_feedback">प्रतिक्रिया</string>
+    <string name="label_haptics">कंपित करना</string>
+    <string name="value_dp">%1$d दिन</string>
+    <string name="value_ms">%1$d मिलीसेकंड</string>
+    <string name="action_reset_defaults">डिफ़ॉल्ट पर रीसेट करें</string>
+    <string name="snackbar_reset">इशारा सेटिंग्स रीसेट</string>
+
+    <!-- Update check. Off by default, and the only code that touches the network. -->
+    <string name="update_switch">अपडेट्स के लिए जाँच करें</string>
+    <string name="update_switch_body">ऐप खोलते ही दिन में एक बार GitHub से नवीनतम रिलीज़ मांगता है।</string>
+    <string name="section_updates">अपडेट्स</string>
+    <string name="update_summary_up_to_date">अद्यतित</string>
+    <string name="update_summary_available">अपडेट उपलब्ध है (%1$s)</string>
+    <string name="update_summary_checking">जाँच…</string>
+    <string name="update_summary_no_network">कोई संबंध नहीं</string>
+    <string name="update_summary_rate_limited">GitHub अनुरोधों को सीमित कर रहा है।</string>
+    <string name="update_summary_http_error">GitHub ने HTTP %1$d का उत्तर दिया।</string>
+    <string name="update_summary_bad_response">GitHub से अपठनीय उत्तर</string>
+    <string name="update_summary_check_failed">चेक असफल</string>
+    <string name="update_summary_no_apk">%1$s के पास अभी तक कोई APK नहीं है।</string>
+    <string name="update_summary_nothing_published">अभी तक कोई रिलीज़ नहीं</string>
+    <string name="update_summary_unreadable_version">संस्करणों की तुलना नहीं कर सका</string>
+    <string name="update_status">नवीनतम रिलीज़</string>
+    <string name="update_not_checked">अभी तक जांचा नहीं गया</string>
+    <string name="update_check_now">अभी जाँचें</string>
+    <string name="update_download_install">डाउनलोड और इंस्टॉल करें</string>
+    <string name="update_allow_installs">इंस्टॉल्स की अनुमति दें</string>
+    <string name="update_last_checked">%1$s की पिछली जाँच</string>
+    <string name="update_checking">GitHub से नवीनतम रिलीज़ मांगना…</string>
+    <string name="update_up_to_date">अद्यतित। आपके पास %1$s है और नवीनतम रिलीज़ %2$s है।</string>
+    <string name="update_available">%1$s उपलब्ध है। आपके पास %2$s है।</string>
+    <string name="update_no_apk">रिलीज़ %1$s के साथ कोई APK संलग्न नहीं है, इसलिए अभी इंस्टॉल करने के लिए कुछ भी नहीं है।</string>
+    <string name="update_nothing_published">GitHub ने अभी तक प्रकाशित रिलीज़ को सूचीबद्ध नहीं किया है।</string>
+    <string name="update_unreadable_version">संस्करणों की तुलना नहीं की जा सकी, क्योंकि %1$s कोई संस्करण संख्या नहीं है।</string>
+    <string name="update_no_network">GitHub (%1$s) तक नहीं पहुँच सका। कनेक्शन की जाँच करें और फिर से प्रयास करें।</string>
+    <string name="update_rate_limited">GitHub इस नेटवर्क से अनुरोधों को सीमित कर रहा है। बाद में फिर से प्रयास करें।</string>
+    <string name="update_rate_limited_until">GitHub इस नेटवर्क से अनुरोधों को सीमित कर रहा है।%1$s बाद फिर से प्रयास करें।</string>
+    <string name="update_http_error">GitHub ने HTTP %1$d के साथ उत्तर दिया। बाद में फिर से प्रयास करें।</string>
+    <string name="update_bad_response">GitHub ने एक उत्तर भेजा जिसे यह ऐप पढ़ नहीं सका (%1$s)।</string>
+    <string name="update_check_failed">चेक विफल हो गया (%1$s)। फिर से प्रयास करें।</string>
+    <string name="update_downloading">%1$s डाउनलोड हो रहा है…</string>
+    <string name="update_permission_needed">HyperGesture अपडेट इंस्टॉल करने से पहले Android को आपकी अनुमति की आवश्यकता है। इसे अनुमति दें, फिर यहाँ वापस आएं, और डाउनलोड शुरू हो जाएगा।</string>
+    <string name="update_confirming">सिस्टम प्रॉम्प्ट में अपडेट की पुष्टि करें।</string>
+    <string name="update_checksum_mismatch">डाउनलोड की गई फ़ाइल GitHub द्वारा प्रकाशित चेकसम से मेल नहीं खा रही थी, इसलिए उसे हटा दिया गया और कुछ भी इंस्टॉल नहीं हुआ।</string>
+    <string name="update_unverified">GitHub ने इस APK के लिए कोई चेकसम प्रकाशित नहीं किया, इसलिए इसकी पुष्टि नहीं की जा सकी और कुछ भी इंस्टॉल नहीं हुआ।</string>
+    <string name="update_blocked_host">डाउनलोड को %1$s पर रीडायरेक्ट किया गया था, जो GitHub होस्ट नहीं है, इसलिए इसे रोक दिया गया।</string>
+    <string name="update_download_failed">डाउनलोड विफल हो गया (%1$s)। फिर से प्रयास करें।</string>
+    <string name="update_install_failed">अपडेट स्थापित नहीं हुआ (%1$s)।</string>
+    <string name="update_signature_conflict">एंड्रॉइड ने अपडेट को अस्वीकार कर दिया, क्योंकि यह इस प्रति (%1$s) से अलग कुंजी के साथ हस्ताक्षरित है।</string>
+    <string name="update_declined">सिस्टम प्रॉम्प्ट में अपडेट रद्द कर दिया गया था, और यह प्रति जैसी थी वैसी ही बनी हुई है।</string>
+    <string name="update_installed">अपडेट स्थापित हो गया।</string>
+
+    <!-- Troubleshooting. Local only, never transmitted. -->
+    <string name="section_troubleshooting">समस्या निवारण</string>
+    <string name="section_known_fixes">ज्ञात समाधान</string>
+    <string name="fix_stopped_title">अपडेट के बाद इशारे रुक गए।</string>
+    <string name="fix_stopped_body">सेवा बंद करें और चालू करें</string>
+    <string name="fix_greyed_out_title">स्विच ग्रे आउट</string>
+    <string name="fix_greyed_out_body">प्रतिबंधित सेटिंग्स की अनुमति दें</string>
+    <string name="action_open">खोलें</string>
+    <string name="section_adb_grants">एडीबी अनुदान</string>
+    <string name="adb_grants_intro">USB डिबगिंग चालू किए गए कंप्यूटर से एक कमांड चलाएँ।   Xiaomi को भी USB डिबगिंग (सुरक्षा सेटिंग्स) चालू करने की आवश्यकता है।</string>
+    <string name="grant_secure_settings_title">सुरक्षित सेटिंग्स लिखें</string>
+    <string name="grant_secure_settings_body">बार को छिपाए रखें और HyperOS द्वारा इसे वापस लाने के बाद बार को फिर से छिपा दें।</string>
+    <string name="grant_usage_access_body">ऐप स्विचिंग को पिछली ऐप खोजने दें। सेटिंग्स में \'उपयोग तक पहुँच\' भी यही देती है।</string>
+    <string name="chip_granted">स्वीकार्य</string>
+    <string name="chip_missing">लापता</string>
+    <string name="action_copy_command">प्रतिलिपि</string>
+    <string name="action_command_copied">नकल किया गया</string>
+    <string name="clip_label_adb_command">हाइपरजेस्चर एडीबी कमांड</string>
+    <string name="section_this_device">यह उपकरण</string>
+    <string name="section_last_problems">अंतिम समस्याएँ</string>
+    <string name="action_refresh_diagnostics">ताज़ा करें</string>
+    <string name="action_clear_failure">स्पष्ट</string>
+    <string name="action_copy_failure">लॉग कॉपी करें</string>
+    <string name="clip_label_failure">हाइपरजेस्चर विफलता लॉग</string>
+    <string name="snackbar_failure_copied">लॉग कॉपी हो गया</string>
+    <string name="diag_android_version">एंड्रॉइड संस्करण</string>
+    <string name="diag_device">यंत्र</string>
+    <string name="diag_hyperos">हाइपरओएस / एमआईयूआई बिल्ड</string>
+    <string name="diag_navigation_mode">नेविगेशन मोड</string>
+    <string name="diag_service_enabled">सेवा चालू हो गई</string>
+    <string name="diag_service_bound">सेवा से बंधा</string>
+    <string name="diag_service_running">सेवा चल रही है</string>
+    <string name="diag_strips_attached">किनारा पट्टी संलग्न</string>
+    <string name="diag_integration">नेविगेशन एकीकरण</string>
+    <string name="diag_last_failure">पिछली विफलता</string>
+    <string name="label_last_app_switch_failure">पिछला ऐप स्विच समस्या</string>
+    <string name="diag_last_circle_to_search_failure">खोजने के लिए अंतिम वृत्त की समस्या</string>
+    <string name="diag_last_stuck_stream">पिछली अटकी हुई स्पर्श</string>
+    <string name="diag_stop_history">रुकना और नेविगेशन परिवर्तन</string>
+    <string name="diag_recorded_failure">दर्ज की गई विफलता</string>
+    <string name="diag_none">कोई नहीं</string>
+    <string name="diag_unknown">अज्ञात</string>
+    <string name="value_yes">हाँ</string>
+    <string name="value_no">नहीं</string>
+    <string name="value_android_version">%1$s (एपीआई %2$d)</string>
+    <string name="value_navigation_gestural">इशारे</string>
+    <string name="value_navigation_buttons">बटन</string>
+    <string name="integration_hyperos">हाइपरओएस</string>
+    <string name="integration_generic">सामान्य एंड्रॉइड</string>
+    <string name="diag_local_only">यहाँ की हर चीज़ आपके डिवाइस पर ही रहती है।</string>
+
+    <!-- About. -->
+    <string name="section_about">बारे में</string>
+    <string name="about_version">संस्करण</string>
+    <string name="about_version_summary">संस्करण %1$s</string>
+    <string name="about_website">वेबसाइट</string>
+    <string name="about_source">स्रोत कोड</string>
+    <string name="diag_license">लाइसेंस</string>
+    <string name="section_credits">श्रेय</string>
+    <string name="credit_victor_body">सर्कल टू सर्च, कंट्रोल सेंटर टाइल</string>
+    <string name="credit_cts_body">सर्कल टू सर्च कैसे शुरू किया जाता है</string>
+</resources>

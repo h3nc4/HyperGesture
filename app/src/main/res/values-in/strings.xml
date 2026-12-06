@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026  Henrique Almeida <me@h3nc4.com>
+
+  This file is part of HyperGesture.
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<!-- Translated with DeepL. Native speakers are welcome to review it and contribute. -->
+<resources>
+    <string name="app_name">HyperGesture</string>
+
+    <!-- Shown by the system in the accessibility settings list. -->
+    <string name="accessibility_service_description">Mendeteksi gerakan mengusap dari tepi layar dan menjalankan fungsi Kembali, Beranda, dan Aplikasi Terbaru. Layanan ini hanya diperuntukkan bagi navigasi, dan tidak membaca konten layar atau penekanan tombol, serta tidak mengirimkan apa pun dari perangkat Anda. Aplikasi ini sendiri hanya menghubungi GitHub jika Anda mengaktifkan fitur pemeriksaan pembaruan.</string>
+    <string name="accessibility_service_summary">Navigasi dengan gerakan di tepi layar</string>
+
+    <!-- Status, the first thing on home, and the tile's subtitle. -->
+    <string name="status_off">Gerakan dinonaktifkan</string>
+    <string name="status_off_body">Aktifkan HyperGesture di menu Aksesibilitas untuk memulainya.</string>
+    <string name="status_restricted_hint">Tombol \"Switch\" tidak aktif? Aktifkan terlebih dahulu pengaturan yang dibatasi di bagian Info Aplikasi.</string>
+    <string name="status_stopped">Gerakan-gerakan itu berhenti</string>
+    <string name="status_stopped_body">Sakelar dalam posisi menyala, tetapi layanan tidak berjalan. Matikan lalu nyalakan kembali.</string>
+    <string name="status_degraded">Gerakan belum siap</string>
+    <string name="status_degraded_body">Layanan tersebut sedang berjalan, tetapi Android menolak bilah tepi tersebut. Jika bilah tepi tersebut tetap tidak muncul, matikan layanan tersebut lalu nyalakan kembali.</string>
+    <string name="status_working">Gerakan telah diaktifkan</string>
+    <string name="status_working_body">Dari sisi-sisinya, \"Beranda\" dan \"Terbaru\" di bagian bawah.</string>
+    <string name="status_working_body_left">Kembali dari sisi kiri, \"Beranda\" dan \"Terbaru\" dari bagian bawah.</string>
+    <string name="status_working_body_right">Kembali dari sisi kanan, \"Beranda\" dan \"Terbaru\" dari bagian bawah.</string>
+    <string name="status_working_body_bottom">Beranda dan Riwayat dari bagian bawah.</string>
+    <string name="action_turn_on">Nyalakan</string>
+    <string name="action_fix">Perbaiki</string>
+
+    <!-- Setup checklist. -->
+    <string name="section_setup">Pengaturan</string>
+    <plurals name="setup_progress">
+        <item quantity="other">Pengaturan, %1$d dari %2$d% selesai</item>
+    </plurals>
+    <plurals name="setup_recommended_left">
+        <item quantity="other">Tersisa %1$d langkah yang direkomendasikan</item>
+    </plurals>
+    <string name="setup_group_required">Diperlukan</string>
+    <string name="setup_group_recommended">Direkomendasikan</string>
+    <string name="setup_footer_hyperos">HyperOS akan menghentikan aplikasi latar belakang yang tidak dikenalnya. Langkah-langkah berikut ini akan memastikan HyperGesture tetap berjalan.</string>
+    <string name="setup_footer">Langkah-langkah ini memastikan HyperGesture tetap berjalan.</string>
+    <string name="chip_done">Selesai</string>
+    <string name="chip_to_do">Yang harus dilakukan</string>
+    <string name="chip_check">Periksa</string>
+    <string name="chip_locked">Terkunci</string>
+    <string name="chip_unavailable">Tidak tersedia</string>
+    <string name="action_i_did_it">Aku berhasil melakukannya</string>
+    <string name="step_confirmed">Ditandai sebagai selesai oleh Anda</string>
+    <string name="action_undo">Batal</string>
+    <string name="step_waits_on_accessibility">Aktifkan fitur aksesibilitas terlebih dahulu</string>
+    <string name="step_waits_on_tile">Tambahkan ubinnya terlebih dahulu</string>
+    <string name="step_restricted">Izinkan pengaturan terbatas</string>
+    <string name="step_restricted_body">Di bagian Info Aplikasi, buka menu dan izinkan pengaturan terbatas. Tombol Aksesibilitas akan tetap tidak aktif (berwarna abu-abu) sampai pengaturan tersebut diizinkan.</string>
+    <string name="step_accessibility">Aktifkan fitur aksesibilitas</string>
+    <string name="step_accessibility_body">Diperlukan untuk setiap gerakan</string>
+    <string name="step_accessibility_stopped">Menyala, tapi sudah dimatikan</string>
+    <string name="step_accessibility_done">Sudah berjalan</string>
+    <string name="step_battery">Baterai: tidak ada batasan</string>
+    <string name="step_battery_body">Atur \"Daya\" atau \"Baterai\" ke \"Tanpa batasan\" di bagian Info Aplikasi.</string>
+    <string name="step_autostart">Autostart</string>
+    <string name="step_autostart_body">Mari kita atur agar HyperOS mengaktifkan kembali fitur gerakan setelah sistem di-reboot.</string>
+    <string name="action_open_autostart">Autostart</string>
+    <string name="step_recents_lock">Simpan di Riwayat Terbaru</string>
+    <string name="step_recents_lock_body">HyperOS akan menutup aplikasi yang tidak terkunci. Buka menu \"Aplikasi Terbaru\", tekan dan tahan atau tarik ke bawah kartu HyperGesture, lalu ketuk ikon gembok.</string>
+    <string name="action_open_app_info">Info aplikasi</string>
+
+    <!-- Capability 2: the HyperOS navigation integration. -->
+    <string name="step_navigation_bar">Sembunyikan bilah navigasi</string>
+    <string name="step_navigation_bar_body">Mengembalikan ruang layarnya. Gerakan jari dapat dilakukan ke arah mana pun.</string>
+    <string name="step_navigation_bar_done">Tersembunyi</string>
+    <string name="status_navigation_unavailable_body">Perangkat ini tidak memungkinkan aplikasi apa pun untuk mengubah bilah navigasi. Gerakan-gerakan Anda tetap berfungsi seperti biasa.</string>
+    <string name="action_open_navigation_settings">Buka pengaturan navigasi</string>
+    <string name="outcome_launched">Buka pengaturan navigasi. Pilih navigasi gestur untuk menyembunyikan bilah navigasi.</string>
+    <string name="outcome_unsupported">Tidak didukung di perangkat ini. Ini merupakan batasan platform, bukan masalah HyperGesture.</string>
+    <string name="outcome_failed">Tidak dapat membuka layar: %1$s</string>
+    <string name="label_keep_navigation">Sembunyikan bilah tersebut</string>
+    <string name="keep_navigation_body">HyperOS menampilkan bilah tersebut kembali setelah reboot atau penggantian peluncur. Hal ini akan menyembunyikannya kembali setiap kali layanan tersebut berjalan.</string>
+    <string name="keep_navigation_grant_body">HyperOS akan menampilkan bilah tersebut kembali setelah reboot atau penggantian launcher. Agar HyperGesture dapat menyembunyikannya kembali, jalankan perintah ini sekali dari komputer yang telah mengaktifkan USB debugging. Xiaomi juga harus mengaktifkan USB debugging (di Pengaturan Keamanan).</string>
+    <string name="label_restore_service">Aktifkan kembali gerakan</string>
+    <string name="restore_service_body">HyperOS dapat menonaktifkan HyperGesture di menu Aksesibilitas, misalnya saat mode Penghemat Baterai Ultra aktif. Opsi ini akan mengaktifkannya kembali. Untuk menonaktifkan gestur secara manual, nonaktifkan opsi ini terlebih dahulu, atau nonaktifkan HyperGesture dua kali dalam waktu satu menit.</string>
+
+    <!-- Control Center tile. -->
+    <string name="step_tile">Ubin Pusat Kontrol</string>
+    <string name="step_tile_body">Jalan pulangmu jika isyarat-isyarat itu berhenti</string>
+    <string name="step_tile_done">Di Pusat Kontrol</string>
+    <string name="action_add_tile">Tambahkan</string>
+    <string name="tile_add_added">Ubin telah ditambahkan ke Pusat Kontrol.</string>
+    <string name="tile_add_already">Ubin tersebut sudah ada di Pusat Kontrol.</string>
+    <string name="tile_add_dismissed">Ubin tersebut tidak dimasukkan. Ketuk Tambahkan lagi, atau tambahkan dengan mengedit Pusat Kontrol.</string>
+    <string name="tile_add_refused">Perangkat ini menolak untuk menambahkan ubin tersebut (kode %1$d). Tambahkan ubin tersebut dengan mengedit Pusat Kontrol.</string>
+    <string name="tile_add_failed">Tidak dapat meminta penambahan ubin: %1$s. Tambahkan ubin tersebut dengan mengedit Pusat Kontrol.</string>
+    <string name="tile_add_unsupported">Versi Android ini tidak mendukung penambahan ubin tersebut. Tambahkan ubin tersebut dengan mengedit Pusat Kontrol.</string>
+
+    <!-- The stop notice in the shade, a second way back beside the tile. -->
+    <string name="step_notifications">Pemberitahuan</string>
+    <string name="step_notifications_body">Memberitahukan apakah gerakan-gerakan tersebut berhenti</string>
+    <string name="step_notifications_done">Diperbolehkan</string>
+    <string name="action_allow">Izinkan</string>
+    <string name="action_open_notification_settings">Pengaturan pemberitahuan</string>
+    <string name="notifications_refused">Tidak diperbolehkan. Gerakan-gerakan tersebut tetap berfungsi tanpa itu.</string>
+    <string name="notice_channel">Gerakan-gerakan itu berhenti</string>
+    <string name="notice_stopped_title">Gerakan-gerakan itu berhenti</string>
+    <string name="notice_stopped_body">Ketuk untuk mengaktifkannya kembali di menu Aksesibilitas.</string>
+
+    <!-- Home. -->
+    <string name="section_features">Fitur</string>
+    <string name="section_more">Selengkapnya</string>
+    <string name="feature_on">Pada</string>
+    <string name="feature_off">Mati</string>
+    <string name="feature_needs_usage_access">Membutuhkan akses penggunaan</string>
+    <string name="feature_needs_assistant">Membutuhkan Google sebagai asisten</string>
+    <string name="action_navigate_up">Kembali</string>
+
+    <!-- App switching. -->
+    <string name="section_app_switch">Peralihan aplikasi</string>
+    <string name="label_app_switch">Gunakan fitur berpindah antar aplikasi</string>
+    <string name="section_app_switch_body">Geser ke samping di sepanjang tepi bawah untuk berpindah antar aplikasi yang baru saja digunakan.</string>
+    <string name="label_usage_access">Akses penggunaan</string>
+    <string name="label_usage_access_granted">Memang benar</string>
+    <string name="label_usage_access_missing">Perlu berpindah aplikasi</string>
+    <string name="action_grant_usage_access">Hibah</string>
+    <string name="section_needs">Kebutuhan</string>
+    <string name="section_timing">Waktu</string>
+    <string name="section_gestures_it_adds">Gerakan yang ditambahkan</string>
+    <string name="label_last_problem">Soal terakhir</string>
+
+    <!-- Circle to Search. -->
+    <string name="section_circle_to_search">Lingkaran untuk Mencari</string>
+    <string name="label_circle_to_search">Gunakan Lingkaran untuk Mencari</string>
+    <string name="section_circle_to_search_body">Tahan dengan kokoh di bagian tengah tepi bawah, seperti pada pegangan gestur sistem.</string>
+    <string name="label_circle_to_search_system_timing">Gunakan penundaan sistem</string>
+    <string name="label_circle_to_search_hold">Waktu penahanan</string>
+    <string name="label_assistant">Google sebagai asisten</string>
+    <string name="assistant_google">Set</string>
+    <string name="assistant_other">Belum ditentukan</string>
+    <string name="label_circle_to_search_assistant">Perlu menggunakan Google sebagai aplikasi asisten digital bawaan.</string>
+    <string name="action_open_assistant_settings">Pengaturan asisten</string>
+    <string name="toast_circle_to_search_failed">\"Circle to Search\" tidak berjalan. Pastikan Google telah ditetapkan sebagai aplikasi asisten digital bawaan.</string>
+
+    <!-- Gesture settings. -->
+    <string name="section_gestures">Pengaturan gerakan</string>
+    <string name="gesture_settings_summary">Tepi %1$d dp, sisi %2$d dp, bagian bawah %3$d dp</string>
+    <string name="gestures_title">Gerakan-gerakan Anda</string>
+    <string name="gesture_back_name">Kembali</string>
+    <string name="gesture_back_how">Geser dari salah satu sisi</string>
+    <string name="gesture_back_left_how">Geser dari sisi kiri</string>
+    <string name="gesture_back_right_how">Geser dari sisi kanan</string>
+    <string name="gesture_home_recents_name">Beranda dan Riwayat Terbaru</string>
+    <string name="gesture_home_recents_how">Geser ke atas dari bagian bawah, atau geser ke atas dan tahan</string>
+    <string name="gesture_switch_apps_name">Aplikasi sebelumnya dan berikutnya</string>
+    <string name="gesture_switch_apps_how">Geser ke kanan atau ke kiri di sepanjang tepi bawah</string>
+    <string name="gesture_previous_app_name">Aplikasi sebelumnya</string>
+    <string name="gesture_previous_app_how">Geser ke kanan di sepanjang tepi bawah</string>
+    <string name="gesture_next_app_name">Aplikasi berikutnya</string>
+    <string name="gesture_next_app_how">Geser ke kiri di sepanjang tepi bawah</string>
+    <string name="gesture_circle_to_search_name">Lingkaran untuk Mencari</string>
+    <string name="gesture_circle_to_search_how">Tahan dengan kokoh di bagian tengah tepi bawah</string>
+    <string name="section_edges">Tepi</string>
+    <string name="label_edge_width">Lebar tepi</string>
+    <string name="label_left_edge_back">Tepi kiri</string>
+    <string name="label_right_edge_back">Tepi kanan</string>
+    <string name="label_landscape_confirm">Konfirmasi dalam mode lanskap</string>
+    <string name="label_landscape_confirm_body">Geser ke atas dua kali untuk keluar dari aplikasi dalam mode lanskap</string>
+    <string name="section_distance_and_timing">Jarak dan waktu</string>
+    <string name="label_side_distance">Serangan menyamping</string>
+    <string name="label_bottom_distance">Geser ke bawah</string>
+    <string name="label_recents_hold">Tahan untuk Riwayat Terbaru</string>
+    <string name="label_maximum_duration">Saatnya mulai menggeser</string>
+    <string name="section_feedback">Umpan Balik</string>
+    <string name="label_haptics">Getar</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_ms">%1$d milidetik</string>
+    <string name="action_reset_defaults">Kembalikan ke pengaturan default</string>
+    <string name="snackbar_reset">Pengaturan gerakan diatur ulang</string>
+
+    <!-- Update check. Off by default, and the only code that touches the network. -->
+    <string name="update_switch">Periksa pembaruan</string>
+    <string name="update_switch_body">Meminta GitHub untuk rilis terbaru sekali sehari saat Anda membuka aplikasi.</string>
+    <string name="section_updates">Pembaruan</string>
+    <string name="update_summary_up_to_date">Terbaru</string>
+    <string name="update_summary_available">Tersedia pembaruan (%1$s)</string>
+    <string name="update_summary_checking">Sedang memeriksa…</string>
+    <string name="update_summary_no_network">Tidak ada koneksi</string>
+    <string name="update_summary_rate_limited">GitHub membatasi permintaan</string>
+    <string name="update_summary_http_error">GitHub merespons HTTP %1$d</string>
+    <string name="update_summary_bad_response">Jawaban yang tidak dapat dibaca dari GitHub</string>
+    <string name="update_summary_check_failed">Pemeriksaan gagal</string>
+    <string name="update_summary_no_apk">%1$s belum memiliki file APK</string>
+    <string name="update_summary_nothing_published">Belum dirilis</string>
+    <string name="update_summary_unreadable_version">Tidak dapat membandingkan versi</string>
+    <string name="update_status">Rilis terbaru</string>
+    <string name="update_not_checked">Belum diperiksa</string>
+    <string name="update_check_now">Lihat sekarang</string>
+    <string name="update_download_install">Unduh dan pasang</string>
+    <string name="update_allow_installs">Izinkan pemasangan</string>
+    <string name="update_last_checked">Terakhir diperiksa %1$s</string>
+    <string name="update_checking">Mencari rilis terbaru di GitHub…</string>
+    <string name="update_up_to_date">Sudah terbaru. Anda memiliki versi %1$s dan rilis terbarunya adalah %2$s.</string>
+    <string name="update_available">%1$s tersedia. Anda memiliki %2$s.</string>
+    <string name="update_no_apk">Rilis %1$s tidak dilengkapi dengan file APK, jadi belum ada yang bisa diinstal.</string>
+    <string name="update_nothing_published">GitHub belum mencantumkan rilis yang telah dipublikasikan.</string>
+    <string name="update_unreadable_version">Tidak dapat membandingkan versi, karena %1$s bukanlah nomor versi.</string>
+    <string name="update_no_network">Tidak dapat mengakses GitHub (%1$s). Periksa koneksi Anda, lalu coba lagi.</string>
+    <string name="update_rate_limited">GitHub membatasi permintaan dari jaringan ini. Silakan coba lagi nanti.</string>
+    <string name="update_rate_limited_until">GitHub membatasi permintaan dari jaringan ini. Silakan coba lagi setelah %1$s.</string>
+    <string name="update_http_error">GitHub merespons dengan HTTP %1$d. Silakan coba lagi nanti.</string>
+    <string name="update_bad_response">GitHub mengirimkan respons yang tidak dapat dibaca oleh aplikasi ini (%1$s).</string>
+    <string name="update_check_failed">Pemeriksaan gagal (%1$s). Coba lagi.</string>
+    <string name="update_downloading">Sedang mengunduh %1$s…</string>
+    <string name="update_permission_needed">Android memerlukan izin Anda sebelum HyperGesture dapat menginstal pembaruan. Izinkan, lalu kembali ke sini, dan proses pengunduhan akan dimulai.</string>
+    <string name="update_confirming">Konfirmasikan pembaruan tersebut pada pesan yang muncul di sistem.</string>
+    <string name="update_checksum_mismatch">File yang diunduh tidak sesuai dengan checksum yang dipublikasikan oleh GitHub, sehingga file tersebut dihapus dan tidak ada yang terinstal.</string>
+    <string name="update_unverified">GitHub tidak mempublikasikan checksum untuk APK ini, sehingga APK tersebut tidak dapat diverifikasi dan tidak ada yang terpasang.</string>
+    <string name="update_blocked_host">Pengunduhan dialihkan ke %1$s, yang bukan merupakan host GitHub, sehingga proses pengunduhan dihentikan.</string>
+    <string name="update_download_failed">Pengunduhan gagal (%1$s). Coba lagi.</string>
+    <string name="update_install_failed">Pembaruan tidak berhasil diinstal (%1$s).</string>
+    <string name="update_signature_conflict">Android menolak pembaruan tersebut, karena pembaruan tersebut ditandatangani dengan kunci yang berbeda dari salinan ini (%1$s).</string>
+    <string name="update_declined">Pembaruan tersebut dibatalkan melalui pesan sistem, dan salinan ini tetap seperti semula.</string>
+    <string name="update_installed">Pembaruan telah terpasang.</string>
+
+    <!-- Troubleshooting. Local only, never transmitted. -->
+    <string name="section_troubleshooting">Pemecahan Masalah</string>
+    <string name="section_known_fixes">Solusi yang telah diketahui</string>
+    <string name="fix_stopped_title">Gerakan berhenti berfungsi setelah pembaruan</string>
+    <string name="fix_stopped_body">Matikan dan nyalakan kembali layanan tersebut</string>
+    <string name="fix_greyed_out_title">Tombol dalam keadaan tidak aktif (berwarna abu-abu)</string>
+    <string name="fix_greyed_out_body">Izinkan pengaturan terbatas</string>
+    <string name="action_open">Buka</string>
+    <string name="section_adb_grants">Hibah ADB</string>
+    <string name="adb_grants_intro">Jalankan perintah dari komputer yang telah mengaktifkan fitur debugging USB. Xiaomi juga harus mengaktifkan fitur debugging USB (Pengaturan Keamanan).</string>
+    <string name="grant_secure_settings_title">Menyimpan pengaturan yang aman</string>
+    <string name="grant_secure_settings_body">Mari kita tetap menyembunyikan bilah tersebut dan menyembunyikannya kembali setelah HyperOS menampilkannya kembali.</string>
+    <string name="grant_usage_access_body">Biarkan fitur berpindah aplikasi menemukan aplikasi sebelumnya. Pengaturan, bagian Penggunaan juga memberikan hasil yang sama.</string>
+    <string name="chip_granted">Memang benar</string>
+    <string name="chip_missing">Hilang</string>
+    <string name="action_copy_command">Salin</string>
+    <string name="action_command_copied">Disalin</string>
+    <string name="clip_label_adb_command">Perintah adb HyperGesture</string>
+    <string name="section_this_device">Perangkat ini</string>
+    <string name="section_last_problems">Masalah-masalah terakhir</string>
+    <string name="action_refresh_diagnostics">Segarkan</string>
+    <string name="action_clear_failure">Jelas</string>
+    <string name="action_copy_failure">Salin log</string>
+    <string name="clip_label_failure">Catatan kegagalan HyperGesture</string>
+    <string name="snackbar_failure_copied">Log telah disalin</string>
+    <string name="diag_android_version">Versi Android</string>
+    <string name="diag_device">Perangkat</string>
+    <string name="diag_hyperos">Versi HyperOS / MIUI</string>
+    <string name="diag_navigation_mode">Mode navigasi</string>
+    <string name="diag_service_enabled">Layanan telah diaktifkan</string>
+    <string name="diag_service_bound">Terkait dengan layanan</string>
+    <string name="diag_service_running">Layanan sedang berjalan</string>
+    <string name="diag_strips_attached">Strip tepi telah dipasang</string>
+    <string name="diag_integration">Integrasi navigasi</string>
+    <string name="diag_last_failure">Kegagalan terakhir</string>
+    <string name="label_last_app_switch_failure">Masalah peralihan aplikasi terakhir</string>
+    <string name="diag_last_circle_to_search_failure">Soal \"Lingkaran Terakhir yang Harus Dicari\"</string>
+    <string name="diag_last_stuck_stream">Sentuhan terakhir yang macet</string>
+    <string name="diag_stop_history">Perhentian dan perubahan rute</string>
+    <string name="diag_recorded_failure">Kegagalan yang tercatat</string>
+    <string name="diag_none">Tidak ada</string>
+    <string name="diag_unknown">Tidak diketahui</string>
+    <string name="value_yes">Ya</string>
+    <string name="value_no">Tidak</string>
+    <string name="value_android_version">%1$s (API %2$d)</string>
+    <string name="value_navigation_gestural">Gerakan</string>
+    <string name="value_navigation_buttons">Tombol</string>
+    <string name="integration_hyperos">HyperOS</string>
+    <string name="integration_generic">Android Umum</string>
+    <string name="diag_local_only">Semua data di sini tersimpan di perangkat Anda.</string>
+
+    <!-- About. -->
+    <string name="section_about">Tentang</string>
+    <string name="about_version">Versi</string>
+    <string name="about_version_summary">Versi %1$s</string>
+    <string name="about_website">Situs Web</string>
+    <string name="about_source">Kode sumber</string>
+    <string name="diag_license">Lisensi</string>
+    <string name="section_credits">Kredit</string>
+    <string name="credit_victor_body">Lingkaran untuk Mencari, ubin Pusat Kontrol</string>
+    <string name="credit_cts_body">Bagaimana Circle to Search dimulai</string>
+</resources>
