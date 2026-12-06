@@ -45,13 +45,13 @@
     <string name="section_setup">Configuração</string>
     <plurals name="setup_progress">
         <item quantity="one">Configuração, %1$d de %2$d concluído</item>
-        <item quantity="many">Configuração, %1$d de %2$d concluído</item>
-        <item quantity="other">Configuração, %1$d de %2$d concluído</item>
+        <item quantity="many">Configuração, %1$d de %2$d concluídos</item>
+        <item quantity="other">Configuração, %1$d de %2$d concluídos</item>
     </plurals>
     <plurals name="setup_recommended_left">
-        <item quantity="one">%1$d passos recomendados restantes</item>
-        <item quantity="many">%1$d passos recomendados restantes</item>
-        <item quantity="other">%1$d passos recomendados restantes</item>
+        <item quantity="one">Falta %1$d passo recomendado</item>
+        <item quantity="many">Faltam %1$d passos recomendados</item>
+        <item quantity="other">Faltam %1$d passos recomendados</item>
     </plurals>
     <string name="setup_group_required">Obrigatório</string>
     <string name="setup_group_recommended">Recomendado</string>
