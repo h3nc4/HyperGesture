@@ -36,6 +36,12 @@ Gestures need an accessibility service. This one watches thin strips along the s
 
 It can't switch on HyperOS's own gesture navigation, since only the system is allowed to do that. It can open the navigation settings so you can hide the three-button bar. HyperOS brings the bar back after a reboot or a launcher change, and the optional **Keep the bar hidden** switch hides it again once the permission above is granted. [docs/hyperos-navigation.md](docs/hyperos-navigation.md) has the details, and [docs/development.md](docs/development.md) covers working on the code.
 
+## Language support
+
+HyperGesture follows your system language, or the per-app language setting, in English and Brazilian Portuguese.
+
+It also has Arabic, Chinese (Simplified), French, German, Hindi, Indonesian, Italian, Japanese, Russian, Spanish and Vietnamese, translated with DeepL. Native speakers are welcome to review them and contribute fixes to `app/src/main/res/values-<language>/strings.xml`.
+
 ## Contributors
 
 - Henrique Almeida ([@h3nc4](https://github.com/h3nc4)), author and maintainer

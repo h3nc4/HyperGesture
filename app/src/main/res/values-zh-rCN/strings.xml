@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026  Henrique Almeida <me@h3nc4.com>
+
+  This file is part of HyperGesture.
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<!-- Translated with DeepL. Native speakers are welcome to review it and contribute. -->
+<resources>
+    <string name="app_name">HyperGesture</string>
+
+    <!-- Shown by the system in the accessibility settings list. -->
+    <string name="accessibility_service_description">可识别从屏幕边缘滑动的手势，并执行“返回”、“主屏幕”和“最近任务”操作。该服务仅用于导航，不会读取屏幕内容或按键操作，也不会向设备外部发送任何信息。只有当您开启其更新检查功能时，该应用才会连接 GitHub。</string>
+    <string name="accessibility_service_summary">边缘手势导航</string>
+
+    <!-- Status, the first thing on home, and the tile's subtitle. -->
+    <string name="status_off">手势功能已关闭</string>
+    <string name="status_off_body">首先，在“辅助功能”中开启“HyperGesture”。</string>
+    <string name="status_restricted_hint">开关显示为灰色？请先在“应用信息”中允许受限设置。</string>
+    <string name="status_stopped">手势停止了</string>
+    <string name="status_stopped_body">开关已打开，但服务未运行。请将其关闭后重新打开。</string>
+    <string name="status_degraded">手势功能尚未准备就绪</string>
+    <string name="status_degraded_body">该服务正在运行，但 Android 拒绝显示其边缘条。如果边缘条仍然缺失，请关闭该服务后重新启动。</string>
+    <string name="status_working">手势功能已开启</string>
+    <string name="status_working_body">从两侧返回，底部显示“主页”和“最近”。</string>
+    <string name="status_working_body_left">从左侧返回，底部显示“主页”和“最近”。简体中文（大陆）</string>
+    <string name="status_working_body_right">右侧返回，底部显示“主页”和“最近”。Simplified Chinese (Mainland)</string>
+    <string name="status_working_body_bottom">底部显示“主页”和“最近”。</string>
+    <string name="action_turn_on">打开</string>
+    <string name="action_fix">修复</string>
+
+    <!-- Setup checklist. -->
+    <string name="section_setup">设置</string>
+    <plurals name="setup_progress">
+        <item quantity="other">设置，已完成%2$d的%1$d%</item>
+    </plurals>
+    <plurals name="setup_recommended_left">
+        <item quantity="other">还剩 %1$d 个推荐步骤</item>
+    </plurals>
+    <string name="setup_group_required">必填</string>
+    <string name="setup_group_recommended">推荐</string>
+    <string name="setup_footer_hyperos">HyperOS 会停止其无法识别的后台应用。按照以下步骤操作可确保 HyperGesture 继续运行。</string>
+    <string name="setup_footer">按照这些步骤操作，即可确保 HyperGesture 正常运行。</string>
+    <string name="chip_done">完成</string>
+    <string name="chip_to_do">待办事项</string>
+    <string name="chip_check">检查</string>
+    <string name="chip_locked">已锁定</string>
+    <string name="chip_unavailable">暂无</string>
+    <string name="action_i_did_it">我做到了</string>
+    <string name="step_confirmed">由您标记为已完成</string>
+    <string name="action_undo">撤销</string>
+    <string name="step_waits_on_accessibility">请先开启辅助功能</string>
+    <string name="step_waits_on_tile">先添加瓷砖</string>
+    <string name="step_restricted">允许受限设置</string>
+    <string name="step_restricted_body">在“应用信息”中，打开菜单并允许受限设置。在此之前，“辅助功能”开关处于灰色不可用状态。</string>
+    <string name="step_accessibility">开启辅助功能</string>
+    <string name="step_accessibility_body">每个手势都不可或缺</string>
+    <string name="step_accessibility_stopped">已开启，但已停止</string>
+    <string name="step_accessibility_done">正在运行中</string>
+    <string name="step_battery">电池：无限制</string>
+    <string name="step_battery_body">在“应用信息”中将“电源”或“电池”设置为“无限制”。</string>
+    <string name="step_autostart">自动启动</string>
+    <string name="step_autostart_body">让 HyperOS 在重启后重新启用手势功能。</string>
+    <string name="action_open_autostart">自动启动</string>
+    <string name="step_recents_lock">锁定“最近”</string>
+    <string name="step_recents_lock_body">HyperOS 会关闭未上锁的应用。打开“最近使用”界面，长按或向下拉出 HyperGesture 卡片，然后点击锁定图标。</string>
+    <string name="action_open_app_info">应用信息</string>
+
+    <!-- Capability 2: the HyperOS navigation integration. -->
+    <string name="step_navigation_bar">隐藏导航栏</string>
+    <string name="step_navigation_bar_body">重新夺回屏幕空间。手势操作在两种方向下均可使用。</string>
+    <string name="step_navigation_bar_done">隐藏</string>
+    <string name="status_navigation_unavailable_body">该设备不支持应用程序修改导航栏。不过，您的手势操作依然有效。</string>
+    <string name="action_open_navigation_settings">打开导航设置</string>
+    <string name="outcome_launched">打开导航设置。选择“手势导航”以隐藏导航栏。</string>
+    <string name="outcome_unsupported">该设备不支持此功能。这是平台限制，并非 HyperGesture 的问题。</string>
+    <string name="outcome_failed">无法打开屏幕：%1$s</string>
+    <string name="label_keep_navigation">将工具栏隐藏起来</string>
+    <string name="keep_navigation_body">重启或更换启动器后，HyperOS 会再次显示该工具栏。只要该服务正在运行，每次都会将其再次隐藏。</string>
+    <string name="keep_navigation_grant_body">重启或更换启动器后，HyperOS 会再次显示该状态栏。若要让 HyperGesture 再次将其隐藏，请在已开启 USB 调试功能的电脑上执行此操作一次。小米设备也需开启 USB 调试功能（安全设置）。</string>
+    <string name="label_restore_service">重新启用手势功能</string>
+    <string name="restore_service_body">HyperOS 可以在“辅助功能”中关闭 HyperGesture，例如在“超级省电模式”下。此操作将重新启用该功能。若要自行关闭手势功能，请先关闭此选项，或者在一分钟内两次关闭 HyperGesture。</string>
+
+    <!-- Control Center tile. -->
+    <string name="step_tile">“控制中心”磁贴</string>
+    <string name="step_tile_body">如果手势停止，你的返回路径</string>
+    <string name="step_tile_done">在“控制中心”中</string>
+    <string name="action_add_tile">添加</string>
+    <string name="tile_add_added">已将该图标添加到“控制中心”。</string>
+    <string name="tile_add_already">该磁贴已经出现在“控制中心”中了。</string>
+    <string name="tile_add_dismissed">该图标未被添加。请再次轻点“添加”，或通过编辑“控制中心”来添加它。</string>
+    <string name="tile_add_refused">该设备拒绝添加该图标（代码 %1$d）。请通过编辑“控制中心”来添加它。</string>
+    <string name="tile_add_failed">无法请求添加磁贴：%1$s。请通过编辑“控制中心”来添加它。</string>
+    <string name="tile_add_unsupported">此 Android 版本无法提供添加该小图标的功能。请通过编辑“控制中心”来添加它。</string>
+
+    <!-- The stop notice in the shade, a second way back beside the tile. -->
+    <string name="step_notifications">通知</string>
+    <string name="step_notifications_body">告知手势是否停止</string>
+    <string name="step_notifications_done">允许</string>
+    <string name="action_allow">允许</string>
+    <string name="action_open_notification_settings">通知设置</string>
+    <string name="notifications_refused">不允许。即使没有它，手势也能正常工作。</string>
+    <string name="notice_channel">手势停止了</string>
+    <string name="notice_stopped_title">手势停止了</string>
+    <string name="notice_stopped_body">在“辅助功能”中轻点以重新启用这些功能。</string>
+
+    <!-- Home. -->
+    <string name="section_features">功能</string>
+    <string name="section_more">更多</string>
+    <string name="feature_on">关于</string>
+    <string name="feature_off">关闭</string>
+    <string name="feature_needs_usage_access">需要使用权限</string>
+    <string name="feature_needs_assistant">需要谷歌作为助手</string>
+    <string name="action_navigate_up">返回</string>
+
+    <!-- App switching. -->
+    <string name="section_app_switch">应用切换</string>
+    <string name="label_app_switch">使用应用切换功能</string>
+    <string name="section_app_switch_body">沿底部边缘向侧面滑动，可在最近使用的应用之间切换。</string>
+    <string name="label_usage_access">使用权限</string>
+    <string name="label_usage_access_granted">已批准</string>
+    <string name="label_usage_access_missing">需要切换应用程序</string>
+    <string name="action_grant_usage_access">格兰特</string>
+    <string name="section_needs">需求</string>
+    <string name="section_timing">时间安排</string>
+    <string name="section_gestures_it_adds">新增的手势</string>
+    <string name="label_last_problem">最后一道题</string>
+
+    <!-- Circle to Search. -->
+    <string name="section_circle_to_search">圈选以搜索</string>
+    <string name="label_circle_to_search">使用“Circle”进行搜索</string>
+    <string name="section_circle_to_search_body">请将光标悬停在底部边缘的中间位置，就像悬停在系统手势控件上一样。</string>
+    <string name="label_circle_to_search_system_timing">使用系统延迟</string>
+    <string name="label_circle_to_search_hold">保持时间</string>
+    <string name="label_assistant">谷歌作为助手</string>
+    <string name="assistant_google">集合</string>
+    <string name="assistant_other">未设置</string>
+    <string name="label_circle_to_search_assistant">需要将谷歌设为默认的数字助理应用。</string>
+    <string name="action_open_assistant_settings">助手设置</string>
+    <string name="toast_circle_to_search_failed">“画圈搜索”未启动。请确认 Google 是否已设为默认数字助理应用。</string>
+
+    <!-- Gesture settings. -->
+    <string name="section_gestures">手势设置</string>
+    <string name="gesture_settings_summary">边缘%1$ddp，侧面%2$ddp，底部%3$ddp</string>
+    <string name="gestures_title">你的手势</string>
+    <string name="gesture_back_name">返回</string>
+    <string name="gesture_back_how">从任一侧向内滑动</string>
+    <string name="gesture_back_left_how">从左侧向内滑动</string>
+    <string name="gesture_back_right_how">从右侧向内滑动</string>
+    <string name="gesture_home_recents_name">首页和最近浏览</string>
+    <string name="gesture_home_recents_how">从底部向上滑动，或向上滑动并长按</string>
+    <string name="gesture_switch_apps_name">上一款和下一款应用</string>
+    <string name="gesture_switch_apps_how">沿底部边缘向右或向左滑动</string>
+    <string name="gesture_previous_app_name">上一款应用</string>
+    <string name="gesture_previous_app_how">沿底部边缘向右滑动</string>
+    <string name="gesture_next_app_name">下一个应用</string>
+    <string name="gesture_next_app_how">沿底部边缘向左滑动</string>
+    <string name="gesture_circle_to_search_name">圈选以搜索</string>
+    <string name="gesture_circle_to_search_how">将底部边缘的中间位置固定住</string>
+    <string name="section_edges">边缘</string>
+    <string name="label_edge_width">边缘宽度</string>
+    <string name="label_left_edge_back">左边缘</string>
+    <string name="label_right_edge_back">右边缘</string>
+    <string name="label_landscape_confirm">请确认横向模式</string>
+    <string name="label_landscape_confirm_body">向上滑动两次以退出横屏应用</string>
+    <string name="section_distance_and_timing">距离与时间</string>
+    <string name="label_side_distance">侧向滑动</string>
+    <string name="label_bottom_distance">从底部向上滑动</string>
+    <string name="label_recents_hold">暂停以显示最近操作</string>
+    <string name="label_maximum_duration">是时候开始滑动了</string>
+    <string name="section_feedback">反馈</string>
+    <string name="label_haptics">振动</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_ms">%1$d毫秒</string>
+    <string name="action_reset_defaults">恢复默认设置</string>
+    <string name="snackbar_reset">重置手势设置</string>
+
+    <!-- Update check. Off by default, and the only code that touches the network. -->
+    <string name="update_switch">检查是否有更新</string>
+    <string name="update_switch_body">每天您打开应用时，会向 GitHub 查询最新版本。</string>
+    <string name="section_updates">更新</string>
+    <string name="update_summary_up_to_date">最新</string>
+    <string name="update_summary_available">有更新可用（%1$s）</string>
+    <string name="update_summary_checking">正在检查……</string>
+    <string name="update_summary_no_network">未连接</string>
+    <string name="update_summary_rate_limited">GitHub 正在限制请求</string>
+    <string name="update_summary_http_error">GitHub 响应了 HTTP %1$d</string>
+    <string name="update_summary_bad_response">来自 GitHub 的无法读取的回答</string>
+    <string name="update_summary_check_failed">检查失败</string>
+    <string name="update_summary_no_apk">%1$s 目前尚无 APK 文件</string>
+    <string name="update_summary_nothing_published">尚未发布</string>
+    <string name="update_summary_unreadable_version">无法比较版本</string>
+    <string name="update_status">最新版本</string>
+    <string name="update_not_checked">尚未核对</string>
+    <string name="update_check_now">立即查看</string>
+    <string name="update_download_install">下载并安装</string>
+    <string name="update_allow_installs">允许安装</string>
+    <string name="update_last_checked">最后检查时间：%1$s</string>
+    <string name="update_checking">正在向 GitHub 查询最新版本……</string>
+    <string name="update_up_to_date">已更新。您当前拥有%1$s，最新版本为%2$s。</string>
+    <string name="update_available">%1$s 已上架。您拥有 %2$s。</string>
+    <string name="update_no_apk">版本 %1$s 未附带 APK 文件，因此目前尚无可安装的内容。</string>
+    <string name="update_nothing_published">GitHub 上目前尚未列出任何已发布的版本。</string>
+    <string name="update_unreadable_version">无法比较版本，因为%1$s不是版本号。</string>
+    <string name="update_no_network">无法连接到 GitHub（%1$s）。请检查网络连接，然后重试。</string>
+    <string name="update_rate_limited">GitHub 正在限制来自该网络的请求。请稍后再试。</string>
+    <string name="update_rate_limited_until">GitHub 正在限制来自该网络的请求。请在 %1$s 之后重试。</string>
+    <string name="update_http_error">GitHub 返回了 HTTP %1$d 状态码。请稍后再试。</string>
+    <string name="update_bad_response">GitHub 发送了一条该应用无法读取的回复（%1$s）。</string>
+    <string name="update_check_failed">检查失败（%1$s）。请重试。</string>
+    <string name="update_downloading">正在下载%1$s……</string>
+    <string name="update_permission_needed">在安装 HyperGesture 更新之前，Android 需要征得您的许可。请允许该操作，然后返回此页面，下载随即开始。</string>
+    <string name="update_confirming">在系统提示中确认更新。</string>
+    <string name="update_checksum_mismatch">下载文件与 GitHub 发布的校验和不符，因此该文件已被删除，且未安装任何内容。</string>
+    <string name="update_unverified">GitHub 未发布此 APK 的校验和，因此无法对其进行验证，且未安装任何内容。</string>
+    <string name="update_blocked_host">下载被重定向到了 %1$s，该地址并非 GitHub 主机，因此下载已被中止。</string>
+    <string name="update_download_failed">下载失败（%1$s）。请重试。</string>
+    <string name="update_install_failed">更新未能安装（%1$s）。</string>
+    <string name="update_signature_conflict">Android 拒绝了此次更新，因为其签名所用的密钥与该副本（%1$s）不同。</string>
+    <string name="update_declined">系统提示中已取消该更新，此副本保持原样。</string>
+    <string name="update_installed">更新已安装。</string>
+
+    <!-- Troubleshooting. Local only, never transmitted. -->
+    <string name="section_troubleshooting">故障排除</string>
+    <string name="section_known_fixes">已知的修复方案</string>
+    <string name="fix_stopped_title">更新后手势功能停止工作</string>
+    <string name="fix_stopped_body">关闭并重新开启该服务</string>
+    <string name="fix_greyed_out_title">开关呈灰色不可用状态</string>
+    <string name="fix_greyed_out_body">允许受限设置</string>
+    <string name="action_open">打开</string>
+    <string name="section_adb_grants">亚行赠款</string>
+    <string name="adb_grants_intro">在已开启 USB 调试功能的计算机上运行该命令。小米手机也需开启 USB 调试功能（安全设置）。</string>
+    <string name="grant_secure_settings_title">写入安全设置</string>
+    <string name="grant_secure_settings_body">让我们将状态栏隐藏起来，等HyperOS将其恢复后，再将其收起。</string>
+    <string name="grant_usage_access_body">让应用切换功能能找到上一个应用。在“设置”中的“使用情况”选项中也能看到同样的信息。</string>
+    <string name="chip_granted">已批准</string>
+    <string name="chip_missing">失踪</string>
+    <string name="action_copy_command">复制</string>
+    <string name="action_command_copied">已复制</string>
+    <string name="clip_label_adb_command">HyperGesture adb 命令</string>
+    <string name="section_this_device">该设备</string>
+    <string name="section_last_problems">最后几个问题</string>
+    <string name="action_refresh_diagnostics">刷新</string>
+    <string name="action_clear_failure">清除</string>
+    <string name="action_copy_failure">复制日志</string>
+    <string name="clip_label_failure">HyperGesture 故障日志</string>
+    <string name="snackbar_failure_copied">日志已复制</string>
+    <string name="diag_android_version">Android 版本</string>
+    <string name="diag_device">设备</string>
+    <string name="diag_hyperos">HyperOS / MIUI 版本</string>
+    <string name="diag_navigation_mode">导航模式</string>
+    <string name="diag_service_enabled">服务已开通</string>
+    <string name="diag_service_bound">服务绑定</string>
+    <string name="diag_service_running">服务正在运行</string>
+    <string name="diag_strips_attached">已安装边条</string>
+    <string name="diag_integration">导航集成</string>
+    <string name="diag_last_failure">上次失败</string>
+    <string name="label_last_app_switch_failure">最后一次切换应用的问题</string>
+    <string name="diag_last_circle_to_search_failure">“最后一个搜索圈”问题</string>
+    <string name="diag_last_stuck_stream">最后一次卡住的触摸</string>
+    <string name="diag_stop_history">停靠站和路线变更</string>
+    <string name="diag_recorded_failure">记录的故障</string>
+    <string name="diag_none">无</string>
+    <string name="diag_unknown">未知</string>
+    <string name="value_yes">是的</string>
+    <string name="value_no">不</string>
+    <string name="value_android_version">%1$s（API %2$d）</string>
+    <string name="value_navigation_gestural">手势</string>
+    <string name="value_navigation_buttons">按钮</string>
+    <string name="integration_hyperos">HyperOS</string>
+    <string name="integration_generic">通用版 Android</string>
+    <string name="diag_local_only">这里的所有内容都保存在您的设备上。</string>
+
+    <!-- About. -->
+    <string name="section_about">关于</string>
+    <string name="about_version">版本</string>
+    <string name="about_version_summary">版本 %1$s</string>
+    <string name="about_website">网站</string>
+    <string name="about_source">源代码</string>
+    <string name="diag_license">许可协议</string>
+    <string name="section_credits">鸣谢</string>
+    <string name="credit_victor_body">“画圈搜索”、控制中心图块</string>
+    <string name="credit_cts_body">“画圈搜索”功能是如何启动的</string>
+</resources>

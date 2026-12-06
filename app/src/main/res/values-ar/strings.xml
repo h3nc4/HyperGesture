@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026  Henrique Almeida <me@h3nc4.com>
+
+  This file is part of HyperGesture.
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<!-- Translated with DeepL. Native speakers are welcome to review it and contribute. -->
+<resources>
+    <string name="app_name">HyperGesture</string>
+
+    <!-- Shown by the system in the accessibility settings list. -->
+    <string name="accessibility_service_description">يتعرف على حركات التمرير من حواف الشاشة ويقوم بتنفيذ وظائف «الرجوع» و«الشاشة الرئيسية» و«التطبيقات الأخيرة». هذه الخدمة مخصصة للتنقل فقط، ولا تقرأ محتوى الشاشة أو ضغطات المفاتيح، ولا ترسل أي شيء من جهازك. ولا يتصل التطبيق نفسه بـ GitHub إلا إذا قمت بتشغيل ميزة التحقق من التحديثات.</string>
+    <string name="accessibility_service_summary">التنقل بالإيماءات على الحواف</string>
+
+    <!-- Status, the first thing on home, and the tile's subtitle. -->
+    <string name="status_off">الإيماءات معطلة</string>
+    <string name="status_off_body">قم بتشغيل ميزة «HyperGesture» في قسم «إمكانية الوصول» للبدء.</string>
+    <string name="status_restricted_hint">هل زر التبديل غير نشط (باللون الرمادي)؟ قم أولاً بتمكين الإعدادات المقيدة في «معلومات التطبيق».</string>
+    <string name="status_stopped">توقفت الإيماءات</string>
+    <string name="status_stopped_body">المفتاح في وضع التشغيل، لكن الخدمة لا تعمل. أوقف تشغيله ثم أعد تشغيله.</string>
+    <string name="status_degraded">الإيماءات ليست جاهزة</string>
+    <string name="status_degraded_body">الخدمة قيد التشغيل، لكن نظام أندرويد رفض شرائط الحواف الخاصة بها. إذا استمر عدم ظهورها، فقم بإيقاف تشغيل الخدمة ثم إعادة تشغيلها.</string>
+    <string name="status_working">الإيماءات قيد التشغيل</string>
+    <string name="status_working_body">العودة من الجوانب، و«الصفحة الرئيسية» و«الأحدث» من الجزء السفلي.</string>
+    <string name="status_working_body_left">الرجوع من الجانب الأيسر، و«الصفحة الرئيسية» و«الأحدث» من الأسفل.</string>
+    <string name="status_working_body_right">الرجوع من الجانب الأيمن، و«الصفحة الرئيسية» و«الأحدث» من الأسفل.</string>
+    <string name="status_working_body_bottom">\"الصفحة الرئيسية\" و\"الأحدث\" من أسفل الشاشة.</string>
+    <string name="action_turn_on">تشغيل</string>
+    <string name="action_fix">تصحيح</string>
+
+    <!-- Setup checklist. -->
+    <string name="section_setup">الإعداد</string>
+    <plurals name="setup_progress">
+        <item quantity="zero">الإعداد، تم إنجاز %1$d من %2$d</item>
+        <item quantity="one">الإعداد، تم إنجاز %1$d من %2$d</item>
+        <item quantity="two">الإعداد، تم إنجاز %1$d%2$d</item>
+        <item quantity="few">الإعداد، تم إنجاز %1$d%2$d</item>
+        <item quantity="many">الإعداد، تم إنجاز %1$d%2$d</item>
+        <item quantity="other">الإعداد، تم إنجاز %1$d%2$d</item>
+    </plurals>
+    <plurals name="setup_recommended_left">
+        <item quantity="zero">تبقى %1$d خطوة موصى بها</item>
+        <item quantity="one">تبقى خطوة واحدة موصى بها</item>
+        <item quantity="two">تبقى خطوتان موصى بهما</item>
+        <item quantity="few">تبقى %1$d خطوات موصى بها</item>
+        <item quantity="many">تبقى %1$d خطوة موصى بها</item>
+        <item quantity="other">تبقى %1$d خطوة موصى بها</item>
+    </plurals>
+    <string name="setup_group_required">مطلوب</string>
+    <string name="setup_group_recommended">موصى به</string>
+    <string name="setup_footer_hyperos">يقوم نظام HyperOS بإيقاف التطبيقات التي تعمل في الخلفية والتي لا يتعرف عليها. هذه الخطوات تضمن استمرار تشغيل HyperGesture.</string>
+    <string name="setup_footer">هذه الخطوات تضمن استمرار تشغيل HyperGesture.</string>
+    <string name="chip_done">تم</string>
+    <string name="chip_to_do">المهام المطلوب إنجازها</string>
+    <string name="chip_check">تحقق</string>
+    <string name="chip_locked">مغلق</string>
+    <string name="chip_unavailable">غير متوفر</string>
+    <string name="action_i_did_it">لقد فعلتُها</string>
+    <string name="step_confirmed">تم وضع علامة \"تم\" من قبلك</string>
+    <string name="action_undo">تراجع</string>
+    <string name="step_waits_on_accessibility">قم بتشغيل ميزة «إمكانية الوصول أولاً»</string>
+    <string name="step_waits_on_tile">أضف البلاطة أولاً</string>
+    <string name="step_restricted">السماح بالإعدادات المقيدة</string>
+    <string name="step_restricted_body">في قسم «معلومات التطبيق»، افتح القائمة وقم بالسماح بالإعدادات المقيدة. سيظل مفتاح «إمكانية الوصول» غير نشط (باللون الرمادي) حتى يتم ذلك.</string>
+    <string name="step_accessibility">تشغيل ميزات إمكانية الوصول</string>
+    <string name="step_accessibility_body">لا غنى عنها في كل حركة</string>
+    <string name="step_accessibility_stopped">مشغلة، لكنها متوقفة</string>
+    <string name="step_accessibility_done">قيد التشغيل</string>
+    <string name="step_battery">البطارية: لا توجد قيود</string>
+    <string name="step_battery_body">اضبط خيار «الطاقة» أو «البطارية» على «بدون قيود» في «معلومات التطبيق».</string>
+    <string name="step_autostart">التشغيل التلقائي</string>
+    <string name="step_autostart_body">يسمح لـ HyperOS بإعادة تشغيل الإيماءات بعد إعادة التشغيل.</string>
+    <string name="action_open_autostart">التشغيل التلقائي</string>
+    <string name="step_recents_lock">تثبيت «الأعمال الأخيرة»</string>
+    <string name="step_recents_lock_body">يقوم نظام HyperOS بإغلاق التطبيقات غير المقفلة. افتح قائمة «التطبيقات الأخيرة»، واضغط مطولاً على بطاقة HyperGesture أو اسحبها لأسفل، ثم انقر على رمز القفل.</string>
+    <string name="action_open_app_info">معلومات عن التطبيق</string>
+
+    <!-- Capability 2: the HyperOS navigation integration. -->
+    <string name="step_navigation_bar">إخفاء شريط التنقل</string>
+    <string name="step_navigation_bar_body">تستعيد المساحة التي تشغلها على الشاشة. تعمل الإيماءات في كلا الاتجاهين.</string>
+    <string name="step_navigation_bar_done">مخفي</string>
+    <string name="status_navigation_unavailable_body">لا يتيح هذا الجهاز لأي تطبيق إمكانية تغيير شريط التنقل. ومع ذلك، فإن إيماءاتك تعمل بشكل طبيعي.</string>
+    <string name="action_open_navigation_settings">فتح إعدادات التنقل</string>
+    <string name="outcome_launched">افتح إعدادات التنقل. اختر «التنقل بالإيماءات» لإخفاء الشريط.</string>
+    <string name="outcome_unsupported">غير مدعوم على هذا الجهاز. هذا قيد متعلق بالمنصة، وليس مشكلة في HyperGesture.</string>
+    <string name="outcome_failed">تعذر فتح الشاشة: %1$s</string>
+    <string name="label_keep_navigation">إبقاء الشريط مخفيًّا</string>
+    <string name="keep_navigation_body">يعيد نظام HyperOS عرض الشريط مرة أخرى بعد إعادة التشغيل أو تغيير المشغل. ويؤدي ذلك إلى إخفائه مرة أخرى في كل مرة، طالما أن الخدمة قيد التشغيل.</string>
+    <string name="keep_navigation_grant_body">يعرض نظام HyperOS الشريط مرة أخرى بعد إعادة التشغيل أو تغيير المشغل. لكي تتمكن من جعل HyperGesture يخفيه مرة أخرى، قم بتشغيل هذا الأمر مرة واحدة من جهاز كمبيوتر مع تفعيل ميزة تصحيح أخطاء USB. كما يجب تفعيل ميزة تصحيح أخطاء USB (إعدادات الأمان) على جهاز Xiaomi أيضًا.</string>
+    <string name="label_restore_service">إعادة تشغيل الإيماءات</string>
+    <string name="restore_service_body">يمكن لنظام HyperOS إيقاف تشغيل ميزة HyperGesture من خلال قسم «إمكانيات الوصول»، على سبيل المثال في وضع «التوفير الفائق للبطارية». ويؤدي هذا الإجراء إلى إعادة تشغيلها. لإيقاف تشغيل الإيماءات بنفسك، قم بإيقاف تشغيل هذه الميزة أولاً، أو قم بإيقاف تشغيل ميزة HyperGesture مرتين خلال دقيقة واحدة.</string>
+
+    <!-- Control Center tile. -->
+    <string name="step_tile">مربع «مركز التحكم»</string>
+    <string name="step_tile_body">طريق عودتك إذا توقفت الإيماءات</string>
+    <string name="step_tile_done">في «مركز التحكم»</string>
+    <string name="action_add_tile">إضافة</string>
+    <string name="tile_add_added">تمت إضافة مربع إلى «مركز التحكم».</string>
+    <string name="tile_add_already">الرمز موجود بالفعل في «مركز التحكم».</string>
+    <string name="tile_add_dismissed">تم استبعاد هذه الأيقونة. اضغط على «إضافة» مرة أخرى، أو أضفها عن طريق تعديل «مركز التحكم».</string>
+    <string name="tile_add_refused">رفض هذا الجهاز إضافة المربع (الرمز %1$d). أضفه عن طريق تعديل «مركز التحكم».</string>
+    <string name="tile_add_failed">تعذر طلب إضافة المربع: %1$s. أضفه عن طريق تعديل «مركز التحكم».</string>
+    <string name="tile_add_unsupported">لا يدعم إصدار أندرويد هذا إضافة المربع. يمكنك إضافته عن طريق تعديل «مركز التحكم».</string>
+
+    <!-- The stop notice in the shade, a second way back beside the tile. -->
+    <string name="step_notifications">الإشعارات</string>
+    <string name="step_notifications_body">يُعلمك إذا توقفت الإيماءات</string>
+    <string name="step_notifications_done">مسموح به</string>
+    <string name="action_allow">السماح</string>
+    <string name="action_open_notification_settings">إعدادات الإشعارات</string>
+    <string name="notifications_refused">غير مسموح. تعمل الإيماءات بدونه.</string>
+    <string name="notice_channel">توقفت الإيماءات</string>
+    <string name="notice_stopped_title">توقفت الإيماءات</string>
+    <string name="notice_stopped_body">انقر لإعادة تشغيلها في قسم «إمكانيات الوصول».</string>
+
+    <!-- Home. -->
+    <string name="section_features">الميزات</string>
+    <string name="section_more">المزيد</string>
+    <string name="feature_on">في</string>
+    <string name="feature_off">إيقاف</string>
+    <string name="feature_needs_usage_access">يلزم منح حق الوصول للاستخدام</string>
+    <string name="feature_needs_assistant">يحتاج إلى Google كمساعد</string>
+    <string name="action_navigate_up">العودة</string>
+
+    <!-- App switching. -->
+    <string name="section_app_switch">التبديل بين التطبيقات</string>
+    <string name="label_app_switch">استخدام ميزة التبديل بين التطبيقات</string>
+    <string name="section_app_switch_body">مرر إصبعك جانبيًّا على الحافة السفلية للتنقل بين التطبيقات التي استخدمتها مؤخرًا.</string>
+    <string name="label_usage_access">الوصول للاستخدام</string>
+    <string name="label_usage_access_granted">صحيح</string>
+    <string name="label_usage_access_missing">يلزم التبديل بين التطبيقات</string>
+    <string name="action_grant_usage_access">منحة</string>
+    <string name="section_needs">الاحتياجات</string>
+    <string name="section_timing">التوقيت</string>
+    <string name="section_gestures_it_adds">الإيماءات التي تضيفها</string>
+    <string name="label_last_problem">المشكلة الأخيرة</string>
+
+    <!-- Circle to Search. -->
+    <string name="section_circle_to_search">ضع علامة دائرية للبحث</string>
+    <string name="label_circle_to_search">استخدم «Circle» للبحث</string>
+    <string name="section_circle_to_search_body">ثبت يدك في منتصف الحافة السفلية، كما هو الحال عند استخدام مقبض الإيماءات في النظام.</string>
+    <string name="label_circle_to_search_system_timing">استخدام تأخير النظام</string>
+    <string name="label_circle_to_search_hold">مدة الانتظار</string>
+    <string name="label_assistant">جوجل كمساعد</string>
+    <string name="assistant_google">مجموعة</string>
+    <string name="assistant_other">لم يتم تحديده</string>
+    <string name="label_circle_to_search_assistant">يتطلب تعيين Google كتطبيق المساعد الرقمي الافتراضي.</string>
+    <string name="action_open_assistant_settings">إعدادات المساعد</string>
+    <string name="toast_circle_to_search_failed">لم يتم تشغيل تطبيق «Circle to Search». تأكد من أن «Google» هو تطبيق المساعد الرقمي الافتراضي.</string>
+
+    <!-- Gesture settings. -->
+    <string name="section_gestures">إعدادات الإيماءات</string>
+    <string name="gesture_settings_summary">الحافة %1$d dp، الجانب %2$d dp، الأسفل %3$d dp</string>
+    <string name="gestures_title">إيماءاتك</string>
+    <string name="gesture_back_name">العودة</string>
+    <string name="gesture_back_how">مرر إصبعك من أي من الجانبين</string>
+    <string name="gesture_back_left_how">مرر إصبعك من الجانب الأيسر</string>
+    <string name="gesture_back_right_how">مرر إصبعك من الجانب الأيمن</string>
+    <string name="gesture_home_recents_name">الصفحة الرئيسية والأحدث</string>
+    <string name="gesture_home_recents_how">اسحب لأعلى من أسفل الشاشة، أو اسحب لأعلى مع الاستمرار</string>
+    <string name="gesture_switch_apps_name">التطبيق السابق والتطبيق التالي</string>
+    <string name="gesture_switch_apps_how">مرر إصبعك إلى اليمين أو اليسار على طول الحافة السفلية</string>
+    <string name="gesture_previous_app_name">التطبيق السابق</string>
+    <string name="gesture_previous_app_how">مرر إصبعك إلى اليمين على طول الحافة السفلية</string>
+    <string name="gesture_next_app_name">التطبيق التالي</string>
+    <string name="gesture_next_app_how">مرر إصبعك إلى اليسار على طول الحافة السفلية</string>
+    <string name="gesture_circle_to_search_name">ضع علامة دائرية للبحث</string>
+    <string name="gesture_circle_to_search_how">ثبت يدك في منتصف الحافة السفلية</string>
+    <string name="section_edges">الحواف</string>
+    <string name="label_edge_width">عرض الحافة</string>
+    <string name="label_left_edge_back">الحافة اليسرى</string>
+    <string name="label_right_edge_back">الحافة اليمنى</string>
+    <string name="label_landscape_confirm">التأكيد في الوضع الأفقي</string>
+    <string name="label_landscape_confirm_body">مرر لأعلى مرتين للخروج من تطبيق يعمل في الوضع الأفقي</string>
+    <string name="section_distance_and_timing">المسافة والتوقيت</string>
+    <string name="label_side_distance">التمرير الجانبي</string>
+    <string name="label_bottom_distance">التمرير لأسفل</string>
+    <string name="label_recents_hold">الانتظار لعرض الأنشطة الأخيرة</string>
+    <string name="label_maximum_duration">حان الوقت لبدء التمرير</string>
+    <string name="section_feedback">التعليقات</string>
+    <string name="label_haptics">الاهتزاز</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_ms">%1$d مللي ثانية</string>
+    <string name="action_reset_defaults">إعادة الضبط إلى الإعدادات الافتراضية</string>
+    <string name="snackbar_reset">إعادة ضبط إعدادات الإيماءات</string>
+
+    <!-- Update check. Off by default, and the only code that touches the network. -->
+    <string name="update_switch">تحقق من وجود تحديثات</string>
+    <string name="update_switch_body">يستعلم من GitHub عن أحدث إصدار مرة واحدة يوميًا عند فتح التطبيق.</string>
+    <string name="section_updates">التحديثات</string>
+    <string name="update_summary_up_to_date">مُحدَّث</string>
+    <string name="update_summary_available">يتوفر تحديث (%1$s)</string>
+    <string name="update_summary_checking">جاري التحقق…</string>
+    <string name="update_summary_no_network">لا يوجد اتصال</string>
+    <string name="update_summary_rate_limited">يقوم GitHub بتحديد عدد الطلبات</string>
+    <string name="update_summary_http_error">رد GitHub على HTTP %1$d</string>
+    <string name="update_summary_bad_response">إجابة غير قابلة للقراءة من GitHub</string>
+    <string name="update_summary_check_failed">فشل الفحص</string>
+    <string name="update_summary_no_apk">لا يوجد ملف APK لـ %1$s حتى الآن</string>
+    <string name="update_summary_nothing_published">لم يتم الإصدار بعد</string>
+    <string name="update_summary_unreadable_version">تعذر مقارنة الإصدارات</string>
+    <string name="update_status">أحدث إصدار</string>
+    <string name="update_not_checked">لم يتم التحقق منه بعد</string>
+    <string name="update_check_now">تحقق الآن</string>
+    <string name="update_download_install">التنزيل والتثبيت</string>
+    <string name="update_allow_installs">السماح بالتثبيت</string>
+    <string name="update_last_checked">آخر تحديث لـ %1$s</string>
+    <string name="update_checking">طلب أحدث إصدار من GitHub…</string>
+    <string name="update_up_to_date">أحدث إصدار. لديك الإصدار %1$s، وأحدث إصدار هو %2$s.</string>
+    <string name="update_available">%1$s متاح. لديك %2$s.</string>
+    <string name="update_no_apk">الإصدار %1$s لا يحتوي على ملف APK مرفق، لذا لا يوجد ما يمكن تثبيته حتى الآن.</string>
+    <string name="update_nothing_published">لم يُدرج GitHub أي إصدار منشور حتى الآن.</string>
+    <string name="update_unreadable_version">تعذر مقارنة الإصدارات، لأن %1$s ليس رقم إصدار.</string>
+    <string name="update_no_network">تعذر الوصول إلى GitHub (%1$s). تحقق من الاتصال وحاول مرة أخرى.</string>
+    <string name="update_rate_limited">يقوم GitHub بتقييد الطلبات الواردة من هذه الشبكة. يرجى المحاولة مرة أخرى لاحقًا.</string>
+    <string name="update_rate_limited_until">يقوم GitHub بتقييد الطلبات الواردة من هذه الشبكة. يرجى المحاولة مرة أخرى بعد %1$s.</string>
+    <string name="update_http_error">ردت GitHub برمز الخطأ HTTP %1$d. حاول مرة أخرى لاحقًا.</string>
+    <string name="update_bad_response">أرسل GitHub ردًا لم يتمكن هذا التطبيق من قراءته (%1$s).</string>
+    <string name="update_check_failed">فشل الفحص (%1$s). حاول مرة أخرى.</string>
+    <string name="update_downloading">جاري تنزيل %1$s…</string>
+    <string name="update_permission_needed">يحتاج نظام Android إلى إذن منك قبل أن يتمكن تطبيق HyperGesture من تثبيت التحديث. قم بالسماح بذلك، ثم عد إلى هنا، وسيبدأ التنزيل.</string>
+    <string name="update_confirming">قم بتأكيد التحديث في نافذة النظام.</string>
+    <string name="update_checksum_mismatch">لم يتطابق الملف الذي تم تنزيله مع المجموع الاختباري الذي نشره GitHub، لذا تم حذفه ولم يتم تثبيت أي شيء.</string>
+    <string name="update_unverified">لم تنشر GitHub أي رقم تحقق لهذا الملف APK، لذا تعذر التحقق منه ولم يتم تثبيت أي شيء.</string>
+    <string name="update_blocked_host">تمت إعادة توجيه عملية التنزيل إلى %1$s، وهو ليس مضيفًا تابعًا لـ GitHub، لذا تم إيقافها.</string>
+    <string name="update_download_failed">فشل التنزيل (%1$s). حاول مرة أخرى.</string>
+    <string name="update_install_failed">لم يتم تثبيت التحديث (%1$s).</string>
+    <string name="update_signature_conflict">رفض نظام أندرويد التحديث، لأنه موقَّع بمفتاح مختلف عن هذا النسخة (%1$s).</string>
+    <string name="update_declined">تم إلغاء التحديث في رسالة النظام، وتبقى هذه النسخة كما هي.</string>
+    <string name="update_installed">تم تثبيت التحديث.</string>
+
+    <!-- Troubleshooting. Local only, never transmitted. -->
+    <string name="section_troubleshooting">استكشاف الأعطال وإصلاحها</string>
+    <string name="section_known_fixes">الإصلاحات المعروفة</string>
+    <string name="fix_stopped_title">توقفت الإيماءات بعد إجراء تحديث</string>
+    <string name="fix_stopped_body">قم بإيقاف تشغيل الخدمة ثم إعادة تشغيلها</string>
+    <string name="fix_greyed_out_title">زر التبديل غير نشط (مظلل باللون الرمادي)</string>
+    <string name="fix_greyed_out_body">السماح بالإعدادات المقيدة</string>
+    <string name="action_open">فتح</string>
+    <string name="section_adb_grants">منح البنك الآسيوي للتنمية</string>
+    <string name="adb_grants_intro">قم بتشغيل أمر من جهاز كمبيوتر مع تفعيل ميزة تصحيح الأخطاء عبر USB. كما يجب تفعيل ميزة تصحيح الأخطاء عبر USB (إعدادات الأمان) على جهاز Xiaomi.</string>
+    <string name="grant_secure_settings_title">كتابة الإعدادات الآمنة</string>
+    <string name="grant_secure_settings_body">دعونا نبقي الشريط مخفيًّا، ونعيده إلى مكانه مرة أخرى بعد أن يعيد HyperOS إظهاره.</string>
+    <string name="grant_usage_access_body">دع ميزة التبديل بين التطبيقات تبحث عن التطبيق السابق. ويمكن الوصول إلى نفس الخيار من خلال «الإعدادات» &amp;gt; «الاستخدام».</string>
+    <string name="chip_granted">صحيح</string>
+    <string name="chip_missing">مفقود</string>
+    <string name="action_copy_command">نسخ</string>
+    <string name="action_command_copied">تم النسخ</string>
+    <string name="clip_label_adb_command">أمر adb الخاص بـ HyperGesture</string>
+    <string name="section_this_device">هذا الجهاز</string>
+    <string name="section_last_problems">المشاكل الأخيرة</string>
+    <string name="action_refresh_diagnostics">تحديث</string>
+    <string name="action_clear_failure">مسح</string>
+    <string name="action_copy_failure">نسخ السجل</string>
+    <string name="clip_label_failure">سجل أخطاء HyperGesture</string>
+    <string name="snackbar_failure_copied">تم نسخ السجل</string>
+    <string name="diag_android_version">إصدار أندرويد</string>
+    <string name="diag_device">الجهاز</string>
+    <string name="diag_hyperos">إصدار HyperOS / MIUI</string>
+    <string name="diag_navigation_mode">وضع التنقل</string>
+    <string name="diag_service_enabled">تم تفعيل الخدمة</string>
+    <string name="diag_service_bound">مرتبط بالخدمة</string>
+    <string name="diag_service_running">الخدمة قيد التشغيل</string>
+    <string name="diag_strips_attached">شرائط الحواف مثبتة</string>
+    <string name="diag_integration">تكامل نظام الملاحة</string>
+    <string name="diag_last_failure">الفشل الأخير</string>
+    <string name="label_last_app_switch_failure">مشكلة التبديل بين التطبيقات الأخيرة</string>
+    <string name="diag_last_circle_to_search_failure">مشكلة «الدائرة الأخيرة التي يجب البحث فيها»</string>
+    <string name="diag_last_stuck_stream">آخر لمسة تم تسجيلها</string>
+    <string name="diag_stop_history">المحطات وتغييرات مسار الرحلة</string>
+    <string name="diag_recorded_failure">فشل مُسجَّل</string>
+    <string name="diag_none">لا شيء</string>
+    <string name="diag_unknown">مجهول</string>
+    <string name="value_yes">نعم</string>
+    <string name="value_no">لا</string>
+    <string name="value_android_version">%1$s (واجهة برمجة التطبيقات %2$d)</string>
+    <string name="value_navigation_gestural">الإيماءات</string>
+    <string name="value_navigation_buttons">الأزرار</string>
+    <string name="integration_hyperos">HyperOS</string>
+    <string name="integration_generic">نظام أندرويد العام</string>
+    <string name="diag_local_only">كل شيء هنا يبقى على جهازك.</string>
+
+    <!-- About. -->
+    <string name="section_about">نبذة عن</string>
+    <string name="about_version">الإصدار</string>
+    <string name="about_version_summary">الإصدار %1$s</string>
+    <string name="about_website">الموقع الإلكتروني</string>
+    <string name="about_source">كود المصدر</string>
+    <string name="diag_license">الترخيص</string>
+    <string name="section_credits">قائمة المساهمين</string>
+    <string name="credit_victor_body">دائرة البحث، مربع «مركز التحكم»</string>
+    <string name="credit_cts_body">كيف يتم تشغيل ميزة «Circle to Search»</string>
+</resources>
