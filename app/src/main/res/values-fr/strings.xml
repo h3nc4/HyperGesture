@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026  Henrique Almeida <me@h3nc4.com>
+
+  This file is part of HyperGesture.
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<!-- Translated with DeepL. Native speakers are welcome to review it and contribute. -->
+<resources>
+    <string name="app_name">HyperGesture</string>
+
+    <!-- Shown by the system in the accessibility settings list. -->
+    <string name="accessibility_service_description">Elle détecte les glissements depuis les bords de l\'écran et exécute les actions « Retour », « Accueil » et « Applications récentes ». Ce service sert uniquement à la navigation ; il ne lit ni le contenu de l\'écran ni les frappes au clavier, et n\'envoie aucune donnée depuis ton appareil. L\'appli elle-même ne se connecte à GitHub que si tu actives la vérification des mises à jour.</string>
+    <string name="accessibility_service_summary">Navigation par gestes sur les bords</string>
+
+    <!-- Status, the first thing on home, and the tile's subtitle. -->
+    <string name="status_off">Les gestes sont désactivés</string>
+    <string name="status_off_body">Pour commencer, active HyperGesture dans les options d\'accessibilité.</string>
+    <string name="status_restricted_hint">Le bouton est grisé ? Tu dois d\'abord autoriser les paramètres restreints dans les infos de l\'appli.</string>
+    <string name="status_stopped">Les gestes se sont arrêtés</string>
+    <string name="status_stopped_body">L\'interrupteur est allumé, mais le service ne fonctionne pas. Éteins-le, puis rallume-le.</string>
+    <string name="status_degraded">Les gestes ne sont pas encore prêts</string>
+    <string name="status_degraded_body">Le service fonctionne, mais Android a refusé ses bandes latérales. Si elles ne s\'affichent toujours pas, désactive puis réactive le service.</string>
+    <string name="status_working">Les gestes sont activés</string>
+    <string name="status_working_body">De retour depuis les colonnes latérales, « Accueil » et « Récents » en bas de page.</string>
+    <string name="status_working_body_left">Retour depuis le côté gauche, « Accueil » et « Récents » depuis le bas.</string>
+    <string name="status_working_body_right">Retour depuis le côté droit, « Accueil » et « Récents » depuis le bas.</string>
+    <string name="status_working_body_bottom">Accueil et « Récents » en bas de l\'écran.</string>
+    <string name="action_turn_on">Allumer</string>
+    <string name="action_fix">Corriger</string>
+
+    <!-- Setup checklist. -->
+    <string name="section_setup">Configuration</string>
+    <plurals name="setup_progress">
+        <item quantity="one">Installation, %1$d sur %2$d terminée</item>
+        <item quantity="many">Installation, %1$d%2$d terminés</item>
+        <item quantity="other">Installation, %1$d%2$d terminés</item>
+    </plurals>
+    <plurals name="setup_recommended_left">
+        <item quantity="one">Il te reste %1$d étape recommandée</item>
+        <item quantity="many">Il te reste %1$d étapes à suivre</item>
+        <item quantity="other">Il te reste %1$d étapes à suivre</item>
+    </plurals>
+    <string name="setup_group_required">Obligatoire</string>
+    <string name="setup_group_recommended">Recommandé</string>
+    <string name="setup_footer_hyperos">HyperOS arrête les applications en arrière-plan qu\'il ne reconnaît pas. Ces étapes permettent à HyperGesture de continuer à fonctionner.</string>
+    <string name="setup_footer">Ces étapes permettent à HyperGesture de continuer à fonctionner.</string>
+    <string name="chip_done">C\'est fait</string>
+    <string name="chip_to_do">À faire</string>
+    <string name="chip_check">Vérifier</string>
+    <string name="chip_locked">Verrouillé</string>
+    <string name="chip_unavailable">Pas disponible</string>
+    <string name="action_i_did_it">Je l\'ai fait</string>
+    <string name="step_confirmed">Tu l\'as marqué comme terminé</string>
+    <string name="action_undo">Annuler</string>
+    <string name="step_waits_on_accessibility">Active d\'abord les options d\'accessibilité</string>
+    <string name="step_waits_on_tile">Commence par ajouter le carreau</string>
+    <string name="step_restricted">Autoriser les paramètres restreints</string>
+    <string name="step_restricted_body">Dans « Infos sur l\'appli », ouvre le menu et autorise les réglages restreints. L\'option « Accessibilité » reste grisée tant que tu ne l\'as pas fait.</string>
+    <string name="step_accessibility">Activer l\'accessibilité</string>
+    <string name="step_accessibility_body">Indispensable pour chaque geste</string>
+    <string name="step_accessibility_stopped">Allumé, mais éteint</string>
+    <string name="step_accessibility_done">C\'est parti !</string>
+    <string name="step_battery">Batterie : aucune restriction</string>
+    <string name="step_battery_body">Dans les infos de l\'appli, règle « Alimentation » ou « Batterie » sur « Aucune restriction ».</string>
+    <string name="step_autostart">Démarrage automatique</string>
+    <string name="step_autostart_body">Permet à HyperOS de relancer les gestes après un redémarrage.</string>
+    <string name="action_open_autostart">Démarrage automatique</string>
+    <string name="step_recents_lock">Verrouiller les éléments récents</string>
+    <string name="step_recents_lock_body">HyperOS ferme les applications qui ne sont pas verrouillées. Ouvre la liste des applications récentes, appuie longuement ou fais glisser vers le bas la carte HyperGesture, puis appuie sur le cadenas.</string>
+    <string name="action_open_app_info">Infos sur l\'appli</string>
+
+    <!-- Capability 2: the HyperOS navigation integration. -->
+    <string name="step_navigation_bar">Masquer la barre de navigation</string>
+    <string name="step_navigation_bar_body">Il récupère son espace à l\'écran. Les gestes fonctionnent dans les deux sens.</string>
+    <string name="step_navigation_bar_done">Caché</string>
+    <string name="status_navigation_unavailable_body">Cet appareil ne permet pas à une appli de modifier la barre de navigation. Tes gestes fonctionnent quand même.</string>
+    <string name="action_open_navigation_settings">Ouvrir les paramètres de navigation</string>
+    <string name="outcome_launched">Ouvre les paramètres de navigation. Choisis la navigation par gestes pour masquer la barre.</string>
+    <string name="outcome_unsupported">Cette fonctionnalité n\'est pas prise en charge sur cet appareil. Il s\'agit d\'une restriction liée à la plateforme, et non d\'un problème lié à HyperGesture.</string>
+    <string name="outcome_failed">Impossible d\'ouvrir l\'écran : %1$s</string>
+    <string name="label_keep_navigation">Garde la barre cachée</string>
+    <string name="keep_navigation_body">HyperOS affiche à nouveau la barre après un redémarrage ou un changement de lanceur. Ça la masque à nouveau à chaque fois, tant que le service est en cours d\'exécution.</string>
+    <string name="keep_navigation_grant_body">HyperOS affiche à nouveau la barre après un redémarrage ou un changement de lanceur. Pour qu\'HyperGesture la masque à nouveau, lance cette commande une seule fois depuis un ordinateur sur lequel le débogage USB est activé. Xiaomi doit également avoir le débogage USB activé (paramètres de sécurité).</string>
+    <string name="label_restore_service">Réactiver les gestes</string>
+    <string name="restore_service_body">HyperOS peut désactiver HyperGesture dans les options d\'accessibilité, par exemple en mode « Ultra Battery Saver ». Ça permet de le réactiver. Pour désactiver toi-même les gestes, désactive d\'abord cette option, ou désactive HyperGesture deux fois en moins d\'une minute.</string>
+
+    <!-- Control Center tile. -->
+    <string name="step_tile">Vignette du Centre de contrôle</string>
+    <string name="step_tile_body">Comment revenir en arrière si les gestes ne fonctionnent plus</string>
+    <string name="step_tile_done">Dans le Centre de contrôle</string>
+    <string name="action_add_tile">Ajouter</string>
+    <string name="tile_add_added">Une vignette a été ajoutée au Centre de contrôle.</string>
+    <string name="tile_add_already">La vignette est déjà dans le Centre de contrôle.</string>
+    <string name="tile_add_dismissed">La vignette n\'a pas été ajoutée. Appuie à nouveau sur « Ajouter », ou ajoute-la en modifiant le Centre de contrôle.</string>
+    <string name="tile_add_refused">Cet appareil a refusé d\'ajouter la vignette (code %1$d). Ajoute-la en modifiant le Centre de contrôle.</string>
+    <string name="tile_add_failed">Impossible de demander l\'ajout de la vignette : %1$s. Ajoute-la en modifiant le Centre de contrôle.</string>
+    <string name="tile_add_unsupported">Cette version Android ne permet pas d\'ajouter la vignette. Ajoute-la en modifiant le Centre de contrôle.</string>
+
+    <!-- The stop notice in the shade, a second way back beside the tile. -->
+    <string name="step_notifications">Notifications</string>
+    <string name="step_notifications_body">T\'indique si les gestes s\'arrêtent</string>
+    <string name="step_notifications_done">Autorisé</string>
+    <string name="action_allow">Autoriser</string>
+    <string name="action_open_notification_settings">Paramètres de notification</string>
+    <string name="notifications_refused">Pas autorisé. Les gestes fonctionnent sans ça.</string>
+    <string name="notice_channel">Les gestes se sont arrêtés</string>
+    <string name="notice_stopped_title">Les gestes se sont arrêtés</string>
+    <string name="notice_stopped_body">Appuie dessus pour les réactiver dans « Accessibilité ».</string>
+
+    <!-- Home. -->
+    <string name="section_features">Caractéristiques</string>
+    <string name="section_more">En savoir plus</string>
+    <string name="feature_on">Le</string>
+    <string name="feature_off">Désactivé</string>
+    <string name="feature_needs_usage_access">Accès nécessaire pour l\'utilisation</string>
+    <string name="feature_needs_assistant">Il faut Google comme assistant</string>
+    <string name="action_navigate_up">Retour</string>
+
+    <!-- App switching. -->
+    <string name="section_app_switch">Changement d\'application</string>
+    <string name="label_app_switch">Utiliser le changement d\'application</string>
+    <string name="section_app_switch_body">Fais glisser ton doigt latéralement le long du bord inférieur pour passer d\'une application récente à l\'autre.</string>
+    <string name="label_usage_access">Accès à l\'utilisation</string>
+    <string name="label_usage_access_granted">D\'accord</string>
+    <string name="label_usage_access_missing">Il fallait changer d\'appli</string>
+    <string name="action_grant_usage_access">Grant</string>
+    <string name="section_needs">Besoins</string>
+    <string name="section_timing">Calendrier</string>
+    <string name="section_gestures_it_adds">Les gestes qu\'il ajoute</string>
+    <string name="label_last_problem">Dernier problème</string>
+
+    <!-- Circle to Search. -->
+    <string name="section_circle_to_search">Entoure pour rechercher</string>
+    <string name="label_circle_to_search">Utilise Circle pour faire une recherche</string>
+    <string name="section_circle_to_search_body">Tiens-le bien au milieu du bord inférieur, comme sur la poignée de commande du système.</string>
+    <string name="label_circle_to_search_system_timing">Utiliser le délai système</string>
+    <string name="label_circle_to_search_hold">Temps de maintien</string>
+    <string name="label_assistant">Google en tant qu\'assistant</string>
+    <string name="assistant_google">Ensemble</string>
+    <string name="assistant_other">Non défini</string>
+    <string name="label_circle_to_search_assistant">Il faut que Google soit l\'appli d\'assistant numérique par défaut.</string>
+    <string name="action_open_assistant_settings">Paramètres de l\'assistant</string>
+    <string name="toast_circle_to_search_failed">La fonction « Circle to Search » ne s\'est pas lancée. Vérifie que Google est bien l\'application d\'assistant vocal par défaut.</string>
+
+    <!-- Gesture settings. -->
+    <string name="section_gestures">Paramètres des gestes</string>
+    <string name="gesture_settings_summary">Bord %1$d dp, côté %2$d dp, bas %3$d dp</string>
+    <string name="gestures_title">Tes gestes</string>
+    <string name="gesture_back_name">Retour</string>
+    <string name="gesture_back_how">Fais glisser ton doigt depuis l\'un ou l\'autre des côtés</string>
+    <string name="gesture_back_left_how">Fais glisser ton doigt depuis le côté gauche</string>
+    <string name="gesture_back_right_how">Fais glisser ton doigt depuis le côté droit</string>
+    <string name="gesture_home_recents_name">Accueil et Historique</string>
+    <string name="gesture_home_recents_how">Fais glisser ton doigt vers le haut depuis le bas, ou fais glisser ton doigt vers le haut et maintiens-le enfoncé</string>
+    <string name="gesture_switch_apps_name">Application précédente et suivante</string>
+    <string name="gesture_switch_apps_how">Fais glisser ton doigt vers la droite ou vers la gauche le long du bord inférieur</string>
+    <string name="gesture_previous_app_name">Application précédente</string>
+    <string name="gesture_previous_app_how">Fais glisser ton doigt vers la droite le long du bord inférieur</string>
+    <string name="gesture_next_app_name">Application suivante</string>
+    <string name="gesture_next_app_how">Fais glisser ton doigt vers la gauche le long du bord inférieur</string>
+    <string name="gesture_circle_to_search_name">Entoure pour rechercher</string>
+    <string name="gesture_circle_to_search_how">Tiens-le bien au milieu du bord inférieur</string>
+    <string name="section_edges">Bords</string>
+    <string name="label_edge_width">Largeur du bord</string>
+    <string name="label_left_edge_back">Bord gauche</string>
+    <string name="label_right_edge_back">Bord droit</string>
+    <string name="label_landscape_confirm">Confirmer en mode paysage</string>
+    <string name="label_landscape_confirm_body">Fais glisser deux fois vers le haut pour quitter une appli en mode paysage</string>
+    <string name="section_distance_and_timing">Distance et temps</string>
+    <string name="label_side_distance">Coup latéral</string>
+    <string name="label_bottom_distance">Glisser vers le bas</string>
+    <string name="label_recents_hold">Appuie pour afficher les éléments récents</string>
+    <string name="label_maximum_duration">C\'est le moment de commencer à faire défiler</string>
+    <string name="section_feedback">Commentaires</string>
+    <string name="label_haptics">Vibrer</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_ms">%1$d ms</string>
+    <string name="action_reset_defaults">Rétablir les paramètres par défaut</string>
+    <string name="snackbar_reset">Réinitialisation des paramètres des gestes</string>
+
+    <!-- Update check. Off by default, and the only code that touches the network. -->
+    <string name="update_switch">Vérifie s\'il y a des mises à jour</string>
+    <string name="update_switch_body">Demande à GitHub la dernière version une fois par jour, quand tu ouvres l\'appli.</string>
+    <string name="section_updates">Mises à jour</string>
+    <string name="update_summary_up_to_date">À jour</string>
+    <string name="update_summary_available">Mise à jour disponible (%1$s)</string>
+    <string name="update_summary_checking">Je vérifie…</string>
+    <string name="update_summary_no_network">Pas de connexion</string>
+    <string name="update_summary_rate_limited">GitHub limite le nombre de requêtes</string>
+    <string name="update_summary_http_error">GitHub a renvoyé une erreur HTTP %1$d</string>
+    <string name="update_summary_bad_response">Réponse illisible provenant de GitHub</string>
+    <string name="update_summary_check_failed">Échec de la vérification</string>
+    <string name="update_summary_no_apk">%1$s n\'a pas encore d\'APK</string>
+    <string name="update_summary_nothing_published">Pas encore de sortie prévue</string>
+    <string name="update_summary_unreadable_version">Impossible de comparer les versions</string>
+    <string name="update_status">Dernière version</string>
+    <string name="update_not_checked">Pas encore vérifié</string>
+    <string name="update_check_now">Vérifie tout de suite</string>
+    <string name="update_download_install">Télécharger et installer</string>
+    <string name="update_allow_installs">Autoriser les installations</string>
+    <string name="update_last_checked">Dernière vérification : %1$s</string>
+    <string name="update_checking">Je demande à GitHub la dernière version…</string>
+    <string name="update_up_to_date">À jour. Tu as la version %1$s et la dernière version disponible est %2$s.</string>
+    <string name="update_available">%1$s est disponible. Tu as %2$s.</string>
+    <string name="update_no_apk">La version %1$s n\'est pas accompagnée d\'un fichier APK, il n\'y a donc rien à installer pour l\'instant.</string>
+    <string name="update_nothing_published">GitHub n\'affiche pas encore de version publiée.</string>
+    <string name="update_unreadable_version">Impossible de comparer les versions, car %1$s n\'est pas un numéro de version.</string>
+    <string name="update_no_network">Impossible d\'accéder à GitHub (%1$s). Vérifie ta connexion et réessaie.</string>
+    <string name="update_rate_limited">GitHub limite les requêtes provenant de ce réseau. Réessaie plus tard.</string>
+    <string name="update_rate_limited_until">GitHub limite les requêtes provenant de ce réseau. Réessaie dans %1$s.</string>
+    <string name="update_http_error">GitHub a renvoyé une erreur HTTP %1$d. Réessaie plus tard.</string>
+    <string name="update_bad_response">GitHub a envoyé une réponse que cette appli n\'a pas pu lire (%1$s).</string>
+    <string name="update_check_failed">La vérification a échoué (%1$s). Réessaie.</string>
+    <string name="update_downloading">Téléchargement de %1$s…</string>
+    <string name="update_permission_needed">Android a besoin de ton autorisation avant qu\'HyperGesture puisse installer une mise à jour. Donne-lui l\'autorisation, reviens ici, et le téléchargement commencera.</string>
+    <string name="update_confirming">Confirme la mise à jour dans la fenêtre de dialogue du système.</string>
+    <string name="update_checksum_mismatch">Le fichier téléchargé ne correspondait pas à la somme de contrôle publiée par GitHub ; il a donc été supprimé et rien n\'a été installé.</string>
+    <string name="update_unverified">GitHub n\'a publié aucune somme de contrôle pour cet APK ; il n\'a donc pas pu être vérifié et rien n\'a été installé.</string>
+    <string name="update_blocked_host">Le téléchargement a été redirigé vers %1$s, qui n\'est pas un hébergeur GitHub ; il a donc été interrompu.</string>
+    <string name="update_download_failed">Le téléchargement a échoué (%1$s). Réessaie.</string>
+    <string name="update_install_failed">La mise à jour ne s\'est pas installée (%1$s).</string>
+    <string name="update_signature_conflict">Android a refusé la mise à jour, car elle est signée avec une clé différente de celle de cette copie (%1$s).</string>
+    <string name="update_declined">La mise à jour a été annulée dans la fenêtre de notification du système, et cette copie reste telle quelle.</string>
+    <string name="update_installed">La mise à jour a été installée.</string>
+
+    <!-- Troubleshooting. Local only, never transmitted. -->
+    <string name="section_troubleshooting">Dépannage</string>
+    <string name="section_known_fixes">Corrections connues</string>
+    <string name="fix_stopped_title">Les gestes ne fonctionnent plus depuis une mise à jour</string>
+    <string name="fix_stopped_body">Désactive et réactive le service</string>
+    <string name="fix_greyed_out_title">Le bouton est grisé</string>
+    <string name="fix_greyed_out_body">Autoriser les paramètres restreints</string>
+    <string name="action_open">Ouvrir</string>
+    <string name="section_adb_grants">Subventions de la BAD</string>
+    <string name="adb_grants_intro">Lance une commande depuis un ordinateur sur lequel le débogage USB est activé. Sur les appareils Xiaomi, le débogage USB (dans les paramètres de sécurité) doit également être activé.</string>
+    <string name="grant_secure_settings_title">Enregistrer les paramètres de sécurité</string>
+    <string name="grant_secure_settings_body">On va garder la barre cachée et la masquer à nouveau une fois qu\'HyperOS l\'aura réaffichée.</string>
+    <string name="grant_usage_access_body">Laisse la fonction de changement d\'appli retrouver l\'appli précédente. Dans les Paramètres, sous « Utilisation », tu trouveras la même option.</string>
+    <string name="chip_granted">D\'accord</string>
+    <string name="chip_missing">Disparu</string>
+    <string name="action_copy_command">Copier</string>
+    <string name="action_command_copied">Copié</string>
+    <string name="clip_label_adb_command">Commande adb HyperGesture</string>
+    <string name="section_this_device">Cet appareil</string>
+    <string name="section_last_problems">Derniers problèmes</string>
+    <string name="action_refresh_diagnostics">Actualiser</string>
+    <string name="action_clear_failure">Effacer</string>
+    <string name="action_copy_failure">Copier le journal</string>
+    <string name="clip_label_failure">Journal des erreurs d\'HyperGesture</string>
+    <string name="snackbar_failure_copied">Journal copié</string>
+    <string name="diag_android_version">Version Android</string>
+    <string name="diag_device">Appareil</string>
+    <string name="diag_hyperos">Version HyperOS / MIUI</string>
+    <string name="diag_navigation_mode">Mode de navigation</string>
+    <string name="diag_service_enabled">Service activé</string>
+    <string name="diag_service_bound">Lié au service</string>
+    <string name="diag_service_running">Le service est en cours</string>
+    <string name="diag_strips_attached">Bandes de finition posées</string>
+    <string name="diag_integration">Intégration de la navigation</string>
+    <string name="diag_last_failure">Dernier échec</string>
+    <string name="label_last_app_switch_failure">Problème lors du dernier changement d\'application</string>
+    <string name="diag_last_circle_to_search_failure">Problème du « dernier cercle à explorer »</string>
+    <string name="diag_last_stuck_stream">Dernière touche restée coincée</string>
+    <string name="diag_stop_history">Arrêts et changements d\'itinéraire</string>
+    <string name="diag_recorded_failure">Panne enregistrée</string>
+    <string name="diag_none">Aucun</string>
+    <string name="diag_unknown">Inconnu</string>
+    <string name="value_yes">Oui</string>
+    <string name="value_no">Non</string>
+    <string name="value_android_version">%1$s (API %2$d)</string>
+    <string name="value_navigation_gestural">Gestes</string>
+    <string name="value_navigation_buttons">Boutons</string>
+    <string name="integration_hyperos">HyperOS</string>
+    <string name="integration_generic">Android générique</string>
+    <string name="diag_local_only">Tout ce qui se trouve ici reste sur ton appareil.</string>
+
+    <!-- About. -->
+    <string name="section_about">À propos</string>
+    <string name="about_version">Version</string>
+    <string name="about_version_summary">Version %1$s</string>
+    <string name="about_website">Site web</string>
+    <string name="about_source">Code source</string>
+    <string name="diag_license">Licence</string>
+    <string name="section_credits">Générique</string>
+    <string name="credit_victor_body">Cercle de recherche, vignette du Centre de contrôle</string>
+    <string name="credit_cts_body">Comment lancer « Circle to Search »</string>
+</resources>

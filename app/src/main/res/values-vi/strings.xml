@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026  Henrique Almeida <me@h3nc4.com>
+
+  This file is part of HyperGesture.
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<!-- Translated with DeepL. Native speakers are welcome to review it and contribute. -->
+<resources>
+    <string name="app_name">HyperGesture</string>
+
+    <!-- Shown by the system in the accessibility settings list. -->
+    <string name="accessibility_service_description">Ứng dụng nhận diện các cử chỉ vuốt từ mép màn hình và thực hiện các chức năng Quay lại, Màn hình chính và Ứng dụng gần đây. Dịch vụ này chỉ dành cho việc điều hướng, không đọc nội dung màn hình hay các phím bấm, cũng như không gửi bất kỳ dữ liệu nào ra khỏi thiết bị của cậu. Bản thân ứng dụng chỉ kết nối với GitHub khi cậu bật tính năng kiểm tra cập nhật.</string>
+    <string name="accessibility_service_summary">Điều hướng bằng cử chỉ cạnh màn hình</string>
+
+    <!-- Status, the first thing on home, and the tile's subtitle. -->
+    <string name="status_off">Tính năng cử chỉ đã bị tắt</string>
+    <string name="status_off_body">Để bắt đầu, hãy bật tính năng HyperGesture trong mục Trợ năng nhé.</string>
+    <string name="status_restricted_hint">Nút chuyển đổi bị mờ đi à? Trước tiên, cậu hãy bật các cài đặt bị giới hạn trong phần Thông tin ứng dụng đã nhé.</string>
+    <string name="status_stopped">Các cử chỉ đã dừng lại</string>
+    <string name="status_stopped_body">Công tắc đang bật, nhưng dịch vụ không chạy. Tắt rồi bật lại đi.</string>
+    <string name="status_degraded">Các cử chỉ chưa sẵn sàng</string>
+    <string name="status_degraded_body">Dịch vụ đang chạy, nhưng Android không hiển thị các dải viền. Nếu chúng vẫn không xuất hiện, hãy tắt dịch vụ rồi bật lại nhé.</string>
+    <string name="status_working">Chức năng cử chỉ đã được bật</string>
+    <string name="status_working_body">Từ hai bên màn hình, các mục “Trang chủ” và “Các mục gần đây” ở phía dưới.</string>
+    <string name="status_working_body_left">Nút quay lại ở bên trái, nút Trang chủ và Các mục gần đây ở phía dưới.</string>
+    <string name="status_working_body_right">Nút quay lại ở bên phải, nút Trang chủ và Các mục gần đây ở phía dưới.</string>
+    <string name="status_working_body_bottom">Màn hình chính và Danh sách gần đây ở phía dưới.</string>
+    <string name="action_turn_on">Bật lên</string>
+    <string name="action_fix">Sửa lỗi</string>
+
+    <!-- Setup checklist. -->
+    <string name="section_setup">Cài đặt</string>
+    <plurals name="setup_progress">
+        <item quantity="other">Quá trình cài đặt, đã hoàn thành %1$d%2$d</item>
+    </plurals>
+    <plurals name="setup_recommended_left">
+        <item quantity="other">Còn %1$d bước được đề xuất nữa thôi</item>
+    </plurals>
+    <string name="setup_group_required">Bắt buộc</string>
+    <string name="setup_group_recommended">Đề xuất</string>
+    <string name="setup_footer_hyperos">HyperOS sẽ tự động tắt các ứng dụng chạy ngầm mà nó không nhận diện được. Các bước sau đây sẽ giúp HyperGesture tiếp tục hoạt động.</string>
+    <string name="setup_footer">Những bước này giúp HyperGesture tiếp tục hoạt động.</string>
+    <string name="chip_done">Xong rồi</string>
+    <string name="chip_to_do">Việc cần làm</string>
+    <string name="chip_check">Kiểm tra</string>
+    <string name="chip_locked">Đã khóa</string>
+    <string name="chip_unavailable">Không có sẵn</string>
+    <string name="action_i_did_it">Tớ đã làm được rồi</string>
+    <string name="step_confirmed">Đã được cậu đánh dấu là hoàn thành</string>
+    <string name="action_undo">Hoàn tác</string>
+    <string name="step_waits_on_accessibility">Hãy bật tính năng hỗ trợ người khuyết tật trước nhé</string>
+    <string name="step_waits_on_tile">Trước tiên, hãy thêm gạch lát nhé</string>
+    <string name="step_restricted">Cho phép các cài đặt bị hạn chế</string>
+    <string name="step_restricted_body">Trong phần Thông tin ứng dụng, mở menu và cho phép các cài đặt bị hạn chế. Cho đến lúc đó, nút gạt Tính năng hỗ trợ sẽ bị mờ đi.</string>
+    <string name="step_accessibility">Bật tính năng hỗ trợ người khuyết tật</string>
+    <string name="step_accessibility_body">Cần thiết cho mọi cử chỉ</string>
+    <string name="step_accessibility_stopped">Đang bật, nhưng đã dừng lại</string>
+    <string name="step_accessibility_done">Đang hoạt động</string>
+    <string name="step_battery">Pin: không có giới hạn nào cả</string>
+    <string name="step_battery_body">Trong phần Thông tin ứng dụng, hãy đặt mục Nguồn hoặc Pin thành Không có giới hạn.</string>
+    <string name="step_autostart">Khởi động tự động</string>
+    <string name="step_autostart_body">Hãy để HyperOS kích hoạt lại các cử chỉ sau khi khởi động lại nhé.</string>
+    <string name="action_open_autostart">Khởi động tự động</string>
+    <string name="step_recents_lock">Khóa các mục gần đây</string>
+    <string name="step_recents_lock_body">HyperOS sẽ tự động đóng các ứng dụng chưa được khóa. Mở danh sách Ứng dụng gần đây, nhấn giữ hoặc kéo thẻ HyperGesture xuống, rồi nhấn vào biểu tượng khóa.</string>
+    <string name="action_open_app_info">Thông tin về ứng dụng</string>
+
+    <!-- Capability 2: the HyperOS navigation integration. -->
+    <string name="step_navigation_bar">Ẩn thanh điều hướng</string>
+    <string name="step_navigation_bar_body">Lấy lại không gian màn hình. Các cử chỉ đều hoạt động được cả hai chiều.</string>
+    <string name="step_navigation_bar_done">Ẩn</string>
+    <string name="status_navigation_unavailable_body">Thiết bị này không cho phép ứng dụng nào thay đổi thanh điều hướng cả. Dù thế nào thì các cử chỉ của cậu vẫn hoạt động bình thường.</string>
+    <string name="action_open_navigation_settings">Mở cài đặt điều hướng</string>
+    <string name="outcome_launched">Mở cài đặt điều hướng. Chọn chế độ điều hướng bằng cử chỉ để ẩn thanh điều hướng.</string>
+    <string name="outcome_unsupported">Tính năng này không được hỗ trợ trên thiết bị này. Đây là hạn chế của nền tảng, không phải lỗi của HyperGesture đâu.</string>
+    <string name="outcome_failed">Không thể mở màn hình: %1$s</string>
+    <string name="label_keep_navigation">Giữ thanh điều hướng ẩn đi nhé</string>
+    <string name="keep_navigation_body">HyperOS sẽ hiển thị thanh đó trở lại sau khi khởi động lại máy hoặc thay đổi trình khởi chạy. Điều này sẽ ẩn thanh đó đi mỗi lần như vậy, miễn là dịch vụ vẫn đang chạy.</string>
+    <string name="keep_navigation_grant_body">HyperOS sẽ hiển thị thanh này trở lại sau khi khởi động lại máy hoặc thay đổi trình khởi chạy. Để HyperGesture ẩn thanh này đi lần nữa, cậu hãy chạy lệnh này một lần từ máy tính đã bật chế độ gỡ lỗi USB. Điện thoại Xiaomi cũng cần bật chế độ gỡ lỗi USB (trong Cài đặt bảo mật).</string>
+    <string name="label_restore_service">Bật lại tính năng cử chỉ</string>
+    <string name="restore_service_body">HyperOS có thể tắt HyperGesture trong mục Trợ năng, ví dụ như khi bật chế độ Tiết kiệm pin tối đa. Tính năng này sẽ bật lại HyperGesture. Nếu muốn tự tắt các cử chỉ, cậu hãy tắt tính năng này trước, hoặc tắt HyperGesture hai lần trong vòng một phút.</string>
+
+    <!-- Control Center tile. -->
+    <string name="step_tile">Ô Trung tâm điều khiển</string>
+    <string name="step_tile_body">Nếu các cử chỉ ngừng lại thì cậu sẽ quay lại như thế nào</string>
+    <string name="step_tile_done">Trong Trung tâm điều khiển</string>
+    <string name="action_add_tile">Thêm</string>
+    <string name="tile_add_added">Đã thêm ô vào Trung tâm điều khiển.</string>
+    <string name="tile_add_already">Tấm gạch này đã có sẵn trong Trung tâm điều khiển rồi.</string>
+    <string name="tile_add_dismissed">Ô này bị bỏ sót rồi. Cậu nhấn vào “Thêm” một lần nữa, hoặc thêm nó bằng cách chỉnh sửa Trung tâm điều khiển.</string>
+    <string name="tile_add_refused">Thiết bị này không cho phép thêm ô (mã %1$d). Cậu hãy thêm nó bằng cách chỉnh sửa Trung tâm điều khiển nhé.</string>
+    <string name="tile_add_failed">Không thể yêu cầu thêm ô: %1$s. Hãy thêm ô này bằng cách chỉnh sửa Trung tâm điều khiển nhé.</string>
+    <string name="tile_add_unsupported">Phiên bản Android này không hỗ trợ thêm ô này. Cậu hãy thêm nó bằng cách chỉnh sửa Trung tâm điều khiển nhé.</string>
+
+    <!-- The stop notice in the shade, a second way back beside the tile. -->
+    <string name="step_notifications">Thông báo</string>
+    <string name="step_notifications_body">Cho cậu biết khi nào các cử chỉ dừng lại</string>
+    <string name="step_notifications_done">Được phép</string>
+    <string name="action_allow">Cho phép</string>
+    <string name="action_open_notification_settings">Cài đặt thông báo</string>
+    <string name="notifications_refused">Không được đâu. Các cử chỉ vẫn hoạt động bình thường mà không cần cái đó.</string>
+    <string name="notice_channel">Các cử chỉ đã dừng lại</string>
+    <string name="notice_stopped_title">Các cử chỉ đã dừng lại</string>
+    <string name="notice_stopped_body">Nhấn vào để bật lại các tính năng này trong phần Trợ năng.</string>
+
+    <!-- Home. -->
+    <string name="section_features">Các tính năng</string>
+    <string name="section_more">Xem thêm</string>
+    <string name="feature_on">Vào ngày</string>
+    <string name="feature_off">Tắt</string>
+    <string name="feature_needs_usage_access">Cần quyền truy cập để sử dụng</string>
+    <string name="feature_needs_assistant">Cần có Google làm trợ lý</string>
+    <string name="action_navigate_up">Quay lại</string>
+
+    <!-- App switching. -->
+    <string name="section_app_switch">Chuyển đổi ứng dụng</string>
+    <string name="label_app_switch">Chuyển đổi giữa các ứng dụng</string>
+    <string name="section_app_switch_body">Vuốt ngang dọc theo cạnh dưới để chuyển đổi giữa các ứng dụng đã dùng gần đây.</string>
+    <string name="label_usage_access">Quyền truy cập sử dụng</string>
+    <string name="label_usage_access_granted">Được rồi</string>
+    <string name="label_usage_access_missing">Cần chuyển sang ứng dụng khác</string>
+    <string name="action_grant_usage_access">Grant</string>
+    <string name="section_needs">Nhu cầu</string>
+    <string name="section_timing">Thời điểm</string>
+    <string name="section_gestures_it_adds">Các cử chỉ mà nó bổ sung</string>
+    <string name="label_last_problem">Câu hỏi cuối cùng</string>
+
+    <!-- Circle to Search. -->
+    <string name="section_circle_to_search">Kẻ vòng tròn để tìm kiếm</string>
+    <string name="label_circle_to_search">Dùng hình tròn để tìm kiếm</string>
+    <string name="section_circle_to_search_body">Cậu cứ giữ nguyên ở giữa mép dưới, giống như trên thanh điều khiển cử chỉ của hệ thống vậy.</string>
+    <string name="label_circle_to_search_system_timing">Sử dụng độ trễ hệ thống</string>
+    <string name="label_circle_to_search_hold">Thời gian giữ</string>
+    <string name="label_assistant">Google với vai trò trợ lý</string>
+    <string name="assistant_google">Bộ</string>
+    <string name="assistant_other">Chưa thiết lập</string>
+    <string name="label_circle_to_search_assistant">Cần cài đặt Google làm ứng dụng trợ lý ảo mặc định.</string>
+    <string name="action_open_assistant_settings">Cài đặt trợ lý</string>
+    <string name="toast_circle_to_search_failed">Tính năng \"Vẽ vòng tròn để tìm kiếm\" chưa khởi động. Hãy kiểm tra xem Google có phải là ứng dụng trợ lý ảo mặc định không nhé.</string>
+
+    <!-- Gesture settings. -->
+    <string name="section_gestures">Cài đặt cử chỉ</string>
+    <string name="gesture_settings_summary">Cạnh %1$d dp, cạnh bên %2$d dp, cạnh dưới %3$d dp</string>
+    <string name="gestures_title">Những cử chỉ của cậu</string>
+    <string name="gesture_back_name">Quay lại</string>
+    <string name="gesture_back_how">Vuốt vào từ một trong hai bên</string>
+    <string name="gesture_back_left_how">Vuốt vào từ phía bên trái</string>
+    <string name="gesture_back_right_how">Vuốt vào từ phía bên phải</string>
+    <string name="gesture_home_recents_name">Trang chủ và Các mục gần đây</string>
+    <string name="gesture_home_recents_how">Vuốt lên từ dưới lên, hoặc vuốt lên rồi giữ nguyên</string>
+    <string name="gesture_switch_apps_name">Ứng dụng trước và ứng dụng tiếp theo</string>
+    <string name="gesture_switch_apps_how">Vuốt sang phải hoặc sang trái dọc theo mép dưới</string>
+    <string name="gesture_previous_app_name">Ứng dụng trước đó</string>
+    <string name="gesture_previous_app_how">Vuốt sang phải dọc theo cạnh dưới</string>
+    <string name="gesture_next_app_name">Ứng dụng tiếp theo</string>
+    <string name="gesture_next_app_how">Vuốt sang trái dọc theo cạnh dưới</string>
+    <string name="gesture_circle_to_search_name">Kẻ vòng tròn để tìm kiếm</string>
+    <string name="gesture_circle_to_search_how">Cứ giữ nguyên ở giữa mép dưới nhé</string>
+    <string name="section_edges">Các cạnh</string>
+    <string name="label_edge_width">Chiều rộng mép</string>
+    <string name="label_left_edge_back">Mép trái</string>
+    <string name="label_right_edge_back">Cạnh phải</string>
+    <string name="label_landscape_confirm">Xác nhận ở chế độ ngang</string>
+    <string name="label_landscape_confirm_body">Vuốt lên hai lần để thoát khỏi ứng dụng ở chế độ ngang</string>
+    <string name="section_distance_and_timing">Khoảng cách và thời gian</string>
+    <string name="label_side_distance">Vuốt ngang</string>
+    <string name="label_bottom_distance">Vuốt từ dưới lên</string>
+    <string name="label_recents_hold">Giữ để xem các tác vụ gần đây</string>
+    <string name="label_maximum_duration">Đến lúc bắt đầu vuốt rồi đây</string>
+    <string name="section_feedback">Phản hồi</string>
+    <string name="label_haptics">Chế độ rung</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_ms">%1$d mili giây</string>
+    <string name="action_reset_defaults">Khôi phục về cài đặt mặc định</string>
+    <string name="snackbar_reset">Đặt lại cài đặt cử chỉ</string>
+
+    <!-- Update check. Off by default, and the only code that touches the network. -->
+    <string name="update_switch">Kiểm tra xem có bản cập nhật nào không</string>
+    <string name="update_switch_body">Mỗi ngày một lần, khi cậu mở ứng dụng, nó sẽ yêu cầu GitHub cung cấp bản phát hành mới nhất.</string>
+    <string name="section_updates">Cập nhật</string>
+    <string name="update_summary_up_to_date">Cập nhật mới nhất</string>
+    <string name="update_summary_available">Có bản cập nhật (%1$s)</string>
+    <string name="update_summary_checking">Đang kiểm tra…</string>
+    <string name="update_summary_no_network">Không kết nối được</string>
+    <string name="update_summary_rate_limited">GitHub đang giới hạn số lượng yêu cầu</string>
+    <string name="update_summary_http_error">GitHub đã trả lời yêu cầu HTTP %1$d</string>
+    <string name="update_summary_bad_response">Câu trả lời từ GitHub không đọc được</string>
+    <string name="update_summary_check_failed">Kiểm tra không thành công</string>
+    <string name="update_summary_no_apk">%1$s hiện vẫn chưa có APK</string>
+    <string name="update_summary_nothing_published">Chưa có thông tin phát hành nào cả</string>
+    <string name="update_summary_unreadable_version">Không thể so sánh các phiên bản</string>
+    <string name="update_status">Phiên bản mới nhất</string>
+    <string name="update_not_checked">Chưa được kiểm tra</string>
+    <string name="update_check_now">Kiểm tra ngay đi</string>
+    <string name="update_download_install">Tải xuống và cài đặt</string>
+    <string name="update_allow_installs">Cho phép cài đặt</string>
+    <string name="update_last_checked">Kiểm tra lần cuối %1$s</string>
+    <string name="update_checking">Đang kiểm tra GitHub xem có bản phát hành mới nhất chưa…</string>
+    <string name="update_up_to_date">Đã cập nhật. Cậu đang dùng phiên bản %1$s và phiên bản mới nhất là %2$s.</string>
+    <string name="update_available">%1$s hiện có sẵn. Cậu có %2$s.</string>
+    <string name="update_no_apk">Phiên bản %1$s chưa có tệp APK đi kèm, nên hiện tại vẫn chưa có gì để cài đặt cả.</string>
+    <string name="update_nothing_published">GitHub vẫn chưa liệt kê bản phát hành nào cả.</string>
+    <string name="update_unreadable_version">Không thể so sánh các phiên bản vì %1$s không phải là số phiên bản.</string>
+    <string name="update_no_network">Không thể kết nối với GitHub (%1$s). Hãy kiểm tra kết nối và thử lại nhé.</string>
+    <string name="update_rate_limited">GitHub đang giới hạn các yêu cầu từ mạng này. Hãy thử lại sau nhé.</string>
+    <string name="update_rate_limited_until">GitHub đang giới hạn số lượng yêu cầu từ mạng này. Hãy thử lại sau %1$s.</string>
+    <string name="update_http_error">GitHub trả về lỗi HTTP %1$d. Hãy thử lại sau nhé.</string>
+    <string name="update_bad_response">GitHub đã gửi một câu trả lời mà ứng dụng này không thể đọc được (%1$s).</string>
+    <string name="update_check_failed">Quá trình kiểm tra đã thất bại (%1$s). Hãy thử lại đi.</string>
+    <string name="update_downloading">Đang tải xuống %1$s…</string>
+    <string name="update_permission_needed">Android cần sự cho phép của cậu trước khi HyperGesture có thể cài đặt bản cập nhật. Hãy cho phép đi, sau đó quay lại đây là quá trình tải xuống sẽ bắt đầu.</string>
+    <string name="update_confirming">Hãy xác nhận việc cập nhật trong cửa sổ thông báo của hệ thống nhé.</string>
+    <string name="update_checksum_mismatch">Tệp tải xuống không khớp với tổng kiểm tra mà GitHub đã công bố, nên nó đã bị xóa và không có gì được cài đặt cả.</string>
+    <string name="update_unverified">GitHub không công bố mã kiểm tra cho tệp APK này, nên không thể xác minh được và không có gì được cài đặt cả.</string>
+    <string name="update_blocked_host">Quá trình tải xuống đã bị chuyển hướng sang %1$s, đây không phải là máy chủ của GitHub, nên quá trình này đã bị dừng lại.</string>
+    <string name="update_download_failed">Quá trình tải xuống đã thất bại (%1$s). Thử lại đi.</string>
+    <string name="update_install_failed">Bản cập nhật không cài đặt được (%1$s).</string>
+    <string name="update_signature_conflict">Android đã từ chối bản cập nhật này vì nó được ký bằng một khóa khác với bản sao này (%1$s).</string>
+    <string name="update_declined">Việc cập nhật đã bị hủy trong thông báo của hệ thống, và bản sao này vẫn giữ nguyên như cũ.</string>
+    <string name="update_installed">Đã cài đặt bản cập nhật.</string>
+
+    <!-- Troubleshooting. Local only, never transmitted. -->
+    <string name="section_troubleshooting">Khắc phục sự cố</string>
+    <string name="section_known_fixes">Các bản sửa lỗi đã biết</string>
+    <string name="fix_stopped_title">Các cử chỉ không hoạt động nữa sau khi cập nhật</string>
+    <string name="fix_stopped_body">Tắt rồi bật lại dịch vụ</string>
+    <string name="fix_greyed_out_title">Nút chuyển đổi bị mờ đi</string>
+    <string name="fix_greyed_out_body">Cho phép các cài đặt bị hạn chế</string>
+    <string name="action_open">Mở ra</string>
+    <string name="section_adb_grants">Các khoản viện trợ của ADB</string>
+    <string name="adb_grants_intro">Chạy lệnh từ máy tính đã bật chế độ gỡ lỗi USB. Xiaomi cũng cần bật chế độ gỡ lỗi USB (trong Cài đặt bảo mật).</string>
+    <string name="grant_secure_settings_title">Ghi lại các cài đặt bảo mật</string>
+    <string name="grant_secure_settings_body">Cùng giấu thanh công cụ đi nhé, rồi lại giấu nó đi sau khi HyperOS hiển thị lại.</string>
+    <string name="grant_usage_access_body">Hãy để tính năng chuyển đổi ứng dụng tìm lại ứng dụng trước đó. Vào Cài đặt, mục “Sử dụng” cũng cho kết quả tương tự.</string>
+    <string name="chip_granted">Được rồi</string>
+    <string name="chip_missing">Mất tích</string>
+    <string name="action_copy_command">Sao chép</string>
+    <string name="action_command_copied">Đã sao chép</string>
+    <string name="clip_label_adb_command">Lệnh adb của HyperGesture</string>
+    <string name="section_this_device">Thiết bị này</string>
+    <string name="section_last_problems">Những vấn đề gần đây</string>
+    <string name="action_refresh_diagnostics">Làm mới</string>
+    <string name="action_clear_failure">Xóa</string>
+    <string name="action_copy_failure">Sao chép nhật ký</string>
+    <string name="clip_label_failure">Nhật ký lỗi HyperGesture</string>
+    <string name="snackbar_failure_copied">Đã sao chép nhật ký</string>
+    <string name="diag_android_version">Phiên bản Android</string>
+    <string name="diag_device">Thiết bị</string>
+    <string name="diag_hyperos">Phiên bản HyperOS / MIUI</string>
+    <string name="diag_navigation_mode">Chế độ điều hướng</string>
+    <string name="diag_service_enabled">Dịch vụ đã được kích hoạt</string>
+    <string name="diag_service_bound">Dịch vụ liên quan</string>
+    <string name="diag_service_running">Dịch vụ đang chạy</string>
+    <string name="diag_strips_attached">Đã gắn các dải viền</string>
+    <string name="diag_integration">Tích hợp hệ thống định vị</string>
+    <string name="diag_last_failure">Lần thất bại gần đây nhất</string>
+    <string name="label_last_app_switch_failure">Vấn đề chuyển đổi ứng dụng cuối cùng</string>
+    <string name="diag_last_circle_to_search_failure">Bài toán “Vòng tròn cuối cùng cần tìm”</string>
+    <string name="diag_last_stuck_stream">Lần chạm cuối cùng bị kẹt</string>
+    <string name="diag_stop_history">Các điểm dừng và thay đổi lộ trình</string>
+    <string name="diag_recorded_failure">Lỗi đã được ghi nhận</string>
+    <string name="diag_none">Không có</string>
+    <string name="diag_unknown">Không rõ</string>
+    <string name="value_yes">Ừ</string>
+    <string name="value_no">Không</string>
+    <string name="value_android_version">%1$s (API %2$d)</string>
+    <string name="value_navigation_gestural">Cử chỉ</string>
+    <string name="value_navigation_buttons">Các nút</string>
+    <string name="integration_hyperos">HyperOS</string>
+    <string name="integration_generic">Android thông thường</string>
+    <string name="diag_local_only">Mọi thứ ở đây đều được lưu trữ trên thiết bị của cậu.</string>
+
+    <!-- About. -->
+    <string name="section_about">Giới thiệu</string>
+    <string name="about_version">Phiên bản</string>
+    <string name="about_version_summary">Phiên bản %1$s</string>
+    <string name="about_website">Trang web</string>
+    <string name="about_source">Mã nguồn</string>
+    <string name="diag_license">Giấy phép</string>
+    <string name="section_credits">Phần cảm ơn</string>
+    <string name="credit_victor_body">Vòng tròn Tìm kiếm, ô Trung tâm điều khiển</string>
+    <string name="credit_cts_body">Cách khởi động Circle to Search</string>
+</resources>

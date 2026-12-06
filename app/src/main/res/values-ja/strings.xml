@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026  Henrique Almeida <me@h3nc4.com>
+
+  This file is part of HyperGesture.
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<!-- Translated with DeepL. Native speakers are welcome to review it and contribute. -->
+<resources>
+    <string name="app_name">HyperGesture</string>
+
+    <!-- Shown by the system in the accessibility settings list. -->
+    <string name="accessibility_service_description">画面の端からのスワイプを認識し、「戻る」「ホーム」「最近使ったアプリ」の操作を実行する。このサービスはナビゲーションのみを目的としており、画面の内容やキー入力を読み取ったり、デバイスから何かを送信したりすることはない。アプリ自体がGitHubに接続するのは、更新チェックを有効にした場合のみだ。</string>
+    <string name="accessibility_service_summary">エッジジェスチャーによるナビゲーション</string>
+
+    <!-- Status, the first thing on home, and the tile's subtitle. -->
+    <string name="status_off">ジェスチャーがオフになっている</string>
+    <string name="status_off_body">まず、「アクセシビリティ」で「HyperGesture」をオンにする。</string>
+    <string name="status_restricted_hint">スイッチがグレー表示になっている？　まず「アプリ情報」で制限された設定を許可する必要がある。</string>
+    <string name="status_stopped">ジェスチャーが止まった</string>
+    <string name="status_stopped_body">スイッチはオンになっているが、サービスは実行されていない。一度オフにしてから、再度オンにしてください。</string>
+    <string name="status_degraded">ジェスチャーの準備ができていない</string>
+    <string name="status_degraded_body">サービスは実行中だが、Androidがエッジストリップを拒否した。それでも表示されない場合は、サービスを一度停止してから再起動する。</string>
+    <string name="status_working">ジェスチャー機能がオンになっている</string>
+    <string name="status_working_body">サイドバーからは戻る、下部からは「ホーム」と「最近」だ。</string>
+    <string name="status_working_body_left">左側から戻る、下から「ホーム」と「最近使ったもの」だ。</string>
+    <string name="status_working_body_right">右側から戻り、下から「ホーム」と「最近」だ。</string>
+    <string name="status_working_body_bottom">下部から「ホーム」と「最近」にアクセスできる。</string>
+    <string name="action_turn_on">オンにする</string>
+    <string name="action_fix">修正</string>
+
+    <!-- Setup checklist. -->
+    <string name="section_setup">セットアップ</string>
+    <plurals name="setup_progress">
+        <item quantity="other">セットアップ、%2$dの%1$dが完了した</item>
+    </plurals>
+    <plurals name="setup_recommended_left">
+        <item quantity="other">あと%1$dつの推奨手順が残っている</item>
+    </plurals>
+    <string name="setup_group_required">必須</string>
+    <string name="setup_group_recommended">おすすめ</string>
+    <string name="setup_footer_hyperos">HyperOSは、認識できないバックグラウンドアプリを停止する。以下の手順を実行すれば、HyperGestureを動作させ続けることができる。</string>
+    <string name="setup_footer">これらの手順により、HyperGestureは動作し続ける。</string>
+    <string name="chip_done">完了</string>
+    <string name="chip_to_do">やること</string>
+    <string name="chip_check">確認</string>
+    <string name="chip_locked">ロック中</string>
+    <string name="chip_unavailable">利用不可</string>
+    <string name="action_i_did_it">やったぞ</string>
+    <string name="step_confirmed">あなたによって「完了」とマークされた</string>
+    <string name="action_undo">元に戻す</string>
+    <string name="step_waits_on_accessibility">まずアクセシビリティ機能を有効にする</string>
+    <string name="step_waits_on_tile">まずタイルを追加する</string>
+    <string name="step_restricted">制限付き設定を許可する</string>
+    <string name="step_restricted_body">「アプリ情報」でメニューを開き、「制限付き設定」を許可する。それまでは、「アクセシビリティ」のスイッチがグレー表示になっている。</string>
+    <string name="step_accessibility">アクセシビリティを有効にする</string>
+    <string name="step_accessibility_body">あらゆる仕草に欠かせない</string>
+    <string name="step_accessibility_stopped">オンだが、停止した</string>
+    <string name="step_accessibility_done">順調に稼働中</string>
+    <string name="step_battery">バッテリー：制限なし</string>
+    <string name="step_battery_body">アプリの詳細設定で、「電源」または「バッテリー」を「制限なし」に設定する。</string>
+    <string name="step_autostart">自動起動</string>
+    <string name="step_autostart_body">再起動後、HyperOSでジェスチャー機能を再び有効にする。</string>
+    <string name="action_open_autostart">自動起動</string>
+    <string name="step_recents_lock">「最近使った項目」を固定する</string>
+    <string name="step_recents_lock_body">HyperOSは、ロックされていないアプリを終了する。「最近使ったアプリ」を開き、HyperGestureカードを長押しするか下にスワイプして、ロックをタップする。</string>
+    <string name="action_open_app_info">アプリ情報</string>
+
+    <!-- Capability 2: the HyperOS navigation integration. -->
+    <string name="step_navigation_bar">ナビゲーションバーを非表示にする</string>
+    <string name="step_navigation_bar_body">画面の表示領域を取り戻す。ジェスチャーはどちらの方向でも機能する。</string>
+    <string name="step_navigation_bar_done">非表示</string>
+    <string name="status_navigation_unavailable_body">この端末では、アプリがナビゲーションバーを変更する手段はない。ただし、ジェスチャーは問題なく機能する。</string>
+    <string name="action_open_navigation_settings">ナビゲーション設定を開く</string>
+    <string name="outcome_launched">ナビゲーション設定を開いた。バーを非表示にするには、ジェスチャーナビゲーションを選択する。</string>
+    <string name="outcome_unsupported">このデバイスではサポートされていない。これはプラットフォームの制限であり、HyperGestureの問題ではない。</string>
+    <string name="outcome_failed">画面を開くことができなかった：%1$s</string>
+    <string name="label_keep_navigation">バーを非表示にする</string>
+    <string name="keep_navigation_body">HyperOSは、再起動やランチャーの変更後にバーを再び表示する。これにより、サービスが実行されている間は、その都度バーが非表示になる。</string>
+    <string name="keep_navigation_grant_body">HyperOSは、再起動やランチャーの変更後にバーを再び表示する。HyperGestureで再び非表示にするには、USBデバッグが有効になっているパソコンから、この操作を一度実行する。Xiaomi端末でも、USBデバッグ（セキュリティ設定）を有効にする必要がある。</string>
+    <string name="label_restore_service">ジェスチャー機能を再び有効にする</string>
+    <string name="restore_service_body">HyperOSでは、「アクセシビリティ」の設定でHyperGestureをオフにできる（例えば「ウルトラバッテリーセーバー」モード時など）。これにより、HyperGestureが再び有効になる。自分でジェスチャー機能をオフにしたい場合は、まずこの設定をオフにするか、1分以内に2回HyperGestureをオフにしてほしい。</string>
+
+    <!-- Control Center tile. -->
+    <string name="step_tile">コントロールセンターのタイル</string>
+    <string name="step_tile_body">ジェスチャーが止まった場合の戻り方</string>
+    <string name="step_tile_done">コントロールセンターで</string>
+    <string name="action_add_tile">追加</string>
+    <string name="tile_add_added">コントロールセンターにタイルが追加された。</string>
+    <string name="tile_add_already">そのタイルはすでにコントロールセンターにある。</string>
+    <string name="tile_add_dismissed">そのタイルが除外されていた。「追加」をもう一度タップするか、コントロールセンターを編集して追加する。</string>
+    <string name="tile_add_refused">このデバイスはタイルの追加を拒否した（コード %1$d）。コントロールセンターを編集して追加してください。</string>
+    <string name="tile_add_failed">タイル%1$sの追加をリクエストできなかった。コントロールセンターを編集して追加してください。</string>
+    <string name="tile_add_unsupported">このAndroidバージョンでは、タイルの追加機能は利用できない。コントロールセンターを編集して追加してほしい。</string>
+
+    <!-- The stop notice in the shade, a second way back beside the tile. -->
+    <string name="step_notifications">通知</string>
+    <string name="step_notifications_body">ジェスチャーが停止したかどうかを知らせる</string>
+    <string name="step_notifications_done">許可されている</string>
+    <string name="action_allow">許可する</string>
+    <string name="action_open_notification_settings">通知設定</string>
+    <string name="notifications_refused">許可されていない。ジェスチャーはそれなしでも機能する。</string>
+    <string name="notice_channel">ジェスチャーが止まった</string>
+    <string name="notice_stopped_title">ジェスチャーが止まった</string>
+    <string name="notice_stopped_body">「アクセシビリティ」でタップして、再び有効にする。</string>
+
+    <!-- Home. -->
+    <string name="section_features">特徴</string>
+    <string name="section_more">もっと見る</string>
+    <string name="feature_on">On</string>
+    <string name="feature_off">オフ</string>
+    <string name="feature_needs_usage_access">利用権限が必要だ</string>
+    <string name="feature_needs_assistant">アシスタントとしてGoogleが必要だ</string>
+    <string name="action_navigate_up">戻る</string>
+
+    <!-- App switching. -->
+    <string name="section_app_switch">アプリの切り替え</string>
+    <string name="label_app_switch">アプリの切り替えを使う</string>
+    <string name="section_app_switch_body">画面の下端を横にスワイプすると、最近使用したアプリを切り替えることができる。</string>
+    <string name="label_usage_access">利用アクセス</string>
+    <string name="label_usage_access_granted">確かに</string>
+    <string name="label_usage_access_missing">アプリを切り替える必要があった</string>
+    <string name="action_grant_usage_access">グラント</string>
+    <string name="section_needs">ニーズ</string>
+    <string name="section_timing">タイミング</string>
+    <string name="section_gestures_it_adds">追加されるジェスチャー</string>
+    <string name="label_last_problem">最後の問題</string>
+
+    <!-- Circle to Search. -->
+    <string name="section_circle_to_search">検索するには丸で囲む</string>
+    <string name="label_circle_to_search">「Circle」を使って検索する</string>
+    <string name="section_circle_to_search_body">システムジェスチャーハンドルの場合と同様に、下端の中央で静止させる。</string>
+    <string name="label_circle_to_search_system_timing">システムの遅延を利用する</string>
+    <string name="label_circle_to_search_hold">保持時間</string>
+    <string name="label_assistant">アシスタントとしてのGoogle</string>
+    <string name="assistant_google">セット</string>
+    <string name="assistant_other">未設定</string>
+    <string name="label_circle_to_search_assistant">デフォルトのデジタルアシスタントアプリとしてGoogleが必要だ。</string>
+    <string name="action_open_assistant_settings">アシスタントの設定</string>
+    <string name="toast_circle_to_search_failed">「Circle to Search」が起動しなかった。Googleがデフォルトのデジタルアシスタントアプリになっているか確認する。</string>
+
+    <!-- Gesture settings. -->
+    <string name="section_gestures">ジェスチャー設定</string>
+    <string name="gesture_settings_summary">エッジ %1$d dp、側面 %2$d dp、底面 %3$d dp</string>
+    <string name="gestures_title">あなたの身振り</string>
+    <string name="gesture_back_name">戻る</string>
+    <string name="gesture_back_how">どちらかの端からスワイプする</string>
+    <string name="gesture_back_left_how">左側からスワイプする</string>
+    <string name="gesture_back_right_how">右側からスワイプする</string>
+    <string name="gesture_home_recents_name">ホームと最近のもの</string>
+    <string name="gesture_home_recents_how">画面の下から上にスワイプするか、上にスワイプしてそのまま押し続ける</string>
+    <string name="gesture_switch_apps_name">前のアプリと次のアプリ</string>
+    <string name="gesture_switch_apps_how">画面の下端に沿って右または左にスワイプする</string>
+    <string name="gesture_previous_app_name">前のアプリ</string>
+    <string name="gesture_previous_app_how">画面の下端に沿って右にスワイプする</string>
+    <string name="gesture_next_app_name">次のアプリ</string>
+    <string name="gesture_next_app_how">画面の下端に沿って左にスワイプする</string>
+    <string name="gesture_circle_to_search_name">検索するには丸で囲む</string>
+    <string name="gesture_circle_to_search_how">下端の中央でじっとしておく</string>
+    <string name="section_edges">エッジ</string>
+    <string name="label_edge_width">エッジの幅</string>
+    <string name="label_left_edge_back">左端</string>
+    <string name="label_right_edge_back">右端</string>
+    <string name="label_landscape_confirm">横向きで確認する</string>
+    <string name="label_landscape_confirm_body">横向きのアプリを終了するには、2回上にスワイプする</string>
+    <string name="section_distance_and_timing">距離とタイミング</string>
+    <string name="label_side_distance">サイドスワイプ</string>
+    <string name="label_bottom_distance">下へスワイプ</string>
+    <string name="label_recents_hold">「最近使ったアプリ」を表示する</string>
+    <string name="label_maximum_duration">スワイプを始めよう</string>
+    <string name="section_feedback">フィードバック</string>
+    <string name="label_haptics">バイブレーション</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_ms">%1$dミリ秒</string>
+    <string name="action_reset_defaults">デフォルト設定に戻す</string>
+    <string name="snackbar_reset">ジェスチャー設定のリセット</string>
+
+    <!-- Update check. Off by default, and the only code that touches the network. -->
+    <string name="update_switch">更新を確認する</string>
+    <string name="update_switch_body">アプリを開くたびに、1日1回GitHubに最新のリリースを問い合わせる。</string>
+    <string name="section_updates">最新情報</string>
+    <string name="update_summary_up_to_date">最新の情報</string>
+    <string name="update_summary_available">アップデートが利用可能だ（%1$s）</string>
+    <string name="update_summary_checking">確認中……</string>
+    <string name="update_summary_no_network">接続されていない</string>
+    <string name="update_summary_rate_limited">GitHubはリクエストを制限している</string>
+    <string name="update_summary_http_error">GitHub が HTTP %1$d を返した</string>
+    <string name="update_summary_bad_response">GitHubからの回答が判読できない</string>
+    <string name="update_summary_check_failed">確認に失敗した</string>
+    <string name="update_summary_no_apk">%1$sにはまだAPKがない</string>
+    <string name="update_summary_nothing_published">まだリリースされていない</string>
+    <string name="update_summary_unreadable_version">バージョンを比較できなかった</string>
+    <string name="update_status">最新リリース</string>
+    <string name="update_not_checked">まだ確認していない</string>
+    <string name="update_check_now">今すぐ確認する</string>
+    <string name="update_download_install">ダウンロードしてインストールする</string>
+    <string name="update_allow_installs">インストールを許可する</string>
+    <string name="update_last_checked">最終確認日時 %1$s</string>
+    <string name="update_checking">GitHubに最新のリリースを問い合わせている……</string>
+    <string name="update_up_to_date">最新の状態だ。現在%1$sを所有しており、最新リリースは%2$sだ。</string>
+    <string name="update_available">%1$sが利用可能だ。%2$sを持っている。</string>
+    <string name="update_no_apk">リリース%1$sにはAPKが添付されていないため、現時点ではインストールできるものはない。</string>
+    <string name="update_nothing_published">GitHubには、まだ公開されたリリースが掲載されていない。</string>
+    <string name="update_unreadable_version">%1$sはバージョン番号ではないため、バージョンを比較できなかった。</string>
+    <string name="update_no_network">GitHub (%1$s) に接続できなかった。接続を確認して、もう一度試してみてください。</string>
+    <string name="update_rate_limited">GitHubはこのネットワークからのリクエストを制限している。後で再度試してほしい。</string>
+    <string name="update_rate_limited_until">GitHubはこのネットワークからのリクエストを制限している。%1$s 経過後に再度試してみてください。</string>
+    <string name="update_http_error">GitHub から HTTP %1$d の応答が返された。後で再度試してみてください。</string>
+    <string name="update_bad_response">GitHubから、このアプリが読み取れない応答（%1$s）が送信された。</string>
+    <string name="update_check_failed">確認に失敗した（%1$s）。もう一度試してみてください。</string>
+    <string name="update_downloading">%1$sをダウンロード中…</string>
+    <string name="update_permission_needed">HyperGestureがアップデートをインストールするには、Androidで許可が必要だ。許可して、ここに戻ってくると、ダウンロードが始まる。</string>
+    <string name="update_confirming">システムのプロンプトで更新を確認する。</string>
+    <string name="update_checksum_mismatch">ダウンロードしたファイルは、GitHubが公開したチェックサムと一致しなかったため、削除され、何もインストールされなかった。</string>
+    <string name="update_unverified">GitHubはこのAPKのチェックサムを公開していなかったため、検証できず、何もインストールされなかった。</string>
+    <string name="update_blocked_host">ダウンロードは%1$sにリダイレクトされたが、これはGitHubのホストではないため、ダウンロードは中止された。</string>
+    <string name="update_download_failed">ダウンロードに失敗した（%1$s）。もう一度試してみてください。</string>
+    <string name="update_install_failed">更新プログラムがインストールされなかった（%1$s）。</string>
+    <string name="update_signature_conflict">このコピー（%1$s）とは異なる鍵で署名されているため、Androidはアップデートを拒否した。</string>
+    <string name="update_declined">システムのプロンプトで更新がキャンセルされ、このコピーはそのままの状態になった。</string>
+    <string name="update_installed">アップデートのインストールが完了した。</string>
+
+    <!-- Troubleshooting. Local only, never transmitted. -->
+    <string name="section_troubleshooting">トラブルシューティング</string>
+    <string name="section_known_fixes">既知の修正事項</string>
+    <string name="fix_stopped_title">アップデート後にジェスチャーが動作しなくなった</string>
+    <string name="fix_stopped_body">サービスを一度停止し、再度起動する</string>
+    <string name="fix_greyed_out_title">スイッチがグレー表示になっている</string>
+    <string name="fix_greyed_out_body">制限付き設定を許可する</string>
+    <string name="action_open">開く</string>
+    <string name="section_adb_grants">ADBの助成金</string>
+    <string name="adb_grants_intro">USBデバッグが有効になっているコンピュータからコマンドを実行する。Xiaomi端末でも、USBデバッグ（セキュリティ設定）を有効にする必要がある。</string>
+    <string name="grant_secure_settings_title">安全な設定を書き込む</string>
+    <string name="grant_secure_settings_body">バーを非表示にしておこう。HyperOSがバーを再び表示したら、また非表示に戻す。</string>
+    <string name="grant_usage_access_body">アプリを切り替える際に、前のアプリを自動的に見つけるようにする。「設定」の「使用状況」からも同様の設定ができる。</string>
+    <string name="chip_granted">確かに</string>
+    <string name="chip_missing">行方不明</string>
+    <string name="action_copy_command">コピー</string>
+    <string name="action_command_copied">コピーした</string>
+    <string name="clip_label_adb_command">HyperGestureのadbコマンド</string>
+    <string name="section_this_device">この装置</string>
+    <string name="section_last_problems">最後の問題</string>
+    <string name="action_refresh_diagnostics">更新</string>
+    <string name="action_clear_failure">クリア</string>
+    <string name="action_copy_failure">ログのコピー</string>
+    <string name="clip_label_failure">HyperGestureの障害ログ</string>
+    <string name="snackbar_failure_copied">ログがコピーされた</string>
+    <string name="diag_android_version">Androidのバージョン</string>
+    <string name="diag_device">デバイス</string>
+    <string name="diag_hyperos">HyperOS / MIUI ビルド</string>
+    <string name="diag_navigation_mode">ナビゲーションモード</string>
+    <string name="diag_service_enabled">サービスが有効になった</string>
+    <string name="diag_service_bound">サービスに紐づけられた</string>
+    <string name="diag_service_running">サービスが稼働中だ</string>
+    <string name="diag_strips_attached">エッジストリップを取り付けた</string>
+    <string name="diag_integration">ナビゲーションの統合</string>
+    <string name="diag_last_failure">前回の失敗</string>
+    <string name="label_last_app_switch_failure">最後のアプリ切り替えの問題</string>
+    <string name="diag_last_circle_to_search_failure">「最後の探索円」問題</string>
+    <string name="diag_last_stuck_stream">最後に反応したタッチ</string>
+    <string name="diag_stop_history">停車や経路の変更</string>
+    <string name="diag_recorded_failure">記録された不具合</string>
+    <string name="diag_none">なし</string>
+    <string name="diag_unknown">不明</string>
+    <string name="value_yes">はい</string>
+    <string name="value_no">いいえ</string>
+    <string name="value_android_version">%1$s（API %2$d）</string>
+    <string name="value_navigation_gestural">ジェスチャー</string>
+    <string name="value_navigation_buttons">ボタン</string>
+    <string name="integration_hyperos">HyperOS</string>
+    <string name="integration_generic">汎用Android</string>
+    <string name="diag_local_only">ここにあるデータはすべて、お使いの端末内に保存される。</string>
+
+    <!-- About. -->
+    <string name="section_about">概要</string>
+    <string name="about_version">バージョン</string>
+    <string name="about_version_summary">バージョン %1$s</string>
+    <string name="about_website">ウェブサイト</string>
+    <string name="about_source">ソースコード</string>
+    <string name="diag_license">ライセンス</string>
+    <string name="section_credits">クレジット</string>
+    <string name="credit_victor_body">「サークル・トゥ・サーチ」、コントロールセンターのタイル</string>
+    <string name="credit_cts_body">「Circle to Search」の起動方法</string>
+</resources>
