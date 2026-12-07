@@ -33,6 +33,12 @@
     <string name="status_stopped_body">スイッチはオンになっているが、サービスは実行されていない。一度オフにしてから、再度オンにしてください。</string>
     <string name="status_degraded">ジェスチャーの準備ができていない</string>
     <string name="status_degraded_body">サービスは実行中だが、Androidがエッジストリップを拒否した。それでも表示されない場合は、サービスを一度停止してから再起動する。</string>
+    <string name="status_paused">ジェスチャーが一時停止している</string>
+    <string name="status_paused_lead">縁のストリップは邪魔にならないように片付けた。</string>
+    <string name="paused_line_manual">コントロールセンターの%1$sタイルから再開する。</string>
+    <string name="paused_line_landscape">画面を正しい向きに戻すか、%1$sの電源を切る。</string>
+    <string name="paused_line_excluded_app">アプリを終了するか、%1$s でそのチェックを外す。</string>
+    <string name="paused_line_pinned">アプリの固定を解除すると、ストリップが再び表示される。</string>
     <string name="status_working">ジェスチャー機能がオンになっている</string>
     <string name="status_working_body">サイドバーからは戻る、下部からは「ホーム」と「最近」だ。</string>
     <string name="status_working_body_left">左側から戻る、下から「ホーム」と「最近使ったもの」だ。</string>
@@ -104,6 +110,16 @@
     <string name="tile_add_refused">このデバイスはタイルの追加を拒否した（コード %1$d）。コントロールセンターを編集して追加してください。</string>
     <string name="tile_add_failed">タイル%1$sの追加をリクエストできなかった。コントロールセンターを編集して追加してください。</string>
     <string name="tile_add_unsupported">このAndroidバージョンでは、タイルの追加機能は利用できない。コントロールセンターを編集して追加してほしい。</string>
+    <string name="pause_tile_label">一時停止のジェスチャー</string>
+    <string name="pause_reason_manual">一時停止中</string>
+    <string name="pause_reason_landscape">横向きで一時停止中</string>
+    <string name="pause_reason_excluded_app">このアプリのために一時停止した</string>
+    <string name="pause_reason_pinned">アプリがピン留めされている間は一時停止される</string>
+    <string name="pause_name_manual">タイルを一時停止</string>
+    <string name="pause_name_landscape">風景</string>
+    <string name="pause_name_excluded_app">対象外のアプリ</string>
+    <string name="pause_name_pinned">ピン留めされたアプリ</string>
+    <string name="pinned_hint">アプリがピン留めされている間は、ジェスチャーが機能しない。システムナビゲーションを使ってピン留めを解除する。</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">通知</string>
@@ -124,6 +140,14 @@
     <string name="feature_needs_usage_access">利用権限が必要だ</string>
     <string name="feature_needs_assistant">アシスタントとしてGoogleが必要だ</string>
     <string name="action_navigate_up">戻る</string>
+    <string name="section_excluded_apps">ジェスチャー機能のないアプリ</string>
+    <string name="excluded_apps_none">なし</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="other">%1$dつのアプリ</item>
+    </plurals>
+    <string name="excluded_apps_body">エッジストリップは、ゲームなど、画面の端付近に操作ボタンがあるアプリが前面にある間は、脇に退く。いずれかのアプリが選択されている間、HyperGestureは前面に表示される各アプリのパッケージ名のみを読み取り、画面上のそれ以外の要素は一切読み取らない。</string>
+    <string name="excluded_apps_search">アプリを検索する</string>
+    <string name="excluded_apps_no_match">該当するアプリはない</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">アプリの切り替え</string>
@@ -175,6 +199,8 @@
     <string name="label_right_edge_back">右端</string>
     <string name="label_landscape_confirm">横向きで確認する</string>
     <string name="label_landscape_confirm_body">横向きのアプリを終了するには、2回上にスワイプする</string>
+    <string name="label_pause_in_landscape">横長の画面で一時停止</string>
+    <string name="label_pause_in_landscape_body">フルスクリーンゲームをプレイする際は、画面を横向きにしてからエッジストリップを取り外す</string>
     <string name="section_distance_and_timing">距離とタイミング</string>
     <string name="label_side_distance">サイドスワイプ</string>
     <string name="label_bottom_distance">下へスワイプ</string>
@@ -265,6 +291,7 @@
     <string name="diag_service_bound">サービスに紐づけられた</string>
     <string name="diag_service_running">サービスが稼働中だ</string>
     <string name="diag_strips_attached">エッジストリップを取り付けた</string>
+    <string name="diag_paused_by">ストリップが一時停止した</string>
     <string name="diag_integration">ナビゲーションの統合</string>
     <string name="diag_last_failure">前回の失敗</string>
     <string name="label_last_app_switch_failure">最後のアプリ切り替えの問題</string>

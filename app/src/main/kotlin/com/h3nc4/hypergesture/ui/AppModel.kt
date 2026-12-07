@@ -47,6 +47,7 @@ import com.h3nc4.hypergesture.navigation.NavigationKeeperSettings
 import com.h3nc4.hypergesture.navigation.NavigationMode
 import com.h3nc4.hypergesture.service.HyperGestureAccessibilityService
 import com.h3nc4.hypergesture.settings.GestureSettingsRepository
+import com.h3nc4.hypergesture.settings.excludedApps
 import com.h3nc4.hypergesture.setup.SetupChecklist
 import com.h3nc4.hypergesture.setup.SetupFacts
 import com.h3nc4.hypergesture.setup.SetupFlag
@@ -75,6 +76,7 @@ internal class AppModel(
     val integration: NavigationIntegration get() = NavigationIntegrationFactory.create(context)
     private val keeperSettings = NavigationKeeperSettings(context)
     private val restoreSettings = context.serviceRestoreSettings
+    private val excludedAppsStore = context.excludedApps
     val snackbar = SnackbarHostState()
 
     /** Null where the integration has no keeper, so the screen leaves the row out. */
@@ -86,6 +88,8 @@ internal class AppModel(
         private set
 
     var configuration by mutableStateOf(GestureConfiguration())
+        private set
+    var excludedApps: Set<String> by mutableStateOf(emptySet())
         private set
     var record by mutableStateOf(SetupRecord())
         private set
@@ -194,6 +198,10 @@ internal class AppModel(
         scope.launch { restoreSettings.setEnabled(enabled) }
     }
 
+    fun setExcluded(packageName: String, excluded: Boolean) {
+        scope.launch { excludedAppsStore.set(packageName, excluded) }
+    }
+
     fun switchKeeper(enabled: Boolean) {
         scope.launch { keeperSettings.setEnabled(enabled) }
     }
@@ -217,8 +225,10 @@ internal class AppModel(
         scope.launch { setupState.record.collect { record = it } }
         scope.launch { keeperSettings.enabled.collect { keeperEnabled = it } }
         scope.launch { restoreSettings.enabled.collect { restoreServiceEnabled = it } }
+        scope.launch { excludedAppsStore.packages.collect { excludedApps = it } }
         scope.launch { HyperGestureAccessibilityService.attachedStrips.drop(1).collect { refresh() } }
         scope.launch { HyperGestureAccessibilityService.connectionLost.drop(1).collect { refresh() } }
+        scope.launch { HyperGestureAccessibilityService.pauseReasons.drop(1).collect { refresh() } }
         // UiAutomation, which uiautomator and screen readers use, unbinds the service for a moment.
         // So a stop shows only once it outlasts that, and a return shows at once.
         HyperGestureAccessibilityService.running.collectLatest { running ->

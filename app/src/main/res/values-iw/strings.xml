@@ -33,6 +33,12 @@
     <string name="status_stopped_body">המתג פועל, אך השירות אינו פועל. כבו אותו והפעילו אותו שוב.</string>
     <string name="status_degraded">המחוות אינן מוכנות</string>
     <string name="status_degraded_body">השירות פועל, אך מערכת ההפעלה אנדרואיד דחתה את רצועות הקצה שלו. אם הן עדיין חסרות, כבו את השירות והפעילו אותו מחדש.</string>
+    <string name="status_paused">המחוות הושעו</string>
+    <string name="status_paused_lead">רצועות הקצה כבר לא מפריעות.</string>
+    <string name="paused_line_manual">המשך מהאריח %1$s במרכז הבקרה.</string>
+    <string name="paused_line_landscape">הפוך את המסך למצב אנכי, או כבה את %1$s.</string>
+    <string name="paused_line_excluded_app">צא מהאפליקציה, או בטל את הסימון שלה ב-%1$s.</string>
+    <string name="paused_line_pinned">הסר את הצמדת האפליקציה כדי להחזיר את הרצועות.</string>
     <string name="status_working">מחוות מופעלות</string>
     <string name="status_working_body">חזרה מהצדדים, \'דף הבית\' ו\'פעילויות אחרונות\' בתחתית.</string>
     <string name="status_working_body_left">חזרה מהצד השמאלי, \'דף הבית\' ו\'פעולות אחרונות\' מהחלק התחתון.</string>
@@ -110,6 +116,16 @@
     <string name="tile_add_refused">המכשיר סירב להוסיף את האריח (קוד %1$d). הוסף אותו באמצעות עריכת \'מרכז הבקרה\'.</string>
     <string name="tile_add_failed">לא ניתן לבקש להוסיף את האריח: %1$s. הוסף אותו באמצעות עריכת \'מרכז הבקרה\'.</string>
     <string name="tile_add_unsupported">גרסת אנדרואיד זו אינה מאפשרת להוסיף את האריח. הוסף אותו באמצעות עריכת \'מרכז הבקרה\'.</string>
+    <string name="pause_tile_label">מחוות השהיה</string>
+    <string name="pause_reason_manual">בהשהיה</string>
+    <string name="pause_reason_landscape">בהשהיה במצב רוחב</string>
+    <string name="pause_reason_excluded_app">הושעה עבור האפליקציה הזו</string>
+    <string name="pause_reason_pinned">מושהה בזמן שאפליקציה מוצמדת</string>
+    <string name="pause_name_manual">אריח \'השהיה\'</string>
+    <string name="pause_name_landscape">נוף</string>
+    <string name="pause_name_excluded_app">אפליקציה שלא נכללה</string>
+    <string name="pause_name_pinned">אפליקציה מוצמדת</string>
+    <string name="pinned_hint">מחוות אינן פועלות כאשר אפליקציה מוצמדת. הסר את ההצמדה באמצעות תפריט הניווט של המערכת.</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">התראות</string>
@@ -130,6 +146,17 @@
     <string name="feature_needs_usage_access">נדרשת גישה לשימוש</string>
     <string name="feature_needs_assistant">זקוק ל-Google כעוזר</string>
     <string name="action_navigate_up">חזרה</string>
+    <string name="section_excluded_apps">אפליקציות ללא מחוות</string>
+    <string name="excluded_apps_none">אין</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">אפליקציה אחת</item>
+        <item quantity="two">%1$d אפליקציות</item>
+        <item quantity="many">%1$d אפליקציות</item>
+        <item quantity="other">%1$d אפליקציות</item>
+    </plurals>
+    <string name="excluded_apps_body">רצועות הקצה נעלמות מהמסך כאשר אפליקציה מסומנת נמצאת בחזית, כגון משחק עם כפתורי שליטה בקצוות. כל עוד אפליקציה כלשהי מסומנת, HyperGesture קורא את שם החבילה של כל אפליקציה שעולה לחזית, ולא שום דבר אחר המופיע על המסך.</string>
+    <string name="excluded_apps_search">חיפוש באפליקציות</string>
+    <string name="excluded_apps_no_match">אין אפליקציות תואמות</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">מעבר בין אפליקציות</string>
@@ -181,6 +208,8 @@
     <string name="label_right_edge_back">הקצה הימני</string>
     <string name="label_landscape_confirm">אשר במצב אופקי</string>
     <string name="label_landscape_confirm_body">החלק כלפי מעלה פעמיים כדי לצאת מאפליקציה במצב רוחב</string>
+    <string name="label_pause_in_landscape">השהיה במצב רוחב</string>
+    <string name="label_pause_in_landscape_body">הסר את רצועות השוליים כשהמסך מונח על צדו, למשחקים במצב מסך מלא</string>
     <string name="section_distance_and_timing">מרחק וזמן</string>
     <string name="label_side_distance">החלקה לצדדים</string>
     <string name="label_bottom_distance">החלקה כלפי מטה</string>
@@ -271,6 +300,7 @@
     <string name="diag_service_bound">קשור לשירות</string>
     <string name="diag_service_running">השירות פועל</string>
     <string name="diag_strips_attached">רצועות קצה מחוברות</string>
+    <string name="diag_paused_by">הרצועות נעצרו</string>
     <string name="diag_integration">שילוב מערכות ניווט</string>
     <string name="diag_last_failure">הכישלון האחרון</string>
     <string name="label_last_app_switch_failure">בעיה במעבר בין האפליקציות האחרונה</string>

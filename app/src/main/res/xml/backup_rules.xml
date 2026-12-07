@@ -21,6 +21,7 @@
 <full-backup-content>
     <exclude domain="file" path="datastore/setup_state.preferences_pb" />
     <exclude domain="file" path="datastore/navigation_keeper.preferences_pb" />
+        <exclude domain="file" path="datastore/pause.preferences_pb" />
     <exclude domain="file" path="last_failure.txt" />
     <exclude domain="external" path="stuck_streams.txt" />
     <exclude domain="file" path="stuck_streams.txt" />

@@ -39,6 +39,16 @@ class GestureSettingsRepositoryTest {
     val folder = TemporaryFolder()
 
     @Test
+    fun `pause in landscape starts off and reads back once turned on`() = runBlocking {
+        val repository = GestureSettingsRepository(MemoryDataStore()) { DebugOverrides() }
+        assertFalse(repository.read().pauseInLandscape)
+
+        repository.update { it.copy(pauseInLandscape = true) }
+
+        assertTrue(repository.read().pauseInLandscape)
+    }
+
+    @Test
     fun `two concurrent updates of different fields both land`() = runBlocking {
         val repository = GestureSettingsRepository(FilesContext(folder.root), MemoryDataStore())
 

@@ -72,6 +72,7 @@ internal class EdgeTouchOverlay(
     private val onGestureAction: (GestureAction, ScreenEdge, Long) -> Unit,
     private val onAppSwitchArmed: (Long) -> Unit,
     private val onStripRefused: (Throwable) -> Unit = {},
+    private val onTouchDown: () -> Unit = {},
     private val layout: OverlayLayout = OverlayLayout(),
 ) {
 
@@ -276,6 +277,7 @@ internal class EdgeTouchOverlay(
     }
 
     private fun onStreamStart(edge: ScreenEdge): Long {
+        onTouchDown()
         bellies.values.forEach(BackBellyOverlay::hide)
         val now = SystemClock.uptimeMillis()
         confirmation.onDown(edge, now)

@@ -33,6 +33,12 @@
     <string name="status_stopped_body">Anahtar açık durumda, ancak hizmet çalışmıyor. Anahtarı kapatıp tekrar açın.</string>
     <string name="status_degraded">Hareketler henüz hazır değil</string>
     <string name="status_degraded_body">Hizmet çalışıyor, ancak Android kenar şeritlerini kabul etmedi. Eğer hâlâ görünmüyorlarsa, hizmeti kapatıp yeniden başlatın.</string>
+    <string name="status_paused">Hareketler duraklatıldı</string>
+    <string name="status_paused_lead">Kenar şeritleri artık yolun dışında.</string>
+    <string name="paused_line_manual">Kontrol Merkezi’ndeki %1$s kutucuğundan devam edin.</string>
+    <string name="paused_line_landscape">Ekranı dik konuma getirin ya d%1$s\'yi kapatın.</string>
+    <string name="paused_line_excluded_app">Uygulamadan çıkın ya da %1$s\'de işaretini kaldırın.</string>
+    <string name="paused_line_pinned">Şeritleri tekrar görüntülemek için uygulamanın sabitlemesini kaldırın.</string>
     <string name="status_working">Hareket algılama özelliği açık</string>
     <string name="status_working_body">Kenarlardan geri dön, alt kısımdan “Ana Sayfa” ve “Sonlar”.</string>
     <string name="status_working_body_left">Sol taraftan geri dön, alt kısımdan Ana Sayfa ve Son Kullanılanlar.</string>
@@ -106,6 +112,16 @@
     <string name="tile_add_refused">Bu cihaz, döşemeyi eklemeyi reddetti (kod %1$d). Kontrol Merkezi’ni düzenleyerek ekleyin.</string>
     <string name="tile_add_failed">%1$s döşemesini ekleme isteği gönderilemedi. Kontrol Merkezi’ni düzenleyerek ekleyin.</string>
     <string name="tile_add_unsupported">Bu Android sürümü, döşemeyi ekleme seçeneği sunmamaktadır. Kontrol Merkezi’ni düzenleyerek ekleyebilirsiniz.</string>
+    <string name="pause_tile_label">Duraklatma hareketleri</string>
+    <string name="pause_reason_manual">Duraklatıldı</string>
+    <string name="pause_reason_landscape">Yatay modda duraklatıldı</string>
+    <string name="pause_reason_excluded_app">Bu uygulama için duraklatıldı</string>
+    <string name="pause_reason_pinned">Bir uygulama sabitlendiğinde duraklatılır</string>
+    <string name="pause_name_manual">Duraklat kutucuğu</string>
+    <string name="pause_name_landscape">Manzara</string>
+    <string name="pause_name_excluded_app">Hariç tutulan uygulama</string>
+    <string name="pause_name_pinned">Sabitlenmiş uygulama</string>
+    <string name="pinned_hint">Bir uygulama sabitlendiğinde hareketler devre dışı kalır. Sistem gezinme menüsünü kullanarak sabitlemeyi kaldırın.</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">Bildirimler</string>
@@ -126,6 +142,15 @@
     <string name="feature_needs_usage_access">Kullanım erişimi gerektirir</string>
     <string name="feature_needs_assistant">Google\'ın asistan olarak kullanılması gerekiyor</string>
     <string name="action_navigate_up">Geri</string>
+    <string name="section_excluded_apps">Hareket özellikleri olmayan uygulamalar</string>
+    <string name="excluded_apps_none">Yok</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">%1$d uygulama</item>
+        <item quantity="other">%1$d uygulama</item>
+    </plurals>
+    <string name="excluded_apps_body">Kenar şeritleri, kenarlara yakın kontrol düğmeleri bulunan bir oyun gibi işaretli bir uygulama ön planda olduğunda kenara çekilir. Herhangi bir uygulama işaretliyken, HyperGesture ön plana gelen her uygulamanın paket adını okur; ekrandaki başka hiçbir şeyi okumaz.</string>
+    <string name="excluded_apps_search">Uygulamaları ara</string>
+    <string name="excluded_apps_no_match">Eşleşen uygulama yok</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">Uygulama arasında geçiş</string>
@@ -177,6 +202,8 @@
     <string name="label_right_edge_back">Sağ kenar</string>
     <string name="label_landscape_confirm">Yatay modda onaylayın</string>
     <string name="label_landscape_confirm_body">Yatay moddaki bir uygulamadan çıkmak için iki kez yukarı kaydırın</string>
+    <string name="label_pause_in_landscape">Yatay modda duraklatma</string>
+    <string name="label_pause_in_landscape_body">Tam ekran oyunlarda, ekranı yan konumdayken kenar şeritlerini kaldırın</string>
     <string name="section_distance_and_timing">Mesafe ve zamanlama</string>
     <string name="label_side_distance">Yan kaydırma</string>
     <string name="label_bottom_distance">Aşağı kaydırma</string>
@@ -267,6 +294,7 @@
     <string name="diag_service_bound">Hizmet sınırlı</string>
     <string name="diag_service_running">Hizmet çalışıyor</string>
     <string name="diag_strips_attached">Kenar şeritleri takıldı</string>
+    <string name="diag_paused_by">Şeritler duraklatıldı</string>
     <string name="diag_integration">Navigasyon entegrasyonu</string>
     <string name="diag_last_failure">Son başarısızlık</string>
     <string name="label_last_app_switch_failure">Son uygulama geçişi sorunu</string>

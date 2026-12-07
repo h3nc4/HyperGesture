@@ -26,11 +26,13 @@ internal object TestTags {
     const val ROW_CIRCLE_TO_SEARCH = "row_circle_to_search"
     const val ROW_UPDATES = "row_updates"
     const val ROW_GESTURE_SETTINGS = "row_gesture_settings"
+    const val ROW_EXCLUDED_APPS = "row_excluded_apps"
     const val ROW_TROUBLESHOOTING = "row_troubleshooting"
     const val ROW_ABOUT = "row_about"
     const val SWITCH_APP_SWITCH = "switch_app_switch"
     const val SWITCH_CIRCLE_TO_SEARCH = "switch_circle_to_search"
     const val SWITCH_LANDSCAPE_CONFIRM = "switch_landscape_confirm"
+    const val SWITCH_PAUSE_IN_LANDSCAPE = "switch_pause_in_landscape"
     const val SWITCH_RESTORE_SERVICE = "switch_restore_service"
     const val USAGE_ACCESS = "usage_access"
     const val DIAG_CIRCLE_TO_SEARCH_FAILURE = "diag_circle_to_search_failure"
@@ -44,6 +46,10 @@ internal object TestTags {
     const val SWITCH_KEEP_NAVIGATION = "switch_keep_navigation"
     const val KEEP_NAVIGATION_GRANT = "keep_navigation_grant"
     const val GRANT_STATE = "grant_state"
+    const val EXCLUDED_APPS_SEARCH = "excluded_apps_search"
+
+    /** Each app's row on Apps without gestures adds its package name to it. */
+    const val EXCLUDED_APP = "excluded_app_"
 
     /** The step's I did it and Undo buttons add _confirm and _undo to it. */
     const val STEP_RECENTS_LOCK = "step_recents_lock"

@@ -55,6 +55,12 @@ internal fun GestureSettingsScreen(model: AppModel) {
         supporting = stringResource(R.string.label_landscape_confirm_body),
         tag = TestTags.SWITCH_LANDSCAPE_CONFIRM,
     ) { updated -> model.update { it.copy(landscapeConfirmEnabled = updated) } }
+    ToggleRow(
+        label = stringResource(R.string.label_pause_in_landscape),
+        checked = configuration.pauseInLandscape,
+        supporting = stringResource(R.string.label_pause_in_landscape_body),
+        tag = TestTags.SWITCH_PAUSE_IN_LANDSCAPE,
+    ) { updated -> model.update { it.copy(pauseInLandscape = updated) } }
 
     SectionHeader(stringResource(R.string.section_distance_and_timing))
     ThresholdSlider(

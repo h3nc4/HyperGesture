@@ -151,6 +151,73 @@ resumed_activity() {
     tr -d '\r' | grep -oE 'topResumedActivity.*' | head -1 || true
 }
 
+# wait_log <grep-pattern> [<tries of half a second>] - fifteen seconds unless told otherwise.
+wait_log() {
+  log_try=1
+  while [ "${log_try}" -le "${2:-30}" ]; do
+    # shellcheck disable=SC2310 # a miss is the retry signal, not an error
+    if log_has "$1"; then
+      return 0
+    fi
+    sleep 0.5
+    log_try=$((log_try + 1))
+  done
+  return 1
+}
+
+# overlay_count - how many accessibility overlays of ours the window manager holds.
+overlay_count() {
+  "${ADB_BIN}" shell dumpsys window windows 2>/dev/null | tr -d '\r' | awk -v pkg="u0 ${PKG}}" '
+    /^  Window #/ { mine = index($0, pkg) > 0 }
+    mine && /ty=ACCESSIBILITY_OVERLAY/ { n++; mine = 0 }
+    END { print n + 0 }'
+}
+
+# expect_no_overlay <description> - every overlay of ours removed within ten seconds.
+expect_no_overlay() {
+  gone_try=1
+  count="$(overlay_count)"
+  while [ "${gone_try}" -le 20 ] && [ "${count}" -ne 0 ]; do
+    sleep 0.5
+    gone_try=$((gone_try + 1))
+    count="$(overlay_count)"
+  done
+  if [ "${count}" -eq 0 ]; then
+    pass "$1"
+  else
+    fail "$1 (${count} overlay windows left)"
+  fi
+}
+
+setting() {
+  "${ADB_BIN}" shell settings get "$1" "$2" 2>/dev/null | tr -d '\r'
+}
+
+# restore_setting <table> <key> <value read before the suite>, where null or empty means it was unset.
+restore_setting() {
+  if [ "$3" = 'null' ] || [ -z "$3" ]; then
+    "${ADB_BIN}" shell settings delete "$1" "$2" >/dev/null 2>&1 || true
+  else
+    "${ADB_BIN}" shell settings put "$1" "$2" "$3" >/dev/null 2>&1 || true
+  fi
+}
+
+# expect_settings <description> <fsg> <mode> - polls, since the keeper answers asynchronously.
+expect_settings() {
+  tries=1
+  while [ "${tries}" -le 10 ]; do
+    fsg="$(setting global force_fsg_nav_bar)"
+    mode="$(setting secure navigation_mode)"
+    if [ "${fsg}" = "$2" ] && [ "${mode}" = "$3" ]; then
+      pass "$1"
+      return 0
+    fi
+    sleep 1
+    tries=$((tries + 1))
+  done
+  fail "$1 (expected fsg=$2 mode=$3, found fsg=${fsg} mode=${mode})"
+}
+
 ################################################################################
 # Input
 
@@ -353,15 +420,15 @@ geometry() {
 #
 # What the app shows, read through uiautomator.
 
-# strips_back_since <marker> - the service reconnected after that log line and its strips went up.
-# An unbind after a reconnect, as a retried dump causes, starts the wait over.
+# strips_back_since <marker> - the service reconnected after that log line and its strips went up,
+# or stayed down for a pause. An unbind after a reconnect, as a retried dump causes, starts the wait over.
 strips_back_since() {
   "${ADB_BIN}" logcat -d -s HyperGesture:I HyperGestureE2E:I 2>/dev/null | tr -d '\r' | awk -v mark="$1" '
     index($0, mark) { seen = 1; next }
     !seen { next }
     /SERVICE_UNBIND|SERVICE_DESTROY/ { connected = 0; up = 0 }
     /SERVICE_CONNECTED/ { connected = 1; up = 0 }
-    connected && /strip BOTTOM installed/ { up = 1 }
+    connected && /strip BOTTOM installed|STRIPS_PAUSED/ { up = 1 }
     END { exit up ? 0 : 1 }'
 }
 
@@ -659,16 +726,4 @@ wait_strip() {
     strip_try=$((strip_try + 1))
   done
   return 1
-}
-
-setting() {
-  "${ADB_BIN}" shell settings get "$1" "$2" 2>/dev/null | tr -d '\r'
-}
-
-restore_setting() {
-  if [ "$3" = 'null' ] || [ -z "$3" ]; then
-    "${ADB_BIN}" shell settings delete "$1" "$2" >/dev/null 2>&1 || true
-  else
-    "${ADB_BIN}" shell settings put "$1" "$2" "$3" >/dev/null 2>&1 || true
-  fi
 }

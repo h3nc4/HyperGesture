@@ -33,6 +33,12 @@
     <string name="status_stopped_body">سوئچ آن ہے، لیکن سروس چل نہیں رہی۔ اسے بند کریں اور دوبارہ آن کریں۔</string>
     <string name="status_degraded"> اشارے تیار نہیں ہیں</string>
     <string name="status_degraded_body">سروس چل رہی ہے، لیکن اینڈرائیڈ نے اپنی کناروں کی پٹیوں کو مسترد کر دیا۔ اگر وہ غائب رہیں تو سروس کو بند کریں اور دوبارہ آن کریں۔</string>
+    <string name="status_paused"> اشارے معطل ہیں</string>
+    <string name="status_paused_lead">کناری پٹیاں راستے سے ہٹ گئی ہیں۔</string>
+    <string name="paused_line_manual">کنٹرول سینٹر میں %1$s ٹائل سے دوبارہ شروع کریں۔</string>
+    <string name="paused_line_landscape">اسکرین کو سیدھا کریں، یا %1$s کو بند کر دیں۔</string>
+    <string name="paused_line_excluded_app">ایپ کو چھوڑ دیں، یا اسے %1$s میں ان ٹِک کر دیں۔</string>
+    <string name="paused_line_pinned">ایپ کو ان پن کریں تاکہ پٹی واپس آجائیں۔</string>
     <string name="status_working"> اشارے آن ہیں</string>
     <string name="status_working_body">سائڈز سے واپس، نیچے سے ہوم اور حالیہ۔</string>
     <string name="status_working_body_left">بائیں جانب سے واپس، نیچے سے ہوم اور حالیہ۔</string>
@@ -106,6 +112,16 @@
     <string name="tile_add_refused">اس آلے نے ٹائل (کوڈ %1$d) شامل کرنے سے انکار کر دیا۔ اسے کنٹرول سینٹر میں ترمیم کر کے شامل کریں۔</string>
     <string name="tile_add_failed">ٹائل شامل کرنے کی درخواست نہیں کی جا سکی: %1$s۔ اسے کنٹرول سینٹر میں ترمیم کر کے شامل کریں۔</string>
     <string name="tile_add_unsupported">یہ اینڈرائیڈ ورژن ٹائل شامل کرنے کی پیشکش نہیں کر سکتا۔ اسے کنٹرول سینٹر میں ترمیم کر کے شامل کریں۔</string>
+    <string name="pause_tile_label">وقف کے اشارے</string>
+    <string name="pause_reason_manual">وقف</string>
+    <string name="pause_reason_landscape">منظرنامے میں معطل</string>
+    <string name="pause_reason_excluded_app">اس ایپ کے لیے معطل</string>
+    <string name="pause_reason_pinned">ایپ پن ہونے کے دوران معطل</string>
+    <string name="pause_name_manual">وقف ٹائل</string>
+    <string name="pause_name_landscape">منظر</string>
+    <string name="pause_name_excluded_app">استثنا شدہ ایپ</string>
+    <string name="pause_name_pinned">پن کی گئی ایپ</string>
+    <string name="pinned_hint">ایپ کو پن کرنے کے دوران اشارے غیر فعال ہیں۔ اسے سسٹم نیویگیشن کے ذریعے ان پن کریں۔</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">اطلاعات</string>
@@ -126,6 +142,15 @@
     <string name="feature_needs_usage_access">استعمال تک رسائی کی ضرورت</string>
     <string name="feature_needs_assistant">اسے معاون کے طور پر گوگل کی ضرورت ہے۔</string>
     <string name="action_navigate_up">واپس</string>
+    <string name="section_excluded_apps">بغیر اشاروں والی ایپس</string>
+    <string name="excluded_apps_none">کوئی نہیں</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">ایک ایپ</item>
+        <item quantity="other">%1$d ایپس</item>
+    </plurals>
+    <string name="excluded_apps_body">جب کوئی ایپ نشان زدہ ہو کر سامنے آتی ہے، مثلاً ایسی گیم جس کے کنٹرولز کناروں کے قریب ہوں، تو کناروں کی پٹی ہٹ جاتی ہے۔ جب بھی کوئی ایپ نشان زدہ ہو، HyperGesture صرف سامنے آنے والی ایپ کا پیکیج نام پڑھتا ہے اور اسکرین پر موجود کسی اور چیز کو نہیں دیکھتا۔</string>
+    <string name="excluded_apps_search">ایپس تلاش کریں</string>
+    <string name="excluded_apps_no_match">کوئی ایپ میل نہیں کھاتی</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">ایپ سوئچنگ</string>
@@ -177,6 +202,8 @@
     <string name="label_right_edge_back">دایاں کنارہ</string>
     <string name="label_landscape_confirm">منظرنامے میں تصدیق کریں</string>
     <string name="label_landscape_confirm_body">لینڈسکیپ ایپ چھوڑنے کے لیے دو بار اوپر سوائپ کریں۔</string>
+    <string name="label_pause_in_landscape">منظر میں وقفہ</string>
+    <string name="label_pause_in_landscape_body">پوری اسکرین گیمز کے لیے، جب اسکرین ایک طرف جھکی ہو تو کناروں کی پٹیوں کو ہٹا دیں۔</string>
     <string name="section_distance_and_timing">فاصلہ اور وقت</string>
     <string name="label_side_distance">ساتھ سوائپ</string>
     <string name="label_bottom_distance">نیچے سوائپ کریں</string>
@@ -267,6 +294,7 @@
     <string name="diag_service_bound">خدمت کے پابند</string>
     <string name="diag_service_running">سروس چل رہی ہے</string>
     <string name="diag_strips_attached">کناری پٹیاں منسلک ہیں</string>
+    <string name="diag_paused_by">سٹرپس رک گئے</string>
     <string name="diag_integration">نیویگیشن انضمام</string>
     <string name="diag_last_failure">آخری ناکامی</string>
     <string name="label_last_app_switch_failure">آخری ایپ سوئچ کا مسئلہ</string>

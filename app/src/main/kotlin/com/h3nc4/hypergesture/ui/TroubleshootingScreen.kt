@@ -39,6 +39,7 @@ import com.h3nc4.hypergesture.diagnostics.StuckStreamLog
 import com.h3nc4.hypergesture.navigation.GenericAndroidNavigationIntegration
 import com.h3nc4.hypergesture.navigation.HyperOSNavigationIntegration
 import com.h3nc4.hypergesture.navigation.NavigationMode
+import com.h3nc4.hypergesture.pause.PauseText
 
 @Composable
 internal fun TroubleshootingScreen(model: AppModel) {
@@ -172,6 +173,10 @@ private fun DeviceRows(diagnostics: Diagnostics) {
     ValueRow(stringResource(R.string.diag_service_bound), yesNo(diagnostics.accessibilityServiceEnabled))
     ValueRow(stringResource(R.string.diag_service_running), yesNo(diagnostics.accessibilityServiceRunning))
     ValueRow(stringResource(R.string.diag_strips_attached), diagnostics.attachedStrips?.toString() ?: none)
+    ValueRow(
+        stringResource(R.string.diag_paused_by),
+        PauseText.namesOf(diagnostics.pauseReasons).map { stringResource(it) }.joinToString().ifEmpty { no },
+    )
     ValueRow(stringResource(R.string.diag_integration), integrationLabel(diagnostics.navigationIntegrationId))
 }
 

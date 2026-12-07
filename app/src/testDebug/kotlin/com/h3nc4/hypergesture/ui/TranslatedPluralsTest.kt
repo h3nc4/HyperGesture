@@ -64,12 +64,14 @@ class TranslatedPluralsTest {
     }
 
     @Test
-    fun `the steps left format in every language`() {
+    fun `the other plurals format in every language`() {
         val problems = tags.flatMap { tag ->
             val (context, _) = localized(tag)
             (0..30).mapNotNull { count ->
-                runCatching { context.resources.getQuantityString(R.plurals.setup_recommended_left, count, count) }
-                    .exceptionOrNull()?.let { "$tag $count throws $it" }
+                runCatching {
+                    context.resources.getQuantityString(R.plurals.setup_recommended_left, count, count)
+                    context.resources.getQuantityString(R.plurals.excluded_apps_summary, count, count)
+                }.exceptionOrNull()?.let { "$tag $count throws $it" }
             }.take(1)
         }
         assertEquals(emptyList<String>(), problems)

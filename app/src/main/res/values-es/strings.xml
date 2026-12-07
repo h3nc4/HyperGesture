@@ -33,6 +33,12 @@
     <string name="status_stopped_body">El interruptor está encendido, pero el servicio no está funcionando. Apágalo y vuelve a encenderlo.</string>
     <string name="status_degraded">Los gestos aún no están listos</string>
     <string name="status_degraded_body">El servicio está en funcionamiento, pero Android rechazó sus bandas laterales. Si siguen sin aparecer, apaga y vuelve a encender el servicio.</string>
+    <string name="status_paused">Los gestos están en pausa</string>
+    <string name="status_paused_lead">Ya quitamos las tiras de los bordes.</string>
+    <string name="paused_line_manual">Reanuda desde el mosaico %1$s en el Centro de control.</string>
+    <string name="paused_line_landscape">Pon la pantalla en posición vertical o apaga %1$s.</string>
+    <string name="paused_line_excluded_app">Sal de la app o desmarca la casilla en %1$s.</string>
+    <string name="paused_line_pinned">Desancla la app para que vuelvan a aparecer las tiras.</string>
     <string name="status_working">Los gestos están activados</string>
     <string name="status_working_body">De los laterales, «Inicio» y «Recientes» de la parte de abajo.</string>
     <string name="status_working_body_left">Volver desde el lado izquierdo; Inicio y Recientes desde la parte de abajo.</string>
@@ -108,6 +114,16 @@
     <string name="tile_add_refused">Este dispositivo no permitió agregar el mosaico (código %1$d). Agregalo editando el Centro de control.</string>
     <string name="tile_add_failed">No se pudo solicitar agregar el mosaico: %1$s. Agregalo editando el Centro de control.</string>
     <string name="tile_add_unsupported">Esta versión de Android no te permite agregar el mosaico. Agregalo editando el Centro de control.</string>
+    <string name="pause_tile_label">Gestos de pausa</string>
+    <string name="pause_reason_manual">En pausa</string>
+    <string name="pause_reason_landscape">En pausa en modo horizontal</string>
+    <string name="pause_reason_excluded_app">En pausa por esta app</string>
+    <string name="pause_reason_pinned">Se pone en pausa mientras una app está anclada</string>
+    <string name="pause_name_manual">Mosaico de pausa</string>
+    <string name="pause_name_landscape">Paisaje</string>
+    <string name="pause_name_excluded_app">Aplicación excluida</string>
+    <string name="pause_name_pinned">Aplicación fijada</string>
+    <string name="pinned_hint">Los gestos no funcionan mientras una app está anclada. Desancla la app usando la navegación del sistema.</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">Notificaciones</string>
@@ -128,6 +144,16 @@
     <string name="feature_needs_usage_access">Se necesita acceso de uso</string>
     <string name="feature_needs_assistant">Necesita a Google como asistente</string>
     <string name="action_navigate_up">Atrás</string>
+    <string name="section_excluded_apps">Aplicaciones sin gestos</string>
+    <string name="excluded_apps_none">Ninguno</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">%1$d app</item>
+        <item quantity="many">%1$d apps</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <string name="excluded_apps_body">Las barras laterales se ocultan cuando hay una app marcada en primer plano, como un juego con controles cerca de los bordes. Mientras haya alguna app marcada, HyperGesture lee el nombre del paquete de cada app que aparece en primer plano, y nada más en la pantalla.</string>
+    <string name="excluded_apps_search">Buscar aplicaciones</string>
+    <string name="excluded_apps_no_match">No hay ninguna app que coincida</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">Cambio de apps</string>
@@ -179,6 +205,8 @@
     <string name="label_right_edge_back">Borde derecho</string>
     <string name="label_landscape_confirm">Confirma en modo horizontal</string>
     <string name="label_landscape_confirm_body">Desliza dos veces hacia arriba para salir de una app en modo horizontal</string>
+    <string name="label_pause_in_landscape">Pausa en el paisaje</string>
+    <string name="label_pause_in_landscape_body">Quita las barras laterales mientras la pantalla está en modo horizontal, para los juegos a pantalla completa</string>
     <string name="section_distance_and_timing">Distancia y tiempo</string>
     <string name="label_side_distance">Deslizamiento lateral</string>
     <string name="label_bottom_distance">Deslizar hacia abajo</string>
@@ -269,6 +297,7 @@
     <string name="diag_service_bound">Vinculado al servicio</string>
     <string name="diag_service_running">El servicio está en funcionamiento</string>
     <string name="diag_strips_attached">Tiras de borde colocadas</string>
+    <string name="diag_paused_by">Las tiras se detuvieron</string>
     <string name="diag_integration">Integración de la navegación</string>
     <string name="diag_last_failure">Último fallo</string>
     <string name="label_last_app_switch_failure">Problema con el último cambio de app</string>

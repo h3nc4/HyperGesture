@@ -33,6 +33,12 @@
     <string name="status_stopped_body">Перемикач увімкнено, але служба не працює. Вимкніть її та знову увімкніть.</string>
     <string name="status_degraded">Жести ще не готові</string>
     <string name="status_degraded_body">Служба працює, але Android не відображає її бічні смуги. Якщо вони й надалі не відображаються, вимкніть службу та увімкніть її знову.</string>
+    <string name="status_paused">Жести призупинено</string>
+    <string name="status_paused_lead">Крайові смуги прибрано.</string>
+    <string name="paused_line_manual">Продовжити з плитки %1$s у Центрі керування.</string>
+    <string name="paused_line_landscape">Поверніть екран у вертикальне положення або вимкніть %1$s.</string>
+    <string name="paused_line_excluded_app">Закрийте додаток або зніміть галочку біля нього в %1$s.</string>
+    <string name="paused_line_pinned">Зніміть фіксацію додатка, щоб знову відобразити смужки.</string>
     <string name="status_working">Жести увімкнено</string>
     <string name="status_working_body">З боків — «Назад», знизу — «Головна» та «Останні».</string>
     <string name="status_working_body_left">Назад — з лівого боку, «Головна» та «Останні» — знизу.</string>
@@ -110,6 +116,16 @@
     <string name="tile_add_refused">Цей пристрій відмовився додати плитку (код %1$d). Додайте її, змінивши налаштування в «Центрі керування».</string>
     <string name="tile_add_failed">Не вдалося надіслати запит на додавання плитки: %1$s. Додайте її, змінивши налаштування в «Центрі керування».</string>
     <string name="tile_add_unsupported">Ця версія для Android не підтримує додавання цієї плитки. Додайте її, змінивши налаштування «Центру керування».</string>
+    <string name="pause_tile_label">Жести паузи</string>
+    <string name="pause_reason_manual">Призупинено</string>
+    <string name="pause_reason_landscape">Призупинено в альбомній орієнтації</string>
+    <string name="pause_reason_excluded_app">Призупинено для цього додатка</string>
+    <string name="pause_reason_pinned">Призупинено, поки додаток закріплено</string>
+    <string name="pause_name_manual">Плитка «Пауза»</string>
+    <string name="pause_name_landscape">Пейзаж</string>
+    <string name="pause_name_excluded_app">Заблокований додаток</string>
+    <string name="pause_name_pinned">Закріплений додаток</string>
+    <string name="pinned_hint">Поки додаток закріплено, жести не працюють. Зніміть закріплення за допомогою системної навігації.</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">Повідомлення</string>
@@ -130,6 +146,17 @@
     <string name="feature_needs_usage_access">Потрібен доступ для використання</string>
     <string name="feature_needs_assistant">Потрібен Google як помічник</string>
     <string name="action_navigate_up">Назад</string>
+    <string name="section_excluded_apps">Додатки без жестів</string>
+    <string name="excluded_apps_none">Немає</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">%1$d додаток</item>
+        <item quantity="few">%1$d додатки</item>
+        <item quantity="many">%1$d додатків</item>
+        <item quantity="other">%1$d додатків</item>
+    </plurals>
+    <string name="excluded_apps_body">Бічні смуги відсуваються вбік, коли на передньому плані знаходиться позначений додаток, наприклад гра з елементами керування біля країв екрана. Поки будь-який додаток позначений, HyperGesture зчитує назву пакета кожного додатка, що виходить на передній план, і нічого іншого на екрані.</string>
+    <string name="excluded_apps_search">Пошук додатків</string>
+    <string name="excluded_apps_no_match">Не знайдено відповідних додатків</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">Перемикання між додатками</string>
@@ -181,6 +208,8 @@
     <string name="label_right_edge_back">Правий край</string>
     <string name="label_landscape_confirm">Підтвердити в альбомній орієнтації</string>
     <string name="label_landscape_confirm_body">Двічі проведіть пальцем вгору, щоб вийти з програми в альбомному режимі</string>
+    <string name="label_pause_in_landscape">Пауза в пейзажі</string>
+    <string name="label_pause_in_landscape_body">Зніміть бічні смужки, коли екран розташований горизонтально, для ігор у повноекранному режимі</string>
     <string name="section_distance_and_timing">Відстань і час</string>
     <string name="label_side_distance">Бічний удар</string>
     <string name="label_bottom_distance">Проведення пальцем вниз</string>
@@ -271,6 +300,7 @@
     <string name="diag_service_bound">Прив’язаний до служби</string>
     <string name="diag_service_running">Служба працює</string>
     <string name="diag_strips_attached">Крайкові планки прикріплені</string>
+    <string name="diag_paused_by">Смуги призупинено</string>
     <string name="diag_integration">Інтеграція навігації</string>
     <string name="diag_last_failure">Остання невдача</string>
     <string name="label_last_app_switch_failure">Проблема з останнім перемиканням між додатками</string>
