@@ -18,11 +18,14 @@
 import type { Strings } from "./i18n/en";
 
 // The card shows the lede's last sentence, and the alt repeats the card's text, so neither needs a translation of its own.
+const drawn = new Set(["en", "pt"]);
+
 export function ogImage(t: Strings) {
+  const base = t.lang.split("-")[0];
   const line = t.hero.lede.split(/(?<=\.) /).pop() ?? t.hero.lede;
   return {
     line,
-    path: `/og/${t.lang.split("-")[0]}.png`,
+    path: `/og/${drawn.has(base) ? base : "en"}.png`,
     width: 1200,
     height: 630,
     alt: `HyperGesture. ${t.hero.title}. ${line}`,

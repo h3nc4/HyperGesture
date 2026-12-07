@@ -23,6 +23,7 @@ const path = (text: string) => `<span class="path">${text}</span>`;
 
 export const pt: Strings = {
   lang: "pt-BR",
+  dir: "ltr",
   locale: "pt-BR",
   home: "/pt/",
   title: "HyperGesture: navegação por gestos no HyperOS, com qualquer launcher",
@@ -157,6 +158,7 @@ export const pt: Strings = {
     license: "Licença GPL-3.0-or-later. Nenhum rastreador neste site.",
     trademarks:
       "Xiaomi, HyperOS e MIUI são marcas registradas da Xiaomi. O HyperGesture não tem vínculo com a Xiaomi. Android é uma marca registrada da Google LLC.",
+    machine: "",
   },
 
   notFound: {
