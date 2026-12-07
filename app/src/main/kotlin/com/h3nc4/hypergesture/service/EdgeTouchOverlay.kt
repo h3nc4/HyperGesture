@@ -40,9 +40,12 @@ import com.h3nc4.hypergesture.gesture.GestureConfiguration
 import com.h3nc4.hypergesture.gesture.GestureTracker
 import com.h3nc4.hypergesture.gesture.HapticGate
 import com.h3nc4.hypergesture.gesture.LandscapeConfirm
+import com.h3nc4.hypergesture.gesture.PointerAxes
 import com.h3nc4.hypergesture.gesture.ScreenEdge
+import com.h3nc4.hypergesture.gesture.SharedTouch
 import com.h3nc4.hypergesture.gesture.TouchRecording
 import com.h3nc4.hypergesture.gesture.TouchSample
+import com.h3nc4.hypergesture.gesture.TouchStarts
 import com.h3nc4.hypergesture.gesture.TrackerAction
 
 /**
@@ -85,6 +88,8 @@ internal class EdgeTouchOverlay(
     private val othersCheck = Runnable(::onOthersCheck)
 
     private val journal = StreamJournal()
+
+    private val touchStarts = TouchStarts()
 
     // Owned here rather than by a strip, so a pending pill is kept across a reinstall.
     private val confirmation = LandscapeConfirm()
@@ -167,7 +172,7 @@ internal class EdgeTouchOverlay(
 
     // After the strips and retried from the handler, so a refused probe never holds them back.
     private fun installKeyboardWatch() {
-        val watch = KeyboardWatch(context, windowManager, ::onKeyboardTop)
+        val watch = KeyboardWatch(context, windowManager, ::onKeyboardTop, touchStarts::heard)
         keyboard = watch
         StripInstaller(
             install = {
@@ -202,11 +207,12 @@ internal class EdgeTouchOverlay(
             belly = bellies[edge],
             journal = journal,
             onStreamStart = { onStreamStart(edge) },
+            onOutside = touchStarts::heard,
             onActivity = ::onActivity,
             onAppSwitchArmed = { stream -> if (hold.isCurrent(stream)) onAppSwitchArmed(stream) },
             admit = { stream, action -> hold.isCurrent(stream) && admit(action, edge) },
             onFire = { stream, action -> if (hold.isCurrent(stream)) onFire(action, edge, stream) },
-            onUnused = { stream, samples -> onUnused(edge, stream, samples) },
+            onUnused = { stream, samples, share -> onUnused(edge, stream, samples, share) },
             onStreamEnd = { stream -> endStream(edge, stream) },
         )
         val params = paramsFor(edge, configuration, geometry)
@@ -234,6 +240,10 @@ internal class EdgeTouchOverlay(
             WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                 WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+                // Outside touches tell a strip's replay whether another finger began the touch.
+                WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or
+                // Unsplit, a strip holding one finger takes every later finger from the app as well.
+                WindowManager.LayoutParams.FLAG_SPLIT_TOUCH or
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
             PixelFormat.TRANSLUCENT,
         ).apply {
@@ -300,10 +310,18 @@ internal class EdgeTouchOverlay(
         onGestureAction(action, edge, stream)
     }
 
-    private fun onUnused(edge: ScreenEdge, stream: Long, samples: List<TouchSample>) {
+    private fun onUnused(edge: ScreenEdge, stream: Long, samples: List<TouchSample>, share: SharedTouch) {
         if (!hold.isCurrent(stream)) return
         if (!hold.mayReplay(stream)) {
             journal.add("replay skipped, the strips were given back during this touch")
+            endStream(edge, stream)
+            return
+        }
+        // Another window hears a touch begin, so one strip alone with no keyboard watch has no witness.
+        val witnessed = strips.size > 1 || keyboard?.installed == true
+        share.sharedBy(touchStarts.newestDownMs, witnessed)?.let { sharedBy ->
+            Log.i(TAG, "REPLAY_SKIPPED_SHARED $edge ${sharedBy.id}")
+            journal.add("replay skipped, another finger shared the touch (${sharedBy.id})")
             endStream(edge, stream)
             return
         }
@@ -475,17 +493,19 @@ internal class EdgeTouchOverlay(
         private val belly: BackBellyOverlay?,
         private val journal: StreamJournal,
         private val onStreamStart: () -> Long,
+        private val onOutside: (Long) -> Unit,
         private val onActivity: (Long) -> Unit,
         private val onAppSwitchArmed: (Long) -> Unit,
         private val admit: (Long, GestureAction) -> Boolean,
         private val onFire: (Long, GestureAction) -> Unit,
-        private val onUnused: (Long, List<TouchSample>) -> Unit,
+        private val onUnused: (Long, List<TouchSample>, SharedTouch) -> Unit,
         private val onStreamEnd: (Long) -> Unit,
     ) : View(context) {
 
         private val samples = TouchRecording(MAX_SAMPLES)
         private var abandoned = false
         private val haptics = HapticGate()
+        private val share = SharedTouch()
 
         // The overlay's token for the touch in progress, so it can tell a stale callback apart.
         private var stream = 0L
@@ -516,6 +536,11 @@ internal class EdgeTouchOverlay(
         override fun onTouchEvent(event: MotionEvent): Boolean {
             // rawX/rawY are display coordinates, which is what the replay path expects.
             val sample = TouchSample(event.rawX, event.rawY, event.eventTime)
+            // Another touch beginning, never part of this strip's stream. Its down time is the touch's own.
+            if (event.actionMasked == MotionEvent.ACTION_OUTSIDE) {
+                onOutside(event.downTime)
+                return false
+            }
             if (event.actionMasked != MotionEvent.ACTION_DOWN) onActivity(stream)
             return when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
@@ -523,12 +548,14 @@ internal class EdgeTouchOverlay(
                     abandoned = false
                     haptics.reset()
                     samples.add(sample)
+                    share.onDown(event.downTime, axesOf(event))
                     note("$edge DOWN at ${sample.xPx.toInt()},${sample.yPx.toInt()}")
                     stream = onStreamStart()
                     track(tracker.onDown(sample), sample, replayable = false)
                     true
                 }
                 MotionEvent.ACTION_MOVE -> {
+                    share.onMove(axesOf(event))
                     samples.add(sample)
                     track(tracker.onMove(sample), sample, replayable = false)
                     true
@@ -576,6 +603,15 @@ internal class EdgeTouchOverlay(
                 }
             }
         }
+
+        private fun axesOf(event: MotionEvent) = PointerAxes(
+            event.rawX,
+            event.rawY,
+            event.pressure,
+            event.size,
+            event.touchMajor,
+            event.touchMinor,
+        )
 
         private fun note(message: String) {
             Log.d(TAG, message)
@@ -629,7 +665,7 @@ internal class EdgeTouchOverlay(
                     cancelHold()
                     note("$edge unused (${action.reason})")
                     if (replayable && !samples.isEmpty()) {
-                        onUnused(stream, samples.snapshot())
+                        onUnused(stream, samples.snapshot(), share)
                         return true
                     }
                 }

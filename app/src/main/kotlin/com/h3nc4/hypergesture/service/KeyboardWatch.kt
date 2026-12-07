@@ -35,9 +35,13 @@ internal class KeyboardWatch(
     private val context: Context,
     private val windowManager: WindowManager,
     private val onKeyboardTop: (Int?) -> Unit,
+    private val onTouchStart: (Long) -> Unit,
 ) {
 
     private var view: View? = null
+
+    val installed: Boolean
+        get() = view != null
 
     private val handler = Handler(Looper.getMainLooper())
 
@@ -59,7 +63,10 @@ internal class KeyboardWatch(
         follow.check()
         val watcher = object : View(context) {
             override fun onTouchEvent(event: MotionEvent): Boolean {
-                if (event.actionMasked == MotionEvent.ACTION_OUTSIDE) follow.check()
+                if (event.actionMasked == MotionEvent.ACTION_OUTSIDE) {
+                    onTouchStart(event.downTime)
+                    follow.check()
+                }
                 return false
             }
         }
