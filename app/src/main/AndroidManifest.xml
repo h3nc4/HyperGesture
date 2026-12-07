@@ -50,7 +50,8 @@
     <!--
       Package visibility, not a permission: since Android 11 getLaunchIntentForPackage returns
       null for an app we have not declared an interest in, which silently reduced the app
-      switch order to the handful of system packages that are visible by default.
+      switch order to the handful of system packages that are visible by default. The same
+      element lists the apps a user can exclude from gestures.
     -->
     <queries>
         <intent>
@@ -118,6 +119,25 @@
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
+        </service>
+
+        <!-- Control Center tile that takes the edge strips away until it is tapped again. -->
+        <service
+            android:name=".setup.PauseTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_pause"
+            android:label="@string/pause_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <!-- Active, so SystemUI binds it each time the service asks for a redraw, panel open or not. -->
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="true" />
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
         </service>
 
         <receiver

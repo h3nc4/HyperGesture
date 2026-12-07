@@ -33,6 +33,12 @@
     <string name="status_stopped_body">De schakelaar staat aan, maar de dienst draait niet. Zet hem even uit en weer aan.</string>
     <string name="status_degraded">De gebaren zijn nog niet klaar</string>
     <string name="status_degraded_body">De service draait, maar Android heeft de randstroken geweigerd. Als ze nog steeds ontbreken, zet de service dan even uit en weer aan.</string>
+    <string name="status_paused">Gebaren zijn gepauzeerd</string>
+    <string name="status_paused_lead">De randstrips zitten niet meer in de weg.</string>
+    <string name="paused_line_manual">Ga verder vanaf de tegel %1$s in het Controlecentrum.</string>
+    <string name="paused_line_landscape">Draai het scherm rechtop, of zet %1$s uit.</string>
+    <string name="paused_line_excluded_app">Sluit de app af, of schakel het uit in %1$s.</string>
+    <string name="paused_line_pinned">Maak de app los om de stroken weer te laten verschijnen.</string>
     <string name="status_working">Gebaren zijn ingeschakeld</string>
     <string name="status_working_body">Terug vanaf de zijkanten, ‘Home’ en ‘Recents’ vanaf de onderkant.</string>
     <string name="status_working_body_left">Terug vanaf de linkerkant, ‘Home’ en ‘Recents’ vanaf de onderkant.</string>
@@ -106,6 +112,16 @@
     <string name="tile_add_refused">Dit apparaat wilde de tegel niet toevoegen (code %1$d). Voeg hem toe door het Controlecentrum aan te passen.</string>
     <string name="tile_add_failed">Het is niet gelukt om de tegel %1$s toe te voegen. Voeg deze toe door het Configuratiecentrum te bewerken.</string>
     <string name="tile_add_unsupported">In deze Android-versie kun je de tegel niet toevoegen. Voeg hem toe door het Control Center aan te passen.</string>
+    <string name="pause_tile_label">Pauzegebaren</string>
+    <string name="pause_reason_manual">Gepauzeerd</string>
+    <string name="pause_reason_landscape">Gepauzeerd in liggende stand</string>
+    <string name="pause_reason_excluded_app">Even gepauzeerd voor deze app</string>
+    <string name="pause_reason_pinned">Wordt onderbroken als een app is vastgezet</string>
+    <string name="pause_name_manual">Tegel \'Pauze\'</string>
+    <string name="pause_name_landscape">Landschap</string>
+    <string name="pause_name_excluded_app">Uitgesloten app</string>
+    <string name="pause_name_pinned">Vastgezette app</string>
+    <string name="pinned_hint">Gebaren werken niet als een app is vastgezet. Maak de app los via de systeemnavigatie.</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">Meldingen</string>
@@ -126,6 +142,15 @@
     <string name="feature_needs_usage_access">Toegang voor gebruik nodig</string>
     <string name="feature_needs_assistant">Heeft Google nodig als assistent</string>
     <string name="action_navigate_up">Terug</string>
+    <string name="section_excluded_apps">Apps zonder gebaren</string>
+    <string name="excluded_apps_none">Geen</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <string name="excluded_apps_body">De randstroken gaan opzij als er een aangevinkte app op de voorgrond staat, zoals een spel met bedieningsknoppen aan de randen. Zolang er een app is aangevinkt, leest HyperGesture alleen de pakketnaam van elke app die op de voorgrond verschijnt, en verder niets op het scherm.</string>
+    <string name="excluded_apps_search">Apps zoeken</string>
+    <string name="excluded_apps_no_match">Er zijn geen overeenkomende apps</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">Van app wisselen</string>
@@ -177,6 +202,8 @@
     <string name="label_right_edge_back">Rechterrand</string>
     <string name="label_landscape_confirm">Bevestig in liggende stand</string>
     <string name="label_landscape_confirm_body">Veeg twee keer omhoog om een app in liggende modus te verlaten</string>
+    <string name="label_pause_in_landscape">Pauze in liggend formaat</string>
+    <string name="label_pause_in_landscape_body">Haal de randstrips eraf terwijl het scherm op zijn kant ligt, voor games op volledig scherm</string>
     <string name="section_distance_and_timing">Afstand en timing</string>
     <string name="label_side_distance">Zijwaartse veegbeweging</string>
     <string name="label_bottom_distance">Veeg naar beneden</string>
@@ -267,6 +294,7 @@
     <string name="diag_service_bound">Servicegebonden</string>
     <string name="diag_service_running">De dienst is in bedrijf</string>
     <string name="diag_strips_attached">Randstrips aangebracht</string>
+    <string name="diag_paused_by">Strips zijn even onderbroken</string>
     <string name="diag_integration">Integratie van navigatiesystemen</string>
     <string name="diag_last_failure">Laatste mislukking</string>
     <string name="label_last_app_switch_failure">Probleem met het wisselen naar de laatste app</string>

@@ -33,6 +33,12 @@
     <string name="status_stopped_body">Comutatorul este pornit, dar serviciul nu funcționează. Opriți-l și porniți-l din nou.</string>
     <string name="status_degraded">Gesturile nu sunt gata</string>
     <string name="status_degraded_body">Serviciul funcționează, dar Android nu a acceptat benzile laterale. Dacă acestea continuă să lipsească, opriți și reporniți serviciul.</string>
+    <string name="status_paused">Gesturile sunt întrerupte</string>
+    <string name="status_paused_lead">Benzile de margine nu mai stau în cale.</string>
+    <string name="paused_line_manual">Reia din caseta %1$s din Centrul de control.</string>
+    <string name="paused_line_landscape">Rotește ecranul în poziție verticală sau oprește %1$s.</string>
+    <string name="paused_line_excluded_app">Ieși din aplicație sau debifează opțiunea respectivă în %1$s.</string>
+    <string name="paused_line_pinned">Desprinde aplicația pentru a afișa din nou benzile.</string>
     <string name="status_working">Gesturile sunt activate</string>
     <string name="status_working_body">Înapoi din colțuri, „Acasă” și „Recente” din partea de jos.</string>
     <string name="status_working_body_left">Înapoi din partea stângă, Acasă și Recente din partea de jos.</string>
@@ -108,6 +114,16 @@
     <string name="tile_add_refused">Acest dispozitiv a refuzat să adauge pictograma (cod %1$d). Adăugați-o modificând setările din Centrul de control.</string>
     <string name="tile_add_failed">Nu s-a putut solicita adăugarea plăcii: %1$s. Adăugați-o modificând Centrul de control.</string>
     <string name="tile_add_unsupported">Această versiune Android nu permite adăugarea acestei pictograme. Adăugați-o modificând Centrul de control.</string>
+    <string name="pause_tile_label">Gesturi de pauză</string>
+    <string name="pause_reason_manual">În pauză</string>
+    <string name="pause_reason_landscape">În pauză, în orientare orizontală</string>
+    <string name="pause_reason_excluded_app">A fost pusă în pauză pentru această aplicație</string>
+    <string name="pause_reason_pinned">Se oprește temporar atunci când o aplicație este fixată</string>
+    <string name="pause_name_manual">Casetă de pauză</string>
+    <string name="pause_name_landscape">Peisaj</string>
+    <string name="pause_name_excluded_app">Aplicație exclusă</string>
+    <string name="pause_name_pinned">Aplicație fixată</string>
+    <string name="pinned_hint">Gestiile sunt dezactivate cât timp o aplicație este fixată. Dezfixeaz-o folosind sistemul de navigare.</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">Notificări</string>
@@ -128,6 +144,16 @@
     <string name="feature_needs_usage_access">Este necesar accesul la utilizare</string>
     <string name="feature_needs_assistant">Necesită Google ca asistent</string>
     <string name="action_navigate_up">Înapoi</string>
+    <string name="section_excluded_apps">Aplicații fără gesturi</string>
+    <string name="excluded_apps_none">Niciuna</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">%1$d aplicație</item>
+        <item quantity="few">%1$d aplicații</item>
+        <item quantity="other">%1$d de aplicații</item>
+    </plurals>
+    <string name="excluded_apps_body">Benzile laterale se retrag atunci când o aplicație selectată se află în prim-plan, cum ar fi un joc cu comenzi amplasate lângă margini. Atât timp cât o aplicație este selectată, HyperGesture citește numele pachetului fiecărei aplicații care apare în prim-plan și nimic altceva de pe ecran.</string>
+    <string name="excluded_apps_search">Căutare aplicații</string>
+    <string name="excluded_apps_no_match">Nu există aplicații corespunzătoare</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">Comutarea între aplicații</string>
@@ -179,6 +205,8 @@
     <string name="label_right_edge_back">Marginea din dreapta</string>
     <string name="label_landscape_confirm">Confirmă în modul peisaj</string>
     <string name="label_landscape_confirm_body">Glisează de două ori în sus pentru a ieși dintr-o aplicație în modul peisaj</string>
+    <string name="label_pause_in_landscape">Pauză în modul peisaj</string>
+    <string name="label_pause_in_landscape_body">Scoateți benzile laterale cu ecranul în poziție orizontală, pentru jocurile pe ecran complet</string>
     <string name="section_distance_and_timing">Distanța și durata</string>
     <string name="label_side_distance">Glisare laterală</string>
     <string name="label_bottom_distance">Glisare în jos</string>
@@ -269,6 +297,7 @@
     <string name="diag_service_bound">Legat de serviciu</string>
     <string name="diag_service_running">Serviciul este în funcțiune</string>
     <string name="diag_strips_attached">Benzi de margine montate</string>
+    <string name="diag_paused_by">Benzi întrerupte</string>
     <string name="diag_integration">Integrarea sistemului de navigație</string>
     <string name="diag_last_failure">Ultima eroare</string>
     <string name="label_last_app_switch_failure">Problema cu ultima aplicație comutată</string>

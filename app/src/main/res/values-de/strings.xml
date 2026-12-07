@@ -33,6 +33,12 @@
     <string name="status_stopped_body">Der Schalter ist eingeschaltet, aber der Dienst läuft nicht. Schalte ihn aus und wieder ein.</string>
     <string name="status_degraded">Die Gesten sind noch nicht fertig</string>
     <string name="status_degraded_body">Der Dienst läuft, aber Android hat die Randstreifen abgelehnt. Falls sie weiterhin fehlen, schalte den Dienst aus und wieder ein.</string>
+    <string name="status_paused">Gesten werden angehalten</string>
+    <string name="status_paused_lead">Die Randleisten sind aus dem Weg.</string>
+    <string name="paused_line_manual">Fahre über die Kachel %1$s im Kontrollzentrum fort.</string>
+    <string name="paused_line_landscape">Dreh den Bildschirm in die richtige Position oder schalte %1$s aus.</string>
+    <string name="paused_line_excluded_app">Verlasse die App oder deaktiviere sie unter %1$s.</string>
+    <string name="paused_line_pinned">Löse die App aus der Anheftung, um die Leisten wieder einzublenden.</string>
     <string name="status_working">Gesten sind aktiviert</string>
     <string name="status_working_body">Zurück von den Seiten, „Startseite“ und „Zuletzt angesehen“ unten.</string>
     <string name="status_working_body_left">Zurück von der linken Seite, „Startseite“ und „Zuletzt verwendet“ unten.</string>
@@ -106,6 +112,16 @@
     <string name="tile_add_refused">Dieses Gerät hat das Hinzufügen der Kachel verweigert (Code %1$d). Füge sie hinzu, indem du das Kontrollzentrum bearbeitest.</string>
     <string name="tile_add_failed">Die Kachel %1$s konnte nicht hinzugefügt werden. Füge sie hinzu, indem du das Kontrollzentrum bearbeitest.</string>
     <string name="tile_add_unsupported">In dieser Android-Version ist das Hinzufügen der Kachel nicht möglich. Füge sie hinzu, indem du das Kontrollzentrum bearbeitest.</string>
+    <string name="pause_tile_label">Pausengesten</string>
+    <string name="pause_reason_manual">Angehalten</string>
+    <string name="pause_reason_landscape">Im Querformat angehalten</string>
+    <string name="pause_reason_excluded_app">Für diese App pausiert</string>
+    <string name="pause_reason_pinned">Wird angehalten, solange eine App angeheftet ist</string>
+    <string name="pause_name_manual">Kachel „Pause“</string>
+    <string name="pause_name_landscape">Landschaft</string>
+    <string name="pause_name_excluded_app">Ausgeschlossene App</string>
+    <string name="pause_name_pinned">Angeheftete App</string>
+    <string name="pinned_hint">Gesten sind deaktiviert, solange eine App angeheftet ist. Hebe die Anheftung über die Systemnavigation auf.</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">Benachrichtigungen</string>
@@ -126,6 +142,15 @@
     <string name="feature_needs_usage_access">Benötigt Zugriffsrechte</string>
     <string name="feature_needs_assistant">Benötigt Google als Assistenten</string>
     <string name="action_navigate_up">Zurück</string>
+    <string name="section_excluded_apps">Apps ohne Gesten</string>
+    <string name="excluded_apps_none">Keine</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">%1$d App</item>
+        <item quantity="other">%1$d Apps</item>
+    </plurals>
+    <string name="excluded_apps_body">Die Randleisten treten in den Hintergrund, solange eine markierte App im Vordergrund ist, zum Beispiel ein Spiel mit Steuerelementen am Rand. Solange eine App markiert ist, liest HyperGesture nur den Paketnamen jeder App, die in den Vordergrund rückt, und sonst nichts auf dem Bildschirm.</string>
+    <string name="excluded_apps_search">Apps suchen</string>
+    <string name="excluded_apps_no_match">Es gibt keine passende App</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">Zwischen Apps wechseln</string>
@@ -177,6 +202,8 @@
     <string name="label_right_edge_back">Rechter Rand</string>
     <string name="label_landscape_confirm">Im Querformat bestätigen</string>
     <string name="label_landscape_confirm_body">Wische zweimal nach oben, um eine App im Querformat zu verlassen</string>
+    <string name="label_pause_in_landscape">Pause im Querformat</string>
+    <string name="label_pause_in_landscape_body">Entferne die Randleisten, während der Bildschirm seitlich ausgerichtet ist, damit du Spiele im Vollbildmodus spielen kannst</string>
     <string name="section_distance_and_timing">Entfernung und Zeit</string>
     <string name="label_side_distance">Seitlicher Schlag</string>
     <string name="label_bottom_distance">Wischbewegung nach unten</string>
@@ -267,6 +294,7 @@
     <string name="diag_service_bound">Servicegebunden</string>
     <string name="diag_service_running">Dienst läuft</string>
     <string name="diag_strips_attached">Kantenstreifen angebracht</string>
+    <string name="diag_paused_by">Die Strips wurden unterbrochen</string>
     <string name="diag_integration">Integration der Navigation</string>
     <string name="diag_last_failure">Letzter Fehler</string>
     <string name="label_last_app_switch_failure">Problem beim letzten App-Wechsel</string>

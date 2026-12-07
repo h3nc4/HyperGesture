@@ -33,6 +33,12 @@
     <string name="status_stopped_body">L\'interrupteur est allumé, mais le service ne fonctionne pas. Éteins-le, puis rallume-le.</string>
     <string name="status_degraded">Les gestes ne sont pas encore prêts</string>
     <string name="status_degraded_body">Le service fonctionne, mais Android a refusé ses bandes latérales. Si elles ne s\'affichent toujours pas, désactive puis réactive le service.</string>
+    <string name="status_paused">Les gestes sont en pause</string>
+    <string name="status_paused_lead">Les bandes de bordure ne gênent plus.</string>
+    <string name="paused_line_manual">Reprends à partir de la vignette %1$s dans le Centre de contrôle.</string>
+    <string name="paused_line_landscape">Remets l\'écran à l\'endroit ou éteins %1$s.</string>
+    <string name="paused_line_excluded_app">Quitte l\'appli ou décoche cette case dans %1$s.</string>
+    <string name="paused_line_pinned">Désépingle l\'appli pour faire réapparaître les bandes.</string>
     <string name="status_working">Les gestes sont activés</string>
     <string name="status_working_body">De retour depuis les colonnes latérales, « Accueil » et « Récents » en bas de page.</string>
     <string name="status_working_body_left">Retour depuis le côté gauche, « Accueil » et « Récents » depuis le bas.</string>
@@ -108,6 +114,16 @@
     <string name="tile_add_refused">Cet appareil a refusé d\'ajouter la vignette (code %1$d). Ajoute-la en modifiant le Centre de contrôle.</string>
     <string name="tile_add_failed">Impossible de demander l\'ajout de la vignette : %1$s. Ajoute-la en modifiant le Centre de contrôle.</string>
     <string name="tile_add_unsupported">Cette version Android ne permet pas d\'ajouter la vignette. Ajoute-la en modifiant le Centre de contrôle.</string>
+    <string name="pause_tile_label">Gestes de pause</string>
+    <string name="pause_reason_manual">En pause</string>
+    <string name="pause_reason_landscape">En pause, en mode paysage</string>
+    <string name="pause_reason_excluded_app">J\'ai mis cette appli en pause</string>
+    <string name="pause_reason_pinned">Mise en pause lorsqu\'une appli est épinglée</string>
+    <string name="pause_name_manual">Tuile « Pause »</string>
+    <string name="pause_name_landscape">Paysage</string>
+    <string name="pause_name_excluded_app">Application exclue</string>
+    <string name="pause_name_pinned">Application épinglée</string>
+    <string name="pinned_hint">Les gestes sont désactivés lorsqu\'une appli est épinglée. Dé-épingle-la à l\'aide de la navigation système.</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">Notifications</string>
@@ -128,6 +144,16 @@
     <string name="feature_needs_usage_access">Accès nécessaire pour l\'utilisation</string>
     <string name="feature_needs_assistant">Il faut Google comme assistant</string>
     <string name="action_navigate_up">Retour</string>
+    <string name="section_excluded_apps">Des applis sans gestes</string>
+    <string name="excluded_apps_none">Aucun</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">%1$d appli</item>
+        <item quantity="many">%1$d applis</item>
+        <item quantity="other">%1$d applis</item>
+    </plurals>
+    <string name="excluded_apps_body">Les barres latérales s\'effacent lorsqu\'une appli cochée est au premier plan, comme un jeu dont les commandes se trouvent près des bords. Tant qu\'une appli est cochée, HyperGesture lit le nom du paquet de chaque appli qui passe au premier plan, et rien d\'autre à l\'écran.</string>
+    <string name="excluded_apps_search">Rechercher des applications</string>
+    <string name="excluded_apps_no_match">Aucune application ne correspond</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">Changement d\'application</string>
@@ -179,6 +205,8 @@
     <string name="label_right_edge_back">Bord droit</string>
     <string name="label_landscape_confirm">Confirmer en mode paysage</string>
     <string name="label_landscape_confirm_body">Fais glisser deux fois vers le haut pour quitter une appli en mode paysage</string>
+    <string name="label_pause_in_landscape">Pause en mode paysage</string>
+    <string name="label_pause_in_landscape_body">Retire les bandes latérales quand l\'écran est en mode paysage, pour les jeux en plein écran</string>
     <string name="section_distance_and_timing">Distance et temps</string>
     <string name="label_side_distance">Coup latéral</string>
     <string name="label_bottom_distance">Glisser vers le bas</string>
@@ -269,6 +297,7 @@
     <string name="diag_service_bound">Lié au service</string>
     <string name="diag_service_running">Le service est en cours</string>
     <string name="diag_strips_attached">Bandes de finition posées</string>
+    <string name="diag_paused_by">Les bandes sont en pause</string>
     <string name="diag_integration">Intégration de la navigation</string>
     <string name="diag_last_failure">Dernier échec</string>
     <string name="label_last_app_switch_failure">Problème lors du dernier changement d\'application</string>

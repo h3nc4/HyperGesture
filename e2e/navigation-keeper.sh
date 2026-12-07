@@ -38,10 +38,6 @@ fi
 PERMISSION='android.permission.WRITE_SECURE_SETTINGS'
 TILE="${PKG}/.setup.GestureTileService"
 
-setting() {
-  "${ADB_BIN}" shell settings get "$1" "$2" 2>/dev/null | tr -d '\r'
-}
-
 put() {
   "${ADB_BIN}" shell settings put "$1" "$2" "$3" >/dev/null
 }
@@ -203,22 +199,6 @@ setup_shows_switch() {
   find_id switch_keep_navigation >/dev/null
 }
 
-# expect_settings <description> <fsg> <mode> - polls, since the keeper answers asynchronously.
-expect_settings() {
-  tries=1
-  while [ "${tries}" -le 8 ]; do
-    fsg="$(setting global force_fsg_nav_bar)"
-    mode="$(setting secure navigation_mode)"
-    if [ "${fsg}" = "$2" ] && [ "${mode}" = "$3" ]; then
-      pass "$1"
-      return 0
-    fi
-    sleep 1
-    tries=$((tries + 1))
-  done
-  fail "$1 (expected fsg=$2 mode=$3, found fsg=${fsg} mode=${mode})"
-}
-
 # Every case resets the bar by hand, then waits as long as a restore would take.
 reset_bar() {
   put global force_fsg_nav_bar 0
@@ -243,15 +223,6 @@ turn_on_service() {
 
 original_fsg="$(setting global force_fsg_nav_bar)"
 original_mode="$(setting secure navigation_mode)"
-
-# restore_setting <table> <key> <value read before the suite>, where null means it was unset.
-restore_setting() {
-  if [ "$3" = 'null' ]; then
-    "${ADB_BIN}" shell settings delete "$1" "$2" >/dev/null 2>&1 || true
-  else
-    put "$1" "$2" "$3"
-  fi
-}
 
 # The tile is added and removed through SystemUI, which calls the app back to record either.
 remove_tile() {

@@ -81,6 +81,8 @@ data class GestureConfiguration(
     val hapticFeedbackEnabled: Boolean = true,
     /** On by default, as HyperOS asks for a second bottom swipe in a landscape app. */
     val landscapeConfirmEnabled: Boolean = true,
+    /** Off by default. Removes the strips in landscape, for a full-screen game that edge touches would freeze. */
+    val pauseInLandscape: Boolean = false,
     /** Off by default: it takes a still finger on the bottom edge away from the app underneath. */
     val circleToSearchEnabled: Boolean = false,
     /** On by default, as the system's own handle waits for the "touch and hold delay". */
@@ -103,6 +105,7 @@ data class GestureConfiguration(
         leftEdgeBackEnabled = source.leftEdgeBackEnabled,
         rightEdgeBackEnabled = source.rightEdgeBackEnabled,
         landscapeConfirmEnabled = source.landscapeConfirmEnabled,
+        pauseInLandscape = source.pauseInLandscape,
         sideMinimumSwipeDistanceDp = source.sideMinimumSwipeDistanceDp,
         bottomMinimumSwipeDistanceDp = source.bottomMinimumSwipeDistanceDp,
         recentsHoldMs = source.recentsHoldMs,

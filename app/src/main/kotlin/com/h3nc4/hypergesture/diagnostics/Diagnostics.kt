@@ -26,6 +26,7 @@ import android.view.accessibility.AccessibilityManager
 import com.h3nc4.hypergesture.navigation.NavigationIntegrationFactory
 import com.h3nc4.hypergesture.navigation.NavigationMode
 import com.h3nc4.hypergesture.navigation.NavigationModeReader
+import com.h3nc4.hypergesture.pause.PauseReason
 import com.h3nc4.hypergesture.service.AppSwitcher
 import com.h3nc4.hypergesture.service.GestureActionPerformer
 import com.h3nc4.hypergesture.service.HyperGestureAccessibilityService
@@ -48,6 +49,8 @@ data class Diagnostics(
     val attachedStrips: Int?,
     /** The framework reset the live instance's window token without unbinding it. */
     val connectionLost: Boolean,
+    /** The pause reasons the running service holds, empty while it shows its strips. */
+    val pauseReasons: Set<PauseReason>,
     val navigationIntegrationId: String,
     val navigationIntegrationAvailable: Boolean,
     val lastGlobalActionFailure: String?,
@@ -70,6 +73,7 @@ data class Diagnostics(
             running = accessibilityServiceRunning,
             attachedStrips = attachedStrips,
             connectionLost = connectionLost,
+            paused = pauseReasons.isNotEmpty(),
         )
 }
 
@@ -91,6 +95,7 @@ object DiagnosticsCollector {
             accessibilityServiceRunning = HyperGestureAccessibilityService.isRunning(),
             attachedStrips = HyperGestureAccessibilityService.attachedStrips.value,
             connectionLost = HyperGestureAccessibilityService.connectionLost.value,
+            pauseReasons = HyperGestureAccessibilityService.pauseReasons.value,
             navigationIntegrationId = status.integrationId,
             navigationIntegrationAvailable = status.available,
             lastGlobalActionFailure = GestureActionPerformer.lastFailure,

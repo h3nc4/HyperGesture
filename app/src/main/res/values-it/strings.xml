@@ -33,6 +33,12 @@
     <string name="status_stopped_body">L\'interruttore è acceso, ma il servizio non è in esecuzione. Spegnilo e riaccendilo.</string>
     <string name="status_degraded">I gesti non sono ancora pronti</string>
     <string name="status_degraded_body">Il servizio è in esecuzione, ma Android non ha riconosciuto le strisce laterali. Se continuano a non comparire, disattiva e riattiva il servizio.</string>
+    <string name="status_paused">I gesti sono in pausa</string>
+    <string name="status_paused_lead">Le strisce per i bordi sono state tolte di mezzo.</string>
+    <string name="paused_line_manual">Riprendi dalla tessera %1$s nel Centro di controllo.</string>
+    <string name="paused_line_landscape">Gira lo schermo in posizione verticale oppure spegni %1$s.</string>
+    <string name="paused_line_excluded_app">Esci dall\'app oppure deselezionala in %1$s.</string>
+    <string name="paused_line_pinned">Sblocca l\'app per far riapparire le strisce.</string>
     <string name="status_working">I gesti sono attivi</string>
     <string name="status_working_body">Da entrambi i lati, \"Home\" e \"Recenti\" in basso.</string>
     <string name="status_working_body_left">Torna indietro dal lato sinistro, \"Home\" e \"Recenti\" dalla parte inferiore.</string>
@@ -108,6 +114,16 @@
     <string name="tile_add_refused">Questo dispositivo non ha permesso di aggiungere il riquadro (codice %1$d). Aggiungilo modificando il Centro di controllo.</string>
     <string name="tile_add_failed">Non è stato possibile richiedere l\'aggiunta del riquadro: %1$s. Aggiungilo modificando il Centro di controllo.</string>
     <string name="tile_add_unsupported">Questa versione di Android non permette di aggiungere il riquadro. Aggiungilo modificando il Centro di controllo.</string>
+    <string name="pause_tile_label">Gesti di pausa</string>
+    <string name="pause_reason_manual">In pausa</string>
+    <string name="pause_reason_landscape">In pausa in modalità orizzontale</string>
+    <string name="pause_reason_excluded_app">Messa in pausa per questa app</string>
+    <string name="pause_reason_pinned">Messa in pausa quando un\'app è aggiunta ai preferiti</string>
+    <string name="pause_name_manual">Riquadro \"Pausa\"</string>
+    <string name="pause_name_landscape">Paesaggio</string>
+    <string name="pause_name_excluded_app">App esclusa</string>
+    <string name="pause_name_pinned">App aggiunta ai preferiti</string>
+    <string name="pinned_hint">I gesti non funzionano quando un\'app è fissata. Sfissala usando la navigazione di sistema.</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">Notifiche</string>
@@ -128,6 +144,16 @@
     <string name="feature_needs_usage_access">È necessario l\'accesso per l\'utilizzo</string>
     <string name="feature_needs_assistant">Ha bisogno di Google come assistente</string>
     <string name="action_navigate_up">Indietro</string>
+    <string name="section_excluded_apps">App senza gesti</string>
+    <string name="excluded_apps_none">Nessuno</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">%1$d app</item>
+        <item quantity="many">%1$d app</item>
+        <item quantity="other">%1$d app</item>
+    </plurals>
+    <string name="excluded_apps_body">Le strisce ai bordi si spostano di lato quando c\'è un\'app selezionata in primo piano, come ad esempio un gioco con i comandi vicino ai bordi. Finché c\'è un\'app selezionata, HyperGesture legge solo il nome del pacchetto di ogni app che passa in primo piano, e nient\'altro sullo schermo.</string>
+    <string name="excluded_apps_search">Cerca app</string>
+    <string name="excluded_apps_no_match">Nessuna app corrispondente</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">Passaggio da un\'app all\'altra</string>
@@ -179,6 +205,8 @@
     <string name="label_right_edge_back">Bordo destro</string>
     <string name="label_landscape_confirm">Conferma in modalità orizzontale</string>
     <string name="label_landscape_confirm_body">Scorri due volte verso l\'alto per uscire da un\'app in modalità orizzontale</string>
+    <string name="label_pause_in_landscape">Pausa nel paesaggio</string>
+    <string name="label_pause_in_landscape_body">Togli le strisce laterali mentre lo schermo è girato di lato, per i giochi a schermo intero</string>
     <string name="section_distance_and_timing">Distanza e tempistica</string>
     <string name="label_side_distance">Colpo laterale</string>
     <string name="label_bottom_distance">Scorri verso il basso</string>
@@ -269,6 +297,7 @@
     <string name="diag_service_bound">Legato al servizio</string>
     <string name="diag_service_running">Servizio in esecuzione</string>
     <string name="diag_strips_attached">Listelli per bordi montati</string>
+    <string name="diag_paused_by">Le strisce sono state messe in pausa</string>
     <string name="diag_integration">Integrazione della navigazione</string>
     <string name="diag_last_failure">L\'ultimo fallimento</string>
     <string name="label_last_app_switch_failure">Problema con l\'ultimo cambio di app</string>

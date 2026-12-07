@@ -79,6 +79,7 @@ class GestureTileService : TileService() {
             running = HyperGestureAccessibilityService.isRunning(),
             attachedStrips = HyperGestureAccessibilityService.attachedStrips.value,
             connectionLost = HyperGestureAccessibilityService.connectionLost.value,
+            paused = HyperGestureAccessibilityService.pauseReasons.value.isNotEmpty(),
         ),
     )
 

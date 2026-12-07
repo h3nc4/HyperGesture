@@ -19,12 +19,14 @@ package com.h3nc4.hypergesture.service
 
 // The window token and insets can still be settling when the service binds, so an install
 // that throws or attaches no strip is tried again with backoff instead of waiting for a rotation.
+// A paused install attaches none on purpose, so it is never retried.
 internal class StripInstaller(
     private val install: () -> Int,
     private val schedule: (delayMs: Long, retry: () -> Unit) -> Unit,
     private val cancelRetry: () -> Unit,
     private val onFailure: (Throwable) -> Unit,
     private val onAttached: (Int) -> Unit,
+    private val paused: () -> Boolean = { false },
 ) {
 
     private var failures = 0
@@ -38,7 +40,7 @@ internal class StripInstaller(
             0
         }
         onAttached(attached)
-        if (attached > 0) {
+        if (attached > 0 || paused()) {
             failures = 0
             return
         }

@@ -33,6 +33,12 @@
     <string name="status_stopped_body">开关已打开，但服务未运行。请将其关闭后重新打开。</string>
     <string name="status_degraded">手势功能尚未准备就绪</string>
     <string name="status_degraded_body">该服务正在运行，但 Android 拒绝显示其边缘条。如果边缘条仍然缺失，请关闭该服务后重新启动。</string>
+    <string name="status_paused">手势已暂停</string>
+    <string name="status_paused_lead">边缘条已经移开了。</string>
+    <string name="paused_line_manual">从“控制中心”中的%1$s磁贴继续操作。</string>
+    <string name="paused_line_landscape">将屏幕转为竖屏，或关闭%1$s。</string>
+    <string name="paused_line_excluded_app">退出该应用，或在%1$s中取消勾选该选项。</string>
+    <string name="paused_line_pinned">取消固定该应用，即可恢复显示条形图。</string>
     <string name="status_working">手势功能已开启</string>
     <string name="status_working_body">从两侧返回，底部显示“主页”和“最近”。</string>
     <string name="status_working_body_left">从左侧返回，底部显示“主页”和“最近”。简体中文（大陆）</string>
@@ -104,6 +110,16 @@
     <string name="tile_add_refused">该设备拒绝添加该图标（代码 %1$d）。请通过编辑“控制中心”来添加它。</string>
     <string name="tile_add_failed">无法请求添加磁贴：%1$s。请通过编辑“控制中心”来添加它。</string>
     <string name="tile_add_unsupported">此 Android 版本无法提供添加该小图标的功能。请通过编辑“控制中心”来添加它。</string>
+    <string name="pause_tile_label">暂停手势</string>
+    <string name="pause_reason_manual">已暂停</string>
+    <string name="pause_reason_landscape">横向暂停</string>
+    <string name="pause_reason_excluded_app">因该应用而暂停</string>
+    <string name="pause_reason_pinned">当应用程序被固定时，应用会暂停</string>
+    <string name="pause_name_manual">暂停图块</string>
+    <string name="pause_name_landscape">风景</string>
+    <string name="pause_name_excluded_app">被排除的应用</string>
+    <string name="pause_name_pinned">已固定应用</string>
+    <string name="pinned_hint">应用被固定时，手势功能将失效。请使用系统导航取消固定。</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">通知</string>
@@ -124,6 +140,14 @@
     <string name="feature_needs_usage_access">需要使用权限</string>
     <string name="feature_needs_assistant">需要谷歌作为助手</string>
     <string name="action_navigate_up">返回</string>
+    <string name="section_excluded_apps">不支持手势操作的应用程序</string>
+    <string name="excluded_apps_none">无</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="other">%1$d款应用</item>
+    </plurals>
+    <string name="excluded_apps_body">当选中的应用位于最前端时（例如控制按钮位于边缘的游戏），边缘条会自动让开。只要有任何应用被选中，HyperGesture 就会读取每个跃至前端的应用的包名，而不会读取屏幕上的其他内容。</string>
+    <string name="excluded_apps_search">搜索应用</string>
+    <string name="excluded_apps_no_match">没有匹配的应用</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">应用切换</string>
@@ -175,6 +199,8 @@
     <string name="label_right_edge_back">右边缘</string>
     <string name="label_landscape_confirm">请确认横向模式</string>
     <string name="label_landscape_confirm_body">向上滑动两次以退出横屏应用</string>
+    <string name="label_pause_in_landscape">风景中的停顿</string>
+    <string name="label_pause_in_landscape_body">在屏幕横向显示时移除边框条，以便玩全屏游戏</string>
     <string name="section_distance_and_timing">距离与时间</string>
     <string name="label_side_distance">侧向滑动</string>
     <string name="label_bottom_distance">从底部向上滑动</string>
@@ -265,6 +291,7 @@
     <string name="diag_service_bound">服务绑定</string>
     <string name="diag_service_running">服务正在运行</string>
     <string name="diag_strips_attached">已安装边条</string>
+    <string name="diag_paused_by">条形图暂停</string>
     <string name="diag_integration">导航集成</string>
     <string name="diag_last_failure">上次失败</string>
     <string name="label_last_app_switch_failure">最后一次切换应用的问题</string>

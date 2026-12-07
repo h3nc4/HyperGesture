@@ -33,6 +33,12 @@
     <string name="status_stopped_body">Переключатель включен, но служба не запущена. Выключи и снова включи её.</string>
     <string name="status_degraded">Жесты ещё не готовы</string>
     <string name="status_degraded_body">Сервис работает, но Android не отображает боковые полосы. Если они по-прежнему отсутствуют, отключи и снова включи сервис.</string>
+    <string name="status_paused">Жесты приостановлены</string>
+    <string name="status_paused_lead">Крайние планки уже убраны.</string>
+    <string name="paused_line_manual">Возобнови работу с плитки %1$s в Центре управления.</string>
+    <string name="paused_line_landscape">Поверни экран в вертикальное положение или выключи %1$s.</string>
+    <string name="paused_line_excluded_app">Закрой приложение или сними галочку в %1$s.</string>
+    <string name="paused_line_pinned">Открепи приложение, чтобы снова отобразить полоски.</string>
     <string name="status_working">Жесты включены</string>
     <string name="status_working_body">С боковых сторон — «Домой» и «Недавние», внизу — «Домой» и «Недавние».</string>
     <string name="status_working_body_left">Назад — с левой стороны, «Главная» и «Недавние» — внизу.</string>
@@ -110,6 +116,16 @@
     <string name="tile_add_refused">Это устройство отказалось добавить плитку (код %1$d). Добавь её, отредактировав «Центр управления».</string>
     <string name="tile_add_failed">Не удалось запросить добавление плитки: %1$s. Добавь её, отредактировав «Центр управления».</string>
     <string name="tile_add_unsupported">В этой версии для Android нет возможности добавить эту плитку. Добавь её, отредактировав «Центр управления».</string>
+    <string name="pause_tile_label">Жесты для паузы</string>
+    <string name="pause_reason_manual">Приостановлено</string>
+    <string name="pause_reason_landscape">В режиме паузы в альбомной ориентации</string>
+    <string name="pause_reason_excluded_app">Приостановил работу ради этого приложения</string>
+    <string name="pause_reason_pinned">Приложение приостанавливается, пока оно закреплено</string>
+    <string name="pause_name_manual">Плитка «Пауза»</string>
+    <string name="pause_name_landscape">Пейзаж</string>
+    <string name="pause_name_excluded_app">Запрещённое приложение</string>
+    <string name="pause_name_pinned">Закрепленное приложение</string>
+    <string name="pinned_hint">Пока приложение закреплено, жесты не работают. Разблокируй его с помощью системной навигации.</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">Уведомления</string>
@@ -130,6 +146,17 @@
     <string name="feature_needs_usage_access">Требуется доступ для использования</string>
     <string name="feature_needs_assistant">Нужен Google в качестве помощника</string>
     <string name="action_navigate_up">Назад</string>
+    <string name="section_excluded_apps">Приложения без жестов</string>
+    <string name="excluded_apps_none">Нет</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">%1$d приложение</item>
+        <item quantity="few">%1$d приложения</item>
+        <item quantity="many">%1$d приложений</item>
+        <item quantity="other">%1$d приложений</item>
+    </plurals>
+    <string name="excluded_apps_body">Боковые панели отступают в сторону, когда на переднем плане находится отмеченное приложение, например игра с элементами управления у краев экрана. Пока какое-либо приложение отмечено, HyperGesture считывает только имя пакета каждого приложения, выходящего на передний план, и ничего больше на экране.</string>
+    <string name="excluded_apps_search">Поиск приложений</string>
+    <string name="excluded_apps_no_match">Нет подходящих приложений</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">Переключение между приложениями</string>
@@ -181,6 +208,8 @@
     <string name="label_right_edge_back">Правый край</string>
     <string name="label_landscape_confirm">Подтверди в альбомной ориентации</string>
     <string name="label_landscape_confirm_body">Дважды проведи пальцем вверх, чтобы выйти из приложения в альбомном режиме</string>
+    <string name="label_pause_in_landscape">Пауза в пейзаже</string>
+    <string name="label_pause_in_landscape_body">Сними боковые полоски, когда экран повернут вбок, чтобы играть в полноэкранные игры</string>
     <string name="section_distance_and_timing">Расстояние и время</string>
     <string name="label_side_distance">Удар сбоку</string>
     <string name="label_bottom_distance">Пролистывание вниз</string>
@@ -271,6 +300,7 @@
     <string name="diag_service_bound">Связанный с сервисом</string>
     <string name="diag_service_running">Служба запущена</string>
     <string name="diag_strips_attached">Крайки прикреплены</string>
+    <string name="diag_paused_by">Полоски приостановлены</string>
     <string name="diag_integration">Интеграция навигации</string>
     <string name="diag_last_failure">Последний сбой</string>
     <string name="label_last_app_switch_failure">Проблема с последним переключением между приложениями</string>

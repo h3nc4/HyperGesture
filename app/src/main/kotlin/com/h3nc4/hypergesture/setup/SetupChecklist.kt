@@ -149,7 +149,7 @@ data class SetupChecklist(val items: List<SetupItem>, val hidingBarWaitsOn: Setu
         }
 
         private fun accessibilityDone(service: ServiceStatus) = when (service) {
-            ServiceStatus.WORKING, ServiceStatus.DEGRADED -> true
+            ServiceStatus.WORKING, ServiceStatus.DEGRADED, ServiceStatus.PAUSED -> true
             ServiceStatus.STOPPED, ServiceStatus.OFF -> false
         }
 

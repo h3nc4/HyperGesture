@@ -68,6 +68,7 @@ class GestureSettingsRepository internal constructor(
             preferences[RIGHT_EDGE_BACK] = updated.rightEdgeBackEnabled
             preferences[HAPTIC_FEEDBACK] = updated.hapticFeedbackEnabled
             preferences[LANDSCAPE_CONFIRM] = updated.landscapeConfirmEnabled
+            preferences[PAUSE_IN_LANDSCAPE] = updated.pauseInLandscape
             preferences[CIRCLE_TO_SEARCH] = updated.circleToSearchEnabled
             preferences[CIRCLE_TO_SEARCH_SYSTEM_TIMING] = updated.circleToSearchFollowsSystemTiming
             preferences[CIRCLE_TO_SEARCH_HOLD_MS] = updated.circleToSearchHoldMs
@@ -95,6 +96,7 @@ class GestureSettingsRepository internal constructor(
             hapticFeedbackEnabled = preferences[HAPTIC_FEEDBACK] ?: defaults.hapticFeedbackEnabled,
             landscapeConfirmEnabled =
                 preferences[LANDSCAPE_CONFIRM] ?: defaults.landscapeConfirmEnabled,
+            pauseInLandscape = preferences[PAUSE_IN_LANDSCAPE] ?: defaults.pauseInLandscape,
             circleToSearchEnabled =
                 preferences[CIRCLE_TO_SEARCH] ?: defaults.circleToSearchEnabled,
             circleToSearchFollowsSystemTiming = preferences[CIRCLE_TO_SEARCH_SYSTEM_TIMING]
@@ -117,6 +119,7 @@ class GestureSettingsRepository internal constructor(
         val RIGHT_EDGE_BACK = booleanPreferencesKey("right_edge_back_enabled")
         val HAPTIC_FEEDBACK = booleanPreferencesKey("haptic_feedback_enabled")
         val LANDSCAPE_CONFIRM = booleanPreferencesKey("landscape_confirm_enabled")
+        val PAUSE_IN_LANDSCAPE = booleanPreferencesKey("pause_in_landscape")
         val CIRCLE_TO_SEARCH = booleanPreferencesKey("circle_to_search_enabled")
         val CIRCLE_TO_SEARCH_SYSTEM_TIMING =
             booleanPreferencesKey("circle_to_search_follows_system_timing")

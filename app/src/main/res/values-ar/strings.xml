@@ -33,6 +33,12 @@
     <string name="status_stopped_body">المفتاح في وضع التشغيل، لكن الخدمة لا تعمل. أوقف تشغيله ثم أعد تشغيله.</string>
     <string name="status_degraded">الإيماءات ليست جاهزة</string>
     <string name="status_degraded_body">الخدمة قيد التشغيل، لكن نظام أندرويد رفض شرائط الحواف الخاصة بها. إذا استمر عدم ظهورها، فقم بإيقاف تشغيل الخدمة ثم إعادة تشغيلها.</string>
+    <string name="status_paused">تم إيقاف الإيماءات مؤقتًا</string>
+    <string name="status_paused_lead">تم إزالة شرائط الحواف.</string>
+    <string name="paused_line_manual">استئناف التشغيل من المربع %1$s في «مركز التحكم».</string>
+    <string name="paused_line_landscape">أدر الشاشة إلى الوضع الرأسي، أو أوقف تشغيل %1$s.</string>
+    <string name="paused_line_excluded_app">اخرج من التطبيق، أو قم بإلغاء تحديد الخيار في %1$s.</string>
+    <string name="paused_line_pinned">قم بإلغاء تثبيت التطبيق لإعادة عرض الشرائط.</string>
     <string name="status_working">الإيماءات قيد التشغيل</string>
     <string name="status_working_body">العودة من الجوانب، و«الصفحة الرئيسية» و«الأحدث» من الجزء السفلي.</string>
     <string name="status_working_body_left">الرجوع من الجانب الأيسر، و«الصفحة الرئيسية» و«الأحدث» من الأسفل.</string>
@@ -114,6 +120,16 @@
     <string name="tile_add_refused">رفض هذا الجهاز إضافة المربع (الرمز %1$d). أضفه عن طريق تعديل «مركز التحكم».</string>
     <string name="tile_add_failed">تعذر طلب إضافة المربع: %1$s. أضفه عن طريق تعديل «مركز التحكم».</string>
     <string name="tile_add_unsupported">لا يدعم إصدار أندرويد هذا إضافة المربع. يمكنك إضافته عن طريق تعديل «مركز التحكم».</string>
+    <string name="pause_tile_label">إيماءات الإيقاف المؤقت</string>
+    <string name="pause_reason_manual">متوقف مؤقتًا</string>
+    <string name="pause_reason_landscape">متوقف في الوضع الأفقي</string>
+    <string name="pause_reason_excluded_app">تم إيقاف هذا التطبيق مؤقتًا</string>
+    <string name="pause_reason_pinned">يتم إيقافه مؤقتًا أثناء تثبيت أحد التطبيقات</string>
+    <string name="pause_name_manual">مربع الإيقاف المؤقت</string>
+    <string name="pause_name_landscape">المناظر الطبيعية</string>
+    <string name="pause_name_excluded_app">التطبيق المستبعد</string>
+    <string name="pause_name_pinned">تطبيق مثبت</string>
+    <string name="pinned_hint">يتم تعطيل الإيماءات أثناء تثبيت التطبيق. قم بإلغاء تثبيته باستخدام أزرار التنقل الخاصة بالنظام.</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">الإشعارات</string>
@@ -134,6 +150,19 @@
     <string name="feature_needs_usage_access">يلزم منح حق الوصول للاستخدام</string>
     <string name="feature_needs_assistant">يحتاج إلى Google كمساعد</string>
     <string name="action_navigate_up">العودة</string>
+    <string name="section_excluded_apps">التطبيقات التي لا تدعم الإيماءات</string>
+    <string name="excluded_apps_none">لا شيء</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="zero">%1$d تطبيقات</item>
+        <item quantity="one">تطبيق واحد</item>
+        <item quantity="two">تطبيقان</item>
+        <item quantity="few">%1$d تطبيقات</item>
+        <item quantity="many">%1$d تطبيقًا</item>
+        <item quantity="other">%1$d تطبيق</item>
+    </plurals>
+    <string name="excluded_apps_body">تتنحى أشرطة الحواف جانبًا عندما يكون التطبيق المحدد في المقدمة، مثل لعبة تحتوي على عناصر تحكم بالقرب من الحواف. وأثناء تحديد أي تطبيق، تقوم ميزة HyperGesture بقراءة اسم حزمة كل تطبيق يظهر في المقدمة، دون أي عناصر أخرى على الشاشة.</string>
+    <string name="excluded_apps_search">البحث عن التطبيقات</string>
+    <string name="excluded_apps_no_match">لا توجد تطبيقات مطابقة</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">التبديل بين التطبيقات</string>
@@ -185,6 +214,8 @@
     <string name="label_right_edge_back">الحافة اليمنى</string>
     <string name="label_landscape_confirm">التأكيد في الوضع الأفقي</string>
     <string name="label_landscape_confirm_body">مرر لأعلى مرتين للخروج من تطبيق يعمل في الوضع الأفقي</string>
+    <string name="label_pause_in_landscape">توقف مؤقت في الوضع الأفقي</string>
+    <string name="label_pause_in_landscape_body">قم بإزالة الشرائط الجانبية أثناء وضع الشاشة في الوضع الأفقي، وذلك للاستمتاع بالألعاب في وضع ملء الشاشة</string>
     <string name="section_distance_and_timing">المسافة والتوقيت</string>
     <string name="label_side_distance">التمرير الجانبي</string>
     <string name="label_bottom_distance">التمرير لأسفل</string>
@@ -275,6 +306,7 @@
     <string name="diag_service_bound">مرتبط بالخدمة</string>
     <string name="diag_service_running">الخدمة قيد التشغيل</string>
     <string name="diag_strips_attached">شرائط الحواف مثبتة</string>
+    <string name="diag_paused_by">تم إيقاف الشرائط مؤقتًا</string>
     <string name="diag_integration">تكامل نظام الملاحة</string>
     <string name="diag_last_failure">الفشل الأخير</string>
     <string name="label_last_app_switch_failure">مشكلة التبديل بين التطبيقات الأخيرة</string>
