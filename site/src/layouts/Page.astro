@@ -23,7 +23,7 @@ import PhoneStage from "../components/PhoneStage.astro";
 import QrCode from "../components/QrCode.astro";
 import { facts, formatSize, links } from "../facts";
 import { en, type Strings } from "../i18n/en";
-import { pt } from "../i18n/pt";
+import { languages } from "../i18n/all";
 import { ogImage, ogLocale } from "../og";
 import "../styles/site.css";
 
@@ -32,10 +32,6 @@ interface Props {
 }
 
 const { t } = Astro.props;
-const languages = [
-  { t: en, name: "English" },
-  { t: pt, name: "Português" },
-];
 const canonical = new URL(t.home, links.site).href;
 const image = ogImage(t);
 const imageUrl = new URL(image.path, links.site).href;
@@ -43,7 +39,7 @@ const fontFace = `@font-face{font-family:"Geist";font-style:normal;font-display:
 ---
 
 <!doctype html>
-<html lang={t.lang}>
+<html lang={t.lang} dir={t.dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -243,6 +239,7 @@ const fontFace = `@font-face{font-family:"Geist";font-style:normal;font-display:
         </div>
         <div class="legal">
           <p>{t.footer.license}</p>
+          {t.footer.machine && <p>{t.footer.machine}</p>}
           <p>{t.footer.trademarks}</p>
           <p>© 2026 Henrique Almeida</p>
         </div>

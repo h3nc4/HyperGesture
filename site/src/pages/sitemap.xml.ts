@@ -17,10 +17,7 @@
 
 import type { APIRoute } from "astro";
 import { links } from "../facts";
-import { en } from "../i18n/en";
-import { pt } from "../i18n/pt";
-
-const languages = [en, pt];
+import { translations as languages } from "../i18n/all";
 const url = (path: string) => new URL(path, links.site).href;
 const alternates = languages.map((t) => `<xhtml:link rel="alternate" hreflang="${t.lang}" href="${url(t.home)}"/>`).join("");
 

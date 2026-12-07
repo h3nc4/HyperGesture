@@ -22,6 +22,7 @@ const path = (text: string) => `<span class="path">${text}</span>`;
 
 export const en = {
   lang: "en",
+  dir: "ltr",
   locale: "en-US",
   home: "/",
   title: "HyperGesture: gesture navigation for HyperOS, with any launcher",
@@ -149,6 +150,7 @@ export const en = {
     license: "License GPL-3.0-or-later. No trackers on this site.",
     trademarks:
       "Xiaomi, HyperOS and MIUI are trademarks of Xiaomi. HyperGesture is not affiliated with Xiaomi. Android is a trademark of Google LLC.",
+    machine: "",
   },
 
   notFound: {

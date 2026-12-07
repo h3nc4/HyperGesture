@@ -6,7 +6,7 @@ HyperOS ties its gesture navigation to the stock launcher. Switch to Nova, Niaga
 
 If you do have ADB or Shizuku, one optional permission lets HyperGesture also keep the navigation bar hidden after HyperOS brings it back. Grant it with `pm grant com.h3nc4.hypergesture android.permission.WRITE_SECURE_SETTINGS` from `adb shell` or from a Shizuku shell such as `rish`.
 
-**[Download the latest release](https://github.com/h3nc4/HyperGesture/releases/latest)** · [hypergesture.h3nc4.com](https://hypergesture.h3nc4.com), the install guide in English and Português
+**[Download the latest release](https://github.com/h3nc4/HyperGesture/releases/latest)** · [hypergesture.h3nc4.com](https://hypergesture.h3nc4.com), the install guide in 22 languages
 
 ⚠️ If Play Protect blocks the install, the site's [install steps](https://hypergesture.h3nc4.com/#install) explain it. If the gestures stop, a notification leads back to the Accessibility switch, and the app's Troubleshooting screen has the fixes.
 
