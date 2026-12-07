@@ -67,6 +67,23 @@ class ServiceStatusTest {
     }
 
     @Test
+    fun `a paused live service reads paused rather than degraded`() {
+        assertEquals(
+            ServiceStatus.PAUSED,
+            ServiceStatus.of(switchedOn = true, bound = true, running = true, attachedStrips = 0, paused = true),
+        )
+    }
+
+    @Test
+    fun `a lost connection outranks a pause, and a stopped service is never paused`() {
+        assertEquals(
+            ServiceStatus.STOPPED,
+            ServiceStatus.of(switchedOn = true, bound = true, running = true, connectionLost = true, paused = true),
+        )
+        assertEquals(ServiceStatus.STOPPED, ServiceStatus.of(switchedOn = true, bound = true, running = false, paused = true))
+    }
+
+    @Test
     fun `a stopped service with no strip still reads stopped`() {
         assertEquals(
             ServiceStatus.STOPPED,

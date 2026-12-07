@@ -33,6 +33,12 @@
     <string name="status_stopped_body">O interruptor está ligado, mas o serviço não está funcionando. Desliga e liga de novo.</string>
     <string name="status_degraded">Os gestos ainda não estão prontos</string>
     <string name="status_degraded_body">O serviço está em execução, mas o Android não aceitou as faixas laterais. Se elas continuarem faltando, desliga e liga o serviço de novo.</string>
+    <string name="status_paused">Os gestos estão em pausa</string>
+    <string name="status_paused_lead">As faixas laterais estão fora do caminho.</string>
+    <string name="paused_line_manual">Retome pelo bloco %1$s no Centro de Controle.</string>
+    <string name="paused_line_landscape">Coloque a tela na vertical ou desligue %1$s.</string>
+    <string name="paused_line_excluded_app">Saia do aplicativo ou desmarque-o em %1$s.</string>
+    <string name="paused_line_pinned">Desafixe o aplicativo para as faixas voltarem.</string>
     <string name="status_working">Os gestos estão ativados</string>
     <string name="status_working_body">De volta das laterais, “Página inicial” e “Recentes” na parte de baixo.</string>
     <string name="status_working_body_left">Voltar pelo lado esquerdo; Página inicial e Recentes na parte de baixo.</string>
@@ -108,6 +114,16 @@
     <string name="tile_add_refused">Este dispositivo não permitiu adicionar o bloco (código %1$d). Adicione-o editando a Central de Controle.</string>
     <string name="tile_add_failed">Não foi possível solicitar a adição do bloco: %1$s. Adicione-o editando a Central de Controle.</string>
     <string name="tile_add_unsupported">Essa versão do Android não permite adicionar o bloco. Adicione-o editando a Central de Controle.</string>
+    <string name="pause_tile_label">Pausar gestos</string>
+    <string name="pause_reason_manual">Em pausa</string>
+    <string name="pause_reason_landscape">Em pausa no modo paisagem</string>
+    <string name="pause_reason_excluded_app">Em pausa para este aplicativo</string>
+    <string name="pause_reason_pinned">Em pausa enquanto um aplicativo está fixado</string>
+    <string name="pause_name_manual">Bloco Pausar gestos</string>
+    <string name="pause_name_landscape">Modo paisagem</string>
+    <string name="pause_name_excluded_app">Aplicativo excluído</string>
+    <string name="pause_name_pinned">Aplicativo fixado</string>
+    <string name="pinned_hint">Os gestos ficam desativados enquanto um aplicativo estiver fixado. Desafixe-o pela navegação do sistema.</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">Notificações</string>
@@ -128,6 +144,16 @@
     <string name="feature_needs_usage_access">É preciso ter acesso para usar</string>
     <string name="feature_needs_assistant">Precisa do Google como assistente</string>
     <string name="action_navigate_up">Voltar</string>
+    <string name="section_excluded_apps">Aplicativos sem gestos</string>
+    <string name="excluded_apps_none">Nenhum</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">%1$d aplicativo</item>
+        <item quantity="many">%1$d aplicativos</item>
+        <item quantity="other">%1$d aplicativos</item>
+    </plurals>
+    <string name="excluded_apps_body">As faixas laterais saem do caminho enquanto um aplicativo marcado está na frente, como um jogo com controles perto das bordas. Enquanto algum aplicativo estiver marcado, o HyperGesture lê o nome do pacote de cada aplicativo que vem para a frente, e nada mais da tela.</string>
+    <string name="excluded_apps_search">Pesquisar aplicativos</string>
+    <string name="excluded_apps_no_match">Nenhum aplicativo corresponde</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">Alternância entre aplicativos</string>
@@ -179,6 +205,8 @@
     <string name="label_right_edge_back">Borda direita</string>
     <string name="label_landscape_confirm">Confirme no modo paisagem</string>
     <string name="label_landscape_confirm_body">Deslize para cima duas vezes para sair de um aplicativo em modo paisagem</string>
+    <string name="label_pause_in_landscape">Pausar no modo paisagem</string>
+    <string name="label_pause_in_landscape_body">Tira as faixas laterais com a tela na horizontal, para jogos em tela cheia</string>
     <string name="section_distance_and_timing">Distância e tempo</string>
     <string name="label_side_distance">Deslize para o lado</string>
     <string name="label_bottom_distance">Deslizar de baixo para cima</string>
@@ -268,11 +296,12 @@
     <string name="diag_service_enabled">Serviço ativado</string>
     <string name="diag_service_bound">Vinculado ao serviço</string>
     <string name="diag_service_running">Serviço em execução</string>
-    <string name="diag_strips_attached">Fitas de acabamento instaladas</string>
+    <string name="diag_strips_attached">Faixas laterais instaladas</string>
+    <string name="diag_paused_by">Faixas em pausa</string>
     <string name="diag_integration">Integração de navegação</string>
     <string name="diag_last_failure">Última falha</string>
     <string name="label_last_app_switch_failure">Problema com a última troca de aplicativo</string>
-    <string name="diag_last_circle_to_search_failure">Problema do “Último Círculo a Ser Pesquisado”</string>
+    <string name="diag_last_circle_to_search_failure">Último problema com o Circule para pesquisar</string>
     <string name="diag_last_stuck_stream">Último toque com o dedo preso</string>
     <string name="diag_stop_history">Paradas e mudanças de rota</string>
     <string name="diag_recorded_failure">Falha registrada</string>
@@ -295,6 +324,6 @@
     <string name="about_source">Código-fonte</string>
     <string name="diag_license">Licença</string>
     <string name="section_credits">Créditos</string>
-    <string name="credit_victor_body">Círculo para pesquisar, bloco do Centro de Controle</string>
+    <string name="credit_victor_body">Circule para pesquisar, bloco do Centro de Controle</string>
     <string name="credit_cts_body">Como funciona o “Circle to Search”</string>
 </resources>

@@ -28,6 +28,8 @@ class StripInstallerTest {
     private val failures = mutableListOf<Throwable>()
     private val attached = mutableListOf<Int>()
 
+    private var paused = false
+
     private fun installer(install: () -> Int) = StripInstaller(
         install = install,
         schedule = { delay, retry ->
@@ -37,6 +39,7 @@ class StripInstallerTest {
         cancelRetry = { pending = null },
         onFailure = failures::add,
         onAttached = attached::add,
+        paused = { paused },
     )
 
     private fun runPending() {
@@ -88,6 +91,38 @@ class StripInstallerTest {
         result = 0
         subject.run()
         assertEquals(250L, delays.last())
+    }
+
+    @Test
+    fun `a paused install attaches nothing and is never retried`() {
+        var result = 0
+        val subject = installer { result }
+        subject.run()
+        assertEquals(listOf(250L), delays)
+        paused = true
+        subject.run()
+        assertEquals(null, pending)
+        assertEquals(listOf(0, 0), attached)
+        assertTrue(failures.isEmpty())
+        paused = false
+        subject.run()
+        assertEquals(listOf(250L, 250L), delays)
+        result = 3
+        runPending()
+        assertEquals(3, attached.last())
+    }
+
+    @Test
+    fun `the default installer is never paused`() {
+        val subject = StripInstaller(
+            install = { 0 },
+            schedule = { delay, _ -> delays += delay },
+            cancelRetry = {},
+            onFailure = {},
+            onAttached = {},
+        )
+        subject.run()
+        assertEquals(listOf(250L), delays)
     }
 
     @Test

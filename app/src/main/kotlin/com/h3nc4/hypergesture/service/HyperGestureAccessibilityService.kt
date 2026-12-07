@@ -23,6 +23,7 @@ package com.h3nc4.hypergesture.service
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
+import android.app.ActivityManager
 import android.app.KeyguardManager
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -34,11 +35,14 @@ import android.hardware.display.DisplayManager
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
+import android.provider.Settings
 import android.util.Log
 import android.view.Display
 import android.view.ViewConfiguration
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
+import android.widget.Toast
+import com.h3nc4.hypergesture.R
 import com.h3nc4.hypergesture.diagnostics.FailureLog
 import com.h3nc4.hypergesture.diagnostics.StopLog
 import com.h3nc4.hypergesture.gesture.GestureAction
@@ -51,8 +55,19 @@ import com.h3nc4.hypergesture.navigation.ButtonRestore
 import com.h3nc4.hypergesture.navigation.NavigationIntegrationFactory
 import com.h3nc4.hypergesture.navigation.NavigationKeeperSettings
 import com.h3nc4.hypergesture.navigation.NavigationKeeperWatch
+import com.h3nc4.hypergesture.pause.AppExclusion
+import com.h3nc4.hypergesture.pause.ForegroundFilter
+import com.h3nc4.hypergesture.pause.KeeperDuty
+import com.h3nc4.hypergesture.pause.LockTaskFollow
+import com.h3nc4.hypergesture.pause.PauseReason
+import com.h3nc4.hypergesture.pause.StripPause
+import com.h3nc4.hypergesture.pause.keyboardPackages
+import com.h3nc4.hypergesture.pause.windowEventTypes
 import com.h3nc4.hypergesture.settings.GestureSettingsRepository
+import com.h3nc4.hypergesture.settings.excludedApps
+import com.h3nc4.hypergesture.settings.manualPause
 import com.h3nc4.hypergesture.setup.GestureTileService
+import com.h3nc4.hypergesture.setup.PauseTileService
 import com.h3nc4.hypergesture.setup.StopNotifier
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
@@ -61,7 +76,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 
@@ -90,6 +107,9 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
     private var keeperWatch: NavigationKeeperWatch? = null
     private var configuration: GestureConfiguration = GestureConfiguration()
     private var lastGeometry: ScreenGeometry? = null
+    private var pause = StripPause()
+    private var exclusion = AppExclusion()
+    private val foregroundFilter by lazy { ForegroundFilter(packageName, ::keyboards, ::isApp) }
     private val screenWatch = ScreenWatch(
         onScreenOn = ::repairStrips,
         onScreenOff = ::detachStripForTest,
@@ -103,8 +123,19 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         cancelRetry = { handler.removeCallbacksAndMessages(INSTALL_RETRY_TOKEN) },
         onFailure = { FailureLog.record(this, "installOverlay", it) },
         onAttached = ::onInstalled,
+        paused = { pause.paused },
     )
     private val connectionLoss = ConnectionLoss()
+
+    private val lockTask = LockTaskFollow(
+        read = { getSystemService(ActivityManager::class.java).lockTaskModeState },
+        schedule = { delayMs, recheck ->
+            if (instance === this) handler.postDelayed(Runnable(recheck), LOCK_TASK_CHECK_TOKEN, delayMs)
+        },
+        cancelRecheck = { handler.removeCallbacksAndMessages(LOCK_TASK_CHECK_TOKEN) },
+        onFailure = { FailureLog.record(this, "lockTaskModeState", it) },
+        onChange = ::onLockTask,
+    )
     private val settleCheck = InsetSettleCheck(
         schedule = { delayMs, check ->
             if (instance === this) handler.postDelayed(Runnable(check), SETTLE_CHECK_TOKEN, delayMs)
@@ -123,6 +154,7 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         override fun onDisplayChanged(displayId: Int) {
             if (displayId != Display.DEFAULT_DISPLAY) return
             readDisplayState()
+            onLockTask(lockTask.check())
             onGeometrySignal("display")
         }
     }
@@ -167,6 +199,9 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         Log.i(TAG, "SERVICE_CONNECTED ${System.identityHashCode(this)}")
         instance = this
         stripsState.value = null
+        pause = StripPause()
+        exclusion = AppExclusion()
+        pauseState.value = emptySet()
         connectionLoss.reset()
         connectionLostState.value = false
         runningState.value = true
@@ -177,6 +212,7 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
             FailureLog.record(this, "onServiceConnected", t)
         }
         GestureTileService.requestRefresh(this)
+        PauseTileService.requestRefresh(this)
         StopNotifier.sync(this)
     }
 
@@ -193,6 +229,7 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
             onGestureAction = ::onGestureAction,
             onAppSwitchArmed = ::onAppSwitchArmed,
             onStripRefused = connectionLoss::refused,
+            onTouchDown = ::onStripTouchDown,
         )
 
         (getSystemService(Context.DISPLAY_SERVICE) as DisplayManager)
@@ -211,31 +248,81 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         getSystemService(DisplayManager::class.java).registerDisplayListener(wakeListener, handler)
         keyguardGate.connected(screenOn = getSystemService(PowerManager::class.java)?.isInteractive != false)
 
-        // A failed read would end the collector, and with it every later install.
+        // A failed read would end the collector, and with it every later install. One collector for
+        // both, so a stored pause is known before the first install and no strip flashes up.
+        val manual = applicationContext.manualPause.on.catch {
+            FailureLog.record(this@HyperGestureAccessibilityService, "pause collector", it)
+            emit(false)
+        }
         scope.launch {
             settings.configuration
                 .catch {
                     FailureLog.record(this@HyperGestureAccessibilityService, "settings collector", it)
                     emit(GestureConfiguration())
                 }
+                .combine(manual, ::Pair)
                 // A write that leaves the configuration equal, such as a key set to its default, rebuilds no window.
                 .distinctUntilChanged()
-                .collect { updated ->
+                .collect { (updated, paused) ->
                     configuration = updated
+                    pause.set(PauseReason.MANUAL, paused)
                     installer.run()
                 }
         }
         scope.launch {
-            NavigationKeeperSettings(applicationContext).enabled.collect { watchNavigation(it) }
+            NavigationKeeperSettings(applicationContext).enabled
+                .combine(pauseState.map { it.isNotEmpty() }.distinctUntilChanged(), KeeperDuty::of)
+                .distinctUntilChanged()
+                .collect { watchNavigation(it) }
+        }
+        scope.launch {
+            applicationContext.excludedApps.packages
+                .catch {
+                    FailureLog.record(this@HyperGestureAccessibilityService, "excluded apps collector", it)
+                    emit(emptySet())
+                }
+                .collect(::onExcludedApps)
         }
     }
 
-    // Reads the integration again on each change. With the switch off the observer only feeds the stop log.
-    private suspend fun watchNavigation(enabled: Boolean) {
+    // Checked on every connection, since the system can keep a changed service info across a rebind.
+    private fun onExcludedApps(packages: Set<String>) {
+        exclusion.exclude(packages)
+        val info = serviceInfo
+        val types = windowEventTypes(exclusion.watching)
+        if (info != null && info.eventTypes != types) serviceInfo = info.apply { eventTypes = types }
+        holdForExcludedApp()
+    }
+
+    private fun holdForExcludedApp() {
+        if (pause.set(PauseReason.EXCLUDED_APP, exclusion.holds) && overlay != null) installer.run()
+    }
+
+    private fun keyboards(): Set<String> = keyboardPackages(
+        runCatching { Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_INPUT_METHODS) }.getOrNull(),
+    )
+
+    private fun isApp(name: String): Boolean = runCatching {
+        packageManager.getLaunchIntentForPackage(name) != null ||
+            packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)
+                .any { it.activityInfo?.packageName == name }
+    }.getOrDefault(false)
+
+    // Reads the integration again on each change. Without a keeper to run, the observer only writes the stop log.
+    private suspend fun watchNavigation(duty: KeeperDuty) {
         keeperWatch?.stop()
         keeperWatch = null
-        val keeper = NavigationIntegrationFactory.create(this).keeper?.takeIf { enabled }
-        keeper?.let { ButtonRestore(it, NavigationKeeperSettings(applicationContext)).hiding() }
+        val keeper = NavigationIntegrationFactory.create(this).keeper?.takeIf { duty != KeeperDuty.OFF }
+        val restore = keeper?.let { ButtonRestore(it, NavigationKeeperSettings(applicationContext)) }
+        if (duty == KeeperDuty.RELEASE) {
+            restore?.gesturesStopped(serviceRunning = false)?.let {
+                Log.i(TAG, ButtonRestore.logLine(it))
+                StopLog.recordNavigation(this, StopLog.WRITTEN_BY_APP)
+            }
+            keeperWatch = NavigationKeeperWatch(this, handler, null).also { it.start() }
+            return
+        }
+        restore?.hiding()
         keeperWatch = NavigationKeeperWatch(this, handler, keeper).also { it.start() }
     }
 
@@ -258,6 +345,7 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         StopLog.serviceUnbound(this)
         teardown()
         GestureTileService.requestRefresh(this)
+        PauseTileService.requestRefresh(this)
         StopNotifier.sync(this)
         return super.onUnbind(intent)
     }
@@ -273,8 +361,12 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         onGeometrySignal("configuration")
     }
 
-    /** No events are requested in `accessibility_service_config.xml`. */
-    override fun onAccessibilityEvent(event: AccessibilityEvent?) = Unit
+    /** Window changes arrive only while an app is excluded, and only their type and package name are read. */
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        val front = event?.let { foregroundFilter.foreground(it.eventType, it.packageName) } ?: return
+        exclusion.moved(front)
+        holdForExcludedApp()
+    }
 
     override fun onInterrupt() = Unit
 
@@ -291,14 +383,28 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         }
         // Set first, so a screen refreshing on the strip count already reads the loss.
         connectionLostState.value = lost
+        val reasons = pause.reasons
+        val pauseChanged = reasons != pauseState.value
+        if (pauseChanged) {
+            Log.i(TAG, if (reasons.isEmpty()) "STRIPS_RESUMED" else "STRIPS_PAUSED ${reasons.joinToString()}")
+        }
+        pauseState.value = reasons
         stripsState.value = attached
-        if (changed) GestureTileService.requestRefresh(this)
+        if (changed || pauseChanged) GestureTileService.requestRefresh(this)
+        if (pauseChanged) PauseTileService.requestRefresh(this)
     }
 
+    // The landscape reason is read here, from the geometry every install measures anyway.
     private fun installOverlay(): Int {
         val overlay = overlay ?: return 0
         val geometry = ScreenGeometry.current(this, windowManager)
         lastGeometry = geometry
+        pause.set(PauseReason.LANDSCAPE, configuration.pauseInLandscape && geometry.landscape)
+        pause.set(PauseReason.PINNED, lockTask.check())
+        if (pause.paused) {
+            overlay.remove()
+            return 0
+        }
         return overlay.install(configuration.copy(platform = platformDefaults()), geometry)
             .also { settleCheck.start() }
     }
@@ -364,6 +470,20 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         Log.i(TAG, "STRIP_DETACHED_FOR_TEST $edge")
     }
 
+    // Posted, so the strip is removed after the touch event that found the pin, never inside it.
+    private fun onStripTouchDown() {
+        handler.post {
+            if (instance !== this || !lockTask.check() || !pause.set(PauseReason.PINNED, true)) return@post
+            Log.i(TAG, "LOCK_TASK_HINT")
+            runCatching { Toast.makeText(this, R.string.pinned_hint, Toast.LENGTH_SHORT).show() }
+            if (overlay != null) installer.run()
+        }
+    }
+
+    private fun onLockTask(locked: Boolean) {
+        if (pause.set(PauseReason.PINNED, locked) && overlay != null) installer.run()
+    }
+
     private fun teardown() {
         runCatching {
             (getSystemService(Context.DISPLAY_SERVICE) as DisplayManager)
@@ -373,6 +493,7 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         runCatching { getSystemService(DisplayManager::class.java).unregisterDisplayListener(wakeListener) }
         overlay?.remove()
         overlay = null
+        lockTask.stop()
         keeperWatch?.stop()
         keeperWatch = null
         restoreButtons()
@@ -382,6 +503,7 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         if (instance === this) {
             instance = null
             connectionLostState.value = false
+            pauseState.value = emptySet()
             runningState.value = false
         }
     }
@@ -526,6 +648,8 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
 
         private val INSTALL_RETRY_TOKEN = Any()
 
+        private val LOCK_TASK_CHECK_TOKEN = Any()
+
         private val SETTLE_CHECK_TOKEN = Any()
 
         /** An upper bound on how long a replay holds the strips past its UP, safety net included. */
@@ -550,5 +674,10 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
 
         /** True while the live instance holds a window token the system reset, which only a toggle restores. */
         val connectionLost: StateFlow<Boolean> = connectionLostState.asStateFlow()
+
+        private val pauseState = MutableStateFlow<Set<PauseReason>>(emptySet())
+
+        /** The reasons the live instance holds its strips back for, empty while they show. */
+        val pauseReasons: StateFlow<Set<PauseReason>> = pauseState.asStateFlow()
     }
 }

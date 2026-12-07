@@ -33,6 +33,12 @@
     <string name="status_stopped_body">Công tắc đang bật, nhưng dịch vụ không chạy. Tắt rồi bật lại đi.</string>
     <string name="status_degraded">Các cử chỉ chưa sẵn sàng</string>
     <string name="status_degraded_body">Dịch vụ đang chạy, nhưng Android không hiển thị các dải viền. Nếu chúng vẫn không xuất hiện, hãy tắt dịch vụ rồi bật lại nhé.</string>
+    <string name="status_paused">Các cử chỉ đang bị tạm dừng</string>
+    <string name="status_paused_lead">Các dải viền đã được dọn ra khỏi đường rồi.</string>
+    <string name="paused_line_manual">Tiếp tục từ ô %1$s trong Trung tâm điều khiển.</string>
+    <string name="paused_line_landscape">Hãy xoay màn hình về hướng thẳng đứng hoặc tắt %1$s đi nhé.</string>
+    <string name="paused_line_excluded_app">Hãy thoát khỏi ứng dụng hoặc bỏ chọn nó trong %1$s.</string>
+    <string name="paused_line_pinned">Hãy gỡ ghim ứng dụng để các dải biểu đồ xuất hiện trở lại.</string>
     <string name="status_working">Chức năng cử chỉ đã được bật</string>
     <string name="status_working_body">Từ hai bên màn hình, các mục “Trang chủ” và “Các mục gần đây” ở phía dưới.</string>
     <string name="status_working_body_left">Nút quay lại ở bên trái, nút Trang chủ và Các mục gần đây ở phía dưới.</string>
@@ -104,6 +110,16 @@
     <string name="tile_add_refused">Thiết bị này không cho phép thêm ô (mã %1$d). Cậu hãy thêm nó bằng cách chỉnh sửa Trung tâm điều khiển nhé.</string>
     <string name="tile_add_failed">Không thể yêu cầu thêm ô: %1$s. Hãy thêm ô này bằng cách chỉnh sửa Trung tâm điều khiển nhé.</string>
     <string name="tile_add_unsupported">Phiên bản Android này không hỗ trợ thêm ô này. Cậu hãy thêm nó bằng cách chỉnh sửa Trung tâm điều khiển nhé.</string>
+    <string name="pause_tile_label">Các cử chỉ tạm dừng</string>
+    <string name="pause_reason_manual">Đang tạm dừng</string>
+    <string name="pause_reason_landscape">Tạm dừng ở chế độ ngang</string>
+    <string name="pause_reason_excluded_app">Đã tạm dừng ứng dụng này</string>
+    <string name="pause_reason_pinned">Ứng dụng sẽ tạm dừng khi được ghim</string>
+    <string name="pause_name_manual">Ô tạm dừng</string>
+    <string name="pause_name_landscape">Phong cảnh</string>
+    <string name="pause_name_excluded_app">Ứng dụng bị loại trừ</string>
+    <string name="pause_name_pinned">Ứng dụng được ghim</string>
+    <string name="pinned_hint">Khi ứng dụng đang được ghim, các cử chỉ sẽ bị tắt. Hãy bỏ ghim ứng dụng đó bằng thanh điều hướng hệ thống nhé.</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">Thông báo</string>
@@ -124,6 +140,14 @@
     <string name="feature_needs_usage_access">Cần quyền truy cập để sử dụng</string>
     <string name="feature_needs_assistant">Cần có Google làm trợ lý</string>
     <string name="action_navigate_up">Quay lại</string>
+    <string name="section_excluded_apps">Các ứng dụng không hỗ trợ cử chỉ</string>
+    <string name="excluded_apps_none">Không có</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="other">%1$d ứng dụng</item>
+    </plurals>
+    <string name="excluded_apps_body">Các dải cạnh sẽ lùi sang một bên khi có ứng dụng được chọn ở phía trước, chẳng hạn như một trò chơi có các nút điều khiển gần các cạnh. Khi bất kỳ ứng dụng nào được chọn, HyperGesture sẽ đọc tên gói của từng ứng dụng xuất hiện ở phía trước, và không đọc bất kỳ thứ gì khác trên màn hình.</string>
+    <string name="excluded_apps_search">Tìm kiếm ứng dụng</string>
+    <string name="excluded_apps_no_match">Không có ứng dụng nào phù hợp</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">Chuyển đổi ứng dụng</string>
@@ -175,6 +199,8 @@
     <string name="label_right_edge_back">Cạnh phải</string>
     <string name="label_landscape_confirm">Xác nhận ở chế độ ngang</string>
     <string name="label_landscape_confirm_body">Vuốt lên hai lần để thoát khỏi ứng dụng ở chế độ ngang</string>
+    <string name="label_pause_in_landscape">Tạm dừng ở chế độ ngang</string>
+    <string name="label_pause_in_landscape_body">Hãy gỡ các dải viền khi màn hình đang nằm ngang để chơi các trò chơi toàn màn hình</string>
     <string name="section_distance_and_timing">Khoảng cách và thời gian</string>
     <string name="label_side_distance">Vuốt ngang</string>
     <string name="label_bottom_distance">Vuốt từ dưới lên</string>
@@ -265,6 +291,7 @@
     <string name="diag_service_bound">Dịch vụ liên quan</string>
     <string name="diag_service_running">Dịch vụ đang chạy</string>
     <string name="diag_strips_attached">Đã gắn các dải viền</string>
+    <string name="diag_paused_by">Các dải đã tạm dừng</string>
     <string name="diag_integration">Tích hợp hệ thống định vị</string>
     <string name="diag_last_failure">Lần thất bại gần đây nhất</string>
     <string name="label_last_app_switch_failure">Vấn đề chuyển đổi ứng dụng cuối cùng</string>

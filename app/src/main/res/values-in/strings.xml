@@ -33,6 +33,12 @@
     <string name="status_stopped_body">Sakelar dalam posisi menyala, tetapi layanan tidak berjalan. Matikan lalu nyalakan kembali.</string>
     <string name="status_degraded">Gerakan belum siap</string>
     <string name="status_degraded_body">Layanan tersebut sedang berjalan, tetapi Android menolak bilah tepi tersebut. Jika bilah tepi tersebut tetap tidak muncul, matikan layanan tersebut lalu nyalakan kembali.</string>
+    <string name="status_paused">Gerakan-gerakan tersebut ditangguhkan</string>
+    <string name="status_paused_lead">Strip tepi sudah disingkirkan.</string>
+    <string name="paused_line_manual">Lanjutkan dari ubin %1$s di Pusat Kontrol.</string>
+    <string name="paused_line_landscape">Atur layar ke posisi tegak, atau matikan %1$s.</string>
+    <string name="paused_line_excluded_app">Keluar dari aplikasi, atau hapus centang pada opsi tersebut di %1$s.</string>
+    <string name="paused_line_pinned">Lepaskan penandaan aplikasi tersebut agar strip-strip itu muncul kembali.</string>
     <string name="status_working">Gerakan telah diaktifkan</string>
     <string name="status_working_body">Dari sisi-sisinya, \"Beranda\" dan \"Terbaru\" di bagian bawah.</string>
     <string name="status_working_body_left">Kembali dari sisi kiri, \"Beranda\" dan \"Terbaru\" dari bagian bawah.</string>
@@ -104,6 +110,16 @@
     <string name="tile_add_refused">Perangkat ini menolak untuk menambahkan ubin tersebut (kode %1$d). Tambahkan ubin tersebut dengan mengedit Pusat Kontrol.</string>
     <string name="tile_add_failed">Tidak dapat meminta penambahan ubin: %1$s. Tambahkan ubin tersebut dengan mengedit Pusat Kontrol.</string>
     <string name="tile_add_unsupported">Versi Android ini tidak mendukung penambahan ubin tersebut. Tambahkan ubin tersebut dengan mengedit Pusat Kontrol.</string>
+    <string name="pause_tile_label">Gerakan jeda</string>
+    <string name="pause_reason_manual">Dijeda</string>
+    <string name="pause_reason_landscape">Dijeda dalam mode lanskap</string>
+    <string name="pause_reason_excluded_app">Dihentikan sementara untuk aplikasi ini</string>
+    <string name="pause_reason_pinned">Dihentikan sementara saat sebuah aplikasi disematkan</string>
+    <string name="pause_name_manual">Ubin jeda</string>
+    <string name="pause_name_landscape">Pemandangan</string>
+    <string name="pause_name_excluded_app">Aplikasi yang dikecualikan</string>
+    <string name="pause_name_pinned">Aplikasi yang disematkan</string>
+    <string name="pinned_hint">Fitur gerakan dinonaktifkan saat aplikasi disematkan. Lepaskan penyematan aplikasi tersebut menggunakan navigasi sistem.</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">Pemberitahuan</string>
@@ -124,6 +140,14 @@
     <string name="feature_needs_usage_access">Membutuhkan akses penggunaan</string>
     <string name="feature_needs_assistant">Membutuhkan Google sebagai asisten</string>
     <string name="action_navigate_up">Kembali</string>
+    <string name="section_excluded_apps">Aplikasi tanpa gerakan</string>
+    <string name="excluded_apps_none">Tidak ada</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="other">%1$d aplikasi</item>
+    </plurals>
+    <string name="excluded_apps_body">Strip tepi akan menyingkir saat aplikasi yang dicentang berada di depan, seperti game dengan tombol kontrol di dekat tepi layar. Selama ada aplikasi yang dicentang, HyperGesture hanya membaca nama paket dari setiap aplikasi yang muncul di depan, dan tidak membaca elemen lain di layar.</string>
+    <string name="excluded_apps_search">Cari aplikasi</string>
+    <string name="excluded_apps_no_match">Tidak ada aplikasi yang cocok</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">Peralihan aplikasi</string>
@@ -175,6 +199,8 @@
     <string name="label_right_edge_back">Tepi kanan</string>
     <string name="label_landscape_confirm">Konfirmasi dalam mode lanskap</string>
     <string name="label_landscape_confirm_body">Geser ke atas dua kali untuk keluar dari aplikasi dalam mode lanskap</string>
+    <string name="label_pause_in_landscape">Jeda dalam mode lanskap</string>
+    <string name="label_pause_in_landscape_body">Lepaskan strip tepi saat layar dalam posisi miring, untuk permainan layar penuh</string>
     <string name="section_distance_and_timing">Jarak dan waktu</string>
     <string name="label_side_distance">Serangan menyamping</string>
     <string name="label_bottom_distance">Geser ke bawah</string>
@@ -265,6 +291,7 @@
     <string name="diag_service_bound">Terkait dengan layanan</string>
     <string name="diag_service_running">Layanan sedang berjalan</string>
     <string name="diag_strips_attached">Strip tepi telah dipasang</string>
+    <string name="diag_paused_by">Strip ditangguhkan</string>
     <string name="diag_integration">Integrasi navigasi</string>
     <string name="diag_last_failure">Kegagalan terakhir</string>
     <string name="label_last_app_switch_failure">Masalah peralihan aplikasi terakhir</string>

@@ -97,6 +97,14 @@ class SetupChecklistTest {
     }
 
     @Test
+    fun `a paused service counts as running for every step it unlocks`() {
+        val facts = firstRun.copy(service = ServiceStatus.PAUSED, tileAdded = true)
+        assertEquals(StepState.DONE, state(facts, SetupStep.ACCESSIBILITY))
+        assertEquals(StepState.UNVERIFIED, state(facts, SetupStep.BATTERY))
+        assertEquals(StepState.TO_DO, state(facts, SetupStep.NAVIGATION_BAR))
+    }
+
+    @Test
     fun `a running service unlocks battery and autostart for confirmation`() {
         val facts = firstRun.copy(service = ServiceStatus.WORKING)
         assertEquals(StepState.DONE, state(facts, SetupStep.ACCESSIBILITY))

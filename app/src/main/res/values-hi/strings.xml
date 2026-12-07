@@ -33,6 +33,12 @@
     <string name="status_stopped_body">स्विच चालू है, लेकिन सेवा चल नहीं रही है। इसे बंद करें और फिर से चालू करें।</string>
     <string name="status_degraded">इशारे तैयार नहीं हैं</string>
     <string name="status_degraded_body">सेवा चल रही है, लेकिन Android ने अपनी एज स्ट्रिप्स को अस्वीकार कर दिया। यदि वे गायब ही रहें, तो सेवा को बंद करके फिर से चालू करें।</string>
+    <string name="status_paused">इशारे रुके हुए हैं</string>
+    <string name="status_paused_lead">किनारे की पट्टियाँ रास्ते से हट गई हैं।</string>
+    <string name="paused_line_manual">कंट्रोल सेंटर में %1$s टाइल से फिर से शुरू करें।</string>
+    <string name="paused_line_landscape">स्क्रीन को सीधा करें, या %1$s को बंद कर दें।</string>
+    <string name="paused_line_excluded_app">ऐप छोड़ें, या इसे %1$s में अनचेक करें।</string>
+    <string name="paused_line_pinned">स्ट्रिप्स वापस लाने के लिए ऐप को अनपिन करें।</string>
     <string name="status_working">इशारे चालू हैं</string>
     <string name="status_working_body">साइड्स से वापस, होम और हाल की से नीचे।</string>
     <string name="status_working_body_left">बाईं ओर से वापस, नीचे से होम और हाल ही के।</string>
@@ -106,6 +112,16 @@
     <string name="tile_add_refused">इस डिवाइस ने टाइल (कोड %1$d) जोड़ने से इनकार कर दिया। इसे कंट्रोल सेंटर को संपादित करके जोड़ें।</string>
     <string name="tile_add_failed">टाइल जोड़ने का अनुरोध नहीं किया जा सका: %1$s। इसे कंट्रोल सेंटर को संपादित करके जोड़ें।</string>
     <string name="tile_add_unsupported">यह Android संस्करण टाइल जोड़ने का विकल्प नहीं दे सकता। इसे कंट्रोल सेंटर को संपादित करके जोड़ें।</string>
+    <string name="pause_tile_label">विराम इशारे</string>
+    <string name="pause_reason_manual">रुक गया</string>
+    <string name="pause_reason_landscape">लैंडस्केप में रुका हुआ</string>
+    <string name="pause_reason_excluded_app">इस ऐप के लिए रुका</string>
+    <string name="pause_reason_pinned">जब कोई ऐप पिन किया गया हो तो रुका हुआ</string>
+    <string name="pause_name_manual">टाइल को रोकें</string>
+    <string name="pause_name_landscape">भूमि-दृश्य</string>
+    <string name="pause_name_excluded_app">अपवादित ऐप</string>
+    <string name="pause_name_pinned">पिन की गई ऐप</string>
+    <string name="pinned_hint">जब कोई ऐप पिन किया गया होता है, तो इशारे काम नहीं करते। सिस्टम नेविगेशन से इसे अनपिन करें।</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">सूचनाएँ</string>
@@ -126,6 +142,15 @@
     <string name="feature_needs_usage_access">उपयोग की आवश्यकता है</string>
     <string name="feature_needs_assistant">सहायक के रूप में गूगल की आवश्यकता</string>
     <string name="action_navigate_up">वापस</string>
+    <string name="section_excluded_apps">इशारों के बिना ऐप्स</string>
+    <string name="excluded_apps_none">कोई नहीं</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">%1$d ऐप</item>
+        <item quantity="other">%1$d ऐप्स</item>
+    </plurals>
+    <string name="excluded_apps_body">किनारे की पट्टियाँ तब एक तरफ हट जाती हैं जब कोई टिक किया गया ऐप सामने होता है, जैसे कि किनारों के पास नियंत्रण वाले गेम। जब कोई ऐप टिक किया गया हो, HyperGesture स्क्रीन पर आने वाले प्रत्येक ऐप का पैकेज नाम पढ़ता है, और स्क्रीन पर मौजूद अन्य किसी भी चीज़ को नहीं पढ़ता।</string>
+    <string name="excluded_apps_search">ऐप्स खोजें</string>
+    <string name="excluded_apps_no_match">कोई ऐप मेल नहीं खाता</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">ऐप स्विचिंग</string>
@@ -177,6 +202,8 @@
     <string name="label_right_edge_back">दाहिना किनारा</string>
     <string name="label_landscape_confirm">लैंडस्केप में पुष्टि करें</string>
     <string name="label_landscape_confirm_body">लैंडस्केप ऐप छोड़ने के लिए दो बार ऊपर स्वाइप करें।</string>
+    <string name="label_pause_in_landscape">दृश्य में विराम</string>
+    <string name="label_pause_in_landscape_body">स्क्रीन को पार्श्व की ओर झुकाकर किनारे की पट्टियाँ हटाएँ, पूर्ण-स्क्रीन गेम्स के लिए।</string>
     <string name="section_distance_and_timing">दूरी और समय</string>
     <string name="label_side_distance">साइड स्वाइप</string>
     <string name="label_bottom_distance">नीचे स्वाइप करें</string>
@@ -267,6 +294,7 @@
     <string name="diag_service_bound">सेवा से बंधा</string>
     <string name="diag_service_running">सेवा चल रही है</string>
     <string name="diag_strips_attached">किनारा पट्टी संलग्न</string>
+    <string name="diag_paused_by">स्ट्रिप्स रुकीं</string>
     <string name="diag_integration">नेविगेशन एकीकरण</string>
     <string name="diag_last_failure">पिछली विफलता</string>
     <string name="label_last_app_switch_failure">पिछला ऐप स्विच समस्या</string>

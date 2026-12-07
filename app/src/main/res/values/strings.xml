@@ -33,6 +33,12 @@
     <string name="status_stopped_body">The switch is on, but the service is not running. Turn it off and on again.</string>
     <string name="status_degraded">Gestures are not ready</string>
     <string name="status_degraded_body">The service is running, but Android refused its edge strips. If they stay missing, turn the service off and on again.</string>
+    <string name="status_paused">Gestures are paused</string>
+    <string name="status_paused_lead">The edge strips are out of the way.</string>
+    <string name="paused_line_manual">Resume from the %1$s tile in Control Center.</string>
+    <string name="paused_line_landscape">Turn the screen upright, or turn off %1$s.</string>
+    <string name="paused_line_excluded_app">Leave the app, or untick it in %1$s.</string>
+    <string name="paused_line_pinned">Unpin the app to bring the strips back.</string>
     <string name="status_working">Gestures are on</string>
     <string name="status_working_body">Back from the sides, Home and Recents from the bottom.</string>
     <string name="status_working_body_left">Back from the left side, Home and Recents from the bottom.</string>
@@ -108,6 +114,19 @@
     <string name="tile_add_failed">Could not ask to add the tile: %1$s. Add it by editing Control Center.</string>
     <string name="tile_add_unsupported">This Android version cannot offer to add the tile. Add it by editing Control Center.</string>
 
+    <!-- The second Control Center tile, which pauses the strips by hand. -->
+    <string name="pause_tile_label">Pause gestures</string>
+    <string name="pause_reason_manual">Paused</string>
+    <string name="pause_reason_landscape">Paused in landscape</string>
+    <string name="pause_reason_excluded_app">Paused for this app</string>
+    <string name="pause_reason_pinned">Paused while an app is pinned</string>
+    <!-- Short reason names, listed in the Strips paused row of diagnostics. -->
+    <string name="pause_name_manual">Pause tile</string>
+    <string name="pause_name_landscape">Landscape</string>
+    <string name="pause_name_excluded_app">Excluded app</string>
+    <string name="pause_name_pinned">Pinned app</string>
+    <string name="pinned_hint">Gestures are off while an app is pinned. Unpin it with the system navigation.</string>
+
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">Notifications</string>
     <string name="step_notifications_body">Tells you if gestures stop</string>
@@ -127,6 +146,17 @@
     <string name="feature_needs_usage_access">Needs usage access</string>
     <string name="feature_needs_assistant">Needs Google as assistant</string>
     <string name="action_navigate_up">Back</string>
+
+    <!-- The apps the edge strips step aside for. -->
+    <string name="section_excluded_apps">Apps without gestures</string>
+    <string name="excluded_apps_none">None</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <string name="excluded_apps_body">The edge strips step aside while a ticked app is in front, such as a game with controls near the edges. While any app is ticked, HyperGesture reads the package name of each app that comes to the front, and nothing else on the screen.</string>
+    <string name="excluded_apps_search">Search apps</string>
+    <string name="excluded_apps_no_match">No app matches</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">App switching</string>
@@ -178,6 +208,8 @@
     <string name="label_right_edge_back">Right edge</string>
     <string name="label_landscape_confirm">Confirm in landscape</string>
     <string name="label_landscape_confirm_body">Swipe up twice to leave a landscape app</string>
+    <string name="label_pause_in_landscape">Pause in landscape</string>
+    <string name="label_pause_in_landscape_body">Remove the edge strips while the screen is sideways, for full-screen games</string>
     <string name="section_distance_and_timing">Distance and timing</string>
     <string name="label_side_distance">Side swipe</string>
     <string name="label_bottom_distance">Bottom swipe</string>
@@ -270,6 +302,7 @@
     <string name="diag_service_bound">Service bound</string>
     <string name="diag_service_running">Service running</string>
     <string name="diag_strips_attached">Edge strips attached</string>
+    <string name="diag_paused_by">Strips paused</string>
     <string name="diag_integration">Navigation integration</string>
     <string name="diag_last_failure">Last failure</string>
     <string name="label_last_app_switch_failure">Last app switch problem</string>

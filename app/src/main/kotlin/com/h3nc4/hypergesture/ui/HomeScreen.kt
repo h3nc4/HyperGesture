@@ -28,7 +28,7 @@ import com.h3nc4.hypergesture.update.UpdateViewModel
 @Composable
 internal fun HomeScreen(model: AppModel, updates: UpdateViewModel, onOpen: (Screen) -> Unit) {
     val updateState by updates.state.collectAsState()
-    StatusBlock(model.status, model.configuration)
+    StatusBlock(model.status, model.configuration, model.diagnostics.pauseReasons)
     SetupGroup(model) { onOpen(Screen.SETUP) }
 
     SectionHeader(stringResource(R.string.section_features))
@@ -64,6 +64,11 @@ internal fun HomeScreen(model: AppModel, updates: UpdateViewModel, onOpen: (Scre
         supporting = gestureSettingsSummary(model.configuration),
         tag = TestTags.ROW_GESTURE_SETTINGS,
     ) { onOpen(Screen.GESTURE_SETTINGS) }
+    NavigationRow(
+        title = stringResource(R.string.section_excluded_apps),
+        supporting = excludedAppsSummary(model.excludedApps.size),
+        tag = TestTags.ROW_EXCLUDED_APPS,
+    ) { onOpen(Screen.EXCLUDED_APPS) }
     NavigationRow(
         title = stringResource(R.string.section_troubleshooting),
         tag = TestTags.ROW_TROUBLESHOOTING,

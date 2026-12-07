@@ -43,23 +43,31 @@ import androidx.compose.ui.unit.dp
 import com.h3nc4.hypergesture.R
 import com.h3nc4.hypergesture.diagnostics.ServiceStatus
 import com.h3nc4.hypergesture.gesture.GestureConfiguration
+import com.h3nc4.hypergesture.pause.PauseReason
+import com.h3nc4.hypergesture.pause.PauseText
 import com.h3nc4.hypergesture.ui.theme.success
 import com.h3nc4.hypergesture.ui.theme.warning
 
 /** The answer to why the app was opened, with the one action the current state needs. */
 @Composable
-internal fun StatusBlock(status: ServiceStatus, configuration: GestureConfiguration) {
+internal fun StatusBlock(
+    status: ServiceStatus,
+    configuration: GestureConfiguration,
+    pauseReasons: Set<PauseReason> = emptySet(),
+) {
     val context = LocalContext.current
     val title = when (status) {
         ServiceStatus.OFF -> R.string.status_off
         ServiceStatus.STOPPED -> R.string.status_stopped
         ServiceStatus.DEGRADED -> R.string.status_degraded
+        ServiceStatus.PAUSED -> R.string.status_paused
         ServiceStatus.WORKING -> R.string.status_working
     }
     val body = when (status) {
         ServiceStatus.OFF -> R.string.status_off_body
         ServiceStatus.STOPPED -> R.string.status_stopped_body
         ServiceStatus.DEGRADED -> R.string.status_degraded_body
+        ServiceStatus.PAUSED -> R.string.status_paused_lead
         ServiceStatus.WORKING -> workingBody(configuration)
     }
     Card(
@@ -93,6 +101,16 @@ internal fun StatusBlock(status: ServiceStatus, configuration: GestureConfigurat
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (status == ServiceStatus.PAUSED) {
+                PauseText.linesOf(pauseReasons).forEach { line ->
+                    Text(
+                        text = line.label?.let { stringResource(line.text, stringResource(it)) }
+                            ?: stringResource(line.text),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
             when (status) {
                 ServiceStatus.OFF -> {
                     Button(onClick = { openAccessibility(context) }) {
@@ -113,7 +131,7 @@ internal fun StatusBlock(status: ServiceStatus, configuration: GestureConfigurat
                 ServiceStatus.STOPPED, ServiceStatus.DEGRADED -> Button(onClick = { openAccessibility(context) }) {
                     Text(stringResource(R.string.action_fix))
                 }
-                ServiceStatus.WORKING -> Unit
+                ServiceStatus.WORKING, ServiceStatus.PAUSED -> Unit
             }
         }
     }

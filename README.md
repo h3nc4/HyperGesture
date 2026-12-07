@@ -22,6 +22,8 @@ If you do have ADB or Shizuku, one optional permission lets HyperGesture also ke
 
 In landscape the first bottom swipe only shows a pill, and a second one within 2 seconds goes Home, as HyperOS does in games. Every distance and delay is adjustable in the app's Gesture settings.
 
+The gestures can also step aside for a full-screen game that touches near the edges would freeze. **Pause in landscape** in Gesture settings removes the edge strips while the screen is sideways, and the **Pause gestures** tile in Control Center removes them until it is tapped again or the phone restarts. With **Keep the bar hidden** on, the navigation buttons come back for as long as a pause lasts. **Apps without gestures** lists your apps to tick, and the strips stay away while a ticked app is in front. A pinned app pauses them as well, so the system's own unpin stays in reach.
+
 ## Install
 
 1. Install `hypergesture.apk` from [the latest release](https://github.com/h3nc4/HyperGesture/releases/latest).
@@ -30,7 +32,7 @@ In landscape the first bottom swipe only shows a pill, and a second one within 2
 
 ## Privacy
 
-Gestures need an accessibility service. This one watches thin strips along the screen edges and turns a swipe into Back, Home, Recents or an app switch. Its configuration withholds window content and accessibility events, so it never reads the screen or what you type. The app goes online only for an update check that stays off until you turn it on, and then asks GitHub for the latest release. It has no ads, analytics or account.
+Gestures need an accessibility service. This one watches thin strips along the screen edges and turns a swipe into Back, Home, Recents or an app switch. Its configuration withholds window content, so it never reads the screen or what you type. It doesn't receive accessibility events either, until you tick an app under **Apps without gestures**. From then on, and only while any app is ticked, Android tells it when a window changes, and it reads the package name of that window's app, such as `com.android.settings`, to see whether a ticked app is in front. It reads nothing else from the window and never logs or saves that name. Nothing about the apps you open leaves the phone, and the list you tick is left out of backups. The app goes online only for an update check that stays off until you turn it on, and then asks GitHub for the latest release. It has no ads, analytics or account.
 
 ## What it can't do
 

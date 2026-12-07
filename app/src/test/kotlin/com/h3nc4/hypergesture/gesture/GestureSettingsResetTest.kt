@@ -37,6 +37,7 @@ class GestureSettingsResetTest {
         rightEdgeBackEnabled = false,
         hapticFeedbackEnabled = false,
         landscapeConfirmEnabled = false,
+        pauseInLandscape = true,
         circleToSearchEnabled = true,
         circleToSearchFollowsSystemTiming = false,
         circleToSearchHoldMs = 900L,

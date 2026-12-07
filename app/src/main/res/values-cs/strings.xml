@@ -33,6 +33,12 @@
     <string name="status_stopped_body">Přepínač je zapnutý, ale služba neběží. Vypněte jej a znovu zapněte.</string>
     <string name="status_degraded">Gesta ještě nejsou připravena</string>
     <string name="status_degraded_body">Služba běží, ale systém Android odmítl její okrajové pruhy. Pokud se stále nezobrazují, službu vypněte a znovu zapněte.</string>
+    <string name="status_paused">Gesta jsou pozastavena</string>
+    <string name="status_paused_lead">Okrajové lišty jsou odstraněny.</string>
+    <string name="paused_line_manual">Pokračovat z dlaždice %1$s v Ovládacím centru.</string>
+    <string name="paused_line_landscape">Nastavte obrazovku do svislé polohy nebo vypněte %1$s.</string>
+    <string name="paused_line_excluded_app">Ukončete aplikaci nebo zrušte zaškrtnutí v %1$s.</string>
+    <string name="paused_line_pinned">Odstraňte připnutí aplikace, aby se pruhy znovu zobrazily.</string>
     <string name="status_working">Gesta jsou zapnutá</string>
     <string name="status_working_body">Z bočních stran zpět, „Domů“ a „Poslední“ ze spodní části.</string>
     <string name="status_working_body_left">Zpět z levé strany, Domů a Poslední z dolní části.</string>
@@ -110,6 +116,16 @@
     <string name="tile_add_refused">Toto zařízení odmítlo přidat dlaždici (kód %1$d). Přidejte ji úpravou v Ovládacím centru.</string>
     <string name="tile_add_failed">Nepodařilo se požádat o přidání dlaždice: %1$s. Přidej ji úpravou v Ovládacím centru.</string>
     <string name="tile_add_unsupported">Tato verze systému Android neumožňuje přidání dlaždice. Přidejte ji úpravou nastavení Ovládacího centra.</string>
+    <string name="pause_tile_label">Gesta pro pozastavení</string>
+    <string name="pause_reason_manual">Pozastaveno</string>
+    <string name="pause_reason_landscape">Pozastaveno v režimu na šířku</string>
+    <string name="pause_reason_excluded_app">Pozastaveno kvůli této aplikaci</string>
+    <string name="pause_reason_pinned">Pozastaveno, pokud je aplikace připnutá</string>
+    <string name="pause_name_manual">Dlaždice „Pozastavit“</string>
+    <string name="pause_name_landscape">Krajina</string>
+    <string name="pause_name_excluded_app">Vyloučená aplikace</string>
+    <string name="pause_name_pinned">Připnutá aplikace</string>
+    <string name="pinned_hint">Gesta jsou deaktivována, dokud je aplikace připnutá. Odpřipněte ji pomocí systémové navigace.</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">Oznámení</string>
@@ -130,6 +146,17 @@
     <string name="feature_needs_usage_access">Vyžaduje přístup k používání</string>
     <string name="feature_needs_assistant">Vyžaduje Google jako asistenta</string>
     <string name="action_navigate_up">Zpět</string>
+    <string name="section_excluded_apps">Aplikace bez gest</string>
+    <string name="excluded_apps_none">Žádné</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">%1$d aplikace</item>
+        <item quantity="few">%1$d aplikace</item>
+        <item quantity="many">%1$d aplikací</item>
+        <item quantity="other">%1$d aplikací</item>
+    </plurals>
+    <string name="excluded_apps_body">Okrajové pruhy ustoupí stranou, pokud je v popředí zaškrtnutá aplikace, například hra s ovládacími prvky umístěnými u okrajů. Dokud je nějaká aplikace zaškrtnutá, funkce HyperGesture snímá pouze název balíčku každé aplikace, která se dostane do popředí, a nic jiného na obrazovce.</string>
+    <string name="excluded_apps_search">Vyhledávání aplikací</string>
+    <string name="excluded_apps_no_match">Žádná aplikace neodpovídá</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">Přepínání mezi aplikacemi</string>
@@ -181,6 +208,8 @@
     <string name="label_right_edge_back">Pravý okraj</string>
     <string name="label_landscape_confirm">Potvrďte v režimu na šířku</string>
     <string name="label_landscape_confirm_body">Dvakrát přejeďte prstem nahoru, abyste opustili aplikaci v režimu na šířku</string>
+    <string name="label_pause_in_landscape">Pauza v krajině</string>
+    <string name="label_pause_in_landscape_body">U her v režimu celé obrazovky odstraňte okrajové pruhy, když je obrazovka otočená na šířku</string>
     <string name="section_distance_and_timing">Vzdálenost a čas</string>
     <string name="label_side_distance">Úder z boku</string>
     <string name="label_bottom_distance">Přejetí prstem dolů</string>
@@ -271,6 +300,7 @@
     <string name="diag_service_bound">Vázáno na službu</string>
     <string name="diag_service_running">Služba běží</string>
     <string name="diag_strips_attached">Namontované okrajové lišty</string>
+    <string name="diag_paused_by">Pásy se zastavily</string>
     <string name="diag_integration">Integrace navigačního systému</string>
     <string name="diag_last_failure">Poslední selhání</string>
     <string name="label_last_app_switch_failure">Problém s posledním přepnutím aplikace</string>

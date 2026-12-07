@@ -25,6 +25,9 @@ enum class ServiceStatus {
 
     /** Bound and running, but the window manager refused every strip, so a gesture cannot start. */
     DEGRADED,
+
+    /** Running, with the strips removed on purpose until every pause reason clears. */
+    PAUSED,
     ;
 
     companion object {
@@ -35,9 +38,11 @@ enum class ServiceStatus {
             running: Boolean,
             attachedStrips: Int? = null,
             connectionLost: Boolean = false,
+            paused: Boolean = false,
         ): ServiceStatus = when {
             // A lost connection leaves the instance alive, but only a toggle brings its strips back.
             running && connectionLost -> STOPPED
+            running && paused -> PAUSED
             running && attachedStrips == 0 -> DEGRADED
             running -> WORKING
             switchedOn || bound -> STOPPED

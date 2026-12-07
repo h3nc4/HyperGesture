@@ -33,6 +33,12 @@
     <string name="status_stopped_body">সুইচ অন আছে, কিন্তু সার্ভিস চলছে না। এটি বন্ধ করে আবার চালু করুন।</string>
     <string name="status_degraded">ইশারাগুলি প্রস্তুত নয়</string>
     <string name="status_degraded_body">সেবা চলছে, কিন্তু অ্যান্ড্রয়েড তার এজ স্ট্রিপগুলো প্রত্যাখ্যান করেছে। যদি সেগুলো অনুপস্থিত থাকে, সেবাটি বন্ধ করে আবার চালু করুন।</string>
+    <string name="status_paused">ইশারাগুলি বিরতিতে রয়েছে</string>
+    <string name="status_paused_lead">এজ স্ট্রিপগুলো সরিয়ে রাখা হয়েছে।</string>
+    <string name="paused_line_manual">%1$s-এর টাইল থেকে পুনরায় শুরু করুন।</string>
+    <string name="paused_line_landscape">স্ক্রিনটি সোজা করুন, অথবা %1$s বন্ধ করুন।</string>
+    <string name="paused_line_excluded_app">অ্যাপটি ছেড়ে দিন, অথবা %1$s-এ এর টিক চিহ্ন তুলে ফেলুন।</string>
+    <string name="paused_line_pinned">স্ট্রিপগুলো ফিরিয়ে আনতে অ্যাপটিকে আনপিন করুন।</string>
     <string name="status_working">ইশারা চালু আছে</string>
     <string name="status_working_body">পাশ থেকে ফিরে আসুন, নিচ থেকে হোম এবং সাম্প্রতিক।</string>
     <string name="status_working_body_left">বাম পাশ থেকে ফিরে আসুন, নিচ থেকে হোম এবং সাম্প্রতিক।</string>
@@ -106,6 +112,16 @@
     <string name="tile_add_refused">এই ডিভাইসটি টাইল (কোড %1$d) যোগ করতে অস্বীকার করেছে। কন্ট্রোল সেন্টার সম্পাদনা করে এটি যোগ করুন।</string>
     <string name="tile_add_failed">টাইল যোগ করতে বলা যায়নি: %1$s। এটি কন্ট্রোল সেন্টার সম্পাদনা করে যোগ করুন।</string>
     <string name="tile_add_unsupported">এই অ্যান্ড্রয়েড সংস্করণটি টাইল যোগ করার প্রস্তাব দিতে পারে না। কন্ট্রোল সেন্টার সম্পাদনা করে এটি যোগ করুন।</string>
+    <string name="pause_tile_label">ইঙ্গিত বিরতি</string>
+    <string name="pause_reason_manual">স্থগিত</string>
+    <string name="pause_reason_landscape">ল্যান্ডস্কেপে বিরতি</string>
+    <string name="pause_reason_excluded_app">এই অ্যাপটির জন্য বিরতি</string>
+    <string name="pause_reason_pinned">অ্যাপ পিন করা থাকলে বিরতিতে</string>
+    <string name="pause_name_manual">পজ টাইল</string>
+    <string name="pause_name_landscape">ভূদৃশ্য</string>
+    <string name="pause_name_excluded_app">বর্জিত অ্যাপ</string>
+    <string name="pause_name_pinned">পিন করা অ্যাপ</string>
+    <string name="pinned_hint">অ্যাপ পিন করা থাকলে অঙ্গভঙ্গি কাজ করে না। সিস্টেম নেভিগেশন ব্যবহার করে এটি আনপিন করুন।</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">অবহিতকরণসমূহ</string>
@@ -126,6 +142,15 @@
     <string name="feature_needs_usage_access">ব্যবহারের অ্যাক্সেস প্রয়োজন</string>
     <string name="feature_needs_assistant">সহকারী হিসেবে গুগল প্রয়োজন</string>
     <string name="action_navigate_up">পিছনে</string>
+    <string name="section_excluded_apps">ইশারা ছাড়া অ্যাপস</string>
+    <string name="excluded_apps_none">কোনও নেই</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">%1$d অ্যাপ</item>
+        <item quantity="other">%1$dটি অ্যাপ</item>
+    </plurals>
+    <string name="excluded_apps_body">এজ স্ট্রিপগুলো সরে যায় যখন কোনো নির্বাচিত অ্যাপ সামনে থাকে, যেমন এমন একটি গেম যার নিয়ন্ত্রণগুলো প্রান্তের কাছে অবস্থিত। যে কোনো অ্যাপ নির্বাচিত থাকা অবস্থায়, HyperGesture শুধুমাত্র সামনে আসা প্রতিটি অ্যাপের প্যাকেজ নাম পড়ে এবং স্ক্রিনের অন্য কিছুই পড়ে না।</string>
+    <string name="excluded_apps_search">অ্যাপস অনুসন্ধান করুন</string>
+    <string name="excluded_apps_no_match">কোনও অ্যাপ মেলে না</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">অ্যাপ পরিবর্তন</string>
@@ -177,6 +202,8 @@
     <string name="label_right_edge_back">ডান প্রান্ত</string>
     <string name="label_landscape_confirm">ল্যান্ডস্কেপে নিশ্চিত করুন</string>
     <string name="label_landscape_confirm_body">ল্যান্ডস্কেপ অ্যাপ থেকে বের হতে দুইবার উপরে সোয়াইপ করুন।</string>
+    <string name="label_pause_in_landscape">ল্যান্ডস্কেপে বিরতি</string>
+    <string name="label_pause_in_landscape_body">ফুল-স্ক্রিন গেমের জন্য স্ক্রিনটি পার্শ্বভাবে রেখে এজ স্ট্রিপগুলো সরান।</string>
     <string name="section_distance_and_timing">দূরত্ব এবং সময়কাল</string>
     <string name="label_side_distance">পাশের দিকে সোয়াইপ</string>
     <string name="label_bottom_distance">নীচ থেকে সোয়াইপ করুন</string>
@@ -267,6 +294,7 @@
     <string name="diag_service_bound">সেবা-বাঁধা</string>
     <string name="diag_service_running">সেবা চলছে</string>
     <string name="diag_strips_attached">এজ স্ট্রিপ সংযুক্ত</string>
+    <string name="diag_paused_by">স্ট্রিপস থেমে গেল</string>
     <string name="diag_integration">নেভিগেশন একীকরণ</string>
     <string name="diag_last_failure">শেষ ব্যর্থতা</string>
     <string name="label_last_app_switch_failure">শেষ অ্যাপ সুইচ সমস্যা</string>

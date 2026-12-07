@@ -33,6 +33,12 @@
     <string name="status_stopped_body">Przełącznik jest włączony, ale usługa nie działa. Wyłącz go i włącz ponownie.</string>
     <string name="status_degraded">Gesty nie są jeszcze gotowe</string>
     <string name="status_degraded_body">Usługa działa, ale system Android odrzucił paski na krawędziach. Jeśli nadal ich nie widać, wyłącz usługę i włącz ją ponownie.</string>
+    <string name="status_paused">Gesty są wstrzymane</string>
+    <string name="status_paused_lead">Listwy krawędziowe już nie przeszkadzają.</string>
+    <string name="paused_line_manual">Wznów działanie z kafelka %1$s w Centrum sterowania.</string>
+    <string name="paused_line_landscape">Ustaw ekran w pozycji pionowej albo wyłącz %1$s.</string>
+    <string name="paused_line_excluded_app">Wyjdź z aplikacji albo odznacz ją w %1$s.</string>
+    <string name="paused_line_pinned">Odpiąć aplikację, żeby przywrócić paski.</string>
     <string name="status_working">Gesty są włączone</string>
     <string name="status_working_body">Z boku – powrót, a na dole – Strona główna i Ostatnie.</string>
     <string name="status_working_body_left">Powrót z lewej strony, „Strona główna” i „Ostatnie” z dołu.</string>
@@ -110,6 +116,16 @@
     <string name="tile_add_refused">To urządzenie nie pozwoliło dodać kafelka (kod %1$d). Dodaj go, edytując Centrum sterowania.</string>
     <string name="tile_add_failed">Nie udało się dodać kafelka: %1$s. Dodaj go, edytując Centrum sterowania.</string>
     <string name="tile_add_unsupported">Ta wersja na Androida nie pozwala na dodanie tej ikony. Dodaj ją, edytując Centrum sterowania.</string>
+    <string name="pause_tile_label">Gesty wstrzymania</string>
+    <string name="pause_reason_manual">Wstrzymane</string>
+    <string name="pause_reason_landscape">Wstrzymane w orientacji poziomej</string>
+    <string name="pause_reason_excluded_app">Wstrzymałem działanie tej aplikacji</string>
+    <string name="pause_reason_pinned">Zawieszone, gdy aplikacja jest przypięta</string>
+    <string name="pause_name_manual">Kafelek „Wstrzymaj”</string>
+    <string name="pause_name_landscape">Krajobraz</string>
+    <string name="pause_name_excluded_app">Wykluczona aplikacja</string>
+    <string name="pause_name_pinned">Przypięta aplikacja</string>
+    <string name="pinned_hint">Gdy aplikacja jest przypięta, gesty nie działają. Odpiąć ją za pomocą nawigacji systemowej.</string>
 
     <!-- The stop notice in the shade, a second way back beside the tile. -->
     <string name="step_notifications">Powiadomienia</string>
@@ -130,6 +146,17 @@
     <string name="feature_needs_usage_access">Wymaga uprawnień dostępu</string>
     <string name="feature_needs_assistant">Potrzebuje Google jako asystenta</string>
     <string name="action_navigate_up">Wstecz</string>
+    <string name="section_excluded_apps">Aplikacje bez gestów</string>
+    <string name="excluded_apps_none">Brak</string>
+    <plurals name="excluded_apps_summary">
+        <item quantity="one">%1$d aplikacja</item>
+        <item quantity="few">%1$d aplikacje</item>
+        <item quantity="many">%1$d aplikacji</item>
+        <item quantity="other">%1$d aplikacji</item>
+    </plurals>
+    <string name="excluded_apps_body">Paski na krawędziach schodzą na bok, gdy na pierwszym planie jest zaznaczona aplikacja, na przykład gra z elementami sterowania przy krawędziach. Gdy jakakolwiek aplikacja jest zaznaczona, HyperGesture odczytuje nazwę pakietu każdej aplikacji, która pojawia się na pierwszym planie, i nic więcej na ekranie.</string>
+    <string name="excluded_apps_search">Wyszukaj aplikacje</string>
+    <string name="excluded_apps_no_match">Nie znaleziono pasujących aplikacji</string>
 
     <!-- App switching. -->
     <string name="section_app_switch">Przełączanie między aplikacjami</string>
@@ -181,6 +208,8 @@
     <string name="label_right_edge_back">Prawy brzeg</string>
     <string name="label_landscape_confirm">Potwierdź w orientacji poziomej</string>
     <string name="label_landscape_confirm_body">Przesuń palcem w górę dwa razy, żeby wyjść z aplikacji w trybie poziomym</string>
+    <string name="label_pause_in_landscape">Pauza w trybie poziomym</string>
+    <string name="label_pause_in_landscape_body">Aby grać w trybie pełnoekranowym, zdejmij paski boczne, gdy ekran jest ustawiony w pozycji poziomej</string>
     <string name="section_distance_and_timing">Odległość i czas</string>
     <string name="label_side_distance">Uderzenie z boku</string>
     <string name="label_bottom_distance">Przesuń palcem w dół</string>
@@ -271,6 +300,7 @@
     <string name="diag_service_bound">Związane z usługą</string>
     <string name="diag_service_running">Usługa działa</string>
     <string name="diag_strips_attached">Zamontowane listwy krawędziowe</string>
+    <string name="diag_paused_by">Paski wstrzymane</string>
     <string name="diag_integration">Integracja systemu nawigacji</string>
     <string name="diag_last_failure">Ostatnia porażka</string>
     <string name="label_last_app_switch_failure">Problem z ostatnim przełączaniem aplikacji</string>

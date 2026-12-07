@@ -17,7 +17,7 @@
 
 # shellcheck shell=sh
 
-# Sourced by both halves of the service restore suite, after lib.
+# Sourced after lib by every suite that binds and unbinds the service.
 
 PERMISSION='android.permission.WRITE_SECURE_SETTINGS'
 
@@ -35,6 +35,28 @@ listed() {
 service_bound() {
   "${ADB_BIN}" shell dumpsys accessibility 2>/dev/null | tr -d '\r' |
     grep -q "Enabled services:.*${PKG}"
+}
+
+# set_service <on|off> - writes the switch and waits up to ten seconds for the bind to follow.
+set_service() {
+  if [ "$1" = 'off' ]; then
+    "${ADB_BIN}" shell settings delete secure enabled_accessibility_services >/dev/null
+  else
+    "${ADB_BIN}" shell settings put secure accessibility_enabled 1 >/dev/null
+    "${ADB_BIN}" shell settings put secure enabled_accessibility_services "${SERVICE}" >/dev/null
+  fi
+  bind_try=1
+  while [ "${bind_try}" -le 10 ]; do
+    # shellcheck disable=SC2310 # a false predicate is the retry signal, not an error
+    if service_bound; then
+      [ "$1" = 'on' ] && return 0
+    else
+      [ "$1" = 'off' ] && return 0
+    fi
+    sleep 1
+    bind_try=$((bind_try + 1))
+  done
+  return 1
 }
 
 remove_service() {
