@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026  Henrique Almeida <me@h3nc4.com>
+
+  This file is part of HyperGesture.
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<!-- Translated with DeepL. Native speakers are welcome to review it and contribute. -->
+<resources>
+    <string name="app_name">HyperGesture</string>
+
+    <!-- Shown by the system in the accessibility settings list. -->
+    <string name="accessibility_service_description">מזהה החלקות מקצות המסך ומבצע את הפעולות \"חזרה\", \"דף הבית\" ו\"פעולות אחרונות\". השירות מיועד לניווט בלבד, ואינו קורא את תוכן המסך או את הקשות המקלדת, ואינו שולח דבר מהמכשיר שלך. האפליקציה עצמה יוצרת קשר עם GitHub רק אם תפעיל את בדיקת העדכונים שלה.</string>
+    <string name="accessibility_service_summary">ניווט באמצעות מחוות בקצה המסך</string>
+
+    <!-- Status, the first thing on home, and the tile's subtitle. -->
+    <string name="status_off">מחוות כבויות</string>
+    <string name="status_off_body">כדי להתחיל, הפעל את HyperGesture בתפריט \"נגישות\".</string>
+    <string name="status_restricted_hint">המתג אפור? יש לאפשר תחילה את ההגדרות המוגבלות ב\"פרטי האפליקציה\".</string>
+    <string name="status_stopped">התנועות פסקו</string>
+    <string name="status_stopped_body">המתג פועל, אך השירות אינו פועל. כבו אותו והפעילו אותו שוב.</string>
+    <string name="status_degraded">המחוות אינן מוכנות</string>
+    <string name="status_degraded_body">השירות פועל, אך מערכת ההפעלה אנדרואיד דחתה את רצועות הקצה שלו. אם הן עדיין חסרות, כבו את השירות והפעילו אותו מחדש.</string>
+    <string name="status_working">מחוות מופעלות</string>
+    <string name="status_working_body">חזרה מהצדדים, \'דף הבית\' ו\'פעילויות אחרונות\' בתחתית.</string>
+    <string name="status_working_body_left">חזרה מהצד השמאלי, \'דף הבית\' ו\'פעולות אחרונות\' מהחלק התחתון.</string>
+    <string name="status_working_body_right">חזרה מהצד הימני, \'דף הבית\' ו\'פעולות אחרונות\' מהחלק התחתון.</string>
+    <string name="status_working_body_bottom">\"דף הבית\" ו\"פעילויות אחרונות\" בתחתית המסך.</string>
+    <string name="action_turn_on">הפעל</string>
+    <string name="action_fix">תיקון</string>
+
+    <!-- Setup checklist. -->
+    <string name="section_setup">הגדרה</string>
+    <plurals name="setup_progress">
+        <item quantity="one">התקנה, הושלמו %1$d מתוך %2$d</item>
+        <item quantity="two">התקנה, הושלמו %1$d מתוך %2$d</item>
+        <item quantity="many">התקנה, הושלמו %1$d מתוך %2$d</item>
+        <item quantity="other">התקנה, הושלמו %1$d מתוך %2$d</item>
+    </plurals>
+    <plurals name="setup_recommended_left">
+        <item quantity="one">%1$d צעד מומלץ נותר</item>
+        <item quantity="two">%1$d שלבים מומלצים נותרו</item>
+        <item quantity="many">%1$d שלבים מומלצים נותרו</item>
+        <item quantity="other">%1$d שלבים מומלצים נותרו</item>
+    </plurals>
+    <string name="setup_group_required">חובה</string>
+    <string name="setup_group_recommended">מומלץ</string>
+    <string name="setup_footer_hyperos">HyperOS עוצר אפליקציות הפועלות ברקע שאינן מוכרות לו. השלבים הבאים מבטיחים ש-HyperGesture ימשיך לפעול.</string>
+    <string name="setup_footer">צעדים אלה מבטיחים את המשך פעולתו של HyperGesture.</string>
+    <string name="chip_done">בוצע</string>
+    <string name="chip_to_do">מה לעשות</string>
+    <string name="chip_check">בדוק</string>
+    <string name="chip_locked">נעול</string>
+    <string name="chip_unavailable">לא זמין</string>
+    <string name="action_i_did_it">עשיתי את זה</string>
+    <string name="step_confirmed">מסומן כ\"בוצע\" על ידך</string>
+    <string name="action_undo">בטל</string>
+    <string name="step_waits_on_accessibility">הפעל תחילה את אפשרויות הנגישות</string>
+    <string name="step_waits_on_tile">הוסף את האריח תחילה</string>
+    <string name="step_restricted">אפשר הגדרות מוגבלות</string>
+    <string name="step_restricted_body">ב\"אודות האפליקציה\", פתח את התפריט והפעל את ההגדרות המוגבלות. עד אז, מתג \"נגישות\" יופיע באפור.</string>
+    <string name="step_accessibility">הפעל את תכונות הנגישות</string>
+    <string name="step_accessibility_body">חיוני לכל תנועה</string>
+    <string name="step_accessibility_stopped">פועל, אך נעצר</string>
+    <string name="step_accessibility_done">פועל ללא הפסקה</string>
+    <string name="step_battery">סוללה: ללא הגבלות</string>
+    <string name="step_battery_body">הגדר את האפשרות \"הספק\" או \"סוללה\" ל\"ללא הגבלות\" ב\"פרטי האפליקציה\".</string>
+    <string name="step_autostart">הפעלה אוטומטית</string>
+    <string name="step_autostart_body">מאפשר ל-HyperOS להפעיל מחדש את מחוות המגע לאחר אתחול מחדש.</string>
+    <string name="action_open_autostart">הפעלה אוטומטית</string>
+    <string name="step_recents_lock">הוסף לרשימת \'אחרונים\'</string>
+    <string name="step_recents_lock_body">HyperOS סוגרת אפליקציות שאינן נעולות. פתחו את \"אפליקציות אחרונות\", לחצו לחיצה ארוכה על כרטיס HyperGesture או משכו אותו כלפי מטה, ולחצו על המנעול.</string>
+    <string name="action_open_app_info">מידע על האפליקציה</string>
+
+    <!-- Capability 2: the HyperOS navigation integration. -->
+    <string name="step_navigation_bar">הסתר את סרגל הניווט</string>
+    <string name="step_navigation_bar_body">מחזיר לעצמו את שטח המסך. המחוות פועלות בשני הכיוונים.</string>
+    <string name="step_navigation_bar_done">מוסתר</string>
+    <string name="status_navigation_unavailable_body">במכשיר זה אין לאפליקציות אפשרות לשנות את סרגל הניווט. המחוות שלך פועלות בכל מקרה.</string>
+    <string name="action_open_navigation_settings">פתח את הגדרות הניווט</string>
+    <string name="outcome_launched">פתח את הגדרות הניווט. בחר בניווט באמצעות מחוות כדי להסתיר את הסרגל.</string>
+    <string name="outcome_unsupported">לא נתמך במכשיר זה. זוהי מגבלה של הפלטפורמה, ולא בעיה של HyperGesture.</string>
+    <string name="outcome_failed">לא ניתן לפתוח את המסך: %1$s</string>
+    <string name="label_keep_navigation">השאר את הסרגל מוסתר</string>
+    <string name="keep_navigation_body">HyperOS מציג את הסרגל שוב לאחר אתחול מחדש או שינוי משגר. פעולה זו מסתירה אותו שוב בכל פעם, כל עוד השירות פועל.</string>
+    <string name="keep_navigation_grant_body">HyperOS מציג את הסרגל שוב לאחר אתחול מחדש או שינוי משגר. כדי לאפשר ל-HyperGesture להסתיר אותו שוב, הפעל פקודה זו פעם אחת ממחשב שבו פונקציית ניפוי באגים ב-USB מופעלת. גם ב-Xiaomi יש להפעיל את פונקציית ניפוי באגים ב-USB (הגדרות אבטחה).</string>
+    <string name="label_restore_service">הפעל מחדש את מחוות המגע</string>
+    <string name="restore_service_body">HyperOS יכולה להשבית את HyperGesture בתפריט \"נגישות\", למשל במצב \"חיסכון בסוללה אולטרה\". פעולה זו מפעילה את התכונה מחדש. כדי להשבית את המחוות בעצמך, השבת תחילה את האפשרות הזו, או השבת את HyperGesture פעמיים תוך דקה.</string>
+
+    <!-- Control Center tile. -->
+    <string name="step_tile">אריח \'מרכז הבקרה\'</string>
+    <string name="step_tile_body">הדרך חזרה שלך אם התנועות יפסיקו</string>
+    <string name="step_tile_done">במרכז הבקרה</string>
+    <string name="action_add_tile">הוסף</string>
+    <string name="tile_add_added">אריח נוסף למרכז הבקרה.</string>
+    <string name="tile_add_already">האייקון כבר נמצא במרכז הבקרה.</string>
+    <string name="tile_add_dismissed">הריבוע לא נכלל. הקש שוב על \"הוסף\", או הוסף אותו באמצעות עריכת \"מרכז הבקרה\".</string>
+    <string name="tile_add_refused">המכשיר סירב להוסיף את האריח (קוד %1$d). הוסף אותו באמצעות עריכת \'מרכז הבקרה\'.</string>
+    <string name="tile_add_failed">לא ניתן לבקש להוסיף את האריח: %1$s. הוסף אותו באמצעות עריכת \'מרכז הבקרה\'.</string>
+    <string name="tile_add_unsupported">גרסת אנדרואיד זו אינה מאפשרת להוסיף את האריח. הוסף אותו באמצעות עריכת \'מרכז הבקרה\'.</string>
+
+    <!-- The stop notice in the shade, a second way back beside the tile. -->
+    <string name="step_notifications">התראות</string>
+    <string name="step_notifications_body">מציין אם המחוות נפסקו</string>
+    <string name="step_notifications_done">מותר</string>
+    <string name="action_allow">לאפשר</string>
+    <string name="action_open_notification_settings">הגדרות התראות</string>
+    <string name="notifications_refused">אסור. המחוות פועלות גם בלעדיו.</string>
+    <string name="notice_channel">התנועות פסקו</string>
+    <string name="notice_stopped_title">התנועות פסקו</string>
+    <string name="notice_stopped_body">הקש כדי להפעיל אותן מחדש בתפריט \'נגישות\'.</string>
+
+    <!-- Home. -->
+    <string name="section_features">תכונות</string>
+    <string name="section_more">עוד</string>
+    <string name="feature_on">ב-</string>
+    <string name="feature_off">כבוי</string>
+    <string name="feature_needs_usage_access">נדרשת גישה לשימוש</string>
+    <string name="feature_needs_assistant">זקוק ל-Google כעוזר</string>
+    <string name="action_navigate_up">חזרה</string>
+
+    <!-- App switching. -->
+    <string name="section_app_switch">מעבר בין אפליקציות</string>
+    <string name="label_app_switch">השתמש במעבר בין אפליקציות</string>
+    <string name="section_app_switch_body">החלק את האצבע לצדדים לאורך הקצה התחתון כדי לעבור בין האפליקציות האחרונות.</string>
+    <string name="label_usage_access">גישה לשימוש</string>
+    <string name="label_usage_access_granted">נכון</string>
+    <string name="label_usage_access_missing">היה צורך לעבור בין אפליקציות</string>
+    <string name="action_grant_usage_access">גרנט</string>
+    <string name="section_needs">צרכים</string>
+    <string name="section_timing">תזמון</string>
+    <string name="section_gestures_it_adds">מחוות שהיא מוסיפה</string>
+    <string name="label_last_problem">הבעיה האחרונה</string>
+
+    <!-- Circle to Search. -->
+    <string name="section_circle_to_search">סמן את האזור לחיפוש</string>
+    <string name="label_circle_to_search">השתמש ב-Circle לחיפוש</string>
+    <string name="section_circle_to_search_body">החזק את האמצע של הקצה התחתון, כמו בידית המחוות של המערכת.</string>
+    <string name="label_circle_to_search_system_timing">השתמש בעיכוב המערכת</string>
+    <string name="label_circle_to_search_hold">זמן המתנה</string>
+    <string name="label_assistant">גוגל כעוזר</string>
+    <string name="assistant_google">סט</string>
+    <string name="assistant_other">לא הוגדר</string>
+    <string name="label_circle_to_search_assistant">נדרש שה-Google תהיה אפליקציית העוזרת הדיגיטלית המוגדרת כברירת מחדל.</string>
+    <string name="action_open_assistant_settings">הגדרות עוזר</string>
+    <string name="toast_circle_to_search_failed">\"Circle to Search\" לא הופעלה. ודא ש-Google מוגדרת כאפליקציית העוזרת הדיגיטלית המוגדרת כברירת מחדל.</string>
+
+    <!-- Gesture settings. -->
+    <string name="section_gestures">הגדרות מחוות</string>
+    <string name="gesture_settings_summary">קצה %1$d dp, צד %2$d dp, תחתית %3$d dp</string>
+    <string name="gestures_title">המחוות שלך</string>
+    <string name="gesture_back_name">חזרה</string>
+    <string name="gesture_back_how">החלק פנימה מכל צד</string>
+    <string name="gesture_back_left_how">החלק פנימה מהצד השמאלי</string>
+    <string name="gesture_back_right_how">החלק פנימה מהצד הימני</string>
+    <string name="gesture_home_recents_name">דף הבית והפעולות האחרונות</string>
+    <string name="gesture_home_recents_how">החלק כלפי מעלה מהתחתית, או החלק כלפי מעלה והחזק</string>
+    <string name="gesture_switch_apps_name">האפליקציה הקודמת והאפליקציה הבאה</string>
+    <string name="gesture_switch_apps_how">החלק ימינה או שמאלה לאורך הקצה התחתון</string>
+    <string name="gesture_previous_app_name">האפליקציה הקודמת</string>
+    <string name="gesture_previous_app_how">החלק ימינה לאורך הקצה התחתון</string>
+    <string name="gesture_next_app_name">האפליקציה הבאה</string>
+    <string name="gesture_next_app_how">החלק שמאלה לאורך הקצה התחתון</string>
+    <string name="gesture_circle_to_search_name">סמן את האזור לחיפוש</string>
+    <string name="gesture_circle_to_search_how">החזק את החלק במרכז הקצה התחתון</string>
+    <string name="section_edges">קצוות</string>
+    <string name="label_edge_width">רוחב הקצה</string>
+    <string name="label_left_edge_back">הקצה השמאלי</string>
+    <string name="label_right_edge_back">הקצה הימני</string>
+    <string name="label_landscape_confirm">אשר במצב אופקי</string>
+    <string name="label_landscape_confirm_body">החלק כלפי מעלה פעמיים כדי לצאת מאפליקציה במצב רוחב</string>
+    <string name="section_distance_and_timing">מרחק וזמן</string>
+    <string name="label_side_distance">החלקה לצדדים</string>
+    <string name="label_bottom_distance">החלקה כלפי מטה</string>
+    <string name="label_recents_hold">החזיקו כדי להציג את הפעולות האחרונות</string>
+    <string name="label_maximum_duration">הגיע הזמן להתחיל להחליק</string>
+    <string name="section_feedback">משוב</string>
+    <string name="label_haptics">רטט</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="value_ms">%1$d מילי-שניות</string>
+    <string name="action_reset_defaults">איפוס להגדרות ברירת המחדל</string>
+    <string name="snackbar_reset">איפוס הגדרות מחוות</string>
+
+    <!-- Update check. Off by default, and the only code that touches the network. -->
+    <string name="update_switch">בדוק אם יש עדכונים</string>
+    <string name="update_switch_body">מבקש מ-GitHub את הגרסה העדכנית ביותר פעם ביום, עם פתיחת האפליקציה.</string>
+    <string name="section_updates">עדכונים</string>
+    <string name="update_summary_up_to_date">מעודכן</string>
+    <string name="update_summary_available">קיים עדכון (%1$s)</string>
+    <string name="update_summary_checking">בודק…</string>
+    <string name="update_summary_no_network">אין חיבור</string>
+    <string name="update_summary_rate_limited">GitHub מגביל את מספר הבקשות</string>
+    <string name="update_summary_http_error">GitHub השיב ב-HTTP %1$d</string>
+    <string name="update_summary_bad_response">תשובה בלתי קריאה מ-GitHub</string>
+    <string name="update_summary_check_failed">הבדיקה נכשלה</string>
+    <string name="update_summary_no_apk">עדיין אין קובץ APK ל-%1$s</string>
+    <string name="update_summary_nothing_published">עדיין לא פורסם</string>
+    <string name="update_summary_unreadable_version">לא ניתן היה להשוות בין הגרסאות</string>
+    <string name="update_status">המהדורה האחרונה</string>
+    <string name="update_not_checked">עדיין לא נבדק</string>
+    <string name="update_check_now">בדוק עכשיו</string>
+    <string name="update_download_install">הורד והתקן</string>
+    <string name="update_allow_installs">אפשר התקנות</string>
+    <string name="update_last_checked">נבדק לאחרונה ב-%1$s</string>
+    <string name="update_checking">מבקשים מ-GitHub את הגרסה העדכנית ביותר…</string>
+    <string name="update_up_to_date">מעודכן. ברשותך %1$s והגרסה העדכנית ביותר היא %2$s.</string>
+    <string name="update_available">%1$s זמין. יש לך %2$s.</string>
+    <string name="update_no_apk">לגרסה %1$s אין קובץ APK מצורף, ולכן אין עדיין מה להתקין.</string>
+    <string name="update_nothing_published">GitHub עדיין לא מציג גרסה שפורסמה.</string>
+    <string name="update_unreadable_version">לא ניתן היה להשוות בין הגרסאות, מכיוון ש-%1$s אינו מספר גרסה.</string>
+    <string name="update_no_network">לא ניתן היה להתחבר ל-GitHub (%1$s). בדוק את החיבור ונסה שוב.</string>
+    <string name="update_rate_limited">GitHub מגביל בקשות מהרשת הזו. נסה שוב מאוחר יותר.</string>
+    <string name="update_rate_limited_until">GitHub מגביל בקשות מהרשת הזו. נסה שוב לאחר %1$s.</string>
+    <string name="update_http_error">GitHub השיב בשגיאת HTTP %1$d. נסה שוב מאוחר יותר.</string>
+    <string name="update_bad_response">GitHub שלח תשובה שהאפליקציה הזו לא הצליחה לקרוא (%1$s).</string>
+    <string name="update_check_failed">הבדיקה נכשלה (%1$s). נסה שוב.</string>
+    <string name="update_downloading">הורדת %1$s…</string>
+    <string name="update_permission_needed">אנדרואיד זקוק לאישורך לפני ש-HyperGesture יוכל להתקין עדכון. תן את האישור, חזור לכאן, וההורדה תתחיל.</string>
+    <string name="update_confirming">אשר את העדכון בהודעת המערכת.</string>
+    <string name="update_checksum_mismatch">הקובץ שהורד לא תאם את סכום הבדיקה ש-GitHub פרסם, ולכן הוא נמחק ולא הותקן דבר.</string>
+    <string name="update_unverified">GitHub לא פרסמה בדיקת סיכום עבור קובץ ה-APK הזה, ולכן לא ניתן היה לאמת אותו ולא הותקן דבר.</string>
+    <string name="update_blocked_host">ההורדה הופנתה ל-%1$s, שאינו שרת של GitHub, ולכן היא הופסקה.</string>
+    <string name="update_download_failed">ההורדה נכשלה (%1$s). נסה שוב.</string>
+    <string name="update_install_failed">העדכון לא הותקן (%1$s).</string>
+    <string name="update_signature_conflict">אנדרואיד דחה את העדכון, מכיוון שהוא חתום במפתח שונה מזה של העותק הזה (%1$s).</string>
+    <string name="update_declined">העדכון בוטל בהודעת המערכת, והעותק הזה נשאר כפי שהיה.</string>
+    <string name="update_installed">העדכון הותקן.</string>
+
+    <!-- Troubleshooting. Local only, never transmitted. -->
+    <string name="section_troubleshooting">פתרון בעיות</string>
+    <string name="section_known_fixes">תיקונים ידועים</string>
+    <string name="fix_stopped_title">המחוות הפסיקו לפעול לאחר עדכון</string>
+    <string name="fix_stopped_body">כבו והפעילו את השירות</string>
+    <string name="fix_greyed_out_title">המתג אינו פעיל (מופיע באפור)</string>
+    <string name="fix_greyed_out_body">אפשר הגדרות מוגבלות</string>
+    <string name="action_open">פתח</string>
+    <string name="section_adb_grants">מענקים מטעם הבנק האסייתי לפיתוח (ADB)</string>
+    <string name="adb_grants_intro">הפעל פקודה ממחשב שבו פונקציית ניפוי באגים ב-USB מופעלת. גם במכשיר Xiaomi יש להפעיל את פונקציית ניפוי באגים ב-USB (הגדרות אבטחה).</string>
+    <string name="grant_secure_settings_title">שמור את ההגדרות המאובטחות</string>
+    <string name="grant_secure_settings_body">בואו נשמור על הסרגל מוסתר – נסיר אותו שוב לאחר ש-HyperOS יחזיר אותו.</string>
+    <string name="grant_usage_access_body">בואו נאפשר למעבר בין אפליקציות לאתר את האפליקציה הקודמת. באפשרות \"הגדרות\", תחת \"שימוש\", ניתן למצוא את אותה האפשרות.</string>
+    <string name="chip_granted">נכון</string>
+    <string name="chip_missing">נעדר</string>
+    <string name="action_copy_command">העתק</string>
+    <string name="action_command_copied">הועתק</string>
+    <string name="clip_label_adb_command">פקודת adb של HyperGesture</string>
+    <string name="section_this_device">מכשיר זה</string>
+    <string name="section_last_problems">הבעיות האחרונות</string>
+    <string name="action_refresh_diagnostics">רענן</string>
+    <string name="action_clear_failure">נקי</string>
+    <string name="action_copy_failure">העתק יומן</string>
+    <string name="clip_label_failure">יומן תקלות של HyperGesture</string>
+    <string name="snackbar_failure_copied">היומן הועתק</string>
+    <string name="diag_android_version">גרסת אנדרואיד</string>
+    <string name="diag_device">מכשיר</string>
+    <string name="diag_hyperos">גרסת HyperOS / MIUI</string>
+    <string name="diag_navigation_mode">מצב ניווט</string>
+    <string name="diag_service_enabled">השירות הופעל</string>
+    <string name="diag_service_bound">קשור לשירות</string>
+    <string name="diag_service_running">השירות פועל</string>
+    <string name="diag_strips_attached">רצועות קצה מחוברות</string>
+    <string name="diag_integration">שילוב מערכות ניווט</string>
+    <string name="diag_last_failure">הכישלון האחרון</string>
+    <string name="label_last_app_switch_failure">בעיה במעבר בין האפליקציות האחרונה</string>
+    <string name="diag_last_circle_to_search_failure">בעיית \"המעגל האחרון לחיפוש\"</string>
+    <string name="diag_last_stuck_stream">המגע האחרון שנשאר תקוע</string>
+    <string name="diag_stop_history">תחנות ושינויים במסלול</string>
+    <string name="diag_recorded_failure">תקלה שתועדה</string>
+    <string name="diag_none">אין</string>
+    <string name="diag_unknown">לא ידוע</string>
+    <string name="value_yes">כן</string>
+    <string name="value_no">לא</string>
+    <string name="value_android_version">%1$s (API %2$d)</string>
+    <string name="value_navigation_gestural">מחוות</string>
+    <string name="value_navigation_buttons">כפתורים</string>
+    <string name="integration_hyperos">HyperOS</string>
+    <string name="integration_generic">אנדרואיד כללי</string>
+    <string name="diag_local_only">כל המידע נשאר כאן, במכשיר שלך.</string>
+
+    <!-- About. -->
+    <string name="section_about">אודות</string>
+    <string name="about_version">גרסה</string>
+    <string name="about_version_summary">גרסה %1$s</string>
+    <string name="about_website">אתר אינטרנט</string>
+    <string name="about_source">קוד מקור</string>
+    <string name="diag_license">רישיון</string>
+    <string name="section_credits">קרדיטים</string>
+    <string name="credit_victor_body">סמן את התיבה לחיפוש, אריח \'מרכז הבקרה\'</string>
+    <string name="credit_cts_body">כיצד מפעילים את \"Circle to Search\"</string>
+</resources>

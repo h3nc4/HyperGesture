@@ -23,6 +23,7 @@ import { cs } from "./cs";
 import { de } from "./de";
 import { es } from "./es";
 import { fr } from "./fr";
+import { he } from "./he";
 import { hi } from "./hi";
 import { id } from "./id";
 import { it } from "./it";
@@ -38,6 +39,6 @@ import { ur } from "./ur";
 import { vi } from "./vi";
 import { zh } from "./zh";
 
-export const translations = [en, pt, ar, bn, cs, de, es, fr, hi, id, it, ja, nl, pl, ro, ru, th, tr, uk, ur, vi, zh];
+export const translations = [en, pt, ar, bn, cs, de, es, fr, he, hi, id, it, ja, nl, pl, ro, ru, th, tr, uk, ur, vi, zh];
 
 export const languages = translations.map((t) => ({ t, name: t.language.current }));
