@@ -45,7 +45,7 @@
     <string name="section_setup">سیٹ اپ</string>
     <plurals name="setup_progress">
         <item quantity="one">سیٹ اپ، %2$d کا %1$d ہوا</item>
-        <item quantity="other">سیٹ اپ، %2$d کا %1$d% مکمل</item>
+        <item quantity="other">سیٹ اپ، %2$d میں سے %1$d مکمل</item>
     </plurals>
     <plurals name="setup_recommended_left">
         <item quantity="one">%1$d تجویز کردہ قدم باقی ہے</item>

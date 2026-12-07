@@ -46,10 +46,10 @@
     <plurals name="setup_progress">
         <item quantity="zero">الإعداد، تم إنجاز %1$d من %2$d</item>
         <item quantity="one">الإعداد، تم إنجاز %1$d من %2$d</item>
-        <item quantity="two">الإعداد، تم إنجاز %1$d%2$d</item>
-        <item quantity="few">الإعداد، تم إنجاز %1$d%2$d</item>
-        <item quantity="many">الإعداد، تم إنجاز %1$d%2$d</item>
-        <item quantity="other">الإعداد، تم إنجاز %1$d%2$d</item>
+        <item quantity="two">الإعداد، تم إنجاز %1$d من %2$d</item>
+        <item quantity="few">الإعداد، تم إنجاز %1$d من %2$d</item>
+        <item quantity="many">الإعداد، تم إنجاز %1$d من %2$d</item>
+        <item quantity="other">الإعداد، تم إنجاز %1$d من %2$d</item>
     </plurals>
     <plurals name="setup_recommended_left">
         <item quantity="zero">تبقى %1$d خطوة موصى بها</item>

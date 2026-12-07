@@ -45,8 +45,8 @@
     <string name="section_setup">Configurare</string>
     <plurals name="setup_progress">
         <item quantity="one">Configurare, %1$d din %2$d finalizat</item>
-        <item quantity="few">Configurare, %1$d d%2$d finalizate</item>
-        <item quantity="other">Configurare, %1$d%2$d finalizat</item>
+        <item quantity="few">Configurare, %1$d din %2$d finalizate</item>
+        <item quantity="other">Configurare, %1$d din %2$d finalizate</item>
     </plurals>
     <plurals name="setup_recommended_left">
         <item quantity="one">Mai rămâne un singur pas recomandat</item>
