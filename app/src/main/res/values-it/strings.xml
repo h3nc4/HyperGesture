@@ -44,9 +44,9 @@
     <!-- Setup checklist. -->
     <string name="section_setup">Configurazione</string>
     <plurals name="setup_progress">
-        <item quantity="one">Configurazione, completata al %1$d%2$d</item>
-        <item quantity="many">Configurazione, completata al %1$d%2$d</item>
-        <item quantity="other">Configurazione, completata al %1$d%2$d</item>
+        <item quantity="one">Configurazione, %1$d di %2$d completati</item>
+        <item quantity="many">Configurazione, %1$d di %2$d completati</item>
+        <item quantity="other">Configurazione, %1$d di %2$d completati</item>
     </plurals>
     <plurals name="setup_recommended_left">
         <item quantity="one">Rimane ancora %1$d passaggio consigliato</item>

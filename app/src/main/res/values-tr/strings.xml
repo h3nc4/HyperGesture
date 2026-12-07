@@ -45,7 +45,7 @@
     <string name="section_setup">Kurulum</string>
     <plurals name="setup_progress">
         <item quantity="one">Kurulum, %2$d\'nin %1$d\'i tamamlandı</item>
-        <item quantity="other">Kurulum, %%2$d\'sinin %1$d\'i tamamlandı</item>
+        <item quantity="other">Kurulum, %1$d/%2$d tamamlandı</item>
     </plurals>
     <plurals name="setup_recommended_left">
         <item quantity="one">Geriye %1$d önerilen adım kaldı</item>

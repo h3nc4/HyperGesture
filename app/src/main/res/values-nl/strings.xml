@@ -45,7 +45,7 @@
     <string name="section_setup">Installatie</string>
     <plurals name="setup_progress">
         <item quantity="one">Installatie, %1$d van %2$d voltooid</item>
-        <item quantity="other">Installatie, %1$d van %2$d% voltooid</item>
+        <item quantity="other">Installatie, %1$d van %2$d voltooid</item>
     </plurals>
     <plurals name="setup_recommended_left">
         <item quantity="one">Nog %1$d aanbevolen stap te gaan</item>

@@ -44,8 +44,8 @@
     <!-- Setup checklist. -->
     <string name="section_setup">Einrichtung</string>
     <plurals name="setup_progress">
-        <item quantity="one">Einrichtung, %1$d von %2$d% abgeschlossen</item>
-        <item quantity="other">Einrichtung, %1$d von %2$d% abgeschlossen</item>
+        <item quantity="one">Einrichtung, %1$d von %2$d abgeschlossen</item>
+        <item quantity="other">Einrichtung, %1$d von %2$d abgeschlossen</item>
     </plurals>
     <plurals name="setup_recommended_left">
         <item quantity="one">Noch %1$d empfohlener Schritt</item>

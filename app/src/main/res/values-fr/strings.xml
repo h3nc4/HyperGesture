@@ -45,8 +45,8 @@
     <string name="section_setup">Configuration</string>
     <plurals name="setup_progress">
         <item quantity="one">Installation, %1$d sur %2$d terminée</item>
-        <item quantity="many">Installation, %1$d%2$d terminés</item>
-        <item quantity="other">Installation, %1$d%2$d terminés</item>
+        <item quantity="many">Installation, %1$d sur %2$d terminés</item>
+        <item quantity="other">Installation, %1$d sur %2$d terminés</item>
     </plurals>
     <plurals name="setup_recommended_left">
         <item quantity="one">Il te reste %1$d étape recommandée</item>
