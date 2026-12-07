@@ -44,7 +44,7 @@
     <!-- Setup checklist. -->
     <string name="section_setup">Pengaturan</string>
     <plurals name="setup_progress">
-        <item quantity="other">Pengaturan, %1$d dari %2$d% selesai</item>
+        <item quantity="other">Pengaturan, %1$d dari %2$d selesai</item>
     </plurals>
     <plurals name="setup_recommended_left">
         <item quantity="other">Tersisa %1$d langkah yang direkomendasikan</item>
