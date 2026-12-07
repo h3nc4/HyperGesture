@@ -71,6 +71,12 @@ jobs:
                 case "${path}" in
                   site/* | *.md | LICENSE | .github/workflows/site.yaml) ;;
                   docker/dev.Dockerfile) code=true pinned=false ;;
+                  app/build.gradle.kts)
+                    patch="$(gh api --paginate "repos/${REPO}/pulls/${PR}/files" --jq '.[]|select(.filename=="app/build.gradle.kts")|.patch')"
+                    changed="$(printf '%s\n' "${patch}" | grep -E '^[+-]' || true)"
+                    other="$(printf '%s\n' "${changed}" | grep -vE '^[+-][[:space:]]*versionCode[[:space:]]*=[[:space:]]*[0-9]+[[:space:]]*$' || true)"
+                    if [ -z "${changed}" ] || [ -n "${other}" ]; then code=true; fi
+                    ;;
                   *) code=true ;;
                 esac
               done <<<"${files}"
