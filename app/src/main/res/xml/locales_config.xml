@@ -17,7 +17,7 @@
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -->
-<!-- Lists the app under its system per-app language setting. values-pt serves pt-BR and values-in serves id. -->
+<!-- Lists the app under its system per-app language setting. values-pt serves pt-BR and values-in serves id and values-iw serves he. -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
     <locale android:name="en" />
     <locale android:name="ar" />
@@ -26,6 +26,7 @@
     <locale android:name="de" />
     <locale android:name="es" />
     <locale android:name="fr" />
+    <locale android:name="he" />
     <locale android:name="hi" />
     <locale android:name="id" />
     <locale android:name="it" />
