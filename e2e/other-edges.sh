@@ -30,77 +30,13 @@ require_adb
 geometry
 warm_input
 
-# Sets TOUCH_DEV, TOUCH_MAX_X and TOUCH_MAX_Y from the first multi-touch screen.
-read_touchscreen() {
-  devices="$("${ADB_BIN}" shell getevent -lp 2>/dev/null || true)"
-  axes="$(printf '%s\n' "${devices}" | tr -d '\r' | awk '
-    function max_of(line) { sub(/.*max /, "", line); sub(/,.*/, "", line); return line }
-    /^add device/ { dev = $4 }
-    /ABS_MT_POSITION_X/ && found == "" { found = dev; x = max_of($0) }
-    /ABS_MT_POSITION_Y/ && dev == found && y == "" { y = max_of($0) }
-    END { print found, x, y }')"
-  # shellcheck disable=SC2086 # the three fields are meant to split
-  set -- ${axes}
-  TOUCH_DEV="${1:-}"
-  TOUCH_MAX_X="${2:-}"
-  TOUCH_MAX_Y="${3:-}"
-  if [ -z "${TOUCH_MAX_Y}" ]; then
-    echo "No multi-touch screen in getevent -lp, so two fingers cannot be sent." >&2
-    exit 1
-  fi
-  echo "   touchscreen ${TOUCH_DEV}, axes 0-${TOUCH_MAX_X} x 0-${TOUCH_MAX_Y}" >&2
-}
-
-# ev <type> <code> <value> - one sendevent, printed for a batch that runs in one adb shell.
-ev() {
-  printf 'sendevent %s %s %s %s;' "${TOUCH_DEV}" "$1" "$2" "$3"
-}
-
-# finger <slot> <id> <x> <y> - puts that slot's finger down, in display pixels. Without a
-# pressure the reader takes the contact for a hover and nothing reaches a window.
-finger() {
-  ev 3 47 "$1"
-  ev 3 57 "$2"
-  ev 3 53 $(($3 * TOUCH_MAX_X / (WIDTH - 1)))
-  ev 3 54 $(($4 * TOUCH_MAX_Y / (HEIGHT - 1)))
-  ev 3 58 50
-  ev 3 48 5
-  ev 1 330 1
-  ev 0 0 0
-}
-
 # slide <x> - moves the finger of the last slot named sideways, in display pixels.
 slide() {
   ev 3 53 $(($1 * TOUCH_MAX_X / (WIDTH - 1)))
   ev 0 0 0
 }
 
-# lift <slot> [last] - lifts that slot's finger, and with "last" the whole touch too.
-lift() {
-  ev 3 47 "$1"
-  ev 3 57 -1
-  if [ "${2:-}" = 'last' ]; then
-    ev 1 330 0
-  fi
-  ev 0 0 0
-}
-
-send() {
-  "${ADB_BIN}" shell "$1" >/dev/null
-}
-
-# The input devices take writes from root alone, so adbd restarts as root first.
-"${ADB_BIN}" root >/dev/null 2>&1 || true
-root_try=1
-while [ "${root_try}" -le 20 ]; do
-  "${ADB_BIN}" wait-for-device
-  if [ "$("${ADB_BIN}" shell id -u 2>/dev/null | tr -d '\r' || true)" = '0' ]; then
-    break
-  fi
-  sleep 1
-  root_try=$((root_try + 1))
-done
-read_touchscreen
+multitouch
 
 echo >&2
 echo "== a right swipe goes back while a finger rests on the left strip ==" >&2

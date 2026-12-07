@@ -61,7 +61,7 @@ while getopts 'a:bp:kh' opt; do
 done
 shift $((OPTIND - 1))
 
-all_suites='navigation app-switch back-revert status-refresh circle-to-search landscape-confirm stop-notice navigation-keeper keyguard other-edges recents-lock screen-repair service-restore service-restore-on'
+all_suites='navigation app-switch back-revert status-refresh circle-to-search landscape-confirm stop-notice navigation-keeper keyguard other-edges shared-touch recents-lock screen-repair service-restore service-restore-on'
 suites="${all_suites}"
 if [ "$#" -gt 0 ]; then
   suites="$*"
@@ -116,7 +116,7 @@ e2e/device.sh ${apk_arg:+-p "${apk_arg}"}
 : >"${LOG_DIR}/logcat.txt"
 (
   while :; do
-    "${ADB_BIN}" logcat -v threadtime HyperGesture:V HyperGestureE2E:V AndroidRuntime:E \
+    "${ADB_BIN}" logcat -v threadtime HyperGesture:V HyperGestureE2E:V HyperGestureProbe:I AndroidRuntime:E \
       ActivityManager:I ActivityTaskManager:I WindowManager:W InputDispatcher:W '*:S' \
       >>"${LOG_DIR}/logcat.txt" 2>/dev/null || true
     sleep 1

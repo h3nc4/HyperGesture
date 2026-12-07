@@ -135,7 +135,7 @@ jobs:
           - shard: 7
             suites: navigation app-switch stop-notice
           - shard: 8
-            suites: back-revert keyguard other-edges
+            suites: back-revert keyguard other-edges shared-touch
     steps:
       - name: Run actions/checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
