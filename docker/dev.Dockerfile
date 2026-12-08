@@ -50,7 +50,7 @@ ARG APT_MIRROR="http://debian.lan.h3nc4.com"
 
 ################################################################################
 # Android SDK stage
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS android-sdk
+FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS android-sdk
 ARG ANDROID_CMDLINE_TOOLS
 ARG ANDROID_CMDLINE_TOOLS_SHA256
 ARG ANDROID_PLATFORM_TOOLS
@@ -132,7 +132,7 @@ RUN mkdir -p "${ANDROID_AVD_HOME}" \
 
 ################################################################################
 # Debian main stage
-FROM h3nc4/dev-base:debian-13@sha256:c040ca0fec4d29b6cde3571d2105e53f0adfc46c148dd89b01f72294befc80ca AS main
+FROM ghcr.io/h3nc4/dev-base:debian-13@sha256:c040ca0fec4d29b6cde3571d2105e53f0adfc46c148dd89b01f72294befc80ca AS main
 
 # dev-base ends as the dev user, and the steps below need root.
 USER root
@@ -170,7 +170,7 @@ RUN apt-get update -qq && apt-get install --no-install-recommends -y -qq \
 ########################################
 # Gradle. There is no committed wrapper, so the build tool comes from here.
 # Copied from the official image, so Renovate moves its version and digest as one pin.
-COPY --from=gradle:9.9.3-jdk21@sha256:6ff88c00498d0330eb2b2c23087cbcff90b12a2c5ac07c80ad55c1fe4de0d36a /opt/gradle /opt/gradle
+COPY --from=docker.io/library/gradle:9.9.3-jdk21@sha256:6ff88c00498d0330eb2b2c23087cbcff90b12a2c5ac07c80ad55c1fe4de0d36a /opt/gradle /opt/gradle
 RUN ln -s /opt/gradle/bin/gradle /usr/local/bin/gradle \
   && gradle --version
 
@@ -201,6 +201,7 @@ RUN rm -rf /var/cache/* /var/log/* /tmp/*
 # Final squash image.
 FROM scratch AS final
 ARG USER
+LABEL org.opencontainers.image.source="https://github.com/h3nc4/HyperGesture"
 ENV USER="${USER}" \
   LANG="en_US.UTF-8" \
   LC_ALL="en_US.UTF-8" \

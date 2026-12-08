@@ -42,7 +42,7 @@ The host doesn't need a JDK or an Android SDK. The container has the whole toolc
 
 Build the image once by hand with `docker build -f docker/dev.Dockerfile -t "$(scripts/devcontainer-image.sh)" .`. After that the merge is the release.
 
-The image is versioned by a build id rather than semver. The tag in the image key of `.devcontainer.json` is a whole number that only CI writes. A pull request that changes the Dockerfile gets that pin moved to the next id in a commit of its own, and its checks run in a candidate image built from the branch. Once it reaches main, CI publishes the pinned id and moves `:latest`. Docker Hub is the only record of a release.
+The image is versioned by a build id rather than semver. The tag in the image key of `.devcontainer.json` is a whole number that only CI writes. A pull request that changes the Dockerfile gets that pin moved to the next id in a commit of its own, and its checks run in a candidate image built from the branch. Once it reaches main, CI publishes the pinned id and moves `:latest`. The GitHub Container Registry is the only record of a release.
 
 There is nothing to decide, by design. Semver would promise a kind of compatibility that no box of build tools can honour, and nobody stays on an older one. The number only has to be ordered and unique. Renovate can bump a base image digest or a pinned tool with no human in the loop, and the release follows on merge. The pin and the change behind it merge together, so main only pins an image built from its own tree.
 
@@ -176,7 +176,7 @@ The last check time and answer sit in the `update_check` DataStore, so a second 
 The host has no Node, so run npm in the pinned image the site workflow uses:
 
 ```sh
-node_image=node:24.22.1-slim@sha256:55fb5f5a527ea2c5c4a95f963e48ef90aa38c7b346054fdc8ee9957a2b55d205
+node_image=docker.io/library/node:24.22.1-slim@sha256:55fb5f5a527ea2c5c4a95f963e48ef90aa38c7b346054fdc8ee9957a2b55d205
 docker run --rm -it -u "$(id -u):$(id -g)" -e HOME=/tmp -v "${PWD}/site:/site" -w /site "${node_image}" npm ci
 docker run --rm -it -u "$(id -u):$(id -g)" -e HOME=/tmp -v "${PWD}/site:/site" -w /site "${node_image}" npm run build
 docker run --rm -it -u "$(id -u):$(id -g)" -e HOME=/tmp -v "${PWD}/site:/site" -w /site "${node_image}" npm run check

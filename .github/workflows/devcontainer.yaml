@@ -74,6 +74,7 @@ jobs:
       group: ${{ github.workflow }}-release
     permissions:
       contents: read
+      packages: write # pushes the dev image to ghcr.io
     steps:
       - name: Run actions/checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -83,8 +84,9 @@ jobs:
       - name: Run docker/login-action
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       - name: Run h3nc4/dev-image-pin-action/release
         uses: h3nc4/dev-image-pin-action/release@f34cdb1a4e5c41347bd5f419e24cb2c3e4d83292 # v1
         with:
