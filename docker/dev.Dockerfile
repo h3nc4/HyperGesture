@@ -132,7 +132,7 @@ RUN mkdir -p "${ANDROID_AVD_HOME}" \
 
 ################################################################################
 # Debian main stage
-FROM ghcr.io/h3nc4/dev-base:debian-13@sha256:c040ca0fec4d29b6cde3571d2105e53f0adfc46c148dd89b01f72294befc80ca AS main
+FROM ghcr.io/h3nc4/dev-base:debian-13@sha256:89a7de6109973425c6825b26817888aaba31cabfaba60291e055e055760971ad AS main
 
 # dev-base ends as the dev user, and the steps below need root.
 USER root
