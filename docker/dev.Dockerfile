@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1.29.0@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 # Copyright (C) 2026  Henrique Almeida <me@h3nc4.com>
 #
 # This file is part of HyperGesture.
@@ -198,7 +199,7 @@ RUN apt-get clean && rm -rf /var/lib/apt/lists/* && \
 RUN rm -rf /var/cache/* /var/log/* /tmp/*
 
 ################################################################################
-# Final squash image.
+# A layer per large part lets a pull unpack one while the rest still download.
 FROM scratch AS final
 ARG USER
 LABEL org.opencontainers.image.source="https://github.com/h3nc4/HyperGesture"
@@ -212,7 +213,11 @@ ENV USER="${USER}" \
   GRADLE_HOME="/opt/gradle" \
   PATH="/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/emulator:/opt/android-sdk/platform-tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
-COPY --from=main / /
+COPY --from=main --exclude=opt/android-sdk/* --exclude=opt/android-avd/* / /
+COPY --from=main --exclude=emulator --exclude=system-images /opt/android-sdk /opt/android-sdk
+COPY --from=main /opt/android-sdk/emulator /opt/android-sdk/emulator
+COPY --from=main /opt/android-sdk/system-images /opt/android-sdk/system-images
+COPY --from=main /opt/android-avd /opt/android-avd
 
 USER "${USER}"
 
