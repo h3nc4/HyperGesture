@@ -77,6 +77,14 @@ stalled() {
   done
 }
 
+# turned <attempt> - true when the emulator turned the locked display back to portrait mid-case.
+turned() {
+  # shellcheck disable=SC2310 # a false predicate is the common outcome
+  log_has "GEOMETRY_SIGNAL [a-z]* read=ScreenGeometry([^)]*rotation=0)" || return 1
+  [ "$1" -lt 3 ] || return 1
+  echo "   the display turned to portrait on its own, running the case again (attempt $1 of 3)" >&2
+}
+
 # A previous suite may have left the display turned, and warm_input swipes in portrait.
 # shellcheck disable=SC2310 # a timeout shows as the failed cases that follow
 rotate 0 || echo "   portrait never settled before the cases" >&2
@@ -135,7 +143,7 @@ while [ "${case_try}" -le 3 ]; do
   swipe $((L_WIDTH / 2)) "${L_BOTTOM_Y}" $((L_WIDTH / 2)) "${L_TOP_Y}" 120
   sleep 2
   # shellcheck disable=SC2310 # a false predicate means the swipes arrived in time
-  stalled "${case_try}" || break
+  stalled "${case_try}" || turned "${case_try}" || break
   case_try=$((case_try + 1))
 done
 assert_log "the pill expired after its window" "GESTURE_CONFIRM_EXPIRED"
