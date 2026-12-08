@@ -66,6 +66,12 @@
       "matchDatasources": ["npm"]
     },
     {
+      "description": "TypeScript 7 has no classic JS API and @astrojs/check peers typescript below 7",
+      "matchFileNames": ["site/**"],
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    },
+    {
       "description": "Auto-merge all minor, patch, pin, and digest updates",
       "matchUpdateTypes": [
         "minor",
