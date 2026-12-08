@@ -72,6 +72,11 @@
       "allowedVersions": "<7"
     },
     {
+      "description": "CodeQL builds Kotlin below 2.4.30 only, and 2.5 also drops branch coverage under the 100 percent gate",
+      "matchPackageNames": ["org.jetbrains.kotlin.plugin.compose", "/^org.jetbrains.kotlin:/"],
+      "allowedVersions": "<2.4.30"
+    },
+    {
       "description": "Auto-merge all minor, patch, pin, and digest updates",
       "matchUpdateTypes": [
         "minor",
