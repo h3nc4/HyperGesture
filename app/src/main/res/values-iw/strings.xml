@@ -208,6 +208,10 @@
     <string name="label_sides_yield_to_keyboard">השבתת מחוות צד כשהמקלדת פתוחה</string>
     <string name="label_sides_yield_to_keyboard_body">הפסים מפנים את הדרך כדי שמקשים בקצוות הצד יפעלו כרגיל. כשהאפשרות כבויה אפשר להחליק החוצה מהמקלדת, אבל מקשים בקצה עלולים להגיב באיחור</string>
     <string name="section_edges">קצוות</string>
+    <string name="section_side_position">מיקום הקצוות הצדדיים</string>
+    <string name="side_position_top">חלקו העליון של המסך</string>
+    <string name="side_position_middle">במרכז המסך</string>
+    <string name="side_position_bottom">בחלק התחתון של המסך</string>
     <string name="label_edge_width">רוחב הקצה</string>
     <string name="label_left_edge_back">הקצה השמאלי</string>
     <string name="label_right_edge_back">הקצה הימני</string>

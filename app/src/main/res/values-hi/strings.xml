@@ -202,6 +202,10 @@
     <string name="label_sides_yield_to_keyboard">कीबोर्ड खुला होने पर किनारों के जेस्चर बंद करें</string>
     <string name="label_sides_yield_to_keyboard_body">पट्टियाँ हट जाती हैं, ताकि बगल के किनारों की कुंजियाँ सामान्य रूप से काम करें। बंद होने पर आप कीबोर्ड से स्वाइप करके बाहर निकल सकते हैं, लेकिन किनारे की कुंजियाँ देर से प्रतिक्रिया दे सकती हैं</string>
     <string name="section_edges">किनारे</string>
+    <string name="section_side_position">साइड किनारों की स्थिति</string>
+    <string name="side_position_top">स्क्रीन के शीर्ष पर</string>
+    <string name="side_position_middle">स्क्रीन के बीच में</string>
+    <string name="side_position_bottom">स्क्रीन का निचला भाग</string>
     <string name="label_edge_width">किनारे की चौड़ाई</string>
     <string name="label_left_edge_back">बायां किनारा</string>
     <string name="label_right_edge_back">दाहिना किनारा</string>

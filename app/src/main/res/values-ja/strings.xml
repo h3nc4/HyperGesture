@@ -199,6 +199,10 @@
     <string name="label_sides_yield_to_keyboard">キーボード表示中は側面のジェスチャーを無効にする</string>
     <string name="label_sides_yield_to_keyboard_body">ストリップが退避し、側面端のキーが通常どおり使えます。オフにすると、キーボードからスワイプして抜け出せますが、端のキーの反応が遅れることがあります</string>
     <string name="section_edges">エッジ</string>
+    <string name="section_side_position">側縁の位置</string>
+    <string name="side_position_top">画面の上部</string>
+    <string name="side_position_middle">画面の中央</string>
+    <string name="side_position_bottom">画面の下部</string>
     <string name="label_edge_width">エッジの幅</string>
     <string name="label_left_edge_back">左端</string>
     <string name="label_right_edge_back">右端</string>

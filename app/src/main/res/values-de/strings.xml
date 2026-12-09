@@ -202,6 +202,10 @@
     <string name="label_sides_yield_to_keyboard">Seitliche Gesten bei geöffneter Tastatur deaktivieren</string>
     <string name="label_sides_yield_to_keyboard_body">Die Leisten weichen aus, damit Tasten an den seitlichen Rändern normal funktionieren. Ist die Option aus, kannst du aus der Tastatur herauswischen, aber Tasten am Rand reagieren evtl. verzögert</string>
     <string name="section_edges">Kanten</string>
+    <string name="section_side_position">Position der Seitenkanten</string>
+    <string name="side_position_top">Oben auf dem Bildschirm</string>
+    <string name="side_position_middle">In der Mitte des Bildschirms</string>
+    <string name="side_position_bottom">Unten auf dem Bildschirm</string>
     <string name="label_edge_width">Kantenbreite</string>
     <string name="label_left_edge_back">Linker Rand</string>
     <string name="label_right_edge_back">Rechter Rand</string>

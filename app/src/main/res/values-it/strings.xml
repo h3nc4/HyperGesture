@@ -205,6 +205,10 @@
     <string name="label_sides_yield_to_keyboard">Disattiva i gesti laterali con la tastiera aperta</string>
     <string name="label_sides_yield_to_keyboard_body">Le strisce si spostano così i tasti dei bordi laterali funzionano normalmente. Se è disattivato, puoi scorrere per uscire dalla tastiera, ma i tasti sul bordo possono rispondere in ritardo</string>
     <string name="section_edges">Bordi</string>
+    <string name="section_side_position">Posizione dei bordi laterali</string>
+    <string name="side_position_top">Inizio della pagina</string>
+    <string name="side_position_middle">Al centro dello schermo</string>
+    <string name="side_position_bottom">In fondo allo schermo</string>
     <string name="label_edge_width">Larghezza del bordo</string>
     <string name="label_left_edge_back">Bordo sinistro</string>
     <string name="label_right_edge_back">Bordo destro</string>

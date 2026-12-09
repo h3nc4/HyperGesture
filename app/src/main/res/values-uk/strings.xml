@@ -208,6 +208,10 @@
     <string name="label_sides_yield_to_keyboard">Вимкнути бічні жести, коли клавіатура відкрита</string>
     <string name="label_sides_yield_to_keyboard_body">Смуги відходять убік, і клавіші біля бічних країв працюють як зазвичай. Якщо вимкнено, можна змахнути й вийти з клавіатури, але клавіші біля краю можуть спрацьовувати із затримкою</string>
     <string name="section_edges">Краї</string>
+    <string name="section_side_position">Положення бічних країв</string>
+    <string name="side_position_top">Верхня частина екрана</string>
+    <string name="side_position_middle">Посередині екрана</string>
+    <string name="side_position_bottom">У нижній частині екрана</string>
     <string name="label_edge_width">Ширина кромки</string>
     <string name="label_left_edge_back">Лівий край</string>
     <string name="label_right_edge_back">Правий край</string>

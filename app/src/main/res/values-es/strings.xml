@@ -205,6 +205,10 @@
     <string name="label_sides_yield_to_keyboard">Desactivar los gestos laterales con el teclado abierto</string>
     <string name="label_sides_yield_to_keyboard_body">Las franjas se apartan para que las teclas de los bordes laterales funcionen con normalidad. Si está desactivado, puedes deslizar para salir del teclado, pero las teclas del borde pueden tardar en responder</string>
     <string name="section_edges">Bordes</string>
+    <string name="section_side_position">Posición de los bordes laterales</string>
+    <string name="side_position_top">Parte superior de la pantalla</string>
+    <string name="side_position_middle">En el centro de la pantalla</string>
+    <string name="side_position_bottom">Parte inferior de la pantalla</string>
     <string name="label_edge_width">Ancho del borde</string>
     <string name="label_left_edge_back">Borde izquierdo</string>
     <string name="label_right_edge_back">Borde derecho</string>

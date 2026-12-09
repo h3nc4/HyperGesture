@@ -18,6 +18,7 @@
 package com.h3nc4.hypergesture.settings
 
 import com.h3nc4.hypergesture.gesture.GestureConfiguration
+import com.h3nc4.hypergesture.gesture.SidePosition
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -43,6 +44,7 @@ class SettingsBackupTest {
             pauseInLandscape = true,
             bottomYieldsToKeyboard = true,
             sidesYieldToKeyboard = true,
+            sidePosition = SidePosition.Bottom,
             circleToSearchEnabled = true,
             circleToSearchFollowsSystemTiming = false,
             circleToSearchHoldMs = 900L,
@@ -81,6 +83,14 @@ class SettingsBackupTest {
 
         assertEquals(GestureConfiguration(), decoded.configuration)
         assertEquals(4, decoded.ignored)
+    }
+
+    @Test
+    fun `a side position that is not one of the three is skipped and counted`() {
+        val decoded = SettingsBackup.decode("format=1\nside_position=Sideways\n")!!
+
+        assertEquals(GestureConfiguration().sidePosition, decoded.configuration.sidePosition)
+        assertEquals(1, decoded.ignored)
     }
 
     @Test

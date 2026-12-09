@@ -208,6 +208,10 @@
     <string name="label_sides_yield_to_keyboard">Disable side gestures on keyboard open</string>
     <string name="label_sides_yield_to_keyboard_body">Steps aside so keys at the side edges work normally. When off, you can swipe out of the keyboard but edge keys may lag</string>
     <string name="section_edges">Edges</string>
+    <string name="section_side_position">Side edges position</string>
+    <string name="side_position_top">Top of the screen</string>
+    <string name="side_position_middle">Middle of the screen</string>
+    <string name="side_position_bottom">Bottom of the screen</string>
     <string name="label_edge_width">Edge width</string>
     <string name="label_left_edge_back">Left edge</string>
     <string name="label_right_edge_back">Right edge</string>
