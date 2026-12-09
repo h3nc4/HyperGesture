@@ -49,6 +49,7 @@ sdk="$("${ADB_BIN}" shell getprop ro.build.version.sdk | tr -d '\r')"
 base_pid=''
 language_dirty=''
 battery_allowed=''
+on_home=''
 
 # Home shows the Setup row once the required steps are done, and the battery step is one of them. Exempting
 # the app from battery optimisation is how a device does it without a tap, and the cleanup undoes it.
@@ -193,6 +194,7 @@ await_locale() {
 
 select_language() {
   language_dirty=1
+  on_home=''
   # The last screen of a locale is About, so the next locale starts with the row in front of it.
   about_nodes="$(ui_nodes)"
   # shellcheck disable=SC2310 # no row in front is the signal to open About
@@ -271,13 +273,19 @@ check_alive() {
 visit_screen() {
   visit_try=1
   while [ "${visit_try}" -le 3 ]; do
-    if [ "$3" = '-' ]; then
+    if [ -z "${on_home}" ]; then
       open_home
       visit_nodes="${HOME_NODES}"
-    else
-      open_screen "$3"
+    elif [ "$3" = '-' ]; then
       visit_nodes="$(ui_nodes)"
     fi
+    if [ "$3" != '-' ]; then
+      # shellcheck disable=SC2310 # a missing row is reported by the tag check below
+      tap_id "$3" || echo "   no '$3' row on home" >&2
+      sleep 1
+      visit_nodes="$(ui_nodes)"
+    fi
+    on_home=''
     scroll_try=1
     while [ "${scroll_try}" -le 6 ]; do
       # shellcheck disable=SC2310 # a missing tag sends it to the next try
@@ -285,6 +293,7 @@ visit_screen() {
         check_alive "$1 $2"
         if [ "$2" != 'ABOUT' ]; then
           "${ADB_BIN}" shell input keyevent KEYCODE_BACK >/dev/null
+          on_home=1
         fi
         return 0
       fi
