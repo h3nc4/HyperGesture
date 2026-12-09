@@ -64,6 +64,11 @@ internal fun GestureSettingsScreen(model: AppModel) {
         checked = configuration.rightEdgeBackEnabled,
     ) { updated -> model.update { it.copy(rightEdgeBackEnabled = updated) } }
     ToggleRow(
+        label = stringResource(R.string.label_bottom_edge),
+        checked = configuration.bottomGestureEnabled,
+        tag = TestTags.SWITCH_BOTTOM_EDGE,
+    ) { updated -> model.update { it.copy(bottomGestureEnabled = updated) } }
+    ToggleRow(
         label = stringResource(R.string.label_landscape_confirm),
         checked = configuration.landscapeConfirmEnabled,
         supporting = stringResource(R.string.label_landscape_confirm_body),
@@ -129,11 +134,13 @@ private fun CheatSheet(configuration: GestureConfiguration) {
     }
     buildList {
         back?.let { add(R.string.gesture_back_name to it) }
-        add(R.string.gesture_home_recents_name to R.string.gesture_home_recents_how)
-        if (configuration.appSwitchEnabled) {
+        if (configuration.bottomGestureEnabled) {
+            add(R.string.gesture_home_recents_name to R.string.gesture_home_recents_how)
+        }
+        if (configuration.bottomGestureEnabled && configuration.appSwitchEnabled) {
             add(R.string.gesture_switch_apps_name to R.string.gesture_switch_apps_how)
         }
-        if (configuration.circleToSearchEnabled) {
+        if (configuration.bottomGestureEnabled && configuration.circleToSearchEnabled) {
             add(R.string.gesture_circle_to_search_name to R.string.gesture_circle_to_search_how)
         }
     }.forEach { (name, how) -> InfoRow(title = stringResource(name), supporting = stringResource(how)) }

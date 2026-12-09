@@ -44,6 +44,7 @@
     <string name="status_working_body_left">Back from the left side, Home and Recents from the bottom.</string>
     <string name="status_working_body_right">Back from the right side, Home and Recents from the bottom.</string>
     <string name="status_working_body_bottom">Home and Recents from the bottom.</string>
+    <string name="status_working_body_no_bottom">Only the edges you left on are active.</string>
     <string name="action_turn_on">Turn on</string>
     <string name="action_fix">Fix</string>
 
@@ -211,6 +212,7 @@
     <string name="label_edge_width">Edge width</string>
     <string name="label_left_edge_back">Left edge</string>
     <string name="label_right_edge_back">Right edge</string>
+    <string name="label_bottom_edge">Bottom edge</string>
     <string name="label_landscape_confirm">Confirm in landscape</string>
     <string name="label_landscape_confirm_body">Swipe up twice to leave a landscape app</string>
     <string name="label_pause_in_landscape">Pause in landscape</string>

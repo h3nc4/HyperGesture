@@ -44,6 +44,7 @@
     <string name="status_working_body_left">الرجوع من الجانب الأيسر، و«الصفحة الرئيسية» و«الأحدث» من الأسفل.</string>
     <string name="status_working_body_right">الرجوع من الجانب الأيمن، و«الصفحة الرئيسية» و«الأحدث» من الأسفل.</string>
     <string name="status_working_body_bottom">\"الصفحة الرئيسية\" و\"الأحدث\" من أسفل الشاشة.</string>
+    <string name="status_working_body_no_bottom">الحواف التي تركتها مفعّلة فقط هي النشطة.</string>
     <string name="action_turn_on">تشغيل</string>
     <string name="action_fix">تصحيح</string>
 
@@ -217,6 +218,7 @@
     <string name="label_edge_width">عرض الحافة</string>
     <string name="label_left_edge_back">الحافة اليسرى</string>
     <string name="label_right_edge_back">الحافة اليمنى</string>
+    <string name="label_bottom_edge">الحافة السفلية</string>
     <string name="label_landscape_confirm">التأكيد في الوضع الأفقي</string>
     <string name="label_landscape_confirm_body">مرر لأعلى مرتين للخروج من تطبيق يعمل في الوضع الأفقي</string>
     <string name="label_pause_in_landscape">توقف مؤقت في الوضع الأفقي</string>

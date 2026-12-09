@@ -44,6 +44,7 @@
     <string name="status_working_body_left">Powrót z lewej strony, „Strona główna” i „Ostatnie” z dołu.</string>
     <string name="status_working_body_right">Powrót z prawej strony, „Strona główna” i „Ostatnie” z dołu.</string>
     <string name="status_working_body_bottom">Strona główna i ostatnie wpisy na dole.</string>
+    <string name="status_working_body_no_bottom">Aktywne są tylko brzegi, które zostawiłeś włączone.</string>
     <string name="action_turn_on">Włącz</string>
     <string name="action_fix">Napraw</string>
 
@@ -211,6 +212,7 @@
     <string name="label_edge_width">Szerokość krawędzi</string>
     <string name="label_left_edge_back">Lewa krawędź</string>
     <string name="label_right_edge_back">Prawy brzeg</string>
+    <string name="label_bottom_edge">Dolny brzeg</string>
     <string name="label_landscape_confirm">Potwierdź w orientacji poziomej</string>
     <string name="label_landscape_confirm_body">Przesuń palcem w górę dwa razy, żeby wyjść z aplikacji w trybie poziomym</string>
     <string name="label_pause_in_landscape">Pauza w trybie poziomym</string>

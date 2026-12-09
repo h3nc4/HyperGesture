@@ -44,6 +44,7 @@
     <string name="status_working_body_left">Назад — с левой стороны, «Главная» и «Недавние» — внизу.</string>
     <string name="status_working_body_right">Назад — с правой стороны, «Главная» и «Недавние» — внизу.</string>
     <string name="status_working_body_bottom">«Главная» и «Недавние» внизу.</string>
+    <string name="status_working_body_no_bottom">Работают только те края, которые ты оставил включёнными.</string>
     <string name="action_turn_on">Включить</string>
     <string name="action_fix">Исправить</string>
 
@@ -211,6 +212,7 @@
     <string name="label_edge_width">Ширина кромки</string>
     <string name="label_left_edge_back">Левый край</string>
     <string name="label_right_edge_back">Правый край</string>
+    <string name="label_bottom_edge">Нижний край</string>
     <string name="label_landscape_confirm">Подтверди в альбомной ориентации</string>
     <string name="label_landscape_confirm_body">Дважды проведи пальцем вверх, чтобы выйти из приложения в альбомном режиме</string>
     <string name="label_pause_in_landscape">Пауза в пейзаже</string>

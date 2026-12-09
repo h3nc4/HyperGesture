@@ -44,6 +44,7 @@
     <string name="status_working_body_left">Kembali dari sisi kiri, \"Beranda\" dan \"Terbaru\" dari bagian bawah.</string>
     <string name="status_working_body_right">Kembali dari sisi kanan, \"Beranda\" dan \"Terbaru\" dari bagian bawah.</string>
     <string name="status_working_body_bottom">Beranda dan Riwayat dari bagian bawah.</string>
+    <string name="status_working_body_no_bottom">Hanya tepi yang kamu biarkan aktif yang berfungsi.</string>
     <string name="action_turn_on">Nyalakan</string>
     <string name="action_fix">Perbaiki</string>
 
@@ -202,6 +203,7 @@
     <string name="label_edge_width">Lebar tepi</string>
     <string name="label_left_edge_back">Tepi kiri</string>
     <string name="label_right_edge_back">Tepi kanan</string>
+    <string name="label_bottom_edge">Tepi bawah</string>
     <string name="label_landscape_confirm">Konfirmasi dalam mode lanskap</string>
     <string name="label_landscape_confirm_body">Geser ke atas dua kali untuk keluar dari aplikasi dalam mode lanskap</string>
     <string name="label_pause_in_landscape">Jeda dalam mode lanskap</string>

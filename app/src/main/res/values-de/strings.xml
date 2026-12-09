@@ -44,6 +44,7 @@
     <string name="status_working_body_left">Zurück von der linken Seite, „Startseite“ und „Zuletzt verwendet“ unten.</string>
     <string name="status_working_body_right">Zurück von der rechten Seite, „Startseite“ und „Zuletzt verwendet“ unten.</string>
     <string name="status_working_body_bottom">„Startseite“ und „Zuletzt angesehen“ ganz unten.</string>
+    <string name="status_working_body_no_bottom">Nur die Ränder, die du eingeschaltet gelassen hast, sind aktiv.</string>
     <string name="action_turn_on">Einschalten</string>
     <string name="action_fix">Beheben</string>
 
@@ -205,6 +206,7 @@
     <string name="label_edge_width">Kantenbreite</string>
     <string name="label_left_edge_back">Linker Rand</string>
     <string name="label_right_edge_back">Rechter Rand</string>
+    <string name="label_bottom_edge">Unterer Rand</string>
     <string name="label_landscape_confirm">Im Querformat bestätigen</string>
     <string name="label_landscape_confirm_body">Wische zweimal nach oben, um eine App im Querformat zu verlassen</string>
     <string name="label_pause_in_landscape">Pause im Querformat</string>

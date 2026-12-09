@@ -44,6 +44,7 @@
     <string name="status_working_body_left">Terug vanaf de linkerkant, ‘Home’ en ‘Recents’ vanaf de onderkant.</string>
     <string name="status_working_body_right">Terug vanaf de rechterkant, ‘Home’ en ‘Recents’ vanaf de onderkant.</string>
     <string name="status_working_body_bottom">Home en Recente items vanaf de onderkant.</string>
+    <string name="status_working_body_no_bottom">Alleen de randen die je hebt aangelaten zijn actief.</string>
     <string name="action_turn_on">Zet aan</string>
     <string name="action_fix">Oplossing</string>
 
@@ -205,6 +206,7 @@
     <string name="label_edge_width">Randbreedte</string>
     <string name="label_left_edge_back">Linkerrand</string>
     <string name="label_right_edge_back">Rechterrand</string>
+    <string name="label_bottom_edge">Onderrand</string>
     <string name="label_landscape_confirm">Bevestig in liggende stand</string>
     <string name="label_landscape_confirm_body">Veeg twee keer omhoog om een app in liggende modus te verlaten</string>
     <string name="label_pause_in_landscape">Pauze in liggend formaat</string>

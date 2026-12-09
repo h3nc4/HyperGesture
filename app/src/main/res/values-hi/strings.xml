@@ -44,6 +44,7 @@
     <string name="status_working_body_left">बाईं ओर से वापस, नीचे से होम और हाल ही के।</string>
     <string name="status_working_body_right">दाईं ओर से वापस, नीचे से होम और हाल ही के।</string>
     <string name="status_working_body_bottom">नीचे से होम और हाल की वस्तुएँ।</string>
+    <string name="status_working_body_no_bottom">केवल वही किनारे सक्रिय हैं जिन्हें आपने चालू छोड़ा है।</string>
     <string name="action_turn_on">चालू करें</string>
     <string name="action_fix">ठीक करें</string>
 
@@ -205,6 +206,7 @@
     <string name="label_edge_width">किनारे की चौड़ाई</string>
     <string name="label_left_edge_back">बायां किनारा</string>
     <string name="label_right_edge_back">दाहिना किनारा</string>
+    <string name="label_bottom_edge">निचला किनारा</string>
     <string name="label_landscape_confirm">लैंडस्केप में पुष्टि करें</string>
     <string name="label_landscape_confirm_body">लैंडस्केप ऐप छोड़ने के लिए दो बार ऊपर स्वाइप करें।</string>
     <string name="label_pause_in_landscape">दृश्य में विराम</string>

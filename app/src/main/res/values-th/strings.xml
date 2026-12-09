@@ -44,6 +44,7 @@
     <string name="status_working_body_left">จากด้านซ้าย, ปุ่ม \"หน้าหลัก\" และ \"รายการล่าสุด\" จากด้านล่าง</string>
     <string name="status_working_body_right">จากด้านขวา, ปุ่ม \"หน้าหลัก\" และ \"รายการล่าสุด\" จากด้านล่าง</string>
     <string name="status_working_body_bottom">หน้าหลักและรายการล่าสุดจากด้านล่าง</string>
+    <string name="status_working_body_no_bottom">ใช้งานได้เฉพาะขอบที่คุณเปิดไว้</string>
     <string name="action_turn_on">เปิด</string>
     <string name="action_fix">แก้ไข</string>
 
@@ -202,6 +203,7 @@
     <string name="label_edge_width">ความกว้างของขอบ</string>
     <string name="label_left_edge_back">ขอบซ้าย</string>
     <string name="label_right_edge_back">ขอบขวา</string>
+    <string name="label_bottom_edge">ขอบล่าง</string>
     <string name="label_landscape_confirm">ยืนยันในโหมดแนวนอน</string>
     <string name="label_landscape_confirm_body">ปัดขึ้นสองครั้งเพื่อออกจากแอปที่แสดงในโหมดแนวนอน</string>
     <string name="label_pause_in_landscape">หยุดชั่วคราวในโหมดแนวนอน</string>

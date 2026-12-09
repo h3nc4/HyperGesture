@@ -120,7 +120,7 @@ internal class EdgeTouchOverlay(
     fun install(configuration: GestureConfiguration, geometry: ScreenGeometry): Int {
         remove()
         confirmation.configure(configuration.landscapeConfirmEnabled, geometry.landscape)
-        if (configuration.landscapeConfirmEnabled && geometry.landscape) {
+        if (configuration.landscapeConfirmEnabled && configuration.bottomGestureEnabled && geometry.landscape) {
             pill = ConfirmPillOverlay(context, windowManager, geometry).also { it.install() }
         }
         syncPill()
@@ -128,7 +128,7 @@ internal class EdgeTouchOverlay(
         val edges = buildList {
             if (configuration.leftEdgeBackEnabled) add(ScreenEdge.LEFT)
             if (configuration.rightEdgeBackEnabled) add(ScreenEdge.RIGHT)
-            add(ScreenEdge.BOTTOM)
+            if (configuration.bottomGestureEnabled) add(ScreenEdge.BOTTOM)
         }
 
         for (edge in edges) {

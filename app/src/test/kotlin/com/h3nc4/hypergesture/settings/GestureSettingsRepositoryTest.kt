@@ -49,6 +49,23 @@ class GestureSettingsRepositoryTest {
     }
 
     @Test
+    fun `the bottom gesture starts on and persists apart from the side switches`() = runBlocking {
+        val repository = GestureSettingsRepository(MemoryDataStore()) { DebugOverrides() }
+        assertTrue(repository.read().bottomGestureEnabled)
+
+        repository.update { it.copy(bottomGestureEnabled = false) }
+        val bottomOff = repository.read()
+        assertFalse(bottomOff.bottomGestureEnabled)
+        assertTrue(bottomOff.leftEdgeBackEnabled)
+        assertTrue(bottomOff.rightEdgeBackEnabled)
+
+        repository.update { it.copy(leftEdgeBackEnabled = false, bottomGestureEnabled = true) }
+        val leftOff = repository.read()
+        assertTrue(leftOff.bottomGestureEnabled)
+        assertFalse(leftOff.leftEdgeBackEnabled)
+    }
+
+    @Test
     fun `the keyboard switches start off and persist independently`() = runBlocking {
         val repository = GestureSettingsRepository(MemoryDataStore()) { DebugOverrides() }
         val initial = repository.read()

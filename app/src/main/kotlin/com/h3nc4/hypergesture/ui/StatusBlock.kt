@@ -138,6 +138,7 @@ internal fun StatusBlock(
 }
 
 private fun workingBody(configuration: GestureConfiguration): Int = when {
+    !configuration.bottomGestureEnabled -> R.string.status_working_body_no_bottom
     configuration.leftEdgeBackEnabled && configuration.rightEdgeBackEnabled ->
         R.string.status_working_body
     configuration.leftEdgeBackEnabled -> R.string.status_working_body_left

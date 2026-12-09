@@ -44,6 +44,7 @@
     <string name="status_working_body_left">左側から戻る、下から「ホーム」と「最近使ったもの」だ。</string>
     <string name="status_working_body_right">右側から戻り、下から「ホーム」と「最近」だ。</string>
     <string name="status_working_body_bottom">下部から「ホーム」と「最近」にアクセスできる。</string>
+    <string name="status_working_body_no_bottom">オンのままにした端だけが有効。</string>
     <string name="action_turn_on">オンにする</string>
     <string name="action_fix">修正</string>
 
@@ -202,6 +203,7 @@
     <string name="label_edge_width">エッジの幅</string>
     <string name="label_left_edge_back">左端</string>
     <string name="label_right_edge_back">右端</string>
+    <string name="label_bottom_edge">下端</string>
     <string name="label_landscape_confirm">横向きで確認する</string>
     <string name="label_landscape_confirm_body">横向きのアプリを終了するには、2回上にスワイプする</string>
     <string name="label_pause_in_landscape">横長の画面で一時停止</string>

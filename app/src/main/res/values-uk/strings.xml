@@ -44,6 +44,7 @@
     <string name="status_working_body_left">Назад — з лівого боку, «Головна» та «Останні» — знизу.</string>
     <string name="status_working_body_right">Назад — з правого боку, «Домашня сторінка» та «Останні» — знизу.</string>
     <string name="status_working_body_bottom">«Додому» та «Останні» знизу.</string>
+    <string name="status_working_body_no_bottom">Працюють лише ті краї, які ви залишили ввімкненими.</string>
     <string name="action_turn_on">Увімкнути</string>
     <string name="action_fix">Виправити</string>
 
@@ -211,6 +212,7 @@
     <string name="label_edge_width">Ширина кромки</string>
     <string name="label_left_edge_back">Лівий край</string>
     <string name="label_right_edge_back">Правий край</string>
+    <string name="label_bottom_edge">Нижній край</string>
     <string name="label_landscape_confirm">Підтвердити в альбомній орієнтації</string>
     <string name="label_landscape_confirm_body">Двічі проведіть пальцем вгору, щоб вийти з програми в альбомному режимі</string>
     <string name="label_pause_in_landscape">Пауза в пейзажі</string>

@@ -44,6 +44,7 @@
     <string name="status_working_body_left">বাম পাশ থেকে ফিরে আসুন, নিচ থেকে হোম এবং সাম্প্রতিক।</string>
     <string name="status_working_body_right">ডান দিক থেকে ফিরে আসুন, নিচ থেকে হোম এবং সাম্প্রতিক।</string>
     <string name="status_working_body_bottom">নীচ থেকে হোম এবং সাম্প্রতিক।</string>
+    <string name="status_working_body_no_bottom">শুধু যে প্রান্তগুলো চালু রেখেছেন সেগুলোই সক্রিয়।</string>
     <string name="action_turn_on">চালু করুন</string>
     <string name="action_fix">ঠিক করুন</string>
 
@@ -205,6 +206,7 @@
     <string name="label_edge_width">এজ প্রস্থ</string>
     <string name="label_left_edge_back">বাম প্রান্ত</string>
     <string name="label_right_edge_back">ডান প্রান্ত</string>
+    <string name="label_bottom_edge">নীচের প্রান্ত</string>
     <string name="label_landscape_confirm">ল্যান্ডস্কেপে নিশ্চিত করুন</string>
     <string name="label_landscape_confirm_body">ল্যান্ডস্কেপ অ্যাপ থেকে বের হতে দুইবার উপরে সোয়াইপ করুন।</string>
     <string name="label_pause_in_landscape">ল্যান্ডস্কেপে বিরতি</string>
