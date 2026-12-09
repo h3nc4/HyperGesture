@@ -97,6 +97,7 @@
     <string name="outcome_failed">स्क्रीन नहीं खुल सकी: %1$s</string>
     <string name="label_keep_navigation">बार को छिपाएँ</string>
     <string name="keep_navigation_body">HyperOS रीबूट या लॉन्चर बदलने के बाद बार फिर से दिखाता है। यह सेवा चलने के दौरान हर बार इसे फिर से छिपा देता है।</string>
+    <string name="keep_navigation_force_stop_body">फोर्स स्टॉप के बाद, फोन में ऐप सूची से HyperGesture खोलने तक कोई नेविगेशन बार और कोई जेस्चर नहीं होते।</string>
     <string name="keep_navigation_grant_body">HyperOS पुनःबूट या लॉन्चर बदलने के बाद बार फिर दिखाता है। HyperGesture को इसे फिर से छिपाने देने के लिए, USB डिबगिंग चालू वाले कंप्यूटर से इसे एक बार चलाएँ। Xiaomi को भी USB डिबगिंग (सुरक्षा सेटिंग्स) चालू रखना आवश्यक है।</string>
     <string name="label_restore_service">इशारों को फिर से चालू करें</string>
     <string name="restore_service_body">HyperOS एक्सेसिबिलिटी में, उदाहरण के लिए अल्ट्रा बैटरी सेवर में, HyperGesture को बंद कर सकता है। यह इसे वापस चालू कर देता है। जेस्चर स्वयं बंद करने के लिए, पहले इसे बंद करें, या एक मिनट के भीतर HyperGesture को दो बार बंद करें।</string>

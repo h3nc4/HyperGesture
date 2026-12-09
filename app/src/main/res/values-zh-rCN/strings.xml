@@ -95,6 +95,7 @@
     <string name="outcome_failed">无法打开屏幕：%1$s</string>
     <string name="label_keep_navigation">将工具栏隐藏起来</string>
     <string name="keep_navigation_body">重启或更换启动器后，HyperOS 会再次显示该工具栏。只要该服务正在运行，每次都会将其再次隐藏。</string>
+    <string name="keep_navigation_force_stop_body">强制关闭后，手机上不会显示导航栏，也无法使用手势操作，直到你从应用列表中打开 HyperGesture 为止。</string>
     <string name="keep_navigation_grant_body">重启或更换启动器后，HyperOS 会再次显示该状态栏。若要让 HyperGesture 再次将其隐藏，请在已开启 USB 调试功能的电脑上执行此操作一次。小米设备也需开启 USB 调试功能（安全设置）。</string>
     <string name="label_restore_service">重新启用手势功能</string>
     <string name="restore_service_body">HyperOS 可以在“辅助功能”中关闭 HyperGesture，例如在“超级省电模式”下。此操作将重新启用该功能。若要自行关闭手势功能，请先关闭此选项，或者在一分钟内两次关闭 HyperGesture。</string>

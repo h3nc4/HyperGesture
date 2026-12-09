@@ -99,6 +99,7 @@
     <string name="outcome_failed">Nu s-a putut deschide ecranul: %1$s</string>
     <string name="label_keep_navigation">Menține bara ascunsă</string>
     <string name="keep_navigation_body">HyperOS afișează din nou bara după o repornire sau o schimbare a lansatorului. Aceasta o ascunde din nou de fiecare dată, atâta timp cât serviciul rulează.</string>
+    <string name="keep_navigation_force_stop_body">După o închidere forțată, telefonul nu mai afișează bara de navigare și nu mai acceptă gesturi până când nu deschizi aplicația HyperGesture din lista de aplicații.</string>
     <string name="keep_navigation_grant_body">HyperOS afișează din nou bara după o repornire sau o schimbare a lansatorului. Pentru ca HyperGesture să o ascundă din nou, executați această comandă o singură dată de pe un computer pe care este activată depanarea USB. De asemenea, pe dispozitivul Xiaomi trebuie să fie activată depanarea USB (Setări de securitate).</string>
     <string name="label_restore_service">Reactivează gesturile</string>
     <string name="restore_service_body">HyperOS poate dezactiva HyperGesture din secțiunea „Accesibilitate”, de exemplu în modul „Ultra Battery Saver”. Această acțiune îl reactivează. Pentru a dezactiva gesturile manual, dezactivați mai întâi această opțiune sau dezactivați HyperGesture de două ori în decurs de un minut.</string>

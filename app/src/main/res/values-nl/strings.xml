@@ -97,6 +97,7 @@
     <string name="outcome_failed">Het scherm kon niet worden geopend: %1$s</string>
     <string name="label_keep_navigation">Houd de balk verborgen</string>
     <string name="keep_navigation_body">HyperOS laat de balk weer zien na een herstart of als je van launcher wisselt. Hierdoor wordt hij elke keer weer verborgen, zolang de service draait.</string>
+    <string name="keep_navigation_force_stop_body">Na een geforceerde stop heeft de telefoon geen navigatiebalk en geen gebaren, totdat je HyperGesture opent vanuit de app-lijst.</string>
     <string name="keep_navigation_grant_body">HyperOS laat de balk weer zien na een herstart of als je van launcher wisselt. Om HyperGesture de balk weer te laten verbergen, voer je dit eenmalig uit op een computer waarop USB-foutopsporing is ingeschakeld. Bij Xiaomi moet USB-foutopsporing (Beveiligingsinstellingen) ook zijn ingeschakeld.</string>
     <string name="label_restore_service">Gebaren weer inschakelen</string>
     <string name="restore_service_body">HyperOS kan HyperGesture uitschakelen via ‘Toegankelijkheid’, bijvoorbeeld in de modus ‘Ultra-batterijbesparing’. Hiermee schakel je het weer in. Als je de gebaren zelf wilt uitschakelen, schakel je dit eerst uit, of schakel je HyperGesture twee keer binnen een minuut uit.</string>

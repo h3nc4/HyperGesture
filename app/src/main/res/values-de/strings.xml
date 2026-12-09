@@ -97,6 +97,7 @@
     <string name="outcome_failed">Der Bildschirm konnte nicht geöffnet werden: %1$s</string>
     <string name="label_keep_navigation">Die Leiste ausgeblendet lassen</string>
     <string name="keep_navigation_body">HyperOS zeigt die Leiste nach einem Neustart oder einem Wechsel des Launchers wieder an. Dadurch wird sie jedes Mal wieder ausgeblendet, solange der Dienst läuft.</string>
+    <string name="keep_navigation_force_stop_body">Nach einem erzwungenen Beenden hat das Handy keine Navigationsleiste und keine Gesten, bis du „HyperGesture“ aus der App-Liste öffnest.</string>
     <string name="keep_navigation_grant_body">HyperOS zeigt die Leiste nach einem Neustart oder einem Wechsel des Launchers wieder an. Damit HyperGesture sie wieder ausblendet, führe diesen Befehl einmal auf einem Computer aus, auf dem das USB-Debugging aktiviert ist. Bei Xiaomi muss das USB-Debugging (Sicherheitseinstellungen) ebenfalls aktiviert sein.</string>
     <string name="label_restore_service">Gesten wieder aktivieren</string>
     <string name="restore_service_body">HyperOS kann HyperGesture in den Barrierefreiheits-Einstellungen deaktivieren, zum Beispiel im Ultra-Akkusparmodus. Damit wird die Funktion wieder aktiviert. Um die Gesten selbst zu deaktivieren, schalte diese Option zuerst aus oder deaktiviere HyperGesture zweimal innerhalb einer Minute.</string>

@@ -97,6 +97,7 @@
     <string name="outcome_failed">Ekran açılamadı: %1$s</string>
     <string name="label_keep_navigation">Çubuğu gizli tutun</string>
     <string name="keep_navigation_body">HyperOS, sistemin yeniden başlatılmasından veya başlatıcı değiştirilmesinden sonra çubuğu tekrar gösterir. Bu işlem, hizmet çalışır durumdayken her seferinde çubuğu tekrar gizler.</string>
+    <string name="keep_navigation_force_stop_body">Zorla kapatma işleminden sonra, uygulama listesinden HyperGesture’ı açana kadar telefonda gezinme çubuğu ve hareketler görünmez.</string>
     <string name="keep_navigation_grant_body">HyperOS, yeniden başlatma veya başlatıcı değişikliğinden sonra çubuğu tekrar gösterir. HyperGesture’ın çubuğu tekrar gizlemesini sağlamak için, USB hata ayıklama özelliğinin açık olduğu bir bilgisayardan bu komutu bir kez çalıştırın. Xiaomi cihazında da USB hata ayıklama özelliğinin (Güvenlik ayarları) açık olması gerekir.</string>
     <string name="label_restore_service">Hareketleri yeniden etkinleştir</string>
     <string name="restore_service_body">HyperOS, Erişilebilirlik bölümünden (örneğin Ultra Pil Tasarrufu modunda) HyperGesture özelliğini devre dışı bırakabilir. Bu işlem, özelliği tekrar etkinleştirir. Hareketleri kendiniz devre dışı bırakmak istiyorsanız, önce bu özelliği kapatın ya da bir dakika içinde HyperGesture özelliğini iki kez devre dışı bırakın.</string>

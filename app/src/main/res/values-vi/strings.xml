@@ -95,6 +95,7 @@
     <string name="outcome_failed">Không thể mở màn hình: %1$s</string>
     <string name="label_keep_navigation">Giữ thanh điều hướng ẩn đi nhé</string>
     <string name="keep_navigation_body">HyperOS sẽ hiển thị thanh đó trở lại sau khi khởi động lại máy hoặc thay đổi trình khởi chạy. Điều này sẽ ẩn thanh đó đi mỗi lần như vậy, miễn là dịch vụ vẫn đang chạy.</string>
+    <string name="keep_navigation_force_stop_body">Sau khi buộc dừng ứng dụng, điện thoại sẽ không hiển thị thanh điều hướng và không hỗ trợ các cử chỉ cho đến khi cậu mở HyperGesture từ danh sách ứng dụng.</string>
     <string name="keep_navigation_grant_body">HyperOS sẽ hiển thị thanh này trở lại sau khi khởi động lại máy hoặc thay đổi trình khởi chạy. Để HyperGesture ẩn thanh này đi lần nữa, cậu hãy chạy lệnh này một lần từ máy tính đã bật chế độ gỡ lỗi USB. Điện thoại Xiaomi cũng cần bật chế độ gỡ lỗi USB (trong Cài đặt bảo mật).</string>
     <string name="label_restore_service">Bật lại tính năng cử chỉ</string>
     <string name="restore_service_body">HyperOS có thể tắt HyperGesture trong mục Trợ năng, ví dụ như khi bật chế độ Tiết kiệm pin tối đa. Tính năng này sẽ bật lại HyperGesture. Nếu muốn tự tắt các cử chỉ, cậu hãy tắt tính năng này trước, hoặc tắt HyperGesture hai lần trong vòng một phút.</string>

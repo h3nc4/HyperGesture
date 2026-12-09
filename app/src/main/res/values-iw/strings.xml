@@ -101,6 +101,7 @@
     <string name="outcome_failed">לא ניתן לפתוח את המסך: %1$s</string>
     <string name="label_keep_navigation">השאר את הסרגל מוסתר</string>
     <string name="keep_navigation_body">HyperOS מציג את הסרגל שוב לאחר אתחול מחדש או שינוי משגר. פעולה זו מסתירה אותו שוב בכל פעם, כל עוד השירות פועל.</string>
+    <string name="keep_navigation_force_stop_body">לאחר כיבוי כפוי, בטלפון אין סרגל ניווט ואין מחוות עד לפתיחת HyperGesture מרשימת האפליקציות.</string>
     <string name="keep_navigation_grant_body">HyperOS מציג את הסרגל שוב לאחר אתחול מחדש או שינוי משגר. כדי לאפשר ל-HyperGesture להסתיר אותו שוב, הפעל פקודה זו פעם אחת ממחשב שבו פונקציית ניפוי באגים ב-USB מופעלת. גם ב-Xiaomi יש להפעיל את פונקציית ניפוי באגים ב-USB (הגדרות אבטחה).</string>
     <string name="label_restore_service">הפעל מחדש את מחוות המגע</string>
     <string name="restore_service_body">HyperOS יכולה להשבית את HyperGesture בתפריט \"נגישות\", למשל במצב \"חיסכון בסוללה אולטרה\". פעולה זו מפעילה את התכונה מחדש. כדי להשבית את המחוות בעצמך, השבת תחילה את האפשרות הזו, או השבת את HyperGesture פעמיים תוך דקה.</string>

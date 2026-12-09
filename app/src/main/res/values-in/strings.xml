@@ -95,6 +95,7 @@
     <string name="outcome_failed">Tidak dapat membuka layar: %1$s</string>
     <string name="label_keep_navigation">Sembunyikan bilah tersebut</string>
     <string name="keep_navigation_body">HyperOS menampilkan bilah tersebut kembali setelah reboot atau penggantian peluncur. Hal ini akan menyembunyikannya kembali setiap kali layanan tersebut berjalan.</string>
+    <string name="keep_navigation_force_stop_body">Setelah dihentikan paksa, ponsel tidak menampilkan bilah navigasi dan tidak mendukung gerakan apa pun sampai Anda membuka HyperGesture dari daftar aplikasi.</string>
     <string name="keep_navigation_grant_body">HyperOS akan menampilkan bilah tersebut kembali setelah reboot atau penggantian launcher. Agar HyperGesture dapat menyembunyikannya kembali, jalankan perintah ini sekali dari komputer yang telah mengaktifkan USB debugging. Xiaomi juga harus mengaktifkan USB debugging (di Pengaturan Keamanan).</string>
     <string name="label_restore_service">Aktifkan kembali gerakan</string>
     <string name="restore_service_body">HyperOS dapat menonaktifkan HyperGesture di menu Aksesibilitas, misalnya saat mode Penghemat Baterai Ultra aktif. Opsi ini akan mengaktifkannya kembali. Untuk menonaktifkan gestur secara manual, nonaktifkan opsi ini terlebih dahulu, atau nonaktifkan HyperGesture dua kali dalam waktu satu menit.</string>

@@ -53,7 +53,7 @@ One pass on a Redmi Note 15 Pro (`25080RABDC`) running HyperOS OS3.0 and Android
 
 A force stop, by HyperOS or by the user, kills the process before it can write to Settings. Both keys stay at `1` and `2`, and the service leaves `enabled_accessibility_services`. On the Redmi Note 15 Pro the user then has neither the bar nor working system gestures, and the edge swipes do nothing. Niagara's own swipes still open its app list.
 
-The app is not safe against this, and it cannot defend itself from inside, since a stopped app doesn't receive broadcasts and its alarms and jobs are cancelled. Opening HyperGesture from Niagara's app list ends it. The resume reads the kill flag the keeper set, writes `0` to both keys, and the bar returns within seconds. The same resume posts the stop notice.
+The app is not safe against this, and it cannot defend itself from inside, since a stopped app doesn't receive broadcasts and its alarms and jobs are cancelled. The **Keep the bar hidden** row says so beside its switch, in every language. Opening HyperGesture from Niagara's app list ends it. The resume reads the kill flag the keeper set, writes `0` to both keys, and the bar returns within seconds. The same resume posts the stop notice.
 
 ## Turning gestures back on
 

@@ -101,6 +101,7 @@
     <string name="outcome_failed">Nelze otevřít obrazovku: %1$s</string>
     <string name="label_keep_navigation">Skrýt lištu</string>
     <string name="keep_navigation_body">HyperOS po restartu nebo změně spouštěče lištu znovu zobrazí. Tím se lišta pokaždé znovu skryje, dokud služba běží.</string>
+    <string name="keep_navigation_force_stop_body">Po vynuceném ukončení aplikace se na telefonu nezobrazuje navigační lišta a nefungují gesta, dokud z seznamu aplikací neotevřete aplikaci HyperGesture.</string>
     <string name="keep_navigation_grant_body">HyperOS zobrazí lištu znovu po restartu nebo po změně spouštěče. Chcete-li, aby ji HyperGesture opět skryl, spusťte tento příkaz jednou z počítače, na kterém je zapnuto ladění přes USB. U zařízení Xiaomi musí být rovněž zapnuto ladění přes USB (v nastavení zabezpečení).</string>
     <string name="label_restore_service">Znovu zapnout gesta</string>
     <string name="restore_service_body">Systém HyperOS může funkci HyperGesture vypnout v nastavení usnadnění přístupu, například v režimu Ultra Battery Saver. Tímto krokem ji znovu zapnete. Chcete-li gesta vypnout sami, nejprve tuto funkci deaktivujte, nebo funkci HyperGesture dvakrát během jedné minuty vypněte.</string>
