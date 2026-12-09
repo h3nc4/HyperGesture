@@ -336,4 +336,17 @@
     <string name="section_credits">Благодарности</string>
     <string name="credit_victor_body">Circle to Search, плитка центра управления</string>
     <string name="credit_cts_body">Как запускается Circle to Search</string>
+    <string name="section_backup">Резервное копирование настроек</string>
+    <string name="action_backup_export">Экспорт</string>
+    <string name="action_backup_import">Импорт</string>
+    <string name="backup_exported">Настройки сохранены в выбранный тобой файл.</string>
+    <string name="backup_export_failed">Не удалось сохранить файл настроек.</string>
+    <string name="backup_imported">Настройки восстановлены.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">Настройки восстановлены. %1$d значение в файле было проигнорировано, так как оно было недопустимым.</item>
+        <item quantity="few">Настройки восстановлены. %1$d значения в файле были проигнорированы, так как они были недопустимы.</item>
+        <item quantity="many">Настройки восстановлены. %1$d значений в файле были проигнорированы, так как они были недопустимы.</item>
+        <item quantity="other">Настройки восстановлены. %1$d значений в файле были проигнорированы, так как они были недопустимы.</item>
+    </plurals>
+    <string name="backup_import_invalid">Это не файл настроек HyperGesture.</string>
 </resources>

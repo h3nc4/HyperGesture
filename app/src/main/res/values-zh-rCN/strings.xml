@@ -217,6 +217,16 @@
     <string name="value_ms">%1$d毫秒</string>
     <string name="action_reset_defaults">恢复默认设置</string>
     <string name="snackbar_reset">重置手势设置</string>
+    <string name="section_backup">备份设置</string>
+    <string name="action_backup_export">导出</string>
+    <string name="action_backup_import">导入</string>
+    <string name="backup_exported">设置已保存到您选择的文件中。</string>
+    <string name="backup_export_failed">无法保存设置文件。</string>
+    <string name="backup_imported">设置已恢复。</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="other">设置已恢复。文件中有 %1$d 个值因无效而被忽略。</item>
+    </plurals>
+    <string name="backup_import_invalid">这不是一个 HyperGesture 设置文件。</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">检查是否有更新</string>

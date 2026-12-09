@@ -217,6 +217,16 @@
     <string name="value_ms">%1$d mili giây</string>
     <string name="action_reset_defaults">Khôi phục về cài đặt mặc định</string>
     <string name="snackbar_reset">Đặt lại cài đặt cử chỉ</string>
+    <string name="section_backup">Sao lưu cài đặt</string>
+    <string name="action_backup_export">Xuất khẩu</string>
+    <string name="action_backup_import">Nhập khẩu</string>
+    <string name="backup_exported">Các cài đặt đã được lưu vào tệp mà cậu đã chọn.</string>
+    <string name="backup_export_failed">Không thể lưu tệp cài đặt.</string>
+    <string name="backup_imported">Cài đặt đã được khôi phục.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="other">Cài đặt đã được khôi phục. Có %1$d giá trị trong tệp đã bị bỏ qua vì chúng không hợp lệ.</item>
+    </plurals>
+    <string name="backup_import_invalid">Đó không phải là tệp cài đặt của HyperGesture đâu.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Kiểm tra xem có bản cập nhật nào không</string>

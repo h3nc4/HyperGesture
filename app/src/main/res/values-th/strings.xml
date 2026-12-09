@@ -217,6 +217,16 @@
     <string name="value_ms">%1$d มิลลิวินาที</string>
     <string name="action_reset_defaults">ตั้งกลับเป็นค่าเริ่มต้น</string>
     <string name="snackbar_reset">ตั้งค่าท่าทางกลับสู่ค่าเริ่มต้น</string>
+    <string name="section_backup">สำรองข้อมูลการตั้งค่า</string>
+    <string name="action_backup_export">ส่งออก</string>
+    <string name="action_backup_import">นำเข้า</string>
+    <string name="backup_exported">การตั้งค่าได้ถูกบันทึกไว้ในไฟล์ที่คุณเลือกแล้ว</string>
+    <string name="backup_export_failed">ไม่สามารถบันทึกไฟล์การตั้งค่าได้</string>
+    <string name="backup_imported">การตั้งค่าได้คืนสู่สภาพเดิมแล้ว</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="other">การตั้งค่าได้คืนค่าแล้ว มีค่า %1$d ค่าในไฟล์ที่ถูกเพิกเฉย เนื่องจากค่าเหล่านั้นไม่ถูกต้อง</item>
+    </plurals>
+    <string name="backup_import_invalid">นั่นไม่ใช่ไฟล์ตั้งค่า HyperGesture</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">ตรวจสอบการอัปเดต</string>
