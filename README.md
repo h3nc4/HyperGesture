@@ -47,7 +47,7 @@ It also has Arabic, Bengali, Chinese (Simplified), Czech, Dutch, French, German,
 ## Contributors
 
 - Henrique Almeida ([@h3nc4](https://github.com/h3nc4)), author and maintainer
-- Victor Eduardo ([@victoresidoro](https://github.com/victoresidoro)), Circle to Search, the Control Center tile, edge to edge, wrapping labels, the settings backup and the side edge position
+- Victor Eduardo ([@victoresidoro](https://github.com/victoresidoro)), Circle to Search, the Control Center tile, edge to edge, wrapping labels, the settings backup, the side edge position and the creeping press rule
 - DNikulshin ([@DNikulshin](https://github.com/DNikulshin)), Russian translation, from the HyperGesture-ru fork
 
 Circle to Search starts the way [MiCTS](https://github.com/parallelcc/MiCTS) and [CTSLauncher](https://github.com/chenxiaolong/CTSLauncher) do. Everyone who has sent code is on [the contributors page](https://github.com/h3nc4/HyperGesture/graphs/contributors).
