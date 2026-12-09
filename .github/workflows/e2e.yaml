@@ -188,12 +188,70 @@ jobs:
           path: build/e2e-logs/
           retention-days: 3
 
+  languages:
+    name: Language crash suite ${{ matrix.shard }}
+    needs: [changes, dev-image]
+    if: >-
+      !cancelled() && github.event_name != 'schedule' && needs.changes.outputs.code != 'false' &&
+      (needs.dev-image.result == 'success' || (needs.dev-image.result == 'skipped' && needs.changes.outputs.pinned == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DEV_DOCKER_ARGS: --device /dev/kvm -v ${HOME:?}/ci-cache/gradle:/cache/gradle -e GRADLE_USER_HOME=/cache/gradle
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - name: Run actions/checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Pull the dev image while the cache restores
+        if: needs.dev-image.outputs.artifact == ''
+        env:
+          IMAGE: ${{ needs.dev-image.outputs.image }}
+        run: (docker pull -q "${IMAGE:-$(scripts/devcontainer-image.sh)}" >/dev/null 2>&1 &)
+      - name: Run actions/cache/restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: |
+            ~/ci-cache/gradle
+          key:
+            ${{ runner.os }}-e2e-gradle-${{ hashFiles('build.gradle.kts', 'settings.gradle.kts', 'app/build.gradle.kts',
+            'gradle/libs.versions.toml', 'gradle.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-e2e-gradle-
+      - name: Create the cache directories
+        run: mkdir -p ~/ci-cache/gradle
+      - name: Run h3nc4/dev-image-action
+        uses: h3nc4/dev-image-action@f7c620dd589b7ee84c3dcadce0334b43a5ac1ac3 # v3
+        with:
+          image: ${{ needs.dev-image.outputs.image }}
+          artifact: ${{ needs.dev-image.outputs.artifact }}
+          base-sha: ""
+          docker-args: ${{ env.DEV_DOCKER_ARGS }}
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+      - name: Build the debug APK while the emulator boots, then run this shard of the language suite
+        run: $DEV_RUN -c 'LANGUAGE_SHARD=${{ matrix.shard }}/${{ strategy.job-total }} ./e2e/run.sh -b languages'
+      - name: Upload emulator log on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: emulator-log-languages-${{ matrix.shard }}
+          path: build/e2e-logs/
+          retention-days: 3
+
   release:
     name: Gesture suites on the minified release APK
     needs: [dev-image]
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     env:
       DEV_DOCKER_ARGS: --device /dev/kvm -v ${HOME:?}/ci-cache/gradle:/cache/gradle -e GRADLE_USER_HOME=/cache/gradle
     steps:
@@ -244,7 +302,7 @@ jobs:
 
   gestures:
     name: Gesture end-to-end
-    needs: [changes, dev-image, shards]
+    needs: [changes, dev-image, shards, languages]
     if: always() && github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -256,8 +314,9 @@ jobs:
           CHANGES: ${{ needs.changes.result }}
           DEV_IMAGE: ${{ needs.dev-image.result }}
           SHARDS: ${{ needs.shards.result }}
+          LANGUAGES: ${{ needs.languages.result }}
         run: |
-          echo "changes: ${CHANGES}, dev-image: ${DEV_IMAGE}, shards: ${SHARDS}"
+          echo "changes: ${CHANGES}, dev-image: ${DEV_IMAGE}, shards: ${SHARDS}, languages: ${LANGUAGES}"
           [ "${CHANGES}" = success ] || exit 1
           if [ "${CODE}" = false ]; then
             echo "only the site or prose changed, so the shards did not run"
@@ -268,11 +327,11 @@ jobs:
           else
             [ "${DEV_IMAGE}" = success ] || exit 1
           fi
-          [ "${SHARDS}" = success ]
+          [ "${SHARDS}" = success ] && [ "${LANGUAGES}" = success ]
 
   dev-image-cleanup:
     name: Delete the shared dev image
-    needs: [dev-image, shards, release]
+    needs: [dev-image, shards, languages, release]
     if: always() && needs.dev-image.outputs.artifact != '' && !contains(needs.*.result, 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 5
