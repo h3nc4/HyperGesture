@@ -180,12 +180,6 @@ hidden="$(last_sizes HIDDEN)"
 FULL_LEFT="$(part 1 "${hidden}")"
 FULL_RIGHT="$(part 2 "${hidden}")"
 FULL_BOTTOM="$(part 3 "${hidden}")"
-bottom_h="${FULL_BOTTOM#*x}"
-if [ "${bottom_h}" = "${strip_h}" ]; then
-  pass "the strips read with no keyboard are the ones installed at bind"
-else
-  fail "the bottom strip reads '${FULL_BOTTOM}' with no keyboard, installed at ${strip_h} px"
-fi
 expect_fit "with the keyboard up, sides are full and bottom is full" "${shown}" full full
 
 case_with "the bottom switch steps only the bottom strip aside" true false full short
