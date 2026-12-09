@@ -208,6 +208,10 @@
     <string name="label_sides_yield_to_keyboard">Vypnout boční gesta při otevřené klávesnici</string>
     <string name="label_sides_yield_to_keyboard_body">Pruhy uhnou, takže klávesy u bočních okrajů fungují normálně. Když je volba vypnutá, můžeš z klávesnice vyjet přejetím, ale klávesy u okraje mohou reagovat se zpožděním</string>
     <string name="section_edges">Hrany</string>
+    <string name="section_side_position">Poloha bočních hran</string>
+    <string name="side_position_top">Horní část obrazovky</string>
+    <string name="side_position_middle">Uprostřed obrazovky</string>
+    <string name="side_position_bottom">Spodní část obrazovky</string>
     <string name="label_edge_width">Šířka hrany</string>
     <string name="label_left_edge_back">Levý okraj</string>
     <string name="label_right_edge_back">Pravý okraj</string>

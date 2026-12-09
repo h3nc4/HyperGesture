@@ -214,6 +214,10 @@
     <string name="label_sides_yield_to_keyboard">تعطيل إيماءات الجانبين عند فتح لوحة المفاتيح</string>
     <string name="label_sides_yield_to_keyboard_body">تتنحّى الأشرطة لتعمل مفاتيح الحافتين الجانبيتين بشكل طبيعي. عند الإيقاف يمكنك التمرير للخروج من لوحة المفاتيح، لكن قد تتأخر استجابة مفاتيح الحافة</string>
     <string name="section_edges">الحواف</string>
+    <string name="section_side_position">موضع الحواف الجانبية</string>
+    <string name="side_position_top">أعلى الشاشة</string>
+    <string name="side_position_middle">وسط الشاشة</string>
+    <string name="side_position_bottom">أسفل الشاشة</string>
     <string name="label_edge_width">عرض الحافة</string>
     <string name="label_left_edge_back">الحافة اليسرى</string>
     <string name="label_right_edge_back">الحافة اليمنى</string>

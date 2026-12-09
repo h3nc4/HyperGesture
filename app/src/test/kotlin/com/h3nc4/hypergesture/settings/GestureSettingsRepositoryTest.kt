@@ -22,6 +22,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.mutablePreferencesOf
 import com.h3nc4.hypergesture.FilesContext
 import com.h3nc4.hypergesture.MemoryDataStore
+import com.h3nc4.hypergesture.gesture.SidePosition
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -64,6 +65,16 @@ class GestureSettingsRepositoryTest {
         val sidesOnly = repository.read()
         assertFalse(sidesOnly.bottomYieldsToKeyboard)
         assertTrue(sidesOnly.sidesYieldToKeyboard)
+    }
+
+    @Test
+    fun `the side position starts in the middle and reads back once changed`() = runBlocking {
+        val repository = GestureSettingsRepository(MemoryDataStore()) { DebugOverrides() }
+        assertEquals(SidePosition.Center, repository.read().sidePosition)
+
+        repository.update { it.copy(sidePosition = SidePosition.Bottom) }
+
+        assertEquals(SidePosition.Bottom, repository.read().sidePosition)
     }
 
     @Test

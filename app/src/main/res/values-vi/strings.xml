@@ -199,6 +199,10 @@
     <string name="label_sides_yield_to_keyboard">Tắt cử chỉ cạnh bên khi bàn phím đang mở</string>
     <string name="label_sides_yield_to_keyboard_body">Các vùng cảm ứng sẽ tránh ra để các phím ở cạnh bên hoạt động bình thường. Khi tắt, bạn có thể vuốt để thoát khỏi bàn phím, nhưng các phím ở cạnh có thể phản hồi chậm</string>
     <string name="section_edges">Các cạnh</string>
+    <string name="section_side_position">Vị trí các cạnh bên</string>
+    <string name="side_position_top">Phần trên cùng của màn hình</string>
+    <string name="side_position_middle">Giữa màn hình</string>
+    <string name="side_position_bottom">Phần dưới cùng của màn hình</string>
     <string name="label_edge_width">Chiều rộng mép</string>
     <string name="label_left_edge_back">Mép trái</string>
     <string name="label_right_edge_back">Cạnh phải</string>

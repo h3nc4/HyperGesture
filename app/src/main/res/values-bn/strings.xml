@@ -202,6 +202,10 @@
     <string name="label_sides_yield_to_keyboard">কীবোর্ড খোলা থাকলে পাশের জেসচার বন্ধ করুন</string>
     <string name="label_sides_yield_to_keyboard_body">স্ট্রিপগুলো সরে যায়, ফলে পাশের প্রান্তের কীগুলো স্বাভাবিকভাবে কাজ করে। বন্ধ থাকলে আপনি সোয়াইপ করে কীবোর্ড থেকে বেরোতে পারবেন, তবে প্রান্তের কীগুলো দেরিতে সাড়া দিতে পারে</string>
     <string name="section_edges">কিনার</string>
+    <string name="section_side_position">পাশের প্রান্তের অবস্থান</string>
+    <string name="side_position_top">স্ক্রিনের শীর্ষে</string>
+    <string name="side_position_middle">স্ক্রিনের মাঝখানে</string>
+    <string name="side_position_bottom">স্ক্রিনের নিচের অংশ</string>
     <string name="label_edge_width">এজ প্রস্থ</string>
     <string name="label_left_edge_back">বাম প্রান্ত</string>
     <string name="label_right_edge_back">ডান প্রান্ত</string>

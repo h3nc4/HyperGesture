@@ -205,6 +205,10 @@
     <string name="label_sides_yield_to_keyboard">Desativar gestos laterais com o teclado aberto</string>
     <string name="label_sides_yield_to_keyboard_body">As faixas saem do caminho para as teclas das bordas laterais funcionarem normalmente. Desativado, dá para deslizar para fora do teclado, mas as teclas da borda podem atrasar</string>
     <string name="section_edges">Bordas</string>
+    <string name="section_side_position">Posição das bordas laterais</string>
+    <string name="side_position_top">Parte superior da tela</string>
+    <string name="side_position_middle">No meio da tela</string>
+    <string name="side_position_bottom">Parte inferior da tela</string>
     <string name="label_edge_width">Largura da borda</string>
     <string name="label_left_edge_back">Borda esquerda</string>
     <string name="label_right_edge_back">Borda direita</string>
