@@ -18,6 +18,7 @@
 package com.h3nc4.hypergesture.ui
 
 import android.content.Context
+import android.net.Uri
 import android.os.Build
 import android.os.SystemClock
 import android.util.Log
@@ -47,6 +48,7 @@ import com.h3nc4.hypergesture.navigation.NavigationKeeperSettings
 import com.h3nc4.hypergesture.navigation.NavigationMode
 import com.h3nc4.hypergesture.service.HyperGestureAccessibilityService
 import com.h3nc4.hypergesture.settings.GestureSettingsRepository
+import com.h3nc4.hypergesture.settings.SettingsBackupIo
 import com.h3nc4.hypergesture.settings.excludedApps
 import com.h3nc4.hypergesture.setup.SetupChecklist
 import com.h3nc4.hypergesture.setup.SetupFacts
@@ -188,6 +190,16 @@ internal class AppModel(
 
     fun update(transform: (GestureConfiguration) -> GestureConfiguration) {
         scope.launch { settings.update(transform) }
+    }
+
+    suspend fun exportSettings(uri: Uri): Boolean =
+        SettingsBackupIo.export(context, uri, configuration)
+
+    /** The count of lines the file had that were not valid, or null when it is not a settings file. */
+    suspend fun importSettings(uri: Uri): Int? {
+        val decoded = SettingsBackupIo.import(context, uri) ?: return null
+        settings.update { decoded.configuration.copy(platform = it.platform) }
+        return decoded.ignored
     }
 
     fun setFlag(flag: SetupFlag, value: Boolean) {
