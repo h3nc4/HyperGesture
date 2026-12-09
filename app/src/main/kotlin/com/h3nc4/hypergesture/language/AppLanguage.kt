@@ -41,7 +41,6 @@ internal object AppLanguage {
 
     private class Holder(var tag: String?)
 
-    @Volatile
     private var cached: Holder? = null
 
     /** The tag the user picked, or null for the system language. */
@@ -76,7 +75,7 @@ internal object AppLanguage {
 
     // A context is wrapped before any coroutine runs, so the first read blocks once on a small file.
     private fun holder(context: Context): Holder =
-        cached ?: synchronized(this) {
+        synchronized(this) {
             cached ?: Holder(runBlocking { context.applicationContext.languageStore.read() }).also { cached = it }
         }
 }

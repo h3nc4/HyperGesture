@@ -33,7 +33,8 @@ internal object Languages {
     /** The language in its own tongue, so a reader who cannot read the screen still finds theirs. */
     fun nativeName(tag: String): String {
         val locale = Locale.forLanguageTag(tag)
-        return locale.getDisplayName(locale).replaceFirstChar { it.titlecase(locale) }
+        val name = locale.getDisplayName(locale)
+        return name.take(1).uppercase(locale) + name.drop(1)
     }
 
     /** The system entry first, then every language by its native name. */
