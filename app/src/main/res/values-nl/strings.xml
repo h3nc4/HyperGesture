@@ -320,6 +320,8 @@
 
     <!-- About. -->
     <string name="section_about">Over</string>
+    <string name="label_language">Taal</string>
+    <string name="language_system_default">Systeemstandaard</string>
     <string name="about_version">Versie</string>
     <string name="about_version_summary">Versie %1$s</string>
     <string name="about_website">Website</string>

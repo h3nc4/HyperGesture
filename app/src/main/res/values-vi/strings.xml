@@ -317,6 +317,8 @@
 
     <!-- About. -->
     <string name="section_about">Giới thiệu</string>
+    <string name="label_language">Ngôn ngữ</string>
+    <string name="language_system_default">Mặc định của hệ thống</string>
     <string name="about_version">Phiên bản</string>
     <string name="about_version_summary">Phiên bản %1$s</string>
     <string name="about_website">Trang web</string>

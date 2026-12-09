@@ -320,6 +320,8 @@
 
     <!-- About. -->
     <string name="section_about">Über</string>
+    <string name="label_language">Sprache</string>
+    <string name="language_system_default">Systemstandard</string>
     <string name="about_version">Version</string>
     <string name="about_version_summary">Version %1$s</string>
     <string name="about_website">Website</string>

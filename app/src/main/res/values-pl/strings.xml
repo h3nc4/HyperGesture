@@ -326,6 +326,8 @@
 
     <!-- About. -->
     <string name="section_about">O nas</string>
+    <string name="label_language">Język</string>
+    <string name="language_system_default">Domyślny systemu</string>
     <string name="about_version">Wersja</string>
     <string name="about_version_summary">Wersja %1$s</string>
     <string name="about_website">Strona internetowa</string>

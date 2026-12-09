@@ -323,6 +323,8 @@
 
     <!-- About. -->
     <string name="section_about">Sobre</string>
+    <string name="label_language">Idioma</string>
+    <string name="language_system_default">Padrão do sistema</string>
     <string name="about_version">Versão</string>
     <string name="about_version_summary">Versão %1$s</string>
     <string name="about_website">Site</string>

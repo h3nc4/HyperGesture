@@ -326,6 +326,8 @@
 
     <!-- About. -->
     <string name="section_about">אודות</string>
+    <string name="label_language">שפה</string>
+    <string name="language_system_default">ברירת המחדל של המערכת</string>
     <string name="about_version">גרסה</string>
     <string name="about_version_summary">גרסה %1$s</string>
     <string name="about_website">אתר אינטרנט</string>

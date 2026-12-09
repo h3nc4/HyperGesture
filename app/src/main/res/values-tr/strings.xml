@@ -320,6 +320,8 @@
 
     <!-- About. -->
     <string name="section_about">Hakkında</string>
+    <string name="label_language">Dil</string>
+    <string name="language_system_default">Sistem varsayılanı</string>
     <string name="about_version">Sürüm</string>
     <string name="about_version_summary">%1$s Sürümü</string>
     <string name="about_website">Web sitesi</string>

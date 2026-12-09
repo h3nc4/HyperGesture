@@ -317,6 +317,8 @@
 
     <!-- About. -->
     <string name="section_about">Tentang</string>
+    <string name="label_language">Bahasa</string>
+    <string name="language_system_default">Default sistem</string>
     <string name="about_version">Versi</string>
     <string name="about_version_summary">Versi %1$s</string>
     <string name="about_website">Situs Web</string>

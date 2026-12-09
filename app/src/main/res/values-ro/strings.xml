@@ -323,6 +323,8 @@
 
     <!-- About. -->
     <string name="section_about">Despre</string>
+    <string name="label_language">Limbă</string>
+    <string name="language_system_default">Implicită a sistemului</string>
     <string name="about_version">Versiune</string>
     <string name="about_version_summary">Versiunea %1$s</string>
     <string name="about_website">Site web</string>

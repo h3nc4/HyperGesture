@@ -326,6 +326,8 @@
 
     <!-- About. -->
     <string name="section_about">О нас</string>
+    <string name="label_language">Язык</string>
+    <string name="language_system_default">Как в системе</string>
     <string name="about_version">Версия</string>
     <string name="about_version_summary">Версия %1$s</string>
     <string name="about_website">Сайт</string>

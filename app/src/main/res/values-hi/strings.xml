@@ -320,6 +320,8 @@
 
     <!-- About. -->
     <string name="section_about">बारे में</string>
+    <string name="label_language">भाषा</string>
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
     <string name="about_version">संस्करण</string>
     <string name="about_version_summary">संस्करण %1$s</string>
     <string name="about_website">वेबसाइट</string>
