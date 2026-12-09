@@ -89,6 +89,10 @@ data class GestureConfiguration(
     val circleToSearchFollowsSystemTiming: Boolean = true,
     /** Used only when [circleToSearchFollowsSystemTiming] is off. */
     val circleToSearchHoldMs: Long = PlatformDefaults.LONG_PRESS_TIMEOUT_MS,
+    /** Off by default: the bottom strip keeps its full height over a shown keyboard. */
+    val bottomYieldsToKeyboard: Boolean = false,
+    /** Off by default: the side strips keep their full length over a shown keyboard. */
+    val sidesYieldToKeyboard: Boolean = false,
     /** Read from the device at runtime and never persisted. */
     val platform: PlatformDefaults = PlatformDefaults(),
 ) {
@@ -106,6 +110,8 @@ data class GestureConfiguration(
         rightEdgeBackEnabled = source.rightEdgeBackEnabled,
         landscapeConfirmEnabled = source.landscapeConfirmEnabled,
         pauseInLandscape = source.pauseInLandscape,
+        bottomYieldsToKeyboard = source.bottomYieldsToKeyboard,
+        sidesYieldToKeyboard = source.sidesYieldToKeyboard,
         sideMinimumSwipeDistanceDp = source.sideMinimumSwipeDistanceDp,
         bottomMinimumSwipeDistanceDp = source.bottomMinimumSwipeDistanceDp,
         recentsHoldMs = source.recentsHoldMs,

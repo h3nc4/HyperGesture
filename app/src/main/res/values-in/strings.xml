@@ -193,6 +193,11 @@
     <string name="gesture_next_app_how">Geser ke kiri di sepanjang tepi bawah</string>
     <string name="gesture_circle_to_search_name">Lingkaran untuk Mencari</string>
     <string name="gesture_circle_to_search_how">Tahan dengan kokoh di bagian tengah tepi bawah</string>
+    <string name="section_keyboard">Keyboard</string>
+    <string name="label_bottom_yields_to_keyboard">Nonaktifkan gestur bawah saat keyboard terbuka</string>
+    <string name="label_bottom_yields_to_keyboard_body">Strip menyingkir agar tombol di tepi bawah berfungsi normal. Jika nonaktif, kamu bisa menggeser keluar dari keyboard, tetapi tombol di tepi mungkin lambat merespons</string>
+    <string name="label_sides_yield_to_keyboard">Nonaktifkan gestur samping saat keyboard terbuka</string>
+    <string name="label_sides_yield_to_keyboard_body">Strip menyingkir agar tombol di tepi samping berfungsi normal. Jika nonaktif, kamu bisa menggeser keluar dari keyboard, tetapi tombol di tepi mungkin lambat merespons</string>
     <string name="section_edges">Tepi</string>
     <string name="label_edge_width">Lebar tepi</string>
     <string name="label_left_edge_back">Tepi kiri</string>

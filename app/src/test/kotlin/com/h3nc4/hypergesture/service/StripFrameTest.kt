@@ -28,10 +28,14 @@ class StripFrameTest {
 
     private val portrait = ScreenGeometry(1080, 2400, 2.625f, 0, 0, 126)
 
-    private val layout = OverlayLayout()
+    private val layout = OverlayLayout(bottomYieldsToKeyboard = true, sidesYieldToKeyboard = true)
 
-    private fun frame(edge: ScreenEdge, keyboardTopPx: Int?, geometry: ScreenGeometry = portrait) =
-        stripFrame(edge, 52, geometry, layout, keyboardTopPx)
+    private fun frame(
+        edge: ScreenEdge,
+        keyboardTopPx: Int?,
+        geometry: ScreenGeometry = portrait,
+        layout: OverlayLayout = this.layout,
+    ) = stripFrame(edge, 52, geometry, layout, keyboardTopPx)
 
     @Test
     fun `without a keyboard the strips keep their full length`() {
@@ -66,6 +70,43 @@ class StripFrameTest {
     fun `the side strip on the navigation bar side keeps the bar's width`() {
         val landscape = ScreenGeometry(2400, 1080, 2.625f, 0, 126, 0)
         assertEquals(StripFrame(178, 324, Gravity.END or Gravity.TOP, 108), frame(ScreenEdge.RIGHT, 432, landscape))
+    }
+
+    @Test
+    fun `with both switches off a shown keyboard changes no strip`() {
+        val keeping = OverlayLayout()
+        ScreenEdge.entries.forEach { edge ->
+            assertEquals(frame(edge, null, layout = keeping), frame(edge, 1500, layout = keeping))
+        }
+        assertEquals(StripFrame(972, 178, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL), frame(ScreenEdge.BOTTOM, 1500, layout = keeping))
+        assertEquals(StripFrame(52, 1920, Gravity.START or Gravity.CENTER_VERTICAL), frame(ScreenEdge.LEFT, 1500, layout = keeping))
+    }
+
+    @Test
+    fun `the bottom switch alone steps only the bottom strip aside`() {
+        val bottomOnly = OverlayLayout(bottomYieldsToKeyboard = true)
+        assertEquals(126, frame(ScreenEdge.BOTTOM, 1500, layout = bottomOnly).heightPx)
+        assertEquals(frame(ScreenEdge.LEFT, null, layout = bottomOnly), frame(ScreenEdge.LEFT, 1500, layout = bottomOnly))
+        assertEquals(frame(ScreenEdge.RIGHT, null, layout = bottomOnly), frame(ScreenEdge.RIGHT, 1500, layout = bottomOnly))
+    }
+
+    @Test
+    fun `the side switch alone steps only the side strips aside`() {
+        val sidesOnly = OverlayLayout(sidesYieldToKeyboard = true)
+        assertEquals(1260, frame(ScreenEdge.LEFT, 1500, layout = sidesOnly).heightPx)
+        assertEquals(1260, frame(ScreenEdge.RIGHT, 1500, layout = sidesOnly).heightPx)
+        assertEquals(frame(ScreenEdge.BOTTOM, null, layout = sidesOnly), frame(ScreenEdge.BOTTOM, 1500, layout = sidesOnly))
+    }
+
+    @Test
+    fun `a hidden keyboard leaves every strip whole under every switch`() {
+        listOf(false, true).forEach { bottom ->
+            listOf(false, true).forEach { sides ->
+                val switched = OverlayLayout(bottomYieldsToKeyboard = bottom, sidesYieldToKeyboard = sides)
+                assertEquals(1920, frame(ScreenEdge.LEFT, null, layout = switched).heightPx)
+                assertEquals(178, frame(ScreenEdge.BOTTOM, null, layout = switched).heightPx)
+            }
+        }
     }
 
     @Test

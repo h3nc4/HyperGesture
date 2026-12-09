@@ -202,6 +202,11 @@
     <string name="gesture_next_app_how">Přejeďte prstem doleva podél spodního okraje</string>
     <string name="gesture_circle_to_search_name">Kruh pro vyhledávání</string>
     <string name="gesture_circle_to_search_how">Držte pevně uprostřed spodního okraje</string>
+    <string name="section_keyboard">Klávesnice</string>
+    <string name="label_bottom_yields_to_keyboard">Vypnout spodní gesta při otevřené klávesnici</string>
+    <string name="label_bottom_yields_to_keyboard_body">Pruh uhne, takže klávesy u spodního okraje fungují normálně. Když je volba vypnutá, můžeš z klávesnice vyjet přejetím, ale klávesy u okraje mohou reagovat se zpožděním</string>
+    <string name="label_sides_yield_to_keyboard">Vypnout boční gesta při otevřené klávesnici</string>
+    <string name="label_sides_yield_to_keyboard_body">Pruhy uhnou, takže klávesy u bočních okrajů fungují normálně. Když je volba vypnutá, můžeš z klávesnice vyjet přejetím, ale klávesy u okraje mohou reagovat se zpožděním</string>
     <string name="section_edges">Hrany</string>
     <string name="label_edge_width">Šířka hrany</string>
     <string name="label_left_edge_back">Levý okraj</string>

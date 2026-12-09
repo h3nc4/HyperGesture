@@ -24,7 +24,7 @@ import com.h3nc4.hypergesture.gesture.ScreenEdge
 internal data class StripFrame(val widthPx: Int, val heightPx: Int, val gravity: Int, val y: Int = 0)
 
 // Each strip spans its edge's navigation-bar inset, as the bar passes a swipe on only once it leaves.
-// None covers a shown keyboard, where a held key would wait for its release and replay.
+// A strip that yields to the keyboard stops short of a shown one, where a held key would wait for its release and replay.
 internal fun stripFrame(
     edge: ScreenEdge,
     thicknessPx: Int,
@@ -32,21 +32,24 @@ internal fun stripFrame(
     layout: OverlayLayout,
     keyboardTopPx: Int?,
 ): StripFrame {
+    val keyboardTop = keyboardTopPx?.takeIf {
+        if (edge == ScreenEdge.BOTTOM) layout.bottomYieldsToKeyboard else layout.sidesYieldToKeyboard
+    }
     val sideLengthPx = (geometry.heightPx * layout.sideLengthPercent / 100).coerceAtLeast(1)
     return when (edge) {
         ScreenEdge.LEFT, ScreenEdge.RIGHT -> {
             val widthPx = thicknessPx + if (edge == ScreenEdge.LEFT) geometry.navLeftPx else geometry.navRightPx
             val horizontal = if (edge == ScreenEdge.LEFT) Gravity.START else Gravity.END
             val topPx = (geometry.heightPx - sideLengthPx) / 2
-            if (keyboardTopPx == null || keyboardTopPx >= topPx + sideLengthPx) {
+            if (keyboardTop == null || keyboardTop >= topPx + sideLengthPx) {
                 StripFrame(widthPx, sideLengthPx, horizontal or Gravity.CENTER_VERTICAL)
             } else {
-                StripFrame(widthPx, (keyboardTopPx - topPx).coerceAtLeast(1), horizontal or Gravity.TOP, topPx)
+                StripFrame(widthPx, (keyboardTop - topPx).coerceAtLeast(1), horizontal or Gravity.TOP, topPx)
             }
         }
         ScreenEdge.BOTTOM -> StripFrame(
             (geometry.widthPx * layout.bottomLengthPercent / 100).coerceAtLeast(1),
-            if (keyboardTopPx == null) thicknessPx + geometry.navBottomPx else geometry.navBottomPx.coerceAtLeast(1),
+            if (keyboardTop == null) thicknessPx + geometry.navBottomPx else geometry.navBottomPx.coerceAtLeast(1),
             Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL,
         )
     }

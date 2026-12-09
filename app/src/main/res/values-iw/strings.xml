@@ -202,6 +202,11 @@
     <string name="gesture_next_app_how">החלק שמאלה לאורך הקצה התחתון</string>
     <string name="gesture_circle_to_search_name">סמן את האזור לחיפוש</string>
     <string name="gesture_circle_to_search_how">החזק את החלק במרכז הקצה התחתון</string>
+    <string name="section_keyboard">מקלדת</string>
+    <string name="label_bottom_yields_to_keyboard">השבתת מחוות תחתונות כשהמקלדת פתוחה</string>
+    <string name="label_bottom_yields_to_keyboard_body">הפס מפנה את הדרך כדי שמקשים בקצה התחתון יפעלו כרגיל. כשהאפשרות כבויה אפשר להחליק החוצה מהמקלדת, אבל מקשים בקצה עלולים להגיב באיחור</string>
+    <string name="label_sides_yield_to_keyboard">השבתת מחוות צד כשהמקלדת פתוחה</string>
+    <string name="label_sides_yield_to_keyboard_body">הפסים מפנים את הדרך כדי שמקשים בקצוות הצד יפעלו כרגיל. כשהאפשרות כבויה אפשר להחליק החוצה מהמקלדת, אבל מקשים בקצה עלולים להגיב באיחור</string>
     <string name="section_edges">קצוות</string>
     <string name="label_edge_width">רוחב הקצה</string>
     <string name="label_left_edge_back">הקצה השמאלי</string>

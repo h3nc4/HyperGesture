@@ -199,6 +199,11 @@
     <string name="gesture_next_app_how">Glisează spre stânga de-a lungul marginii de jos</string>
     <string name="gesture_circle_to_search_name">Cerc pentru căutare</string>
     <string name="gesture_circle_to_search_how">Țineți ferm de mijlocul marginii inferioare</string>
+    <string name="section_keyboard">Tastatură</string>
+    <string name="label_bottom_yields_to_keyboard">Dezactivează gesturile de jos cât timp tastatura este deschisă</string>
+    <string name="label_bottom_yields_to_keyboard_body">Banda se retrage, iar tastele de la marginea de jos funcționează normal. Când este oprită, poți glisa ca să ieși din tastatură, dar tastele de la margine pot răspunde cu întârziere</string>
+    <string name="label_sides_yield_to_keyboard">Dezactivează gesturile laterale cât timp tastatura este deschisă</string>
+    <string name="label_sides_yield_to_keyboard_body">Benzile se retrag, iar tastele de la marginile laterale funcționează normal. Când este oprită, poți glisa ca să ieși din tastatură, dar tastele de la margine pot răspunde cu întârziere</string>
     <string name="section_edges">Margini</string>
     <string name="label_edge_width">Lățimea muchiei</string>
     <string name="label_left_edge_back">Marginea stângă</string>

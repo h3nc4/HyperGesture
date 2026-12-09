@@ -196,6 +196,11 @@
     <string name="gesture_next_app_how">Wische am unteren Rand nach links</string>
     <string name="gesture_circle_to_search_name">Zum Suchen einen Kreis zeichnen</string>
     <string name="gesture_circle_to_search_how">Halte genau in der Mitte der Unterkante fest</string>
+    <string name="section_keyboard">Tastatur</string>
+    <string name="label_bottom_yields_to_keyboard">Untere Gesten bei geöffneter Tastatur deaktivieren</string>
+    <string name="label_bottom_yields_to_keyboard_body">Die Leiste weicht aus, damit Tasten am unteren Rand normal funktionieren. Ist die Option aus, kannst du aus der Tastatur herauswischen, aber Tasten am Rand reagieren evtl. verzögert</string>
+    <string name="label_sides_yield_to_keyboard">Seitliche Gesten bei geöffneter Tastatur deaktivieren</string>
+    <string name="label_sides_yield_to_keyboard_body">Die Leisten weichen aus, damit Tasten an den seitlichen Rändern normal funktionieren. Ist die Option aus, kannst du aus der Tastatur herauswischen, aber Tasten am Rand reagieren evtl. verzögert</string>
     <string name="section_edges">Kanten</string>
     <string name="label_edge_width">Kantenbreite</string>
     <string name="label_left_edge_back">Linker Rand</string>

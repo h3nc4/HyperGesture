@@ -196,6 +196,11 @@
     <string name="gesture_next_app_how">نیچے والے کنارے پر بائیں طرف سوائپ کریں۔</string>
     <string name="gesture_circle_to_search_name">سرکل ٹو سرچ</string>
     <string name="gesture_circle_to_search_how">نیچے کے کنارے کے درمیان میں ساکن رہیں۔</string>
+    <string name="section_keyboard">کی بورڈ</string>
+    <string name="label_bottom_yields_to_keyboard">کی بورڈ کھلا ہو تو نچلے اشارے بند کریں</string>
+    <string name="label_bottom_yields_to_keyboard_body">پٹی ہٹ جاتی ہے تاکہ نچلے کنارے کی کیز معمول کے مطابق کام کریں۔ بند ہونے پر آپ سوائپ کر کے کی بورڈ سے باہر نکل سکتے ہیں، لیکن کنارے کی کیز دیر سے جواب دے سکتی ہیں</string>
+    <string name="label_sides_yield_to_keyboard">کی بورڈ کھلا ہو تو سائیڈ کے اشارے بند کریں</string>
+    <string name="label_sides_yield_to_keyboard_body">پٹیاں ہٹ جاتی ہیں تاکہ سائیڈ کے کناروں کی کیز معمول کے مطابق کام کریں۔ بند ہونے پر آپ سوائپ کر کے کی بورڈ سے باہر نکل سکتے ہیں، لیکن کنارے کی کیز دیر سے جواب دے سکتی ہیں</string>
     <string name="section_edges">کناریں</string>
     <string name="label_edge_width">کنارے کی چوڑائی</string>
     <string name="label_left_edge_back">بائیں کنارے</string>

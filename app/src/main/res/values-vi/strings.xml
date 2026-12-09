@@ -193,6 +193,11 @@
     <string name="gesture_next_app_how">Vuốt sang trái dọc theo cạnh dưới</string>
     <string name="gesture_circle_to_search_name">Kẻ vòng tròn để tìm kiếm</string>
     <string name="gesture_circle_to_search_how">Cứ giữ nguyên ở giữa mép dưới nhé</string>
+    <string name="section_keyboard">Bàn phím</string>
+    <string name="label_bottom_yields_to_keyboard">Tắt cử chỉ cạnh dưới khi bàn phím đang mở</string>
+    <string name="label_bottom_yields_to_keyboard_body">Vùng cảm ứng sẽ tránh ra để các phím ở cạnh dưới hoạt động bình thường. Khi tắt, bạn có thể vuốt để thoát khỏi bàn phím, nhưng các phím ở cạnh có thể phản hồi chậm</string>
+    <string name="label_sides_yield_to_keyboard">Tắt cử chỉ cạnh bên khi bàn phím đang mở</string>
+    <string name="label_sides_yield_to_keyboard_body">Các vùng cảm ứng sẽ tránh ra để các phím ở cạnh bên hoạt động bình thường. Khi tắt, bạn có thể vuốt để thoát khỏi bàn phím, nhưng các phím ở cạnh có thể phản hồi chậm</string>
     <string name="section_edges">Các cạnh</string>
     <string name="label_edge_width">Chiều rộng mép</string>
     <string name="label_left_edge_back">Mép trái</string>

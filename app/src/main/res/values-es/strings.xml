@@ -199,6 +199,11 @@
     <string name="gesture_next_app_how">Desliza el dedo hacia la izquierda por el borde inferior</string>
     <string name="gesture_circle_to_search_name">Marca con un círculo para buscar</string>
     <string name="gesture_circle_to_search_how">Quédate quieto justo en el centro del borde inferior</string>
+    <string name="section_keyboard">Teclado</string>
+    <string name="label_bottom_yields_to_keyboard">Desactivar los gestos inferiores con el teclado abierto</string>
+    <string name="label_bottom_yields_to_keyboard_body">La franja se aparta para que las teclas del borde inferior funcionen con normalidad. Si está desactivado, puedes deslizar para salir del teclado, pero las teclas del borde pueden tardar en responder</string>
+    <string name="label_sides_yield_to_keyboard">Desactivar los gestos laterales con el teclado abierto</string>
+    <string name="label_sides_yield_to_keyboard_body">Las franjas se apartan para que las teclas de los bordes laterales funcionen con normalidad. Si está desactivado, puedes deslizar para salir del teclado, pero las teclas del borde pueden tardar en responder</string>
     <string name="section_edges">Bordes</string>
     <string name="label_edge_width">Ancho del borde</string>
     <string name="label_left_edge_back">Borde izquierdo</string>

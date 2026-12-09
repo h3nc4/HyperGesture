@@ -202,6 +202,11 @@
     <string name="gesture_next_app_how">Проведи пальцем влево по нижнему краю</string>
     <string name="gesture_circle_to_search_name">Обведи кружком, чтобы найти</string>
     <string name="gesture_circle_to_search_how">Держи ровно по середине нижнего края</string>
+    <string name="section_keyboard">Клавиатура</string>
+    <string name="label_bottom_yields_to_keyboard">Отключить жесты снизу при открытой клавиатуре</string>
+    <string name="label_bottom_yields_to_keyboard_body">Полоса уходит в сторону, и клавиши у нижнего края работают как обычно. Если выключено, можно смахнуть и выйти из клавиатуры, но клавиши у края могут срабатывать с задержкой</string>
+    <string name="label_sides_yield_to_keyboard">Отключить боковые жесты при открытой клавиатуре</string>
+    <string name="label_sides_yield_to_keyboard_body">Полосы уходят в сторону, и клавиши у боковых краёв работают как обычно. Если выключено, можно смахнуть и выйти из клавиатуры, но клавиши у края могут срабатывать с задержкой</string>
     <string name="section_edges">Края</string>
     <string name="label_edge_width">Ширина кромки</string>
     <string name="label_left_edge_back">Левый край</string>

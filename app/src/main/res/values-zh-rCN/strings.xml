@@ -193,6 +193,11 @@
     <string name="gesture_next_app_how">沿底部边缘向左滑动</string>
     <string name="gesture_circle_to_search_name">圈选以搜索</string>
     <string name="gesture_circle_to_search_how">将底部边缘的中间位置固定住</string>
+    <string name="section_keyboard">键盘</string>
+    <string name="label_bottom_yields_to_keyboard">键盘打开时停用底部手势</string>
+    <string name="label_bottom_yields_to_keyboard_body">边缘条会让开，键盘底部边缘的按键可正常使用。关闭后，可以从键盘上滑出，但边缘按键可能会延迟响应</string>
+    <string name="label_sides_yield_to_keyboard">键盘打开时停用侧边手势</string>
+    <string name="label_sides_yield_to_keyboard_body">边缘条会让开，键盘两侧边缘的按键可正常使用。关闭后，可以从键盘上滑出，但边缘按键可能会延迟响应</string>
     <string name="section_edges">边缘</string>
     <string name="label_edge_width">边缘宽度</string>
     <string name="label_left_edge_back">左边缘</string>
