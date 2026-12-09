@@ -234,7 +234,11 @@ internal class EdgeTouchOverlay(
         geometry: ScreenGeometry,
     ): WindowManager.LayoutParams {
         val thicknessPx = (configuration.edgeWidthDp * geometry.density).toInt().coerceAtLeast(1)
-        val frame = stripFrame(edge, thicknessPx, geometry, layout, keyboardTopPx)
+        val yielding = layout.copy(
+            bottomYieldsToKeyboard = configuration.bottomYieldsToKeyboard,
+            sidesYieldToKeyboard = configuration.sidesYieldToKeyboard,
+        )
+        val frame = stripFrame(edge, thicknessPx, geometry, yielding, keyboardTopPx)
         return WindowManager.LayoutParams(
             frame.widthPx,
             frame.heightPx,

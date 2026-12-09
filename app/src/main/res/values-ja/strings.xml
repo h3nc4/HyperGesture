@@ -193,6 +193,11 @@
     <string name="gesture_next_app_how">画面の下端に沿って左にスワイプする</string>
     <string name="gesture_circle_to_search_name">検索するには丸で囲む</string>
     <string name="gesture_circle_to_search_how">下端の中央でじっとしておく</string>
+    <string name="section_keyboard">キーボード</string>
+    <string name="label_bottom_yields_to_keyboard">キーボード表示中は下端のジェスチャーを無効にする</string>
+    <string name="label_bottom_yields_to_keyboard_body">ストリップが退避し、下端のキーが通常どおり使えます。オフにすると、キーボードからスワイプして抜け出せますが、端のキーの反応が遅れることがあります</string>
+    <string name="label_sides_yield_to_keyboard">キーボード表示中は側面のジェスチャーを無効にする</string>
+    <string name="label_sides_yield_to_keyboard_body">ストリップが退避し、側面端のキーが通常どおり使えます。オフにすると、キーボードからスワイプして抜け出せますが、端のキーの反応が遅れることがあります</string>
     <string name="section_edges">エッジ</string>
     <string name="label_edge_width">エッジの幅</string>
     <string name="label_left_edge_back">左端</string>

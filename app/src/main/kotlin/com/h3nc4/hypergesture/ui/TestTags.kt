@@ -33,6 +33,8 @@ internal object TestTags {
     const val SWITCH_CIRCLE_TO_SEARCH = "switch_circle_to_search"
     const val SWITCH_LANDSCAPE_CONFIRM = "switch_landscape_confirm"
     const val SWITCH_PAUSE_IN_LANDSCAPE = "switch_pause_in_landscape"
+    const val SWITCH_BOTTOM_YIELDS_TO_KEYBOARD = "switch_bottom_yields_to_keyboard"
+    const val SWITCH_SIDES_YIELD_TO_KEYBOARD = "switch_sides_yield_to_keyboard"
     const val SWITCH_RESTORE_SERVICE = "switch_restore_service"
     const val USAGE_ACCESS = "usage_access"
     const val DIAG_CIRCLE_TO_SEARCH_FAILURE = "diag_circle_to_search_failure"

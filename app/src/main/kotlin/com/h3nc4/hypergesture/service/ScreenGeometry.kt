@@ -79,4 +79,6 @@ internal data class ScreenGeometry(
 internal data class OverlayLayout(
     val sideLengthPercent: Int = 80,
     val bottomLengthPercent: Int = 90,
+    val bottomYieldsToKeyboard: Boolean = false,
+    val sidesYieldToKeyboard: Boolean = false,
 )

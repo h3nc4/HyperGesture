@@ -69,6 +69,8 @@ class GestureSettingsRepository internal constructor(
             preferences[HAPTIC_FEEDBACK] = updated.hapticFeedbackEnabled
             preferences[LANDSCAPE_CONFIRM] = updated.landscapeConfirmEnabled
             preferences[PAUSE_IN_LANDSCAPE] = updated.pauseInLandscape
+            preferences[BOTTOM_YIELDS_TO_KEYBOARD] = updated.bottomYieldsToKeyboard
+            preferences[SIDES_YIELD_TO_KEYBOARD] = updated.sidesYieldToKeyboard
             preferences[CIRCLE_TO_SEARCH] = updated.circleToSearchEnabled
             preferences[CIRCLE_TO_SEARCH_SYSTEM_TIMING] = updated.circleToSearchFollowsSystemTiming
             preferences[CIRCLE_TO_SEARCH_HOLD_MS] = updated.circleToSearchHoldMs
@@ -97,6 +99,10 @@ class GestureSettingsRepository internal constructor(
             landscapeConfirmEnabled =
                 preferences[LANDSCAPE_CONFIRM] ?: defaults.landscapeConfirmEnabled,
             pauseInLandscape = preferences[PAUSE_IN_LANDSCAPE] ?: defaults.pauseInLandscape,
+            bottomYieldsToKeyboard =
+                preferences[BOTTOM_YIELDS_TO_KEYBOARD] ?: defaults.bottomYieldsToKeyboard,
+            sidesYieldToKeyboard =
+                preferences[SIDES_YIELD_TO_KEYBOARD] ?: defaults.sidesYieldToKeyboard,
             circleToSearchEnabled =
                 preferences[CIRCLE_TO_SEARCH] ?: defaults.circleToSearchEnabled,
             circleToSearchFollowsSystemTiming = preferences[CIRCLE_TO_SEARCH_SYSTEM_TIMING]
@@ -120,6 +126,8 @@ class GestureSettingsRepository internal constructor(
         val HAPTIC_FEEDBACK = booleanPreferencesKey("haptic_feedback_enabled")
         val LANDSCAPE_CONFIRM = booleanPreferencesKey("landscape_confirm_enabled")
         val PAUSE_IN_LANDSCAPE = booleanPreferencesKey("pause_in_landscape")
+        val BOTTOM_YIELDS_TO_KEYBOARD = booleanPreferencesKey("bottom_yields_to_keyboard")
+        val SIDES_YIELD_TO_KEYBOARD = booleanPreferencesKey("sides_yield_to_keyboard")
         val CIRCLE_TO_SEARCH = booleanPreferencesKey("circle_to_search_enabled")
         val CIRCLE_TO_SEARCH_SYSTEM_TIMING =
             booleanPreferencesKey("circle_to_search_follows_system_timing")

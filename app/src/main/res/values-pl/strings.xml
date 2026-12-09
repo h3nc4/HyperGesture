@@ -202,6 +202,11 @@
     <string name="gesture_next_app_how">Przesuń palcem w lewo wzdłuż dolnej krawędzi</string>
     <string name="gesture_circle_to_search_name">Zaznacz, żeby wyszukać</string>
     <string name="gesture_circle_to_search_how">Trzymaj nieruchomo pośrodku dolnej krawędzi</string>
+    <string name="section_keyboard">Klawiatura</string>
+    <string name="label_bottom_yields_to_keyboard">Wyłącz gesty dolne, gdy klawiatura jest otwarta</string>
+    <string name="label_bottom_yields_to_keyboard_body">Pasek ustępuje miejsca, więc klawisze przy dolnej krawędzi działają normalnie. Gdy opcja jest wyłączona, możesz przesunąć palcem, by wyjść z klawiatury, ale klawisze przy krawędzi mogą reagować z opóźnieniem</string>
+    <string name="label_sides_yield_to_keyboard">Wyłącz gesty boczne, gdy klawiatura jest otwarta</string>
+    <string name="label_sides_yield_to_keyboard_body">Paski ustępują miejsca, więc klawisze przy bocznych krawędziach działają normalnie. Gdy opcja jest wyłączona, możesz przesunąć palcem, by wyjść z klawiatury, ale klawisze przy krawędzi mogą reagować z opóźnieniem</string>
     <string name="section_edges">Krawędzie</string>
     <string name="label_edge_width">Szerokość krawędzi</string>
     <string name="label_left_edge_back">Lewa krawędź</string>

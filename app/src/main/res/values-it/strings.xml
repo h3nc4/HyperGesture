@@ -199,6 +199,11 @@
     <string name="gesture_next_app_how">Scorri verso sinistra lungo il bordo inferiore</string>
     <string name="gesture_circle_to_search_name">Traccia un cerchio per cercare</string>
     <string name="gesture_circle_to_search_how">Tieni fermo al centro del bordo inferiore</string>
+    <string name="section_keyboard">Tastiera</string>
+    <string name="label_bottom_yields_to_keyboard">Disattiva i gesti inferiori con la tastiera aperta</string>
+    <string name="label_bottom_yields_to_keyboard_body">La striscia si sposta così i tasti del bordo inferiore funzionano normalmente. Se è disattivato, puoi scorrere per uscire dalla tastiera, ma i tasti sul bordo possono rispondere in ritardo</string>
+    <string name="label_sides_yield_to_keyboard">Disattiva i gesti laterali con la tastiera aperta</string>
+    <string name="label_sides_yield_to_keyboard_body">Le strisce si spostano così i tasti dei bordi laterali funzionano normalmente. Se è disattivato, puoi scorrere per uscire dalla tastiera, ma i tasti sul bordo possono rispondere in ritardo</string>
     <string name="section_edges">Bordi</string>
     <string name="label_edge_width">Larghezza del bordo</string>
     <string name="label_left_edge_back">Bordo sinistro</string>

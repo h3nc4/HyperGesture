@@ -193,6 +193,11 @@
     <string name="gesture_next_app_how">ปัดไปทางซ้ายตามขอบด้านล่าง</string>
     <string name="gesture_circle_to_search_name">วงกลมเพื่อค้นหา</string>
     <string name="gesture_circle_to_search_how">จับให้มั่นคงไว้ตรงกลางของขอบล่าง</string>
+    <string name="section_keyboard">แป้นพิมพ์</string>
+    <string name="label_bottom_yields_to_keyboard">ปิดท่าทางสัมผัสด้านล่างเมื่อแป้นพิมพ์เปิดอยู่</string>
+    <string name="label_bottom_yields_to_keyboard_body">แถบจะหลบออก ทำให้ปุ่มที่ขอบล่างทำงานได้ตามปกติ เมื่อปิดตัวเลือกนี้ คุณปัดออกจากแป้นพิมพ์ได้ แต่ปุ่มที่ขอบอาจตอบสนองช้า</string>
+    <string name="label_sides_yield_to_keyboard">ปิดท่าทางสัมผัสด้านข้างเมื่อแป้นพิมพ์เปิดอยู่</string>
+    <string name="label_sides_yield_to_keyboard_body">แถบจะหลบออก ทำให้ปุ่มที่ขอบด้านข้างทำงานได้ตามปกติ เมื่อปิดตัวเลือกนี้ คุณปัดออกจากแป้นพิมพ์ได้ แต่ปุ่มที่ขอบอาจตอบสนองช้า</string>
     <string name="section_edges">ขอบ</string>
     <string name="label_edge_width">ความกว้างของขอบ</string>
     <string name="label_left_edge_back">ขอบซ้าย</string>

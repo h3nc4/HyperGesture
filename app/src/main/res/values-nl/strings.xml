@@ -196,6 +196,11 @@
     <string name="gesture_next_app_how">Veeg naar links langs de onderrand</string>
     <string name="gesture_circle_to_search_name">Cirkel om te zoeken</string>
     <string name="gesture_circle_to_search_how">Houd het stevig vast in het midden van de onderrand</string>
+    <string name="section_keyboard">Toetsenbord</string>
+    <string name="label_bottom_yields_to_keyboard">Onderste gebaren uitschakelen bij open toetsenbord</string>
+    <string name="label_bottom_yields_to_keyboard_body">De strook wijkt uit zodat toetsen aan de onderrand normaal werken. Als dit uit staat, kun je het toetsenbord uitvegen, maar toetsen aan de rand kunnen vertraagd reageren</string>
+    <string name="label_sides_yield_to_keyboard">Zijgebaren uitschakelen bij open toetsenbord</string>
+    <string name="label_sides_yield_to_keyboard_body">De stroken wijken uit zodat toetsen aan de zijranden normaal werken. Als dit uit staat, kun je het toetsenbord uitvegen, maar toetsen aan de rand kunnen vertraagd reageren</string>
     <string name="section_edges">Randen</string>
     <string name="label_edge_width">Randbreedte</string>
     <string name="label_left_edge_back">Linkerrand</string>

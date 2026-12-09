@@ -208,6 +208,11 @@
     <string name="gesture_next_app_how">مرر إصبعك إلى اليسار على طول الحافة السفلية</string>
     <string name="gesture_circle_to_search_name">ضع علامة دائرية للبحث</string>
     <string name="gesture_circle_to_search_how">ثبت يدك في منتصف الحافة السفلية</string>
+    <string name="section_keyboard">لوحة المفاتيح</string>
+    <string name="label_bottom_yields_to_keyboard">تعطيل إيماءات الأسفل عند فتح لوحة المفاتيح</string>
+    <string name="label_bottom_yields_to_keyboard_body">يتنحّى الشريط لتعمل مفاتيح الحافة السفلية بشكل طبيعي. عند الإيقاف يمكنك التمرير للخروج من لوحة المفاتيح، لكن قد تتأخر استجابة مفاتيح الحافة</string>
+    <string name="label_sides_yield_to_keyboard">تعطيل إيماءات الجانبين عند فتح لوحة المفاتيح</string>
+    <string name="label_sides_yield_to_keyboard_body">تتنحّى الأشرطة لتعمل مفاتيح الحافتين الجانبيتين بشكل طبيعي. عند الإيقاف يمكنك التمرير للخروج من لوحة المفاتيح، لكن قد تتأخر استجابة مفاتيح الحافة</string>
     <string name="section_edges">الحواف</string>
     <string name="label_edge_width">عرض الحافة</string>
     <string name="label_left_edge_back">الحافة اليسرى</string>

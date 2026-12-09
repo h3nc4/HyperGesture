@@ -34,6 +34,20 @@ internal fun GestureSettingsScreen(model: AppModel) {
     SectionHeader(stringResource(R.string.gestures_title))
     CheatSheet(configuration)
 
+    SectionHeader(stringResource(R.string.section_keyboard))
+    ToggleRow(
+        label = stringResource(R.string.label_bottom_yields_to_keyboard),
+        checked = configuration.bottomYieldsToKeyboard,
+        supporting = stringResource(R.string.label_bottom_yields_to_keyboard_body),
+        tag = TestTags.SWITCH_BOTTOM_YIELDS_TO_KEYBOARD,
+    ) { updated -> model.update { it.copy(bottomYieldsToKeyboard = updated) } }
+    ToggleRow(
+        label = stringResource(R.string.label_sides_yield_to_keyboard),
+        checked = configuration.sidesYieldToKeyboard,
+        supporting = stringResource(R.string.label_sides_yield_to_keyboard_body),
+        tag = TestTags.SWITCH_SIDES_YIELD_TO_KEYBOARD,
+    ) { updated -> model.update { it.copy(sidesYieldToKeyboard = updated) } }
+
     SectionHeader(stringResource(R.string.section_edges))
     ThresholdSlider(
         label = stringResource(R.string.label_edge_width),

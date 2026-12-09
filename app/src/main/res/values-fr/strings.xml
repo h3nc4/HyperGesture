@@ -199,6 +199,11 @@
     <string name="gesture_next_app_how">Fais glisser ton doigt vers la gauche le long du bord inférieur</string>
     <string name="gesture_circle_to_search_name">Entoure pour rechercher</string>
     <string name="gesture_circle_to_search_how">Tiens-le bien au milieu du bord inférieur</string>
+    <string name="section_keyboard">Clavier</string>
+    <string name="label_bottom_yields_to_keyboard">Désactiver les gestes du bas quand le clavier est ouvert</string>
+    <string name="label_bottom_yields_to_keyboard_body">La bande s\'écarte pour que les touches du bord inférieur fonctionnent normalement. Si l\'option est désactivée, tu peux glisser pour quitter le clavier, mais les touches du bord peuvent réagir avec du retard</string>
+    <string name="label_sides_yield_to_keyboard">Désactiver les gestes latéraux quand le clavier est ouvert</string>
+    <string name="label_sides_yield_to_keyboard_body">Les bandes s\'écartent pour que les touches des bords latéraux fonctionnent normalement. Si l\'option est désactivée, tu peux glisser pour quitter le clavier, mais les touches du bord peuvent réagir avec du retard</string>
     <string name="section_edges">Bords</string>
     <string name="label_edge_width">Largeur du bord</string>
     <string name="label_left_edge_back">Bord gauche</string>

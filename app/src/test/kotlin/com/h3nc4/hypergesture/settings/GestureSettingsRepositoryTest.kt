@@ -49,6 +49,24 @@ class GestureSettingsRepositoryTest {
     }
 
     @Test
+    fun `the keyboard switches start off and persist independently`() = runBlocking {
+        val repository = GestureSettingsRepository(MemoryDataStore()) { DebugOverrides() }
+        val initial = repository.read()
+        assertFalse(initial.bottomYieldsToKeyboard)
+        assertFalse(initial.sidesYieldToKeyboard)
+
+        repository.update { it.copy(bottomYieldsToKeyboard = true) }
+        val bottomOnly = repository.read()
+        assertTrue(bottomOnly.bottomYieldsToKeyboard)
+        assertFalse(bottomOnly.sidesYieldToKeyboard)
+
+        repository.update { it.copy(sidesYieldToKeyboard = true, bottomYieldsToKeyboard = false) }
+        val sidesOnly = repository.read()
+        assertFalse(sidesOnly.bottomYieldsToKeyboard)
+        assertTrue(sidesOnly.sidesYieldToKeyboard)
+    }
+
+    @Test
     fun `two concurrent updates of different fields both land`() = runBlocking {
         val repository = GestureSettingsRepository(FilesContext(folder.root), MemoryDataStore())
 

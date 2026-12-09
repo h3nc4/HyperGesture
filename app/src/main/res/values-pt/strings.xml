@@ -199,6 +199,11 @@
     <string name="gesture_next_app_how">Deslize para a esquerda pela borda inferior</string>
     <string name="gesture_circle_to_search_name">Circule para pesquisar</string>
     <string name="gesture_circle_to_search_how">Segura firme no meio da borda inferior</string>
+    <string name="section_keyboard">Teclado</string>
+    <string name="label_bottom_yields_to_keyboard">Desativar gestos inferiores com o teclado aberto</string>
+    <string name="label_bottom_yields_to_keyboard_body">A faixa sai do caminho para as teclas da borda inferior funcionarem normalmente. Desativado, dá para deslizar para fora do teclado, mas as teclas da borda podem atrasar</string>
+    <string name="label_sides_yield_to_keyboard">Desativar gestos laterais com o teclado aberto</string>
+    <string name="label_sides_yield_to_keyboard_body">As faixas saem do caminho para as teclas das bordas laterais funcionarem normalmente. Desativado, dá para deslizar para fora do teclado, mas as teclas da borda podem atrasar</string>
     <string name="section_edges">Bordas</string>
     <string name="label_edge_width">Largura da borda</string>
     <string name="label_left_edge_back">Borda esquerda</string>

@@ -202,6 +202,11 @@
     <string name="gesture_next_app_how">Swipe left along the bottom edge</string>
     <string name="gesture_circle_to_search_name">Circle to Search</string>
     <string name="gesture_circle_to_search_how">Hold still on the middle of the bottom edge</string>
+    <string name="section_keyboard">Keyboard</string>
+    <string name="label_bottom_yields_to_keyboard">Disable bottom gestures on keyboard open</string>
+    <string name="label_bottom_yields_to_keyboard_body">Steps aside so keys at the bottom edge work normally. When off, you can swipe out of the keyboard but edge keys may lag</string>
+    <string name="label_sides_yield_to_keyboard">Disable side gestures on keyboard open</string>
+    <string name="label_sides_yield_to_keyboard_body">Steps aside so keys at the side edges work normally. When off, you can swipe out of the keyboard but edge keys may lag</string>
     <string name="section_edges">Edges</string>
     <string name="label_edge_width">Edge width</string>
     <string name="label_left_edge_back">Left edge</string>
