@@ -115,7 +115,9 @@ class GestureTracker(
 
     fun onMove(sample: TouchSample): TrackerAction {
         val origin = tracked ?: return TrackerAction.None
-        if (longPressPending && strayedBeyondSlop(origin, sample)) longPressPending = false
+        if (longPressPending && strayedBeyondSlop(origin, sample) && !isPressDrift(origin, sample)) {
+            longPressPending = false
+        }
         val state = arm
         return if (state == null) whileArming(origin, sample) else whileArmed(origin, state, sample)
     }
@@ -129,6 +131,7 @@ class GestureTracker(
             tracked = null
             return TrackerAction.Unused(RejectionReason.TOO_SLOW_TO_ARM)
         }
+        if (isPressDrift(origin, sample)) return TrackerAction.None
         sidewaysAction(origin, sample)?.let { return armSideways(it) }
         if (!hasArmed(origin, sample)) return TrackerAction.None
 
@@ -214,6 +217,7 @@ class GestureTracker(
     fun onUp(sample: TouchSample): TrackerAction {
         val origin = tracked
         val state = arm
+        val drifted = origin != null && isPressDrift(origin, sample)
         tracked = null
         longPressPending = false
 
@@ -229,6 +233,7 @@ class GestureTracker(
         // A stream can arrive as DOWN then UP with no MOVE between - event batching under
         // load does this, and a slow emulator does it reliably. The release is still a
         // swipe if it clears the threshold on its own, so judge it by the same rule.
+        if (drifted) return TrackerAction.Unused(rejectionFor(origin, sample))
         if (sample.timestampMs - origin.timestampMs <= configuration.maximumArmDurationMs) {
             val late = sidewaysAction(origin, sample)
             if (late != null) return TrackerAction.Fire(late, edge)
@@ -249,6 +254,16 @@ class GestureTracker(
         val dx = sample.xPx - reference.xPx
         val dy = sample.yPx - reference.yPx
         return dx * dx + dy * dy > longPressSlopPx * longPressSlopPx
+    }
+
+    // A thumb pressing the handle creeps, whereas a swipe covers its first millimetres at once.
+    private fun isPressDrift(origin: TouchSample, sample: TouchSample): Boolean {
+        if (!longPressPending) return false
+        if (sample.timestampMs - origin.timestampMs < QUICK_SWIPE_MS) return false
+        val dx = sample.xPx - origin.xPx
+        val dy = sample.yPx - origin.yPx
+        val ceilingPx = maxOf(longPressSlopPx, minimumDistancePx * PRESS_DRIFT_FACTOR)
+        return dx * dx + dy * dy <= ceilingPx * ceilingPx
     }
 
     private fun overHandle(sample: TouchSample): Boolean {
@@ -305,5 +320,10 @@ class GestureTracker(
                 RejectionReason.TOO_SLOW_TO_ARM
             else -> RejectionReason.INSUFFICIENT_MOVEMENT
         }
+    }
+
+    private companion object {
+        const val QUICK_SWIPE_MS = 250L
+        const val PRESS_DRIFT_FACTOR = 3f
     }
 }
