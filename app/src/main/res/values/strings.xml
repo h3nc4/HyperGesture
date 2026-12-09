@@ -226,6 +226,17 @@
     <string name="value_ms">%1$d ms</string>
     <string name="action_reset_defaults">Reset to defaults</string>
     <string name="snackbar_reset">Gesture settings reset</string>
+    <string name="section_backup">Back up settings</string>
+    <string name="action_backup_export">Export</string>
+    <string name="action_backup_import">Import</string>
+    <string name="backup_exported">Settings saved to the file you chose.</string>
+    <string name="backup_export_failed">Could not save the settings file.</string>
+    <string name="backup_imported">Settings restored.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">Settings restored. %1$d value in the file was ignored because it was not valid.</item>
+        <item quantity="other">Settings restored. %1$d values in the file were ignored because they were not valid.</item>
+    </plurals>
+    <string name="backup_import_invalid">That is not a HyperGesture settings file.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Check for updates</string>

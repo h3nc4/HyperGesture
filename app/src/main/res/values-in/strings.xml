@@ -217,6 +217,16 @@
     <string name="value_ms">%1$d milidetik</string>
     <string name="action_reset_defaults">Kembalikan ke pengaturan default</string>
     <string name="snackbar_reset">Pengaturan gerakan diatur ulang</string>
+    <string name="section_backup">Cadangkan pengaturan</string>
+    <string name="action_backup_export">Ekspor</string>
+    <string name="action_backup_import">Impor</string>
+    <string name="backup_exported">Pengaturan telah disimpan ke berkas yang Anda pilih.</string>
+    <string name="backup_export_failed">Tidak dapat menyimpan berkas pengaturan.</string>
+    <string name="backup_imported">Pengaturan telah dikembalikan.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="other">Pengaturan telah dipulihkan. %1$d nilai dalam berkas tersebut diabaikan karena tidak valid.</item>
+    </plurals>
+    <string name="backup_import_invalid">Itu bukanlah berkas pengaturan HyperGesture.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Periksa pembaruan</string>

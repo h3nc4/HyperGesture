@@ -226,6 +226,19 @@
     <string name="value_ms">%1$d מילי-שניות</string>
     <string name="action_reset_defaults">איפוס להגדרות ברירת המחדל</string>
     <string name="snackbar_reset">איפוס הגדרות מחוות</string>
+    <string name="section_backup">גיבוי הגדרות</string>
+    <string name="action_backup_export">ייצוא</string>
+    <string name="action_backup_import">ייבוא</string>
+    <string name="backup_exported">ההגדרות נשמרו בקובץ שבחרת.</string>
+    <string name="backup_export_failed">לא ניתן לשמור את קובץ ההגדרות.</string>
+    <string name="backup_imported">ההגדרות שוחזרו.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">ההגדרות שוחזרו. ערך אחד בקובץ לא נלקח בחשבון מכיוון שלא היה תקין.</item>
+        <item quantity="two">ההגדרות שוחזרו. שני ערכים בקובץ לא נלקחו בחשבון מכיוון שלא היו תקפים.</item>
+        <item quantity="many">ההגדרות שוחזרו. %1$d ערכים בקובץ לא נלקחו בחשבון משום שלא היו תקפים.</item>
+        <item quantity="other">ההגדרות שוחזרו. %1$d ערכים בקובץ לא נלקחו בחשבון משום שלא היו תקפים.</item>
+    </plurals>
+    <string name="backup_import_invalid">זה לא קובץ הגדרות של HyperGesture.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">בדוק אם יש עדכונים</string>

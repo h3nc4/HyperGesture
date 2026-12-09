@@ -223,6 +223,18 @@
     <string name="value_ms">%1$d ms</string>
     <string name="action_reset_defaults">Ripristina le impostazioni predefinite</string>
     <string name="snackbar_reset">Ripristino delle impostazioni dei gesti</string>
+    <string name="section_backup">Esegui il backup delle impostazioni</string>
+    <string name="action_backup_export">Esporta</string>
+    <string name="action_backup_import">Importa</string>
+    <string name="backup_exported">Le impostazioni sono state salvate nel file che hai scelto.</string>
+    <string name="backup_export_failed">Non è stato possibile salvare il file delle impostazioni.</string>
+    <string name="backup_imported">Impostazioni ripristinate.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">Impostazioni ripristinate. Un valore nel file è stato ignorato perché non era valido.</item>
+        <item quantity="many">Impostazioni ripristinate. %1$d valori nel file sono stati ignorati perché non validi.</item>
+        <item quantity="other">Impostazioni ripristinate. %1$d valori nel file sono stati ignorati perché non validi.</item>
+    </plurals>
+    <string name="backup_import_invalid">Quello non è un file di impostazioni di HyperGesture.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Verifica se ci sono aggiornamenti</string>
