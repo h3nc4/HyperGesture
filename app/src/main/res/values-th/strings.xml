@@ -317,6 +317,8 @@
 
     <!-- About. -->
     <string name="section_about">เกี่ยวกับ</string>
+    <string name="label_language">ภาษา</string>
+    <string name="language_system_default">ค่าเริ่มต้นของระบบ</string>
     <string name="about_version">เวอร์ชัน</string>
     <string name="about_version_summary">เวอร์ชัน %1$s</string>
     <string name="about_website">เว็บไซต์</string>

@@ -317,6 +317,8 @@
 
     <!-- About. -->
     <string name="section_about">关于</string>
+    <string name="label_language">语言</string>
+    <string name="language_system_default">系统默认</string>
     <string name="about_version">版本</string>
     <string name="about_version_summary">版本 %1$s</string>
     <string name="about_website">网站</string>

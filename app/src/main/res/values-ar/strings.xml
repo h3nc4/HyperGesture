@@ -332,6 +332,8 @@
 
     <!-- About. -->
     <string name="section_about">نبذة عن</string>
+    <string name="label_language">اللغة</string>
+    <string name="language_system_default">لغة النظام</string>
     <string name="about_version">الإصدار</string>
     <string name="about_version_summary">الإصدار %1$s</string>
     <string name="about_website">الموقع الإلكتروني</string>

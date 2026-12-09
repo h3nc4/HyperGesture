@@ -22,6 +22,7 @@ import android.accessibilityservice.AccessibilityService
 import android.util.Log
 import android.widget.Toast
 import com.h3nc4.hypergesture.R
+import com.h3nc4.hypergesture.language.AppLanguage
 import com.h3nc4.hypergesture.gesture.GestureAction
 import com.h3nc4.hypergesture.navigation.NavigationIntegrationFactory
 import kotlinx.coroutines.CoroutineScope
@@ -75,7 +76,7 @@ class GestureActionPerformer(private val service: AccessibilityService, scope: C
         lastCircleToSearchFailure = problem
         Log.w(TAG, "CIRCLE_TO_SEARCH_FAILED $problem")
         runCatching {
-            Toast.makeText(service, R.string.toast_circle_to_search_failed, Toast.LENGTH_LONG)
+            Toast.makeText(AppLanguage.wrap(service), R.string.toast_circle_to_search_failed, Toast.LENGTH_LONG)
                 .show()
         }
         return false

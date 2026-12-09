@@ -18,6 +18,7 @@
 
 package com.h3nc4.hypergesture.ui
 
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -55,10 +56,15 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.h3nc4.hypergesture.R
+import com.h3nc4.hypergesture.language.AppLanguage
 import com.h3nc4.hypergesture.ui.theme.HyperGestureTheme
 import com.h3nc4.hypergesture.update.UpdateViewModel
 
 class MainActivity : ComponentActivity() {
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Android 15 draws edge to edge anyway, and without this the status bar keeps white

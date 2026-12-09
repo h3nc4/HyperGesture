@@ -28,6 +28,7 @@ import android.provider.Settings
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import com.h3nc4.hypergesture.R
+import com.h3nc4.hypergesture.language.AppLanguage
 import com.h3nc4.hypergesture.diagnostics.DiagnosticsCollector
 import com.h3nc4.hypergesture.diagnostics.ServiceStatus
 import com.h3nc4.hypergesture.service.HyperGestureAccessibilityService
@@ -41,6 +42,10 @@ import java.lang.ref.WeakReference
 // The way back when HyperOS stops the service with the bar hidden, as Control Center still opens.
 // Only the user may turn an accessibility service on. A tap on a stopped tile opens Settings.
 class GestureTileService : TileService() {
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.wrap(newBase))
+    }
 
     override fun onTileAdded() {
         recordAdded(true)

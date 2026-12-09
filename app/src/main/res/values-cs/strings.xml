@@ -326,6 +326,8 @@
 
     <!-- About. -->
     <string name="section_about">O nás</string>
+    <string name="label_language">Jazyk</string>
+    <string name="language_system_default">Podle systému</string>
     <string name="about_version">Verze</string>
     <string name="about_version_summary">Verze %1$s</string>
     <string name="about_website">Webové stránky</string>

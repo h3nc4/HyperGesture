@@ -24,6 +24,7 @@ import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import android.util.Log
 import com.h3nc4.hypergesture.R
+import com.h3nc4.hypergesture.language.AppLanguage
 import com.h3nc4.hypergesture.diagnostics.FailureLog
 import com.h3nc4.hypergesture.pause.PauseTileFace
 import com.h3nc4.hypergesture.pause.PauseTileState
@@ -38,6 +39,10 @@ import java.lang.ref.WeakReference
 
 // Toggles the manual pause. The service reads the stored value and redraws this tile once it applied it.
 class PauseTileService : TileService() {
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.wrap(newBase))
+    }
 
     override fun onStartListening() {
         listening = WeakReference(this)

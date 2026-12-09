@@ -320,6 +320,8 @@
 
     <!-- About. -->
     <string name="section_about">সম্পর্কে</string>
+    <string name="label_language">ভাষা</string>
+    <string name="language_system_default">সিস্টেমের ভাষা</string>
     <string name="about_version">সংস্করণ</string>
     <string name="about_version_summary">সংস্করণ %1$s</string>
     <string name="about_website">ওয়েবসাইট</string>

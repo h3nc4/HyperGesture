@@ -43,6 +43,7 @@ import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.widget.Toast
 import com.h3nc4.hypergesture.R
+import com.h3nc4.hypergesture.language.AppLanguage
 import com.h3nc4.hypergesture.diagnostics.FailureLog
 import com.h3nc4.hypergesture.diagnostics.StopLog
 import com.h3nc4.hypergesture.gesture.GestureAction
@@ -475,7 +476,7 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         handler.post {
             if (instance !== this || !lockTask.check() || !pause.set(PauseReason.PINNED, true)) return@post
             Log.i(TAG, "LOCK_TASK_HINT")
-            runCatching { Toast.makeText(this, R.string.pinned_hint, Toast.LENGTH_SHORT).show() }
+            runCatching { Toast.makeText(AppLanguage.wrap(this), R.string.pinned_hint, Toast.LENGTH_SHORT).show() }
             if (overlay != null) installer.run()
         }
     }
