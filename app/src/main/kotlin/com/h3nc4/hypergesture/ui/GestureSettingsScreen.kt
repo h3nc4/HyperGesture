@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.h3nc4.hypergesture.R
 import com.h3nc4.hypergesture.gesture.GestureConfiguration
 import com.h3nc4.hypergesture.gesture.SettingsLimits
+import com.h3nc4.hypergesture.gesture.SidePosition
 import com.h3nc4.hypergesture.gesture.toFloatRange
 import com.h3nc4.hypergesture.settings.SettingsBackup
 import kotlinx.coroutines.launch
@@ -85,6 +86,14 @@ internal fun GestureSettingsScreen(model: AppModel) {
         supporting = stringResource(R.string.label_pause_in_landscape_body),
         tag = TestTags.SWITCH_PAUSE_IN_LANDSCAPE,
     ) { updated -> model.update { it.copy(pauseInLandscape = updated) } }
+
+    SectionHeader(stringResource(R.string.section_side_position))
+    SidePosition.entries.forEach { position ->
+        ChoiceRow(
+            label = stringResource(sidePositionLabel(position)),
+            selected = configuration.sidePosition == position,
+        ) { model.update { it.copy(sidePosition = position) } }
+    }
 
     SectionHeader(stringResource(R.string.section_distance_and_timing))
     ThresholdSlider(
@@ -168,6 +177,12 @@ private fun SettingsBackupSection(model: AppModel) {
             Text(stringResource(R.string.action_backup_import))
         }
     }
+}
+
+private fun sidePositionLabel(position: SidePosition): Int = when (position) {
+    SidePosition.Top -> R.string.side_position_top
+    SidePosition.Center -> R.string.side_position_middle
+    SidePosition.Bottom -> R.string.side_position_bottom
 }
 
 /** Only the gestures this configuration has, so a turned-off one is not advertised. */

@@ -205,6 +205,10 @@
     <string name="label_sides_yield_to_keyboard">Dezactivează gesturile laterale cât timp tastatura este deschisă</string>
     <string name="label_sides_yield_to_keyboard_body">Benzile se retrag, iar tastele de la marginile laterale funcționează normal. Când este oprită, poți glisa ca să ieși din tastatură, dar tastele de la margine pot răspunde cu întârziere</string>
     <string name="section_edges">Margini</string>
+    <string name="section_side_position">Poziția marginilor laterale</string>
+    <string name="side_position_top">Partea de sus a ecranului</string>
+    <string name="side_position_middle">În centrul ecranului</string>
+    <string name="side_position_bottom">Partea de jos a ecranului</string>
     <string name="label_edge_width">Lățimea muchiei</string>
     <string name="label_left_edge_back">Marginea stângă</string>
     <string name="label_right_edge_back">Marginea din dreapta</string>

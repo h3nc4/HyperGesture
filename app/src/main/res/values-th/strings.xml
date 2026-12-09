@@ -199,6 +199,10 @@
     <string name="label_sides_yield_to_keyboard">ปิดท่าทางสัมผัสด้านข้างเมื่อแป้นพิมพ์เปิดอยู่</string>
     <string name="label_sides_yield_to_keyboard_body">แถบจะหลบออก ทำให้ปุ่มที่ขอบด้านข้างทำงานได้ตามปกติ เมื่อปิดตัวเลือกนี้ คุณปัดออกจากแป้นพิมพ์ได้ แต่ปุ่มที่ขอบอาจตอบสนองช้า</string>
     <string name="section_edges">ขอบ</string>
+    <string name="section_side_position">ตำแหน่งของขอบด้านข้าง</string>
+    <string name="side_position_top">ส่วนบนของหน้าจอ</string>
+    <string name="side_position_middle">ตรงกลางหน้าจอ</string>
+    <string name="side_position_bottom">ส่วนล่างของหน้าจอ</string>
     <string name="label_edge_width">ความกว้างของขอบ</string>
     <string name="label_left_edge_back">ขอบซ้าย</string>
     <string name="label_right_edge_back">ขอบขวา</string>

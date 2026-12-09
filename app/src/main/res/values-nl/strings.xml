@@ -202,6 +202,10 @@
     <string name="label_sides_yield_to_keyboard">Zijgebaren uitschakelen bij open toetsenbord</string>
     <string name="label_sides_yield_to_keyboard_body">De stroken wijken uit zodat toetsen aan de zijranden normaal werken. Als dit uit staat, kun je het toetsenbord uitvegen, maar toetsen aan de rand kunnen vertraagd reageren</string>
     <string name="section_edges">Randen</string>
+    <string name="section_side_position">Positie van de zijranden</string>
+    <string name="side_position_top">Bovenaan het scherm</string>
+    <string name="side_position_middle">Midden op het scherm</string>
+    <string name="side_position_bottom">Onderkant van het scherm</string>
     <string name="label_edge_width">Randbreedte</string>
     <string name="label_left_edge_back">Linkerrand</string>
     <string name="label_right_edge_back">Rechterrand</string>

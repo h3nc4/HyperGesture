@@ -208,6 +208,10 @@
     <string name="label_sides_yield_to_keyboard">Отключить боковые жесты при открытой клавиатуре</string>
     <string name="label_sides_yield_to_keyboard_body">Полосы уходят в сторону, и клавиши у боковых краёв работают как обычно. Если выключено, можно смахнуть и выйти из клавиатуры, но клавиши у края могут срабатывать с задержкой</string>
     <string name="section_edges">Края</string>
+    <string name="section_side_position">Положение боковых кромок</string>
+    <string name="side_position_top">Верхняя часть экрана</string>
+    <string name="side_position_middle">Посередине экрана</string>
+    <string name="side_position_bottom">Внизу экрана</string>
     <string name="label_edge_width">Ширина кромки</string>
     <string name="label_left_edge_back">Левый край</string>
     <string name="label_right_edge_back">Правый край</string>

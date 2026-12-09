@@ -199,6 +199,10 @@
     <string name="label_sides_yield_to_keyboard">键盘打开时停用侧边手势</string>
     <string name="label_sides_yield_to_keyboard_body">边缘条会让开，键盘两侧边缘的按键可正常使用。关闭后，可以从键盘上滑出，但边缘按键可能会延迟响应</string>
     <string name="section_edges">边缘</string>
+    <string name="section_side_position">侧边位置</string>
+    <string name="side_position_top">屏幕顶部</string>
+    <string name="side_position_middle">屏幕中央</string>
+    <string name="side_position_bottom">屏幕底部</string>
     <string name="label_edge_width">边缘宽度</string>
     <string name="label_left_edge_back">左边缘</string>
     <string name="label_right_edge_back">右边缘</string>
