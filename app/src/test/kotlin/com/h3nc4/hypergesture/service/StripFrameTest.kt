@@ -64,6 +64,14 @@ class StripFrameTest {
     }
 
     @Test
+    fun `the bottom strip is never shorter than the system gesture zone`() {
+        val noInset = portrait.copy(navBottomPx = 0)
+        assertEquals(136, frame(ScreenEdge.BOTTOM, null, noInset).heightPx)
+        assertEquals(StripFrame(972, 136, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL), stripFrame(ScreenEdge.BOTTOM, 10, noInset, layout, null))
+        assertEquals(178, frame(ScreenEdge.BOTTOM, null).heightPx)
+    }
+
+    @Test
     fun `a keyboard cuts the side strips off at its top`() {
         assertEquals(StripFrame(52, 1260, Gravity.START or Gravity.TOP, 240), frame(ScreenEdge.LEFT, 1500))
         assertEquals(StripFrame(52, 1260, Gravity.END or Gravity.TOP, 240), frame(ScreenEdge.RIGHT, 1500))
