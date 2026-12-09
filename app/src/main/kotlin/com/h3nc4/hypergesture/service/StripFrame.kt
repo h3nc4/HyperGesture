@@ -55,11 +55,17 @@ internal fun stripFrame(
         }
         ScreenEdge.BOTTOM -> StripFrame(
             (geometry.widthPx * layout.bottomLengthPercent / 100).coerceAtLeast(1),
-            if (keyboardTop == null) thicknessPx + geometry.navBottomPx else geometry.navBottomPx.coerceAtLeast(1),
+            if (keyboardTop == null) bottomHeightPx(thicknessPx, geometry) else geometry.navBottomPx.coerceAtLeast(1),
             Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL,
         )
     }
 }
+
+// Never under the system's own gesture zone, even when the inset reads zero.
+private fun bottomHeightPx(thicknessPx: Int, geometry: ScreenGeometry): Int =
+    maxOf(thicknessPx + geometry.navBottomPx, (SYSTEM_GESTURE_ZONE_DP * geometry.density).toInt())
+
+private const val SYSTEM_GESTURE_ZONE_DP = 52f
 
 private fun sideGravity(position: SidePosition): Int = when (position) {
     SidePosition.Top -> Gravity.TOP
