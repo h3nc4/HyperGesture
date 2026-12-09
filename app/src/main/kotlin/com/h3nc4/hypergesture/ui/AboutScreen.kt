@@ -18,25 +18,17 @@
 package com.h3nc4.hypergesture.ui
 
 import android.content.Intent
-import android.app.Activity
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import com.h3nc4.hypergesture.R
-import com.h3nc4.hypergesture.language.AppLanguage
-import com.h3nc4.hypergesture.language.Languages
 
 @Composable
 internal fun AboutScreen(model: AppModel) {
     val context = LocalContext.current
     val sourceUrl = stringResource(R.string.url_source)
     val licenseUrl = stringResource(R.string.url_license)
-    val systemDefault = stringResource(R.string.language_system_default)
-    val options = remember(systemDefault) { Languages.options(systemDefault) }
-    val activity = context as? Activity
-    LanguageRow(options, AppLanguage.current(context)) { tag -> activity?.let { AppLanguage.choose(it, tag) } }
     ValueRow(
         stringResource(R.string.about_version),
         model.diagnostics.appVersionName ?: stringResource(R.string.diag_unknown),

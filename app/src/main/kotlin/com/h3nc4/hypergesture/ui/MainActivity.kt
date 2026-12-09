@@ -116,6 +116,7 @@ private fun HyperGestureApp() {
                     containerColor = MaterialTheme.colorScheme.background,
                     scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
                 ),
+                actions = { if (screen == Screen.HOME) LanguageButton() },
                 navigationIcon = {
                     if (screen != Screen.HOME) {
                         IconButton(onClick = back, modifier = Modifier.testTag(TestTags.NAV_BACK)) {

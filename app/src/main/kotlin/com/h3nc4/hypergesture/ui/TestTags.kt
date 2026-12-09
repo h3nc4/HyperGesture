@@ -49,7 +49,7 @@ internal object TestTags {
     const val KEEP_NAVIGATION_GRANT = "keep_navigation_grant"
     const val GRANT_STATE = "grant_state"
     const val EXCLUDED_APPS_SEARCH = "excluded_apps_search"
-    const val LANGUAGE_ROW = "language_row"
+    const val LANGUAGE_BUTTON = "language_button"
     const val LANGUAGE_MENU = "language_menu"
 
     /** Each language's menu entry adds its tag to it, language_option_pt-BR, and system for the system's own. */
