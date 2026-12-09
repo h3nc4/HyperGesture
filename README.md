@@ -42,12 +42,13 @@ It can't switch on HyperOS's own gesture navigation, since only the system is al
 
 HyperGesture follows your system language, or the per-app language setting, in English and Brazilian Portuguese.
 
-It also has Arabic, Bengali, Chinese (Simplified), Czech, Dutch, French, German, Hebrew, Hindi, Indonesian, Italian, Japanese, Polish, Romanian, Russian, Spanish, Thai, Turkish, Ukrainian, Urdu and Vietnamese, translated with DeepL. Native speakers are welcome to review them and contribute fixes to `app/src/main/res/values-<language>/strings.xml`.
+It also has Arabic, Bengali, Chinese (Simplified), Czech, Dutch, French, German, Hebrew, Hindi, Indonesian, Italian, Japanese, Polish, Romanian, Spanish, Thai, Turkish, Ukrainian, Urdu and Vietnamese, translated with DeepL. Russian comes from a fork, see Contributors. Native speakers are welcome to review them and contribute fixes to `app/src/main/res/values-<language>/strings.xml`.
 
 ## Contributors
 
 - Henrique Almeida ([@h3nc4](https://github.com/h3nc4)), author and maintainer
 - Victor Eduardo ([@victoresidoro](https://github.com/victoresidoro)), Circle to Search, the Control Center tile, edge to edge and wrapping labels
+- DNikulshin ([@DNikulshin](https://github.com/DNikulshin)), Russian translation, from the HyperGesture-ru fork
 
 Circle to Search starts the way [MiCTS](https://github.com/parallelcc/MiCTS) and [CTSLauncher](https://github.com/chenxiaolong/CTSLauncher) do. Everyone who has sent code is on [the contributors page](https://github.com/h3nc4/HyperGesture/graphs/contributors).
 
