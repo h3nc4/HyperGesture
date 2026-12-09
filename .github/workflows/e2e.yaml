@@ -123,7 +123,7 @@ jobs:
           - shard: 1
             suites: pause
           - shard: 2
-            suites: recents-lock
+            suites: recents-lock keyboard
           - shard: 3
             suites: service-restore-on landscape-confirm
           - shard: 4
