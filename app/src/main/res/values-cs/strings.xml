@@ -226,6 +226,19 @@
     <string name="value_ms">%1$d ms</string>
     <string name="action_reset_defaults">Obnovit výchozí nastavení</string>
     <string name="snackbar_reset">Obnovení nastavení gest</string>
+    <string name="section_backup">Zálohovat nastavení</string>
+    <string name="action_backup_export">Exportovat</string>
+    <string name="action_backup_import">Importovat</string>
+    <string name="backup_exported">Nastavení byla uložena do vámi vybraného souboru.</string>
+    <string name="backup_export_failed">Nepodařilo se uložit soubor s nastavením.</string>
+    <string name="backup_imported">Nastavení byla obnovena.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">Nastavení byla obnovena. Jedna hodnota v souboru byla ignorována, protože nebyla platná.</item>
+        <item quantity="few">Nastavení bylo obnoveno. %1$d hodnoty v souboru byly ignorovány, protože nebyly platné.</item>
+        <item quantity="many">Nastavení bylo obnoveno. %1$d hodnot v souboru bylo ignorováno, protože nebyly platné.</item>
+        <item quantity="other">Nastavení bylo obnoveno. %1$d hodnot v souboru bylo ignorováno, protože nebyly platné.</item>
+    </plurals>
+    <string name="backup_import_invalid">To není soubor nastavení HyperGesture.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Zkontrolujte, zda jsou k dispozici aktualizace</string>

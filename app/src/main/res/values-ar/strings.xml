@@ -232,6 +232,21 @@
     <string name="value_ms">%1$d مللي ثانية</string>
     <string name="action_reset_defaults">إعادة الضبط إلى الإعدادات الافتراضية</string>
     <string name="snackbar_reset">إعادة ضبط إعدادات الإيماءات</string>
+    <string name="section_backup">نسخ الإعدادات احتياطيًا</string>
+    <string name="action_backup_export">تصدير</string>
+    <string name="action_backup_import">استيراد</string>
+    <string name="backup_exported">تم حفظ الإعدادات في الملف الذي اخترته.</string>
+    <string name="backup_export_failed">تعذر حفظ ملف الإعدادات.</string>
+    <string name="backup_imported">تمت استعادة الإعدادات.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="zero">تمت استعادة الإعدادات. تم تجاهل %1$d قيمة في الملف لأنها غير صالحة.</item>
+        <item quantity="one">تمت استعادة الإعدادات. تم تجاهل قيمة واحدة في الملف لأنها غير صالحة.</item>
+        <item quantity="two">تمت استعادة الإعدادات. تم تجاهل قيمتين في الملف لأنهما غير صالحتين.</item>
+        <item quantity="few">تم استعادة الإعدادات. تم تجاهل %1$d قيم في الملف لأنها غير صالحة.</item>
+        <item quantity="many">تمت استعادة الإعدادات. تم تجاهل %1$d قيمة في الملف لأنها غير صالحة.</item>
+        <item quantity="other">تمت استعادة الإعدادات. تم تجاهل %1$d قيمة في الملف لأنها غير صالحة.</item>
+    </plurals>
+    <string name="backup_import_invalid">هذا ليس ملف إعدادات HyperGesture.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">تحقق من وجود تحديثات</string>
