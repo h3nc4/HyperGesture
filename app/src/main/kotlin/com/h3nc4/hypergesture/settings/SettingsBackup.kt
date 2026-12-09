@@ -19,6 +19,7 @@ package com.h3nc4.hypergesture.settings
 
 import com.h3nc4.hypergesture.gesture.GestureConfiguration
 import com.h3nc4.hypergesture.gesture.SettingsLimits
+import com.h3nc4.hypergesture.gesture.SidePosition
 import java.io.StringReader
 import java.io.StringWriter
 import java.util.Properties
@@ -53,6 +54,7 @@ object SettingsBackup {
         properties["pause_in_landscape"] = configuration.pauseInLandscape.toString()
         properties["bottom_yields_to_keyboard"] = configuration.bottomYieldsToKeyboard.toString()
         properties["sides_yield_to_keyboard"] = configuration.sidesYieldToKeyboard.toString()
+        properties["side_position"] = configuration.sidePosition.name
         properties["circle_to_search_enabled"] = configuration.circleToSearchEnabled.toString()
         properties["circle_to_search_hold_ms"] = configuration.circleToSearchHoldMs.toString()
         properties["circle_to_search_follows_system_timing"] =
@@ -112,6 +114,9 @@ object SettingsBackup {
         read("pause_in_landscape", boolean) { result = result.copy(pauseInLandscape = it) }
         read("bottom_yields_to_keyboard", boolean) { result = result.copy(bottomYieldsToKeyboard = it) }
         read("sides_yield_to_keyboard", boolean) { result = result.copy(sidesYieldToKeyboard = it) }
+        read("side_position", { raw -> SidePosition.entries.firstOrNull { it.name == raw } }) {
+            result = result.copy(sidePosition = it)
+        }
         read("circle_to_search_enabled", boolean) { result = result.copy(circleToSearchEnabled = it) }
         read("circle_to_search_hold_ms", long(SettingsLimits.CIRCLE_TO_SEARCH_HOLD_MS)) {
             result = result.copy(circleToSearchHoldMs = it)

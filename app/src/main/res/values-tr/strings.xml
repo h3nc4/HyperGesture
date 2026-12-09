@@ -202,6 +202,10 @@
     <string name="label_sides_yield_to_keyboard">Klavye açıkken yan hareketleri devre dışı bırak</string>
     <string name="label_sides_yield_to_keyboard_body">Şeritler kenara çekilir ve yan kenarlardaki tuşlar normal çalışır. Kapalıyken klavyeden kaydırarak çıkabilirsin, ancak kenardaki tuşlar geç tepki verebilir</string>
     <string name="section_edges">Kenarlar</string>
+    <string name="section_side_position">Yan kenarların konumu</string>
+    <string name="side_position_top">Ekranın üst kısmı</string>
+    <string name="side_position_middle">Ekranın ortası</string>
+    <string name="side_position_bottom">Ekranın alt kısmı</string>
     <string name="label_edge_width">Kenar genişliği</string>
     <string name="label_left_edge_back">Sol kenar</string>
     <string name="label_right_edge_back">Sağ kenar</string>

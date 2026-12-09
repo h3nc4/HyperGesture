@@ -349,4 +349,8 @@
         <item quantity="other">Настройки восстановлены. %1$d значений в файле были проигнорированы, так как они были недопустимы.</item>
     </plurals>
     <string name="backup_import_invalid">Это не файл настроек HyperGesture.</string>
+    <string name="section_side_position">Положение боковых кромок</string>
+    <string name="side_position_top">Верхняя часть экрана</string>
+    <string name="side_position_middle">Посередине экрана</string>
+    <string name="side_position_bottom">Внизу экрана</string>
 </resources>
