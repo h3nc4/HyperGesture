@@ -95,6 +95,7 @@
     <string name="outcome_failed">ไม่สามารถเปิดหน้าจอได้: %1$s</string>
     <string name="label_keep_navigation">ซ่อนแถบไว้</string>
     <string name="keep_navigation_body">HyperOS จะแสดงแถบขึ้นอีกครั้งหลังจากรีบูตหรือเปลี่ยนโปรแกรมเปิดแอป ซึ่งจะทำให้แถบนั้นถูกซ่อนไปอีกครั้งทุกครั้ง ขณะที่บริการนี้กำลังทำงานอยู่</string>
+    <string name="keep_navigation_force_stop_body">หลังจากบังคับปิดแอป โทรศัพท์จะไม่มีแถบนำทางและไม่มีท่าทางใดๆ จนกว่าคุณจะเปิด HyperGesture จากรายชื่อแอป</string>
     <string name="keep_navigation_grant_body">HyperOS จะแสดงแถบขึ้นอีกครั้งหลังจากรีบูตหรือเปลี่ยนตัวเปิดแอป เพื่อให้ HyperGesture สามารถซ่อนแถบนั้นได้อีกครั้ง ให้รันคำสั่งนี้หนึ่งครั้งจากคอมพิวเตอร์ที่เปิดโหมดดีบัก USB ไว้ Xiaomi ก็ต้องเปิดโหมดดีบัก USB (ในส่วนการตั้งค่าความปลอดภัย) ไว้ด้วย</string>
     <string name="label_restore_service">เปิดใช้งานท่าทางอีกครั้ง</string>
     <string name="restore_service_body">HyperOS สามารถปิด HyperGesture ได้ในส่วน \"การเข้าถึง\" (Accessibility) เช่น ในโหมด Ultra Battery Saver การทำเช่นนี้จะเปิด HyperGesture กลับขึ้นมาอีกครั้ง หากต้องการปิดท่าทางด้วยตนเอง ให้ปิดตัวเลือกนี้ก่อน หรือปิด HyperGesture สองครั้งภายในหนึ่งนาที</string>

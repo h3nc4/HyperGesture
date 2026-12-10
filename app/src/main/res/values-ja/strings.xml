@@ -95,6 +95,7 @@
     <string name="outcome_failed">画面を開くことができなかった：%1$s</string>
     <string name="label_keep_navigation">バーを非表示にする</string>
     <string name="keep_navigation_body">HyperOSは、再起動やランチャーの変更後にバーを再び表示する。これにより、サービスが実行されている間は、その都度バーが非表示になる。</string>
+    <string name="keep_navigation_force_stop_body">強制終了した後、アプリ一覧から「HyperGesture」を開くまでは、ナビゲーションバーもジェスチャー機能も表示されない。</string>
     <string name="keep_navigation_grant_body">HyperOSは、再起動やランチャーの変更後にバーを再び表示する。HyperGestureで再び非表示にするには、USBデバッグが有効になっているパソコンから、この操作を一度実行する。Xiaomi端末でも、USBデバッグ（セキュリティ設定）を有効にする必要がある。</string>
     <string name="label_restore_service">ジェスチャー機能を再び有効にする</string>
     <string name="restore_service_body">HyperOSでは、「アクセシビリティ」の設定でHyperGestureをオフにできる（例えば「ウルトラバッテリーセーバー」モード時など）。これにより、HyperGestureが再び有効になる。自分でジェスチャー機能をオフにしたい場合は、まずこの設定をオフにするか、1分以内に2回HyperGestureをオフにしてほしい。</string>

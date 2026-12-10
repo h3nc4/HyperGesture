@@ -105,6 +105,7 @@
     <string name="outcome_failed">تعذر فتح الشاشة: %1$s</string>
     <string name="label_keep_navigation">إبقاء الشريط مخفيًّا</string>
     <string name="keep_navigation_body">يعيد نظام HyperOS عرض الشريط مرة أخرى بعد إعادة التشغيل أو تغيير المشغل. ويؤدي ذلك إلى إخفائه مرة أخرى في كل مرة، طالما أن الخدمة قيد التشغيل.</string>
+    <string name="keep_navigation_force_stop_body">بعد إيقاف التشغيل قسريًّا، يختفي شريط التنقل من الهاتف ولا تعمل الإيماءات حتى تفتح تطبيق HyperGesture من قائمة التطبيقات.</string>
     <string name="keep_navigation_grant_body">يعرض نظام HyperOS الشريط مرة أخرى بعد إعادة التشغيل أو تغيير المشغل. لكي تتمكن من جعل HyperGesture يخفيه مرة أخرى، قم بتشغيل هذا الأمر مرة واحدة من جهاز كمبيوتر مع تفعيل ميزة تصحيح أخطاء USB. كما يجب تفعيل ميزة تصحيح أخطاء USB (إعدادات الأمان) على جهاز Xiaomi أيضًا.</string>
     <string name="label_restore_service">إعادة تشغيل الإيماءات</string>
     <string name="restore_service_body">يمكن لنظام HyperOS إيقاف تشغيل ميزة HyperGesture من خلال قسم «إمكانيات الوصول»، على سبيل المثال في وضع «التوفير الفائق للبطارية». ويؤدي هذا الإجراء إلى إعادة تشغيلها. لإيقاف تشغيل الإيماءات بنفسك، قم بإيقاف تشغيل هذه الميزة أولاً، أو قم بإيقاف تشغيل ميزة HyperGesture مرتين خلال دقيقة واحدة.</string>

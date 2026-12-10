@@ -99,6 +99,7 @@
     <string name="outcome_failed">Não foi possível abrir a tela: %1$s</string>
     <string name="label_keep_navigation">Mantenha a barra oculta</string>
     <string name="keep_navigation_body">O HyperOS mostra a barra de novo depois de reiniciar o sistema ou trocar o launcher. Isso a esconde de novo toda vez que o serviço estiver em execução.</string>
+    <string name="keep_navigation_force_stop_body">Depois de forçar o encerramento, o celular fica sem a barra de navegação e sem gestos até você abrir o HyperGesture na lista de aplicativos.</string>
     <string name="keep_navigation_grant_body">O HyperOS mostra a barra de novo depois de reiniciar o aparelho ou trocar o launcher. Para que o HyperGesture a esconda de novo, execute isso uma vez em um computador com a depuração USB ativada. A Xiaomi também precisa ter a depuração USB (Configurações de segurança) ativada.</string>
     <string name="label_restore_service">Reativar os gestos</string>
     <string name="restore_service_body">O HyperOS pode desativar o HyperGesture em “Acessibilidade”, por exemplo, no modo “Ultra Economizador de Bateria”. Isso reativa o recurso. Para desativar os gestos por conta própria, desative essa opção primeiro ou desative o HyperGesture duas vezes em um minuto.</string>

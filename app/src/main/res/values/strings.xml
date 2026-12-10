@@ -97,6 +97,7 @@
     <string name="outcome_failed">Could not open the screen: %1$s</string>
     <string name="label_keep_navigation">Keep the bar hidden</string>
     <string name="keep_navigation_body">HyperOS shows the bar again after a reboot or a launcher change. This hides it again each time, while the service runs.</string>
+    <string name="keep_navigation_force_stop_body">After a force stop, the phone has no navigation bar and no gestures until you open HyperGesture from the app list.</string>
     <string name="keep_navigation_grant_body">HyperOS shows the bar again after a reboot or a launcher change. To let HyperGesture hide it again, run this once from a computer with USB debugging on. Xiaomi also needs USB debugging (Security settings) on.</string>
     <string name="keep_navigation_grant_command" translatable="false">adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
     <string name="label_restore_service">Turn gestures back on</string>

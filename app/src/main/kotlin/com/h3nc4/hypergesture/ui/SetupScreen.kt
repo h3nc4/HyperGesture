@@ -60,6 +60,7 @@ private fun KeepNavigationRow(model: AppModel, waitsOn: SetupStep?) {
             label = stringResource(R.string.label_keep_navigation),
             supporting = listOfNotNull(
                 stringResource(R.string.keep_navigation_body),
+                stringResource(R.string.keep_navigation_force_stop_body),
                 waitsOnText(waitsOn).takeIf { locked },
             ).joinToString("\n"),
             checked = model.keeperEnabled,
