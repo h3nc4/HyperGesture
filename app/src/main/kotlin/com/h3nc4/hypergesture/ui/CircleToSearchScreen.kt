@@ -24,6 +24,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.h3nc4.hypergesture.R
+import com.h3nc4.hypergesture.gesture.SettingsLimits
+import com.h3nc4.hypergesture.gesture.toFloatRange
 
 @Composable
 internal fun CircleToSearchScreen(model: AppModel) {
@@ -47,7 +49,7 @@ internal fun CircleToSearchScreen(model: AppModel) {
         ThresholdSlider(
             label = stringResource(R.string.label_circle_to_search_hold),
             value = configuration.circleToSearchHoldMs.toFloat(),
-            range = 250f..1500f,
+            range = SettingsLimits.CIRCLE_TO_SEARCH_HOLD_MS.toFloatRange(),
             formatter = { stringResource(R.string.value_ms, it) },
         ) { updated -> model.update { it.copy(circleToSearchHoldMs = updated.toLong()) } }
     }

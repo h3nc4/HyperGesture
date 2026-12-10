@@ -22,6 +22,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -35,7 +36,7 @@ class RecordedFailureTest {
     val compose = createComposeRule()
 
     @Test
-    fun `copy log puts the whole record on the clipboard, beyond what the block shows`() {
+    fun `copy log puts the whole record and the system snapshot on the clipboard`() {
         val failure = "label: back\n---\n" + "at com.h3nc4.Frame.line\n".repeat(200)
         var copied = 0
         var cleared = 0
@@ -48,7 +49,9 @@ class RecordedFailureTest {
         val clipboard = RuntimeEnvironment.getApplication().getSystemService(ClipboardManager::class.java)
         val clip = clipboard.primaryClip!!
         assertEquals("HyperGesture failure log", clip.description.label)
-        assertEquals(failure, clip.getItemAt(0).text.toString())
+        val text = clip.getItemAt(0).text.toString()
+        assertTrue(text.startsWith(failure.trimEnd()))
+        assertTrue(text.contains("\nSystem snapshot\n- build: "))
         assertEquals(1, copied)
         assertEquals(0, cleared)
     }

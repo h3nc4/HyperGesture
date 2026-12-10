@@ -95,6 +95,7 @@
     <string name="outcome_failed">画面を開くことができなかった：%1$s</string>
     <string name="label_keep_navigation">バーを非表示にする</string>
     <string name="keep_navigation_body">HyperOSは、再起動やランチャーの変更後にバーを再び表示する。これにより、サービスが実行されている間は、その都度バーが非表示になる。</string>
+    <string name="keep_navigation_force_stop_body">強制終了した後、アプリ一覧から「HyperGesture」を開くまでは、ナビゲーションバーもジェスチャー機能も表示されない。</string>
     <string name="keep_navigation_grant_body">HyperOSは、再起動やランチャーの変更後にバーを再び表示する。HyperGestureで再び非表示にするには、USBデバッグが有効になっているパソコンから、この操作を一度実行する。Xiaomi端末でも、USBデバッグ（セキュリティ設定）を有効にする必要がある。</string>
     <string name="label_restore_service">ジェスチャー機能を再び有効にする</string>
     <string name="restore_service_body">HyperOSでは、「アクセシビリティ」の設定でHyperGestureをオフにできる（例えば「ウルトラバッテリーセーバー」モード時など）。これにより、HyperGestureが再び有効になる。自分でジェスチャー機能をオフにしたい場合は、まずこの設定をオフにするか、1分以内に2回HyperGestureをオフにしてほしい。</string>
@@ -199,6 +200,10 @@
     <string name="label_sides_yield_to_keyboard">キーボード表示中は側面のジェスチャーを無効にする</string>
     <string name="label_sides_yield_to_keyboard_body">ストリップが退避し、側面端のキーが通常どおり使えます。オフにすると、キーボードからスワイプして抜け出せますが、端のキーの反応が遅れることがあります</string>
     <string name="section_edges">エッジ</string>
+    <string name="section_side_position">側縁の位置</string>
+    <string name="side_position_top">画面の上部</string>
+    <string name="side_position_middle">画面の中央</string>
+    <string name="side_position_bottom">画面の下部</string>
     <string name="label_edge_width">エッジの幅</string>
     <string name="label_left_edge_back">左端</string>
     <string name="label_right_edge_back">右端</string>
@@ -217,6 +222,16 @@
     <string name="value_ms">%1$dミリ秒</string>
     <string name="action_reset_defaults">デフォルト設定に戻す</string>
     <string name="snackbar_reset">ジェスチャー設定のリセット</string>
+    <string name="section_backup">設定のバックアップ</string>
+    <string name="action_backup_export">エクスポート</string>
+    <string name="action_backup_import">インポート</string>
+    <string name="backup_exported">設定は、選択したファイルに保存された。</string>
+    <string name="backup_export_failed">設定ファイルを保存できなかった。</string>
+    <string name="backup_imported">設定が復元された。</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="other">設定が復元された。ファイル内の%1$dつの値は、無効であったため無視された。</item>
+    </plurals>
+    <string name="backup_import_invalid">それはHyperGestureの設定ファイルではない。</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">更新を確認する</string>

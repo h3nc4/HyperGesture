@@ -34,7 +34,7 @@ RES_DIR='app/src/main/res'
 SCREENS_KT='app/src/main/kotlin/com/h3nc4/hypergesture/ui/MainActivity.kt'
 
 # One line per Screen: its name, the home row that opens it and the tags of which any one marks it. A tag ending
-# in an underscore is a prefix. Setup has no tag of its own that every device shows, so it takes the back arrow.
+# in an underscore is a prefix. Setup and About have no tag of their own that every device shows, so they take the back arrow.
 SCREEN_TABLE='HOME - service_status
 SETUP row_setup nav_back
 APP_SWITCHING row_app_switching usage_access
@@ -43,7 +43,7 @@ UPDATES row_updates screen_updates
 GESTURE_SETTINGS row_gesture_settings switch_bottom_yields_to_keyboard
 EXCLUDED_APPS row_excluded_apps excluded_apps_search
 TROUBLESHOOTING row_troubleshooting grant_state_
-ABOUT row_about language_row'
+ABOUT row_about nav_back'
 
 sdk="$("${ADB_BIN}" shell getprop ro.build.version.sdk | tr -d '\r')"
 base_pid=''
@@ -160,13 +160,21 @@ drag_menu() {
 # The menu keeps its scroll position and uiautomator lists only the visible items, so the search starts at the top.
 choose_option() {
   pick_try=1
+  menu_wait=0
   while [ "${pick_try}" -le 14 ]; do
     pick_nodes="$(ui_nodes)"
     pick_menu="$(node_with "${pick_nodes}" language_menu)"
     if [ -z "${pick_menu}" ]; then
+      # the first menu of a run can take longer to draw than a dump to read
+      menu_wait=$((menu_wait + 1))
+      if [ "${menu_wait}" -le 3 ]; then
+        sleep 1
+        continue
+      fi
       echo "   the language menu is not open" >&2
       return 1
     fi
+    menu_wait=0
     pick_node="$(node_with "${pick_nodes}" "language_option_$1")"
     if [ -n "${pick_node}" ]; then
       tap_node "${pick_node}"
@@ -231,20 +239,16 @@ tap_row() {
 select_language() {
   language_dirty=1
   on_home=''
-  # The last screen of a locale is About, so the next locale starts with the row in front of it.
-  about_nodes="$(ui_nodes)"
-  # shellcheck disable=SC2310 # no row in front is the signal to open About
-  if ! has_tag "${about_nodes}" language_row; then
-    # shellcheck disable=SC2310 # a failed shortcut falls back to opening About from home
-    ROW_NODES="${about_nodes}"
-    if has_tag "${about_nodes}" nav_back || ! { tap_row row_about && sleep 0.5 && find_id language_row >/dev/null; }; then
-      open_screen row_about language_row
-    fi
-    about_nodes="$(cat "${LOG_DIR}/found_nodes" 2>/dev/null || true)"
+  # The button sits in the top bar of home, and every locale ends on a screen that went back to home.
+  home_bar_nodes="$(ui_nodes)"
+  # shellcheck disable=SC2310 # no button in front is the signal to go home
+  if ! has_tag "${home_bar_nodes}" language_button; then
+    open_home
+    home_bar_nodes="${HOME_NODES}"
   fi
-  ROW_NODES="${about_nodes}"
+  ROW_NODES="${home_bar_nodes}"
   # shellcheck disable=SC2310 # a failure is reported by the caller
-  tap_row language_row || return 1
+  tap_row language_button || return 1
   sleep 0.5
   # shellcheck disable=SC2310 # a failure is reported by the caller
   choose_option "$1" || return 1
@@ -332,11 +336,9 @@ visit_screen() {
       # shellcheck disable=SC2310 # a missing tag sends it to the next try
       if has_any_tag "${visit_nodes}" "$4" && { [ "$3" = '-' ] || has_tag "${visit_nodes}" nav_back; }; then
         check_alive "$1 $2"
-        if [ "$2" != 'ABOUT' ]; then
-          "${ADB_BIN}" shell input keyevent KEYCODE_BACK >/dev/null
-          sleep 0.7
-          on_home=1
-        fi
+        "${ADB_BIN}" shell input keyevent KEYCODE_BACK >/dev/null
+        sleep 0.7
+        on_home=1
         return 0
       fi
       # shellcheck disable=SC2310 # no back arrow means the tap missed and the screen is still home

@@ -38,7 +38,22 @@ It runs inside the accessibility service. It writes once when the service binds,
 
 The buttons come back whenever gestures stop, because a phone with neither gestures nor buttons has no way home. The service writes `0` to both keys as it unbinds, and a kill that skips the unbind is caught at the next boot or app resume, through a flag the keeper sets before it hides the bar.
 
-The emulator suite `e2e/navigation-keeper.sh` covers the grant, the switch, a reset of each key, the buttons coming back on an unbind and on a kill, and a rebind. The emulator is not HyperOS. The suite sets the debug-only `hypergesture_integration` global setting to `hyperos` to reach the HyperOS integration. Whether these two keys alone hide the bar on HyperOS, or the three-button overlay also has to go, is still to be confirmed on the Redmi 14.
+The emulator suite `e2e/navigation-keeper.sh` covers the grant, the switch, a reset of each key, the buttons coming back on an unbind and on a kill, and a rebind. The emulator is not HyperOS. The suite sets the debug-only `hypergesture_integration` global setting to `hyperos` to reach the HyperOS integration. Whether these two keys alone hide the bar on HyperOS is answered under "Checked on the Redmi Note 15 Pro" below.
+
+## Checked on the Redmi Note 15 Pro
+
+One pass on a Redmi Note 15 Pro (`25080RABDC`) running HyperOS OS3.0 and Android 16, with HyperGesture 2.4.0 and Niagara as the home app.
+
+- **Keys alone hide the bar.** With both keys at `0` the three-button bar shows. Turning **Keep the bar hidden** on writes `force_fsg_nav_bar=1` and `navigation_mode=2`, and the bar goes. `cmd overlay list` shows `threebutton`, `transparent` and `gestural` all disabled, so no overlay command is needed.
+- **Reboot.** HyperOS resets both keys to `0` at boot, the bar shows for about two seconds, and the keeper writes them back as the service starts. The user did not open the app.
+- **Launcher change.** Switching the home app to the system launcher and back to Niagara leaves the bar hidden both times. `stop_log.txt` shows HyperOS flipping `force_fsg_nav_bar` to `0`, seen live, and the keeper writing `1` back within the same second.
+- **Usage access.** Returning from the system usage access screen turns the app switching row on without a tap.
+
+## Force stop with the keeper on
+
+A force stop, by HyperOS or by the user, kills the process before it can write to Settings. Both keys stay at `1` and `2`, and the service leaves `enabled_accessibility_services`. On the Redmi Note 15 Pro the user then has neither the bar nor working system gestures, and the edge swipes do nothing. Niagara's own swipes still open its app list.
+
+The app is not safe against this, and it cannot defend itself from inside, since a stopped app doesn't receive broadcasts and its alarms and jobs are cancelled. The **Keep the bar hidden** row says so beside its switch, in every language. Opening HyperGesture from Niagara's app list ends it. The resume reads the kill flag the keeper set, writes `0` to both keys, and the bar returns within seconds. The same resume posts the stop notice.
 
 ## Turning gestures back on
 

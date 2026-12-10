@@ -101,6 +101,7 @@
     <string name="outcome_failed">Nelze otevřít obrazovku: %1$s</string>
     <string name="label_keep_navigation">Skrýt lištu</string>
     <string name="keep_navigation_body">HyperOS po restartu nebo změně spouštěče lištu znovu zobrazí. Tím se lišta pokaždé znovu skryje, dokud služba běží.</string>
+    <string name="keep_navigation_force_stop_body">Po vynuceném ukončení aplikace se na telefonu nezobrazuje navigační lišta a nefungují gesta, dokud z seznamu aplikací neotevřete aplikaci HyperGesture.</string>
     <string name="keep_navigation_grant_body">HyperOS zobrazí lištu znovu po restartu nebo po změně spouštěče. Chcete-li, aby ji HyperGesture opět skryl, spusťte tento příkaz jednou z počítače, na kterém je zapnuto ladění přes USB. U zařízení Xiaomi musí být rovněž zapnuto ladění přes USB (v nastavení zabezpečení).</string>
     <string name="label_restore_service">Znovu zapnout gesta</string>
     <string name="restore_service_body">Systém HyperOS může funkci HyperGesture vypnout v nastavení usnadnění přístupu, například v režimu Ultra Battery Saver. Tímto krokem ji znovu zapnete. Chcete-li gesta vypnout sami, nejprve tuto funkci deaktivujte, nebo funkci HyperGesture dvakrát během jedné minuty vypněte.</string>
@@ -208,6 +209,10 @@
     <string name="label_sides_yield_to_keyboard">Vypnout boční gesta při otevřené klávesnici</string>
     <string name="label_sides_yield_to_keyboard_body">Pruhy uhnou, takže klávesy u bočních okrajů fungují normálně. Když je volba vypnutá, můžeš z klávesnice vyjet přejetím, ale klávesy u okraje mohou reagovat se zpožděním</string>
     <string name="section_edges">Hrany</string>
+    <string name="section_side_position">Poloha bočních hran</string>
+    <string name="side_position_top">Horní část obrazovky</string>
+    <string name="side_position_middle">Uprostřed obrazovky</string>
+    <string name="side_position_bottom">Spodní část obrazovky</string>
     <string name="label_edge_width">Šířka hrany</string>
     <string name="label_left_edge_back">Levý okraj</string>
     <string name="label_right_edge_back">Pravý okraj</string>
@@ -226,6 +231,19 @@
     <string name="value_ms">%1$d ms</string>
     <string name="action_reset_defaults">Obnovit výchozí nastavení</string>
     <string name="snackbar_reset">Obnovení nastavení gest</string>
+    <string name="section_backup">Zálohovat nastavení</string>
+    <string name="action_backup_export">Exportovat</string>
+    <string name="action_backup_import">Importovat</string>
+    <string name="backup_exported">Nastavení byla uložena do vámi vybraného souboru.</string>
+    <string name="backup_export_failed">Nepodařilo se uložit soubor s nastavením.</string>
+    <string name="backup_imported">Nastavení byla obnovena.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">Nastavení byla obnovena. Jedna hodnota v souboru byla ignorována, protože nebyla platná.</item>
+        <item quantity="few">Nastavení bylo obnoveno. %1$d hodnoty v souboru byly ignorovány, protože nebyly platné.</item>
+        <item quantity="many">Nastavení bylo obnoveno. %1$d hodnot v souboru bylo ignorováno, protože nebyly platné.</item>
+        <item quantity="other">Nastavení bylo obnoveno. %1$d hodnot v souboru bylo ignorováno, protože nebyly platné.</item>
+    </plurals>
+    <string name="backup_import_invalid">To není soubor nastavení HyperGesture.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Zkontrolujte, zda jsou k dispozici aktualizace</string>

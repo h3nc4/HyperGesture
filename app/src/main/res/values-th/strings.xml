@@ -95,6 +95,7 @@
     <string name="outcome_failed">ไม่สามารถเปิดหน้าจอได้: %1$s</string>
     <string name="label_keep_navigation">ซ่อนแถบไว้</string>
     <string name="keep_navigation_body">HyperOS จะแสดงแถบขึ้นอีกครั้งหลังจากรีบูตหรือเปลี่ยนโปรแกรมเปิดแอป ซึ่งจะทำให้แถบนั้นถูกซ่อนไปอีกครั้งทุกครั้ง ขณะที่บริการนี้กำลังทำงานอยู่</string>
+    <string name="keep_navigation_force_stop_body">หลังจากบังคับปิดแอป โทรศัพท์จะไม่มีแถบนำทางและไม่มีท่าทางใดๆ จนกว่าคุณจะเปิด HyperGesture จากรายชื่อแอป</string>
     <string name="keep_navigation_grant_body">HyperOS จะแสดงแถบขึ้นอีกครั้งหลังจากรีบูตหรือเปลี่ยนตัวเปิดแอป เพื่อให้ HyperGesture สามารถซ่อนแถบนั้นได้อีกครั้ง ให้รันคำสั่งนี้หนึ่งครั้งจากคอมพิวเตอร์ที่เปิดโหมดดีบัก USB ไว้ Xiaomi ก็ต้องเปิดโหมดดีบัก USB (ในส่วนการตั้งค่าความปลอดภัย) ไว้ด้วย</string>
     <string name="label_restore_service">เปิดใช้งานท่าทางอีกครั้ง</string>
     <string name="restore_service_body">HyperOS สามารถปิด HyperGesture ได้ในส่วน \"การเข้าถึง\" (Accessibility) เช่น ในโหมด Ultra Battery Saver การทำเช่นนี้จะเปิด HyperGesture กลับขึ้นมาอีกครั้ง หากต้องการปิดท่าทางด้วยตนเอง ให้ปิดตัวเลือกนี้ก่อน หรือปิด HyperGesture สองครั้งภายในหนึ่งนาที</string>
@@ -199,6 +200,10 @@
     <string name="label_sides_yield_to_keyboard">ปิดท่าทางสัมผัสด้านข้างเมื่อแป้นพิมพ์เปิดอยู่</string>
     <string name="label_sides_yield_to_keyboard_body">แถบจะหลบออก ทำให้ปุ่มที่ขอบด้านข้างทำงานได้ตามปกติ เมื่อปิดตัวเลือกนี้ คุณปัดออกจากแป้นพิมพ์ได้ แต่ปุ่มที่ขอบอาจตอบสนองช้า</string>
     <string name="section_edges">ขอบ</string>
+    <string name="section_side_position">ตำแหน่งของขอบด้านข้าง</string>
+    <string name="side_position_top">ส่วนบนของหน้าจอ</string>
+    <string name="side_position_middle">ตรงกลางหน้าจอ</string>
+    <string name="side_position_bottom">ส่วนล่างของหน้าจอ</string>
     <string name="label_edge_width">ความกว้างของขอบ</string>
     <string name="label_left_edge_back">ขอบซ้าย</string>
     <string name="label_right_edge_back">ขอบขวา</string>
@@ -217,6 +222,16 @@
     <string name="value_ms">%1$d มิลลิวินาที</string>
     <string name="action_reset_defaults">ตั้งกลับเป็นค่าเริ่มต้น</string>
     <string name="snackbar_reset">ตั้งค่าท่าทางกลับสู่ค่าเริ่มต้น</string>
+    <string name="section_backup">สำรองข้อมูลการตั้งค่า</string>
+    <string name="action_backup_export">ส่งออก</string>
+    <string name="action_backup_import">นำเข้า</string>
+    <string name="backup_exported">การตั้งค่าได้ถูกบันทึกไว้ในไฟล์ที่คุณเลือกแล้ว</string>
+    <string name="backup_export_failed">ไม่สามารถบันทึกไฟล์การตั้งค่าได้</string>
+    <string name="backup_imported">การตั้งค่าได้คืนสู่สภาพเดิมแล้ว</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="other">การตั้งค่าได้คืนค่าแล้ว มีค่า %1$d ค่าในไฟล์ที่ถูกเพิกเฉย เนื่องจากค่าเหล่านั้นไม่ถูกต้อง</item>
+    </plurals>
+    <string name="backup_import_invalid">นั่นไม่ใช่ไฟล์ตั้งค่า HyperGesture</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">ตรวจสอบการอัปเดต</string>

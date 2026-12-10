@@ -17,6 +17,7 @@
 
 package com.h3nc4.hypergesture.diagnostics
 
+import com.h3nc4.hypergesture.pause.PauseReason
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -95,6 +96,37 @@ class StatusSettleTest {
         val degraded = StatusSettle(GRACE, ServiceStatus.DEGRADED)
         assertNull(degraded.offer(ServiceStatus.STOPPED, nowMs = 0))
         assertEquals(ServiceStatus.STOPPED, degraded.shown)
+    }
+
+    @Test
+    fun `a rebind inside the grace keeps the paused reasons it was read with`() {
+        val paused = StatusSettle(GRACE, ServiceStatus.PAUSED, setOf(PauseReason.MANUAL))
+        paused.offer(ServiceStatus.STOPPED, nowMs = 0)
+        assertEquals(ServiceStatus.PAUSED, paused.shown)
+        assertEquals(setOf(PauseReason.MANUAL), paused.shownReasons)
+    }
+
+    @Test
+    fun `reasons read after the rebind replace the kept ones`() {
+        val paused = StatusSettle(GRACE, ServiceStatus.PAUSED, setOf(PauseReason.MANUAL))
+        paused.offer(ServiceStatus.STOPPED, nowMs = 0)
+        paused.offer(ServiceStatus.PAUSED, nowMs = 1_000, reasons = setOf(PauseReason.LANDSCAPE))
+        assertEquals(setOf(PauseReason.LANDSCAPE), paused.shownReasons)
+    }
+
+    @Test
+    fun `a pause that ends shows no reasons`() {
+        val paused = StatusSettle(GRACE, ServiceStatus.PAUSED, setOf(PauseReason.PINNED))
+        paused.offer(ServiceStatus.WORKING, nowMs = 0)
+        assertEquals(emptySet<PauseReason>(), paused.shownReasons)
+    }
+
+    @Test
+    fun `a stop that outlasts the grace drops the reasons with the status`() {
+        val paused = StatusSettle(GRACE, ServiceStatus.PAUSED, setOf(PauseReason.MANUAL))
+        paused.offer(ServiceStatus.STOPPED, nowMs = 0)
+        assertNull(paused.offer(ServiceStatus.STOPPED, nowMs = GRACE))
+        assertEquals(emptySet<PauseReason>(), paused.shownReasons)
     }
 
     private companion object {
