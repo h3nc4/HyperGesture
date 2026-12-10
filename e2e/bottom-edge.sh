@@ -31,6 +31,7 @@ geometry
 
 # A failed case would leave the switch off for every later suite.
 restore_switch() {
+  LAST_STRIP=RIGHT
   # shellcheck disable=SC2310 # a switch left off is the case this cleanup exists for
   { open_screen row_gesture_settings switch_bottom_edge && set_toggle_id switch_bottom_edge true; } >/dev/null 2>&1 || true
 }
@@ -57,6 +58,7 @@ echo "== the bottom edge passes touches through while its switch is off ==" >&2
 # shellcheck disable=SC2310 # the failure is reported, and the cases below then fail too
 if set_bottom false; then
   pass "the bottom edge switch is off"
+  LAST_STRIP=RIGHT
 else
   fail "could not switch the bottom edge off"
 fi
@@ -86,6 +88,7 @@ echo "== the bottom edge works again once its switch is back on ==" >&2
 # shellcheck disable=SC2310 # the failure is reported, and the case below then fails too
 if set_bottom true; then
   pass "the bottom edge switch is on"
+  LAST_STRIP=BOTTOM
 else
   fail "could not switch the bottom edge on"
 fi
