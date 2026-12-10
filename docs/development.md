@@ -121,6 +121,8 @@ Each stop of the service and each change to the navigation setting goes to `stop
 adb shell cat /sdcard/Android/data/com.h3nc4.hypergesture/files/stop_log.txt
 ```
 
+The stop notice depends on Autostart for a reboot. With Autostart on, a service that HyperOS left off at boot gets the **Gestures stopped** notice from `BootCompletedReceiver`, and tapping it opens HyperGesture's page under Accessibility. With Autostart off, the same reboot on the Redmi Note 15 Pro posts nothing. The app's process then starts only when SystemUI binds the quick settings tile, and the notice is not posted. A force stop is the reliable way to test this, since it removes the service from the setting without running the unbind that would post the notice early. A notice already posted for the same stop is not posted again after the reboot.
+
 The strips can still be left held by a touch stream that never ends, as seen on the Redmi 14. `service/StreamHold.kt` releases them after 2 s without a touch event. A finger kept that still loses only its replay. Once a replay has started, the limit is 9065 ms from its start instead, the longest replay hold plus one second. Each release appends a report with the recent overlay events to `stuck_streams.txt`, and Troubleshooting shows the latest one. The file is in app-specific external storage. `adb pull` reads it from a release build, where `run-as` cannot:
 
 ```sh
