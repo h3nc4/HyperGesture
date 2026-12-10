@@ -34,7 +34,7 @@ RES_DIR='app/src/main/res'
 SCREENS_KT='app/src/main/kotlin/com/h3nc4/hypergesture/ui/MainActivity.kt'
 
 # One line per Screen: its name, the home row that opens it and the tags of which any one marks it. A tag ending
-# in an underscore is a prefix. Setup has no tag of its own that every device shows, so it takes the back arrow.
+# in an underscore is a prefix. Setup and About have no tag of their own that every device shows, so they take the back arrow.
 SCREEN_TABLE='HOME - service_status
 SETUP row_setup nav_back
 APP_SWITCHING row_app_switching usage_access
@@ -43,7 +43,7 @@ UPDATES row_updates screen_updates
 GESTURE_SETTINGS row_gesture_settings switch_bottom_yields_to_keyboard
 EXCLUDED_APPS row_excluded_apps excluded_apps_search
 TROUBLESHOOTING row_troubleshooting grant_state_
-ABOUT row_about language_row'
+ABOUT row_about nav_back'
 
 sdk="$("${ADB_BIN}" shell getprop ro.build.version.sdk | tr -d '\r')"
 base_pid=''
@@ -193,14 +193,14 @@ await_locale() {
 
 select_language() {
   language_dirty=1
-  # The last screen of a locale is About, so the next locale starts with the row in front of it.
-  about_nodes="$(ui_nodes)"
-  # shellcheck disable=SC2310 # no row in front is the signal to open About
-  if ! has_tag "${about_nodes}" language_row; then
-    open_screen row_about language_row
+  # The button sits in the top bar of home, and every locale ends on a screen that went back to home.
+  home_bar_nodes="$(ui_nodes)"
+  # shellcheck disable=SC2310 # no button in front is the signal to go home
+  if ! has_tag "${home_bar_nodes}" language_button; then
+    open_home
   fi
   # shellcheck disable=SC2310 # a failure is reported by the caller
-  tap_id language_row || return 1
+  tap_id language_button || return 1
   sleep 1
   # shellcheck disable=SC2310 # a failure is reported by the caller
   choose_option "$1" || return 1
@@ -283,9 +283,7 @@ visit_screen() {
       # shellcheck disable=SC2310 # a missing tag sends it to the next try
       if has_any_tag "${visit_nodes}" "$4" && { [ "$3" = '-' ] || has_tag "${visit_nodes}" nav_back; }; then
         check_alive "$1 $2"
-        if [ "$2" != 'ABOUT' ]; then
-          "${ADB_BIN}" shell input keyevent KEYCODE_BACK >/dev/null
-        fi
+        "${ADB_BIN}" shell input keyevent KEYCODE_BACK >/dev/null
         return 0
       fi
       if [ "$3" = '-' ]; then
