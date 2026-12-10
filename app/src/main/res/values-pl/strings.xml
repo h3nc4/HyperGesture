@@ -208,6 +208,10 @@
     <string name="label_sides_yield_to_keyboard">Wyłącz gesty boczne, gdy klawiatura jest otwarta</string>
     <string name="label_sides_yield_to_keyboard_body">Paski ustępują miejsca, więc klawisze przy bocznych krawędziach działają normalnie. Gdy opcja jest wyłączona, możesz przesunąć palcem, by wyjść z klawiatury, ale klawisze przy krawędzi mogą reagować z opóźnieniem</string>
     <string name="section_edges">Krawędzie</string>
+    <string name="section_side_position">Położenie krawędzi bocznych</string>
+    <string name="side_position_top">Góra ekranu</string>
+    <string name="side_position_middle">Środek ekranu</string>
+    <string name="side_position_bottom">Na dole ekranu</string>
     <string name="label_edge_width">Szerokość krawędzi</string>
     <string name="label_left_edge_back">Lewa krawędź</string>
     <string name="label_right_edge_back">Prawy brzeg</string>
@@ -226,6 +230,19 @@
     <string name="value_ms">%1$d ms</string>
     <string name="action_reset_defaults">Przywróć ustawienia domyślne</string>
     <string name="snackbar_reset">Resetowanie ustawień gestów</string>
+    <string name="section_backup">Utwórz kopię zapasową ustawień</string>
+    <string name="action_backup_export">Eksportuj</string>
+    <string name="action_backup_import">Importuj</string>
+    <string name="backup_exported">Ustawienia zostały zapisane w wybranym przez ciebie pliku.</string>
+    <string name="backup_export_failed">Nie udało się zapisać pliku ustawień.</string>
+    <string name="backup_imported">Ustawienia zostały przywrócone.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">Ustawienia przywrócone. Jedna wartość w pliku została pominięta, bo była nieprawidłowa.</item>
+        <item quantity="few">Ustawienia przywrócone. %1$d wartości w pliku zostały pominięte, bo były nieprawidłowe.</item>
+        <item quantity="many">Ustawienia przywrócone. %1$d wartości w pliku zostało pominiętych, bo były nieprawidłowe.</item>
+        <item quantity="other">Ustawienia przywrócone. %1$d wartości w pliku zostało pominiętych, bo były nieprawidłowe.</item>
+    </plurals>
+    <string name="backup_import_invalid">To nie jest plik ustawień HyperGesture.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Sprawdź, czy są aktualizacje</string>

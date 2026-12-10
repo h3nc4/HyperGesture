@@ -23,6 +23,7 @@ import android.view.Display
 import android.view.Surface
 import android.view.WindowInsets
 import android.view.WindowManager
+import com.h3nc4.hypergesture.gesture.SidePosition
 
 /**
  * Read from `currentWindowMetrics`, never `resources.displayMetrics`: the latter can
@@ -81,4 +82,5 @@ internal data class OverlayLayout(
     val bottomLengthPercent: Int = 90,
     val bottomYieldsToKeyboard: Boolean = false,
     val sidesYieldToKeyboard: Boolean = false,
+    val sidePosition: SidePosition = SidePosition.Center,
 )

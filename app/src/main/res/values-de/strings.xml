@@ -202,6 +202,10 @@
     <string name="label_sides_yield_to_keyboard">Seitliche Gesten bei geöffneter Tastatur deaktivieren</string>
     <string name="label_sides_yield_to_keyboard_body">Die Leisten weichen aus, damit Tasten an den seitlichen Rändern normal funktionieren. Ist die Option aus, kannst du aus der Tastatur herauswischen, aber Tasten am Rand reagieren evtl. verzögert</string>
     <string name="section_edges">Kanten</string>
+    <string name="section_side_position">Position der Seitenkanten</string>
+    <string name="side_position_top">Oben auf dem Bildschirm</string>
+    <string name="side_position_middle">In der Mitte des Bildschirms</string>
+    <string name="side_position_bottom">Unten auf dem Bildschirm</string>
     <string name="label_edge_width">Kantenbreite</string>
     <string name="label_left_edge_back">Linker Rand</string>
     <string name="label_right_edge_back">Rechter Rand</string>
@@ -220,6 +224,17 @@
     <string name="value_ms">%1$d ms</string>
     <string name="action_reset_defaults">Auf Standardwerte zurücksetzen</string>
     <string name="snackbar_reset">Gesten-Einstellungen zurücksetzen</string>
+    <string name="section_backup">Einstellungen sichern</string>
+    <string name="action_backup_export">Exportieren</string>
+    <string name="action_backup_import">Importieren</string>
+    <string name="backup_exported">Die Einstellungen wurden in der von dir ausgewählten Datei gespeichert.</string>
+    <string name="backup_export_failed">Die Einstellungsdatei konnte nicht gespeichert werden.</string>
+    <string name="backup_imported">Einstellungen wiederhergestellt.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">Einstellungen wurden wiederhergestellt. Ein Wert in der Datei wurde ignoriert, da er ungültig war.</item>
+        <item quantity="other">Einstellungen wiederhergestellt. %1$d Werte in der Datei wurden ignoriert, da sie ungültig waren.</item>
+    </plurals>
+    <string name="backup_import_invalid">Das ist keine HyperGesture-Einstellungsdatei.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Nach Updates suchen</string>

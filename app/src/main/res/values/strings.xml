@@ -208,6 +208,10 @@
     <string name="label_sides_yield_to_keyboard">Disable side gestures on keyboard open</string>
     <string name="label_sides_yield_to_keyboard_body">Steps aside so keys at the side edges work normally. When off, you can swipe out of the keyboard but edge keys may lag</string>
     <string name="section_edges">Edges</string>
+    <string name="section_side_position">Side edges position</string>
+    <string name="side_position_top">Top of the screen</string>
+    <string name="side_position_middle">Middle of the screen</string>
+    <string name="side_position_bottom">Bottom of the screen</string>
     <string name="label_edge_width">Edge width</string>
     <string name="label_left_edge_back">Left edge</string>
     <string name="label_right_edge_back">Right edge</string>
@@ -226,6 +230,17 @@
     <string name="value_ms">%1$d ms</string>
     <string name="action_reset_defaults">Reset to defaults</string>
     <string name="snackbar_reset">Gesture settings reset</string>
+    <string name="section_backup">Back up settings</string>
+    <string name="action_backup_export">Export</string>
+    <string name="action_backup_import">Import</string>
+    <string name="backup_exported">Settings saved to the file you chose.</string>
+    <string name="backup_export_failed">Could not save the settings file.</string>
+    <string name="backup_imported">Settings restored.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">Settings restored. %1$d value in the file was ignored because it was not valid.</item>
+        <item quantity="other">Settings restored. %1$d values in the file were ignored because they were not valid.</item>
+    </plurals>
+    <string name="backup_import_invalid">That is not a HyperGesture settings file.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Check for updates</string>

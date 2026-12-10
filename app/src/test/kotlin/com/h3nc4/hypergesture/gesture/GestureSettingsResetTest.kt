@@ -40,6 +40,7 @@ class GestureSettingsResetTest {
         pauseInLandscape = true,
         bottomYieldsToKeyboard = true,
         sidesYieldToKeyboard = true,
+        sidePosition = SidePosition.Top,
         circleToSearchEnabled = true,
         circleToSearchFollowsSystemTiming = false,
         circleToSearchHoldMs = 900L,

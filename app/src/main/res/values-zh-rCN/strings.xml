@@ -199,6 +199,10 @@
     <string name="label_sides_yield_to_keyboard">键盘打开时停用侧边手势</string>
     <string name="label_sides_yield_to_keyboard_body">边缘条会让开，键盘两侧边缘的按键可正常使用。关闭后，可以从键盘上滑出，但边缘按键可能会延迟响应</string>
     <string name="section_edges">边缘</string>
+    <string name="section_side_position">侧边位置</string>
+    <string name="side_position_top">屏幕顶部</string>
+    <string name="side_position_middle">屏幕中央</string>
+    <string name="side_position_bottom">屏幕底部</string>
     <string name="label_edge_width">边缘宽度</string>
     <string name="label_left_edge_back">左边缘</string>
     <string name="label_right_edge_back">右边缘</string>
@@ -217,6 +221,16 @@
     <string name="value_ms">%1$d毫秒</string>
     <string name="action_reset_defaults">恢复默认设置</string>
     <string name="snackbar_reset">重置手势设置</string>
+    <string name="section_backup">备份设置</string>
+    <string name="action_backup_export">导出</string>
+    <string name="action_backup_import">导入</string>
+    <string name="backup_exported">设置已保存到您选择的文件中。</string>
+    <string name="backup_export_failed">无法保存设置文件。</string>
+    <string name="backup_imported">设置已恢复。</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="other">设置已恢复。文件中有 %1$d 个值因无效而被忽略。</item>
+    </plurals>
+    <string name="backup_import_invalid">这不是一个 HyperGesture 设置文件。</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">检查是否有更新</string>

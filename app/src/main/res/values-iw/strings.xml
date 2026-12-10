@@ -208,6 +208,10 @@
     <string name="label_sides_yield_to_keyboard">השבתת מחוות צד כשהמקלדת פתוחה</string>
     <string name="label_sides_yield_to_keyboard_body">הפסים מפנים את הדרך כדי שמקשים בקצוות הצד יפעלו כרגיל. כשהאפשרות כבויה אפשר להחליק החוצה מהמקלדת, אבל מקשים בקצה עלולים להגיב באיחור</string>
     <string name="section_edges">קצוות</string>
+    <string name="section_side_position">מיקום הקצוות הצדדיים</string>
+    <string name="side_position_top">חלקו העליון של המסך</string>
+    <string name="side_position_middle">במרכז המסך</string>
+    <string name="side_position_bottom">בחלק התחתון של המסך</string>
     <string name="label_edge_width">רוחב הקצה</string>
     <string name="label_left_edge_back">הקצה השמאלי</string>
     <string name="label_right_edge_back">הקצה הימני</string>
@@ -226,6 +230,19 @@
     <string name="value_ms">%1$d מילי-שניות</string>
     <string name="action_reset_defaults">איפוס להגדרות ברירת המחדל</string>
     <string name="snackbar_reset">איפוס הגדרות מחוות</string>
+    <string name="section_backup">גיבוי הגדרות</string>
+    <string name="action_backup_export">ייצוא</string>
+    <string name="action_backup_import">ייבוא</string>
+    <string name="backup_exported">ההגדרות נשמרו בקובץ שבחרת.</string>
+    <string name="backup_export_failed">לא ניתן לשמור את קובץ ההגדרות.</string>
+    <string name="backup_imported">ההגדרות שוחזרו.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">ההגדרות שוחזרו. ערך אחד בקובץ לא נלקח בחשבון מכיוון שלא היה תקין.</item>
+        <item quantity="two">ההגדרות שוחזרו. שני ערכים בקובץ לא נלקחו בחשבון מכיוון שלא היו תקפים.</item>
+        <item quantity="many">ההגדרות שוחזרו. %1$d ערכים בקובץ לא נלקחו בחשבון משום שלא היו תקפים.</item>
+        <item quantity="other">ההגדרות שוחזרו. %1$d ערכים בקובץ לא נלקחו בחשבון משום שלא היו תקפים.</item>
+    </plurals>
+    <string name="backup_import_invalid">זה לא קובץ הגדרות של HyperGesture.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">בדוק אם יש עדכונים</string>

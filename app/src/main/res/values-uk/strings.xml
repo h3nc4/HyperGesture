@@ -208,6 +208,10 @@
     <string name="label_sides_yield_to_keyboard">Вимкнути бічні жести, коли клавіатура відкрита</string>
     <string name="label_sides_yield_to_keyboard_body">Смуги відходять убік, і клавіші біля бічних країв працюють як зазвичай. Якщо вимкнено, можна змахнути й вийти з клавіатури, але клавіші біля краю можуть спрацьовувати із затримкою</string>
     <string name="section_edges">Краї</string>
+    <string name="section_side_position">Положення бічних країв</string>
+    <string name="side_position_top">Верхня частина екрана</string>
+    <string name="side_position_middle">Посередині екрана</string>
+    <string name="side_position_bottom">У нижній частині екрана</string>
     <string name="label_edge_width">Ширина кромки</string>
     <string name="label_left_edge_back">Лівий край</string>
     <string name="label_right_edge_back">Правий край</string>
@@ -226,6 +230,19 @@
     <string name="value_ms">%1$d мс</string>
     <string name="action_reset_defaults">Скинути до заводських налаштувань</string>
     <string name="snackbar_reset">Скидання налаштувань жестів</string>
+    <string name="section_backup">Створити резервну копію налаштувань</string>
+    <string name="action_backup_export">Експорт</string>
+    <string name="action_backup_import">Імпорт</string>
+    <string name="backup_exported">Налаштування збережено у вибраному вами файлі.</string>
+    <string name="backup_export_failed">Не вдалося зберегти файл налаштувань.</string>
+    <string name="backup_imported">Налаштування відновлено.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">Налаштування відновлено. %1$d значення у файлі було проігноровано, оскільки воно було недійсним.</item>
+        <item quantity="few">Налаштування відновлено. %1$d значення у файлі було проігноровано, оскільки вони були недійсними.</item>
+        <item quantity="many">Налаштування відновлено. %1$d значень у файлі було проігноровано, оскільки вони були недійсними.</item>
+        <item quantity="other">Налаштування відновлено. %1$d значень у файлі було проігноровано, оскільки вони були недійсними.</item>
+    </plurals>
+    <string name="backup_import_invalid">Це не файл налаштувань HyperGesture.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Перевірити наявність оновлень</string>
