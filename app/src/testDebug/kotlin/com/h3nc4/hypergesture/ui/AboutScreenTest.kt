@@ -18,18 +18,14 @@ package com.h3nc4.hypergesture.ui
 
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Column
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
-import com.h3nc4.hypergesture.language.AppLanguage
+import androidx.compose.ui.test.onNodeWithText
 import com.h3nc4.hypergesture.settings.GestureSettingsRepository
 import com.h3nc4.hypergesture.setup.setupState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -47,27 +43,11 @@ class AboutScreenTest {
     }
 
     @Test
-    fun `picking a language on the about screen applies it to the activity`() {
+    fun `the about screen no longer carries a language row`() {
         val model = model()
         compose.setContent { Column { AboutScreen(model) } }
 
-        compose.onNodeWithTag(TestTags.LANGUAGE_ROW).performClick()
-        compose.onNodeWithTag(TestTags.languageOption("de")).performClick()
-
-        assertEquals("de", AppLanguage.current(compose.activity))
-    }
-
-    @Test
-    fun `picking a language with no activity behind the screen changes nothing`() {
-        val model = model()
-        val app = compose.activity.applicationContext
-        compose.setContent {
-            CompositionLocalProvider(LocalContext provides app) { Column { AboutScreen(model) } }
-        }
-
-        compose.onNodeWithTag(TestTags.LANGUAGE_ROW).performClick()
-        compose.onNodeWithTag(TestTags.languageOption("de")).performClick()
-
-        assertEquals(null, AppLanguage.current(app))
+        compose.onNodeWithText("Version").assertExists()
+        compose.onNodeWithTag(TestTags.LANGUAGE_BUTTON).assertDoesNotExist()
     }
 }
