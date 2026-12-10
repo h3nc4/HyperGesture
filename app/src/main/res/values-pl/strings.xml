@@ -101,6 +101,7 @@
     <string name="outcome_failed">Nie udało się otworzyć ekranu: %1$s</string>
     <string name="label_keep_navigation">Ukryj pasek</string>
     <string name="keep_navigation_body">HyperOS ponownie wyświetla pasek po ponownym uruchomieniu komputera lub zmianie programu uruchamiającego. Dzięki temu pasek jest za każdym razem ponownie ukrywany, dopóki usługa działa.</string>
+    <string name="keep_navigation_force_stop_body">Po wymuszonym zamknięciu aplikacji telefon nie wyświetla paska nawigacyjnego ani nie obsługuje gestów, dopóki nie uruchomisz aplikacji HyperGesture z listy aplikacji.</string>
     <string name="keep_navigation_grant_body">HyperOS ponownie wyświetla pasek po ponownym uruchomieniu lub zmianie programu uruchamiającego. Żeby HyperGesture znów go ukryło, uruchom to raz na komputerze z włączonym debugowaniem USB. W telefonie Xiaomi też musi być włączone debugowanie USB (w ustawieniach zabezpieczeń).</string>
     <string name="label_restore_service">Włącz z powrotem gesty</string>
     <string name="restore_service_body">System HyperOS może wyłączyć funkcję HyperGesture w ustawieniach ułatwień dostępu, na przykład w trybie Ultra Battery Saver. Ta opcja ponownie ją włącza. Jeśli chcesz samodzielnie wyłączyć gesty, najpierw wyłącz tę opcję albo wyłącz funkcję HyperGesture dwa razy w ciągu minuty.</string>

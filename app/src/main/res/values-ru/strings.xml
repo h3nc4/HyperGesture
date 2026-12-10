@@ -101,6 +101,7 @@
     <string name="outcome_failed">Не удалось открыть экран: %1$s</string>
     <string name="label_keep_navigation">Держать панель скрытой</string>
     <string name="keep_navigation_body">HyperOS снова показывает панель после перезагрузки или смены лаунчера. HyperGesture прячет её каждый раз, пока работает служба.</string>
+    <string name="keep_navigation_force_stop_body">После принудительной остановки на телефоне нет панели навигации и не работают жесты, пока вы не откроете HyperGesture из списка приложений.</string>
     <string name="keep_navigation_grant_body">HyperOS снова показывает панель после перезагрузки или смены лаунчера. Чтобы HyperGesture мог прятать её снова, один раз выполните эту команду с компьютера при включённой отладке по USB. На Xiaomi нужна ещё «Отладка по USB (Настройки безопасности)».</string>
     <string name="label_restore_service">Снова включать жесты</string>
     <string name="restore_service_body">HyperOS может выключить HyperGesture в специальных возможностях, например в режиме максимального энергосбережения. Эта опция включает службу обратно. Чтобы выключить жесты самостоятельно, сначала отключите эту опцию — или выключите HyperGesture дважды за минуту.</string>

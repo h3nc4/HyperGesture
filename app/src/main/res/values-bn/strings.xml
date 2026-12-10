@@ -97,6 +97,7 @@
     <string name="outcome_failed">স্ক্রীন খুলতে পারল না: %1$s</string>
     <string name="label_keep_navigation">বারটি লুকিয়ে রাখুন</string>
     <string name="keep_navigation_body">HyperOS রিবুট বা লঞ্চার পরিবর্তনের পর আবার বারটি দেখায়। এটি সার্ভিস চলার সময় প্রতিবারই আবার লুকিয়ে রাখে।</string>
+    <string name="keep_navigation_force_stop_body">ফোর্স স্টপ করার পর, ফোনটিতে কোনো নেভিগেশন বার নেই এবং কোনো অঙ্গভঙ্গি কাজ করে না, যতক্ষণ না আপনি অ্যাপ তালিক থেকে HyperGesture খুলেন।</string>
     <string name="keep_navigation_grant_body">HyperOS রিবুট বা লঞ্চার পরিবর্তনের পর আবার বারটি দেখায়। HyperGesture-কে আবার লুকানোর জন্য USB ডিবাগিং চালু থাকা একটি কম্পিউটার থেকে একবার এটি চালান। Xiaomi-তেও USB ডিবাগিং (নিরাপত্তা সেটিংস) চালু থাকতে হবে।</string>
     <string name="label_restore_service">ইশারা আবার চালু করুন</string>
     <string name="restore_service_body">HyperOS অ্যাক্সেসিবিলিটিতে HyperGesture বন্ধ করতে পারে, উদাহরণস্বরূপ আল্ট্রা ব্যাটারি সেভারে। এটি এটিকে আবার চালু করে। নিজে অঙ্গভঙ্গি বন্ধ করতে, প্রথমে এটি বন্ধ করুন, অথবা এক মিনিটের মধ্যে HyperGesture দুইবার বন্ধ করুন।</string>

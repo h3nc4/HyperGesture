@@ -97,6 +97,7 @@
     <string name="outcome_failed">اسکرین کھول نہیں سکی: %1$s</string>
     <string name="label_keep_navigation">بار کو پوشیدہ رکھیں</string>
     <string name="keep_navigation_body">HyperOS ریبوٹ یا لانچر تبدیل کرنے کے بعد بار دوبارہ دکھاتا ہے۔ یہ ہر بار سروس چلنے کے دوران اسے دوبارہ چھپا دیتا ہے۔</string>
+    <string name="keep_navigation_force_stop_body">جب زبردستی روکا جائے تو فون میں نیویگیشن بار اور کوئی اشارے نہیں ہوتے، جب تک آپ ایپ لسٹ سے HyperGesture نہ کھولیں۔</string>
     <string name="keep_navigation_grant_body">HyperOS ریبوٹ یا لانچر تبدیل کرنے کے بعد دوبارہ بار دکھاتا ہے۔ HyperGesture کو دوبارہ چھپانے کے لیے، USB ڈیبگنگ آن والے کمپیوٹر سے ایک بار یہ کمانڈ چلائیں۔ Xiaomi کو بھی USB ڈیبگنگ (سیکیورٹی سیٹنگز) آن کرنے کی ضرورت ہے۔</string>
     <string name="label_restore_service">حرکات کو دوبارہ آن کریں</string>
     <string name="restore_service_body">HyperOS قابل رسائی میں HyperGesture کو بند کر سکتا ہے، مثال کے طور پر الٹرا بیٹری سیور میں۔ یہ اسے دوبارہ آن کر دیتا ہے۔ اگر آپ خود اشاروں کو بند کرنا چاہتے ہیں تو پہلے اسے بند کریں، یا ایک منٹ کے اندر HyperGesture کو دو بار بند کریں۔</string>
