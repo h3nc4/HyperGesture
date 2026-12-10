@@ -26,9 +26,9 @@ on:
     - cron: "0 7 * * *" # Daily at 07:00 UTC, after the development run
   push:
     branches:
-      - "main"
       - "release/*"
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - "main"
       - "release/*"
@@ -59,10 +59,14 @@ jobs:
           EVENT: ${{ github.event_name }}
           PR: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
+          DRAFT: ${{ github.event.pull_request.draft }}
+          HEAD_REF: ${{ github.head_ref }}
         run: |
           code=true
           pinned=false
-          if [ "${EVENT}" = pull_request ]; then
+          if [ "${DRAFT}" = true ] && [ "${HEAD_REF}" = deps ]; then
+            code=false
+          elif [ "${EVENT}" = pull_request ]; then
             files="$(gh api --paginate "repos/${REPO}/pulls/${PR}/files" --jq '.[].filename')"
             if [ -n "${files}" ]; then
               code=false
@@ -319,7 +323,7 @@ jobs:
           echo "changes: ${CHANGES}, dev-image: ${DEV_IMAGE}, shards: ${SHARDS}, languages: ${LANGUAGES}"
           [ "${CHANGES}" = success ] || exit 1
           if [ "${CODE}" = false ]; then
-            echo "only the site or prose changed, so the shards did not run"
+            echo "only the site or prose changed, or the deps draft is waiting, so the shards did not run"
             exit 0
           fi
           if [ "${PINNED}" = true ]; then
