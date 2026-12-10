@@ -55,6 +55,9 @@ sealed interface GestureAction {
 
 enum class ScreenEdge { LEFT, RIGHT, BOTTOM }
 
+/** Where the two side strips sit along the screen edge, since they do not span all of it. */
+enum class SidePosition { Top, Center, Bottom }
+
 data class TouchSample(val xPx: Float, val yPx: Float, val timestampMs: Long)
 
 data class GestureConfiguration(
@@ -93,6 +96,7 @@ data class GestureConfiguration(
     val bottomYieldsToKeyboard: Boolean = false,
     /** Off by default: the side strips keep their full length over a shown keyboard. */
     val sidesYieldToKeyboard: Boolean = false,
+    val sidePosition: SidePosition = SidePosition.Center,
     /** Read from the device at runtime and never persisted. */
     val platform: PlatformDefaults = PlatformDefaults(),
 ) {
@@ -112,6 +116,7 @@ data class GestureConfiguration(
         pauseInLandscape = source.pauseInLandscape,
         bottomYieldsToKeyboard = source.bottomYieldsToKeyboard,
         sidesYieldToKeyboard = source.sidesYieldToKeyboard,
+        sidePosition = source.sidePosition,
         sideMinimumSwipeDistanceDp = source.sideMinimumSwipeDistanceDp,
         bottomMinimumSwipeDistanceDp = source.bottomMinimumSwipeDistanceDp,
         recentsHoldMs = source.recentsHoldMs,

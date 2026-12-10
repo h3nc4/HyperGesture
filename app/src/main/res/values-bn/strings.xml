@@ -203,6 +203,10 @@
     <string name="label_sides_yield_to_keyboard">কীবোর্ড খোলা থাকলে পাশের জেসচার বন্ধ করুন</string>
     <string name="label_sides_yield_to_keyboard_body">স্ট্রিপগুলো সরে যায়, ফলে পাশের প্রান্তের কীগুলো স্বাভাবিকভাবে কাজ করে। বন্ধ থাকলে আপনি সোয়াইপ করে কীবোর্ড থেকে বেরোতে পারবেন, তবে প্রান্তের কীগুলো দেরিতে সাড়া দিতে পারে</string>
     <string name="section_edges">কিনার</string>
+    <string name="section_side_position">পাশের প্রান্তের অবস্থান</string>
+    <string name="side_position_top">স্ক্রিনের শীর্ষে</string>
+    <string name="side_position_middle">স্ক্রিনের মাঝখানে</string>
+    <string name="side_position_bottom">স্ক্রিনের নিচের অংশ</string>
     <string name="label_edge_width">এজ প্রস্থ</string>
     <string name="label_left_edge_back">বাম প্রান্ত</string>
     <string name="label_right_edge_back">ডান প্রান্ত</string>
@@ -221,6 +225,17 @@
     <string name="value_ms">%1$d মিলিসেকেন্ড</string>
     <string name="action_reset_defaults">ডিফল্টে রিসেট করুন</string>
     <string name="snackbar_reset">ইশারা সেটিংস রিসেট</string>
+    <string name="section_backup">ব্যাকআপ সেটিংস</string>
+    <string name="action_backup_export">রপ্তানি</string>
+    <string name="action_backup_import">আমদানি</string>
+    <string name="backup_exported">আপনি যে ফাইলটি বেছে নিয়েছিলেন সেটিতে সেটিংস সংরক্ষিত হয়েছে।</string>
+    <string name="backup_export_failed">সেটিংস ফাইল সংরক্ষণ করা যায়নি।</string>
+    <string name="backup_imported">সেটিংস পুনরুদ্ধার করা হয়েছে।</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">সেটিংস পুনরুদ্ধার করা হয়েছে। ফাইলে থাকা %1$dটি মান বৈধ না হওয়ায় উপেক্ষা করা হয়েছে।</item>
+        <item quantity="other">সেটিংস পুনরুদ্ধার করা হয়েছে। ফাইলে %1$dটি মান বৈধ না হওয়ায় উপেক্ষা করা হয়েছে।</item>
+    </plurals>
+    <string name="backup_import_invalid">এটি HyperGesture সেটিংস ফাইল নয়।</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">আপডেটের জন্য পরীক্ষা করুন</string>

@@ -206,6 +206,10 @@
     <string name="label_sides_yield_to_keyboard">Desactivar los gestos laterales con el teclado abierto</string>
     <string name="label_sides_yield_to_keyboard_body">Las franjas se apartan para que las teclas de los bordes laterales funcionen con normalidad. Si está desactivado, puedes deslizar para salir del teclado, pero las teclas del borde pueden tardar en responder</string>
     <string name="section_edges">Bordes</string>
+    <string name="section_side_position">Posición de los bordes laterales</string>
+    <string name="side_position_top">Parte superior de la pantalla</string>
+    <string name="side_position_middle">En el centro de la pantalla</string>
+    <string name="side_position_bottom">Parte inferior de la pantalla</string>
     <string name="label_edge_width">Ancho del borde</string>
     <string name="label_left_edge_back">Borde izquierdo</string>
     <string name="label_right_edge_back">Borde derecho</string>
@@ -224,6 +228,18 @@
     <string name="value_ms">%1$d ms</string>
     <string name="action_reset_defaults">Restablecer a los valores predeterminados</string>
     <string name="snackbar_reset">Restablecer la configuración de gestos</string>
+    <string name="section_backup">Hacer una copia de seguridad de la configuración</string>
+    <string name="action_backup_export">Exportar</string>
+    <string name="action_backup_import">Importar</string>
+    <string name="backup_exported">La configuración se guardó en el archivo que elegiste.</string>
+    <string name="backup_export_failed">No se pudo guardar el archivo de configuración.</string>
+    <string name="backup_imported">Se restauraron las configuraciones.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">Se restauraron las configuraciones. Se ignoró un valor del archivo porque no era válido.</item>
+        <item quantity="many">Se restauraron las configuraciones. Se ignoraron %1$d valores del archivo porque no eran válidos.</item>
+        <item quantity="other">Se restauraron las configuraciones. Se ignoraron %1$d valores del archivo porque no eran válidos.</item>
+    </plurals>
+    <string name="backup_import_invalid">Ese no es un archivo de configuración de HyperGesture.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Busca actualizaciones</string>

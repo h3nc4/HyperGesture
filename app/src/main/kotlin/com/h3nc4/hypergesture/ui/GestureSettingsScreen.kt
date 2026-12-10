@@ -17,15 +17,26 @@
 
 package com.h3nc4.hypergesture.ui
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.h3nc4.hypergesture.R
 import com.h3nc4.hypergesture.gesture.GestureConfiguration
+import com.h3nc4.hypergesture.gesture.SettingsLimits
+import com.h3nc4.hypergesture.gesture.SidePosition
+import com.h3nc4.hypergesture.gesture.toFloatRange
+import com.h3nc4.hypergesture.settings.SettingsBackup
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 @Composable
@@ -52,7 +63,7 @@ internal fun GestureSettingsScreen(model: AppModel) {
     ThresholdSlider(
         label = stringResource(R.string.label_edge_width),
         value = configuration.edgeWidthDp,
-        range = 8f..64f,
+        range = SettingsLimits.EDGE_WIDTH_DP,
         formatter = { stringResource(R.string.value_dp, it) },
     ) { updated -> model.update { it.copy(edgeWidthDp = updated) } }
     ToggleRow(
@@ -76,29 +87,37 @@ internal fun GestureSettingsScreen(model: AppModel) {
         tag = TestTags.SWITCH_PAUSE_IN_LANDSCAPE,
     ) { updated -> model.update { it.copy(pauseInLandscape = updated) } }
 
+    SectionHeader(stringResource(R.string.section_side_position))
+    SidePosition.entries.forEach { position ->
+        ChoiceRow(
+            label = stringResource(sidePositionLabel(position)),
+            selected = configuration.sidePosition == position,
+        ) { model.update { it.copy(sidePosition = position) } }
+    }
+
     SectionHeader(stringResource(R.string.section_distance_and_timing))
     ThresholdSlider(
         label = stringResource(R.string.label_side_distance),
         value = configuration.sideMinimumSwipeDistanceDp,
-        range = 8f..80f,
+        range = SettingsLimits.SIDE_DISTANCE_DP,
         formatter = { stringResource(R.string.value_dp, it) },
     ) { updated -> model.update { it.copy(sideMinimumSwipeDistanceDp = updated) } }
     ThresholdSlider(
         label = stringResource(R.string.label_bottom_distance),
         value = configuration.bottomMinimumSwipeDistanceDp,
-        range = 4f..60f,
+        range = SettingsLimits.BOTTOM_DISTANCE_DP,
         formatter = { stringResource(R.string.value_dp, it) },
     ) { updated -> model.update { it.copy(bottomMinimumSwipeDistanceDp = updated) } }
     ThresholdSlider(
         label = stringResource(R.string.label_recents_hold),
         value = configuration.recentsHoldMs.toFloat(),
-        range = 50f..500f,
+        range = SettingsLimits.RECENTS_HOLD_MS.toFloatRange(),
         formatter = { stringResource(R.string.value_ms, it) },
     ) { updated -> model.update { it.copy(recentsHoldMs = updated.toLong()) } }
     ThresholdSlider(
         label = stringResource(R.string.label_maximum_duration),
         value = configuration.maximumArmDurationMs.toFloat(),
-        range = 300f..3000f,
+        range = SettingsLimits.MAX_ARM_DURATION_MS.toFloatRange(),
         formatter = { stringResource(R.string.value_ms, it) },
     ) { updated -> model.update { it.copy(maximumArmDurationMs = updated.toLong()) } }
 
@@ -116,6 +135,54 @@ internal fun GestureSettingsScreen(model: AppModel) {
     ) {
         Text(stringResource(R.string.action_reset_defaults))
     }
+
+    SettingsBackupSection(model)
+}
+
+@Composable
+private fun SettingsBackupSection(model: AppModel) {
+    val resources = LocalResources.current
+    val scope = rememberCoroutineScope()
+    val exporter = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument(SettingsBackup.MIME_TYPE),
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val saved = model.exportSettings(uri)
+            model.announce(resources.getString(if (saved) R.string.backup_exported else R.string.backup_export_failed))
+        }
+    }
+    val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val ignored = model.importSettings(uri)
+            model.announce(
+                when (ignored) {
+                    null -> resources.getString(R.string.backup_import_invalid)
+                    0 -> resources.getString(R.string.backup_imported)
+                    else -> resources.getQuantityString(R.plurals.backup_imported_partial, ignored, ignored)
+                },
+            )
+        }
+    }
+    SectionHeader(stringResource(R.string.section_backup))
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.padding(horizontal = 4.dp),
+    ) {
+        TextButton(onClick = { exporter.launch(SettingsBackup.FILE_NAME) }) {
+            Text(stringResource(R.string.action_backup_export))
+        }
+        TextButton(onClick = { importer.launch(arrayOf(SettingsBackup.MIME_TYPE, "application/octet-stream")) }) {
+            Text(stringResource(R.string.action_backup_import))
+        }
+    }
+}
+
+private fun sidePositionLabel(position: SidePosition): Int = when (position) {
+    SidePosition.Top -> R.string.side_position_top
+    SidePosition.Center -> R.string.side_position_middle
+    SidePosition.Bottom -> R.string.side_position_bottom
 }
 
 /** Only the gestures this configuration has, so a turned-off one is not advertised. */

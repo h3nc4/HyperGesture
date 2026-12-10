@@ -203,6 +203,10 @@
     <string name="label_sides_yield_to_keyboard">Zijgebaren uitschakelen bij open toetsenbord</string>
     <string name="label_sides_yield_to_keyboard_body">De stroken wijken uit zodat toetsen aan de zijranden normaal werken. Als dit uit staat, kun je het toetsenbord uitvegen, maar toetsen aan de rand kunnen vertraagd reageren</string>
     <string name="section_edges">Randen</string>
+    <string name="section_side_position">Positie van de zijranden</string>
+    <string name="side_position_top">Bovenaan het scherm</string>
+    <string name="side_position_middle">Midden op het scherm</string>
+    <string name="side_position_bottom">Onderkant van het scherm</string>
     <string name="label_edge_width">Randbreedte</string>
     <string name="label_left_edge_back">Linkerrand</string>
     <string name="label_right_edge_back">Rechterrand</string>
@@ -221,6 +225,17 @@
     <string name="value_ms">%1$d ms</string>
     <string name="action_reset_defaults">Terugzetten naar standaardinstellingen</string>
     <string name="snackbar_reset">Instellingen voor gebaren opnieuw instellen</string>
+    <string name="section_backup">Een back-up maken van de instellingen</string>
+    <string name="action_backup_export">Exporteren</string>
+    <string name="action_backup_import">Importeren</string>
+    <string name="backup_exported">De instellingen zijn opgeslagen in het bestand dat je hebt gekozen.</string>
+    <string name="backup_export_failed">Het instellingenbestand kon niet worden opgeslagen.</string>
+    <string name="backup_imported">Instellingen hersteld.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">Instellingen hersteld. Eén waarde in het bestand is genegeerd omdat die niet geldig was.</item>
+        <item quantity="other">Instellingen hersteld. Er zijn %1$d waarden in het bestand genegeerd omdat ze niet geldig waren.</item>
+    </plurals>
+    <string name="backup_import_invalid">Dat is geen instellingenbestand voor HyperGesture.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Kijk of er updates zijn</string>

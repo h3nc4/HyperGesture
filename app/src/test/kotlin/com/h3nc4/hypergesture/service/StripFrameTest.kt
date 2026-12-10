@@ -20,6 +20,7 @@ package com.h3nc4.hypergesture.service
 
 import android.view.Gravity
 import com.h3nc4.hypergesture.gesture.ScreenEdge
+import com.h3nc4.hypergesture.gesture.SidePosition
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -42,6 +43,32 @@ class StripFrameTest {
         assertEquals(StripFrame(52, 1920, Gravity.START or Gravity.CENTER_VERTICAL), frame(ScreenEdge.LEFT, null))
         assertEquals(StripFrame(52, 1920, Gravity.END or Gravity.CENTER_VERTICAL), frame(ScreenEdge.RIGHT, null))
         assertEquals(StripFrame(972, 178, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL), frame(ScreenEdge.BOTTOM, null))
+    }
+
+    @Test
+    fun `the side strips sit at the top or the bottom of the edge on request`() {
+        val top = OverlayLayout(sidePosition = SidePosition.Top)
+        val bottom = OverlayLayout(sidePosition = SidePosition.Bottom)
+        assertEquals(StripFrame(52, 1920, Gravity.START or Gravity.TOP), frame(ScreenEdge.LEFT, null, layout = top))
+        assertEquals(StripFrame(52, 1920, Gravity.END or Gravity.BOTTOM), frame(ScreenEdge.RIGHT, null, layout = bottom))
+        assertEquals(frame(ScreenEdge.BOTTOM, null), frame(ScreenEdge.BOTTOM, null, layout = top))
+    }
+
+    @Test
+    fun `a keyboard cuts a side strip at the top or the bottom from where that strip starts`() {
+        val top = layout.copy(sidePosition = SidePosition.Top)
+        val bottom = layout.copy(sidePosition = SidePosition.Bottom)
+        assertEquals(StripFrame(52, 1500, Gravity.START or Gravity.TOP, 0), frame(ScreenEdge.LEFT, 1500, layout = top))
+        assertEquals(StripFrame(52, 1020, Gravity.END or Gravity.TOP, 480), frame(ScreenEdge.RIGHT, 1500, layout = bottom))
+        assertEquals(frame(ScreenEdge.LEFT, null, layout = top), frame(ScreenEdge.LEFT, 2000, layout = top))
+    }
+
+    @Test
+    fun `the bottom strip is never shorter than the system gesture zone`() {
+        val noInset = portrait.copy(navBottomPx = 0)
+        assertEquals(136, frame(ScreenEdge.BOTTOM, null, noInset).heightPx)
+        assertEquals(StripFrame(972, 136, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL), stripFrame(ScreenEdge.BOTTOM, 10, noInset, layout, null))
+        assertEquals(178, frame(ScreenEdge.BOTTOM, null).heightPx)
     }
 
     @Test

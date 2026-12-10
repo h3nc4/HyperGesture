@@ -200,6 +200,10 @@
     <string name="label_sides_yield_to_keyboard">キーボード表示中は側面のジェスチャーを無効にする</string>
     <string name="label_sides_yield_to_keyboard_body">ストリップが退避し、側面端のキーが通常どおり使えます。オフにすると、キーボードからスワイプして抜け出せますが、端のキーの反応が遅れることがあります</string>
     <string name="section_edges">エッジ</string>
+    <string name="section_side_position">側縁の位置</string>
+    <string name="side_position_top">画面の上部</string>
+    <string name="side_position_middle">画面の中央</string>
+    <string name="side_position_bottom">画面の下部</string>
     <string name="label_edge_width">エッジの幅</string>
     <string name="label_left_edge_back">左端</string>
     <string name="label_right_edge_back">右端</string>
@@ -218,6 +222,16 @@
     <string name="value_ms">%1$dミリ秒</string>
     <string name="action_reset_defaults">デフォルト設定に戻す</string>
     <string name="snackbar_reset">ジェスチャー設定のリセット</string>
+    <string name="section_backup">設定のバックアップ</string>
+    <string name="action_backup_export">エクスポート</string>
+    <string name="action_backup_import">インポート</string>
+    <string name="backup_exported">設定は、選択したファイルに保存された。</string>
+    <string name="backup_export_failed">設定ファイルを保存できなかった。</string>
+    <string name="backup_imported">設定が復元された。</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="other">設定が復元された。ファイル内の%1$dつの値は、無効であったため無視された。</item>
+    </plurals>
+    <string name="backup_import_invalid">それはHyperGestureの設定ファイルではない。</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">更新を確認する</string>

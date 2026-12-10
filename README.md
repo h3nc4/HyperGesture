@@ -20,7 +20,7 @@ If you do have ADB or Shizuku, one optional permission lets HyperGesture also ke
 | Swipe right or left along the bottom edge | Previous or next app, once app switching is on |
 | Touch and hold the middle of the bottom edge | Circle to Search, once it is on |
 
-In landscape the first bottom swipe only shows a pill, and a second one within 2 seconds goes Home, as HyperOS does in games. Every distance and delay is adjustable in the app's Gesture settings.
+In landscape the first bottom swipe only shows a pill, and a second one within 2 seconds goes Home, as HyperOS does in games. Every distance and delay is adjustable in the app's Gesture settings, and so is the side strips' place on their edge, at the top, middle or bottom. The settings can be exported to a text file and imported back through the system file picker, with no permission.
 
 The gestures can also step aside for a full-screen game that touches near the edges would freeze. **Pause in landscape** in Gesture settings removes the edge strips while the screen is sideways, and the **Pause gestures** tile in Control Center removes them until it is tapped again or the phone restarts. With **Keep the bar hidden** on, the navigation buttons come back for as long as a pause lasts. **Apps without gestures** lists your apps to tick, and the strips stay away while a ticked app is in front. A pinned app pauses them as well, so the system's own unpin stays in reach.
 
@@ -42,12 +42,13 @@ It can't switch on HyperOS's own gesture navigation, since only the system is al
 
 HyperGesture follows your system language, or the per-app language setting, in English and Brazilian Portuguese.
 
-It also has Arabic, Bengali, Chinese (Simplified), Czech, Dutch, French, German, Hebrew, Hindi, Indonesian, Italian, Japanese, Polish, Romanian, Russian, Spanish, Thai, Turkish, Ukrainian, Urdu and Vietnamese, translated with DeepL. Native speakers are welcome to review them and contribute fixes to `app/src/main/res/values-<language>/strings.xml`.
+It also has Arabic, Bengali, Chinese (Simplified), Czech, Dutch, French, German, Hebrew, Hindi, Indonesian, Italian, Japanese, Polish, Romanian, Spanish, Thai, Turkish, Ukrainian, Urdu and Vietnamese, translated with DeepL. Russian comes from a fork, see Contributors. Native speakers are welcome to review them and contribute fixes to `app/src/main/res/values-<language>/strings.xml`.
 
 ## Contributors
 
 - Henrique Almeida ([@h3nc4](https://github.com/h3nc4)), author and maintainer
-- Victor Eduardo ([@victoresidoro](https://github.com/victoresidoro)), Circle to Search, the Control Center tile, edge to edge and wrapping labels
+- Victor Eduardo ([@victoresidoro](https://github.com/victoresidoro)), Circle to Search, the Control Center tile, edge to edge, wrapping labels, the settings backup, the side edge position, the creeping press rule, the bottom strip floor and the system snapshot of the Copy log
+- DNikulshin ([@DNikulshin](https://github.com/DNikulshin)), Russian translation, from the HyperGesture-ru fork
 
 Circle to Search starts the way [MiCTS](https://github.com/parallelcc/MiCTS) and [CTSLauncher](https://github.com/chenxiaolong/CTSLauncher) do. Everyone who has sent code is on [the contributors page](https://github.com/h3nc4/HyperGesture/graphs/contributors).
 

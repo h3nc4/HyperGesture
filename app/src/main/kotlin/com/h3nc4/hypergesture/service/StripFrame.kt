@@ -19,6 +19,7 @@ package com.h3nc4.hypergesture.service
 
 import android.view.Gravity
 import com.h3nc4.hypergesture.gesture.ScreenEdge
+import com.h3nc4.hypergesture.gesture.SidePosition
 
 /** A strip window's size and placement, with [y] measured down from the display top. */
 internal data class StripFrame(val widthPx: Int, val heightPx: Int, val gravity: Int, val y: Int = 0)
@@ -40,19 +41,36 @@ internal fun stripFrame(
         ScreenEdge.LEFT, ScreenEdge.RIGHT -> {
             val widthPx = thicknessPx + if (edge == ScreenEdge.LEFT) geometry.navLeftPx else geometry.navRightPx
             val horizontal = if (edge == ScreenEdge.LEFT) Gravity.START else Gravity.END
-            val topPx = (geometry.heightPx - sideLengthPx) / 2
+            val spare = geometry.heightPx - sideLengthPx
+            val topPx = when (layout.sidePosition) {
+                SidePosition.Top -> 0
+                SidePosition.Center -> spare / 2
+                SidePosition.Bottom -> spare
+            }
             if (keyboardTop == null || keyboardTop >= topPx + sideLengthPx) {
-                StripFrame(widthPx, sideLengthPx, horizontal or Gravity.CENTER_VERTICAL)
+                StripFrame(widthPx, sideLengthPx, horizontal or sideGravity(layout.sidePosition))
             } else {
                 StripFrame(widthPx, (keyboardTop - topPx).coerceAtLeast(1), horizontal or Gravity.TOP, topPx)
             }
         }
         ScreenEdge.BOTTOM -> StripFrame(
             (geometry.widthPx * layout.bottomLengthPercent / 100).coerceAtLeast(1),
-            if (keyboardTop == null) thicknessPx + geometry.navBottomPx else geometry.navBottomPx.coerceAtLeast(1),
+            if (keyboardTop == null) bottomHeightPx(thicknessPx, geometry) else geometry.navBottomPx.coerceAtLeast(1),
             Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL,
         )
     }
+}
+
+// Never under the system's own gesture zone, even when the inset reads zero.
+private fun bottomHeightPx(thicknessPx: Int, geometry: ScreenGeometry): Int =
+    maxOf(thicknessPx + geometry.navBottomPx, (SYSTEM_GESTURE_ZONE_DP * geometry.density).toInt())
+
+private const val SYSTEM_GESTURE_ZONE_DP = 52f
+
+private fun sideGravity(position: SidePosition): Int = when (position) {
+    SidePosition.Top -> Gravity.TOP
+    SidePosition.Center -> Gravity.CENTER_VERTICAL
+    SidePosition.Bottom -> Gravity.BOTTOM
 }
 
 /** Where the keyboard starts, in display rows, or null while none is shown. */
