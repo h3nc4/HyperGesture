@@ -17,25 +17,37 @@
 
 package com.h3nc4.hypergesture.diagnostics
 
+import com.h3nc4.hypergesture.pause.PauseReason
+
 // A fall from a steady status into STOPPED or DEGRADED waits graceMs before home shows it,
 // because a rebind or a strip reinstall passes through both for a moment.
-class StatusSettle(private val graceMs: Long, initial: ServiceStatus) {
+// The pause reasons ride with the shown status. A held PAUSED keeps the reasons it was read with.
+class StatusSettle(
+    private val graceMs: Long,
+    initial: ServiceStatus,
+    initialReasons: Set<PauseReason> = emptySet(),
+) {
 
     var shown: ServiceStatus = initial
+        private set
+
+    /** The reasons read with [shown], empty unless it is PAUSED. */
+    var shownReasons: Set<PauseReason> = if (initial == ServiceStatus.PAUSED) initialReasons else emptySet()
         private set
 
     private var faultSince: Long? = null
 
     /** Returns how long until the read is due again, or null. [heldMs] is how long the caller saw it hold. */
-    fun offer(read: ServiceStatus, nowMs: Long, heldMs: Long = 0): Long? {
-        if (!read.isFault() || shown.isFault()) return settle(read)
+    fun offer(read: ServiceStatus, nowMs: Long, heldMs: Long = 0, reasons: Set<PauseReason> = emptySet()): Long? {
+        if (!read.isFault() || shown.isFault()) return settle(read, reasons)
         val since = faultSince ?: (nowMs - heldMs).also { faultSince = it }
         val left = since + graceMs - nowMs
-        return if (left > 0) left else settle(read)
+        return if (left > 0) left else settle(read, reasons)
     }
 
-    private fun settle(read: ServiceStatus): Long? {
+    private fun settle(read: ServiceStatus, reasons: Set<PauseReason>): Long? {
         shown = read
+        shownReasons = if (read == ServiceStatus.PAUSED) reasons else emptySet()
         faultSince = null
         return null
     }
