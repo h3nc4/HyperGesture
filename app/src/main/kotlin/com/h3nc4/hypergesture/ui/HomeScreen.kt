@@ -28,7 +28,7 @@ import com.h3nc4.hypergesture.update.UpdateViewModel
 @Composable
 internal fun HomeScreen(model: AppModel, updates: UpdateViewModel, onOpen: (Screen) -> Unit) {
     val updateState by updates.state.collectAsState()
-    StatusBlock(model.status, model.configuration, model.diagnostics.pauseReasons)
+    StatusBlock(model.status, model.configuration, model.pauseReasons)
     SetupGroup(model) { onOpen(Screen.SETUP) }
 
     SectionHeader(stringResource(R.string.section_features))
