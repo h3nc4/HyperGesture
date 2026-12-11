@@ -61,7 +61,8 @@ while getopts 'a:bp:kh' opt; do
 done
 shift $((OPTIND - 1))
 
-all_suites='navigation app-switch back-revert status-refresh circle-to-search landscape-confirm pause exclude-apps pinned-apps stop-notice navigation-keeper keyguard other-edges shared-touch recents-lock screen-repair service-restore service-restore-on keyboard languages'
+# keyboard stays ahead of other-edges and shared-touch, since the release APK misses a keyboard on an emulator they drove.
+all_suites='navigation app-switch back-revert status-refresh circle-to-search landscape-confirm pause exclude-apps pinned-apps stop-notice navigation-keeper keyguard keyboard other-edges shared-touch recents-lock screen-repair service-restore service-restore-on languages'
 suites="${all_suites}"
 if [ "$#" -gt 0 ]; then
   suites="$*"
