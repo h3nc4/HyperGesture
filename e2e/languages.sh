@@ -34,9 +34,9 @@ RES_DIR='app/src/main/res'
 SCREENS_KT='app/src/main/kotlin/com/h3nc4/hypergesture/ui/MainActivity.kt'
 
 # One line per Screen: its name, the home row that opens it and the tags of which any one marks it. A tag ending
-# in an underscore is a prefix. Setup and About have no tag of their own that every device shows, so they take the back arrow.
+# in an underscore is a prefix. About has no tag of its own that every device shows, so it takes the back arrow.
 SCREEN_TABLE='HOME - service_status
-SETUP row_setup nav_back
+SETUP row_setup screen_setup
 APP_SWITCHING row_app_switching usage_access
 CIRCLE_TO_SEARCH row_circle_to_search switch_circle_to_search
 UPDATES row_updates screen_updates
