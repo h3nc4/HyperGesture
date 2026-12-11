@@ -44,6 +44,7 @@
     <string name="status_working_body_left">חזרה מהצד השמאלי, \'דף הבית\' ו\'פעולות אחרונות\' מהחלק התחתון.</string>
     <string name="status_working_body_right">חזרה מהצד הימני, \'דף הבית\' ו\'פעולות אחרונות\' מהחלק התחתון.</string>
     <string name="status_working_body_bottom">\"דף הבית\" ו\"פעילויות אחרונות\" בתחתית המסך.</string>
+    <string name="status_working_body_no_bottom">רק הקצוות שהשארת פעילים עובדים.</string>
     <string name="action_turn_on">הפעל</string>
     <string name="action_fix">תיקון</string>
 
@@ -216,6 +217,7 @@
     <string name="label_edge_width">רוחב הקצה</string>
     <string name="label_left_edge_back">הקצה השמאלי</string>
     <string name="label_right_edge_back">הקצה הימני</string>
+    <string name="label_bottom_edge">הקצה התחתון</string>
     <string name="label_landscape_confirm">אשר במצב אופקי</string>
     <string name="label_landscape_confirm_body">החלק כלפי מעלה פעמיים כדי לצאת מאפליקציה במצב רוחב</string>
     <string name="label_pause_in_landscape">השהיה במצב רוחב</string>

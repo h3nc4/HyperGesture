@@ -44,6 +44,7 @@
     <string name="status_working_body_left">Torna indietro dal lato sinistro, \"Home\" e \"Recenti\" dalla parte inferiore.</string>
     <string name="status_working_body_right">Dal lato destro, \"Home\" e \"Recenti\" in basso.</string>
     <string name="status_working_body_bottom">Home e \"Recenti\" in basso.</string>
+    <string name="status_working_body_no_bottom">Sono attivi solo i bordi che hai lasciato attivati.</string>
     <string name="action_turn_on">Accendi</string>
     <string name="action_fix">Correggi</string>
 
@@ -213,6 +214,7 @@
     <string name="label_edge_width">Larghezza del bordo</string>
     <string name="label_left_edge_back">Bordo sinistro</string>
     <string name="label_right_edge_back">Bordo destro</string>
+    <string name="label_bottom_edge">Bordo inferiore</string>
     <string name="label_landscape_confirm">Conferma in modalità orizzontale</string>
     <string name="label_landscape_confirm_body">Scorri due volte verso l\'alto per uscire da un\'app in modalità orizzontale</string>
     <string name="label_pause_in_landscape">Pausa nel paesaggio</string>

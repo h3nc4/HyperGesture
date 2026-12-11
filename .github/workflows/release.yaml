@@ -149,7 +149,7 @@ jobs:
           - name: 3
             suites: service-restore-on landscape-confirm
           - name: 4
-            suites: status-refresh back-revert
+            suites: status-refresh back-revert bottom-edge
           - name: 5
             suites: circle-to-search service-restore
           - name: 6

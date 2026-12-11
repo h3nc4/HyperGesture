@@ -44,6 +44,7 @@
     <string name="status_working_body_left">بائیں جانب سے واپس، نیچے سے ہوم اور حالیہ۔</string>
     <string name="status_working_body_right">دائیں جانب سے واپس، نیچے سے گھر اور حالیہ۔</string>
     <string name="status_working_body_bottom">گھر اور حالیہ نیچے سے۔</string>
+    <string name="status_working_body_no_bottom">صرف وہ کنارے فعال ہیں جو آپ نے آن چھوڑے ہیں۔</string>
     <string name="action_turn_on">آن کریں</string>
     <string name="action_fix">ٹھیک کریں</string>
 
@@ -210,6 +211,7 @@
     <string name="label_edge_width">کنارے کی چوڑائی</string>
     <string name="label_left_edge_back">بائیں کنارے</string>
     <string name="label_right_edge_back">دایاں کنارہ</string>
+    <string name="label_bottom_edge">نچلا کنارہ</string>
     <string name="label_landscape_confirm">منظرنامے میں تصدیق کریں</string>
     <string name="label_landscape_confirm_body">لینڈسکیپ ایپ چھوڑنے کے لیے دو بار اوپر سوائپ کریں۔</string>
     <string name="label_pause_in_landscape">منظر میں وقفہ</string>

@@ -44,6 +44,7 @@
     <string name="status_working_body_left">Volver desde el lado izquierdo; Inicio y Recientes desde la parte de abajo.</string>
     <string name="status_working_body_right">De vuelta desde el lado derecho; «Inicio» y «Recientes» desde la parte de abajo.</string>
     <string name="status_working_body_bottom">Inicio y Recientes desde abajo.</string>
+    <string name="status_working_body_no_bottom">Solo están activos los bordes que dejaste activados.</string>
     <string name="action_turn_on">Activa</string>
     <string name="action_fix">Arreglar</string>
 
@@ -213,6 +214,7 @@
     <string name="label_edge_width">Ancho del borde</string>
     <string name="label_left_edge_back">Borde izquierdo</string>
     <string name="label_right_edge_back">Borde derecho</string>
+    <string name="label_bottom_edge">Borde inferior</string>
     <string name="label_landscape_confirm">Confirma en modo horizontal</string>
     <string name="label_landscape_confirm_body">Desliza dos veces hacia arriba para salir de una app en modo horizontal</string>
     <string name="label_pause_in_landscape">Pausa en el paisaje</string>

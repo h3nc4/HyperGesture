@@ -44,6 +44,7 @@
     <string name="status_working_body_left">Nút quay lại ở bên trái, nút Trang chủ và Các mục gần đây ở phía dưới.</string>
     <string name="status_working_body_right">Nút quay lại ở bên phải, nút Trang chủ và Các mục gần đây ở phía dưới.</string>
     <string name="status_working_body_bottom">Màn hình chính và Danh sách gần đây ở phía dưới.</string>
+    <string name="status_working_body_no_bottom">Chỉ các cạnh bạn để bật mới hoạt động.</string>
     <string name="action_turn_on">Bật lên</string>
     <string name="action_fix">Sửa lỗi</string>
 
@@ -207,6 +208,7 @@
     <string name="label_edge_width">Chiều rộng mép</string>
     <string name="label_left_edge_back">Mép trái</string>
     <string name="label_right_edge_back">Cạnh phải</string>
+    <string name="label_bottom_edge">Cạnh dưới</string>
     <string name="label_landscape_confirm">Xác nhận ở chế độ ngang</string>
     <string name="label_landscape_confirm_body">Vuốt lên hai lần để thoát khỏi ứng dụng ở chế độ ngang</string>
     <string name="label_pause_in_landscape">Tạm dừng ở chế độ ngang</string>

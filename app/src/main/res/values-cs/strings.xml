@@ -44,6 +44,7 @@
     <string name="status_working_body_left">Zpět z levé strany, Domů a Poslední z dolní části.</string>
     <string name="status_working_body_right">Zpět z pravé strany, Domů a Nedávné z dolní části.</string>
     <string name="status_working_body_bottom">Domovská stránka a Poslední položky ze spodní části obrazovky.</string>
+    <string name="status_working_body_no_bottom">Aktivní jsou jen okraje, které jsi nechal zapnuté.</string>
     <string name="action_turn_on">Zapnout</string>
     <string name="action_fix">Opravit</string>
 
@@ -216,6 +217,7 @@
     <string name="label_edge_width">Šířka hrany</string>
     <string name="label_left_edge_back">Levý okraj</string>
     <string name="label_right_edge_back">Pravý okraj</string>
+    <string name="label_bottom_edge">Spodní okraj</string>
     <string name="label_landscape_confirm">Potvrďte v režimu na šířku</string>
     <string name="label_landscape_confirm_body">Dvakrát přejeďte prstem nahoru, abyste opustili aplikaci v režimu na šířku</string>
     <string name="label_pause_in_landscape">Pauza v krajině</string>

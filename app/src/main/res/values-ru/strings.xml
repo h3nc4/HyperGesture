@@ -44,6 +44,7 @@
     <string name="status_working_body_left">«Назад» — от левого края, «Домой» и «Недавние» — снизу.</string>
     <string name="status_working_body_right">«Назад» — от правого края, «Домой» и «Недавние» — снизу.</string>
     <string name="status_working_body_bottom">«Домой» и «Недавние» — снизу.</string>
+    <string name="status_working_body_no_bottom">Работают только те края, которые ты оставил включёнными.</string>
     <string name="action_turn_on">Включить</string>
     <string name="action_fix">Исправить</string>
 
@@ -212,6 +213,7 @@
     <string name="label_edge_width">Ширина края</string>
     <string name="label_left_edge_back">Левый край</string>
     <string name="label_right_edge_back">Правый край</string>
+    <string name="label_bottom_edge">Нижний край</string>
     <string name="label_landscape_confirm">Подтверждение в альбомной ориентации</string>
     <string name="label_landscape_confirm_body">Смахните вверх дважды, чтобы выйти из приложения в альбомной ориентации</string>
     <string name="label_pause_in_landscape">Пауза в альбомной ориентации</string>

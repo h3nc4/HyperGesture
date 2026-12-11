@@ -124,7 +124,7 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         cancelRetry = { handler.removeCallbacksAndMessages(INSTALL_RETRY_TOKEN) },
         onFailure = { FailureLog.record(this, "installOverlay", it) },
         onAttached = ::onInstalled,
-        paused = { pause.paused },
+        paused = { pause.paused || !configuration.anyEdgeEnabled },
     )
     private val connectionLoss = ConnectionLoss()
 
@@ -390,7 +390,8 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
             Log.i(TAG, if (reasons.isEmpty()) "STRIPS_RESUMED" else "STRIPS_PAUSED ${reasons.joinToString()}")
         }
         pauseState.value = reasons
-        stripsState.value = attached
+        // Every edge off is a choice, so no strip count is not a fault.
+        stripsState.value = if (configuration.anyEdgeEnabled) attached else null
         if (changed || pauseChanged) GestureTileService.requestRefresh(this)
         if (pauseChanged) PauseTileService.requestRefresh(this)
     }
@@ -402,7 +403,7 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         lastGeometry = geometry
         pause.set(PauseReason.LANDSCAPE, configuration.pauseInLandscape && geometry.landscape)
         pause.set(PauseReason.PINNED, lockTask.check())
-        if (pause.paused) {
+        if (pause.paused || !configuration.anyEdgeEnabled) {
             overlay.remove()
             return 0
         }
