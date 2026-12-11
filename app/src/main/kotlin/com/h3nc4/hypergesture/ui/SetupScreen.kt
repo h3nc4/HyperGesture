@@ -17,6 +17,7 @@
 
 package com.h3nc4.hypergesture.ui
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
@@ -24,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -33,21 +35,23 @@ import com.h3nc4.hypergesture.setup.SetupStep
 @Composable
 internal fun SetupScreen(model: AppModel) {
     val checklist = model.checklist
-    SectionHeader(stringResource(R.string.setup_group_required))
-    SetupRows(checklist.required, model)
-    SectionHeader(stringResource(R.string.setup_group_recommended))
-    SetupRows(checklist.recommended, model)
-    KeepNavigationRow(model, checklist.keeperWaitsOn(model.keeperEnabled))
-    RestoreServiceRow(model)
-    FootNote(
-        stringResource(
-            if (model.diagnostics.navigationIntegrationAvailable) {
-                R.string.setup_footer_hyperos
-            } else {
-                R.string.setup_footer
-            },
-        ),
-    )
+    Column(modifier = Modifier.testTag(TestTags.SCREEN_SETUP)) {
+        SectionHeader(stringResource(R.string.setup_group_required))
+        SetupRows(checklist.required, model)
+        SectionHeader(stringResource(R.string.setup_group_recommended))
+        SetupRows(checklist.recommended, model)
+        KeepNavigationRow(model, checklist.keeperWaitsOn(model.keeperEnabled))
+        RestoreServiceRow(model)
+        FootNote(
+            stringResource(
+                if (model.diagnostics.navigationIntegrationAvailable) {
+                    R.string.setup_footer_hyperos
+                } else {
+                    R.string.setup_footer
+                },
+            ),
+        )
+    }
 }
 
 /** Outside the checklist, since it is an opt-in that needs a computer once. */
