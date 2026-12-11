@@ -44,6 +44,7 @@
     <string name="status_working_body_left">Retour depuis le côté gauche, « Accueil » et « Récents » depuis le bas.</string>
     <string name="status_working_body_right">Retour depuis le côté droit, « Accueil » et « Récents » depuis le bas.</string>
     <string name="status_working_body_bottom">Accueil et « Récents » en bas de l\'écran.</string>
+    <string name="status_working_body_no_bottom">Seuls les bords que tu as laissés activés sont actifs.</string>
     <string name="action_turn_on">Allumer</string>
     <string name="action_fix">Corriger</string>
 
@@ -213,6 +214,7 @@
     <string name="label_edge_width">Largeur du bord</string>
     <string name="label_left_edge_back">Bord gauche</string>
     <string name="label_right_edge_back">Bord droit</string>
+    <string name="label_bottom_edge">Bord inférieur</string>
     <string name="label_landscape_confirm">Confirmer en mode paysage</string>
     <string name="label_landscape_confirm_body">Fais glisser deux fois vers le haut pour quitter une appli en mode paysage</string>
     <string name="label_pause_in_landscape">Pause en mode paysage</string>

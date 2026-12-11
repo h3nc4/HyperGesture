@@ -44,6 +44,7 @@
     <string name="status_working_body_left">Voltar pelo lado esquerdo; Página inicial e Recentes na parte de baixo.</string>
     <string name="status_working_body_right">Voltar pelo lado direito; “Página inicial” e “Recentes” na parte de baixo.</string>
     <string name="status_working_body_bottom">“Página inicial” e “Recentes” na parte de baixo.</string>
+    <string name="status_working_body_no_bottom">Só as bordas que você deixou ativadas estão ativas.</string>
     <string name="action_turn_on">Ligar</string>
     <string name="action_fix">Corrigir</string>
 
@@ -213,6 +214,7 @@
     <string name="label_edge_width">Largura da borda</string>
     <string name="label_left_edge_back">Borda esquerda</string>
     <string name="label_right_edge_back">Borda direita</string>
+    <string name="label_bottom_edge">Borda inferior</string>
     <string name="label_landscape_confirm">Confirme no modo paisagem</string>
     <string name="label_landscape_confirm_body">Deslize para cima duas vezes para sair de um aplicativo em modo paisagem</string>
     <string name="label_pause_in_landscape">Pausar no modo paisagem</string>

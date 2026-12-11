@@ -44,6 +44,7 @@
     <string name="status_working_body_left">Sol taraftan geri dön, alt kısımdan Ana Sayfa ve Son Kullanılanlar.</string>
     <string name="status_working_body_right">Sağ taraftan geri dön, alt kısımdan “Ana Sayfa” ve “Son Kullanılanlar”.</string>
     <string name="status_working_body_bottom">Alt kısımdan “Ana Sayfa” ve “Son Kullanılanlar”.</string>
+    <string name="status_working_body_no_bottom">Yalnızca açık bıraktığınız kenarlar etkin.</string>
     <string name="action_turn_on">Aç</string>
     <string name="action_fix">Düzelt</string>
 
@@ -210,6 +211,7 @@
     <string name="label_edge_width">Kenar genişliği</string>
     <string name="label_left_edge_back">Sol kenar</string>
     <string name="label_right_edge_back">Sağ kenar</string>
+    <string name="label_bottom_edge">Alt kenar</string>
     <string name="label_landscape_confirm">Yatay modda onaylayın</string>
     <string name="label_landscape_confirm_body">Yatay moddaki bir uygulamadan çıkmak için iki kez yukarı kaydırın</string>
     <string name="label_pause_in_landscape">Yatay modda duraklatma</string>

@@ -81,6 +81,7 @@ data class GestureConfiguration(
     val appSwitchEnabled: Boolean = false,
     val leftEdgeBackEnabled: Boolean = true,
     val rightEdgeBackEnabled: Boolean = true,
+    val bottomGestureEnabled: Boolean = true,
     val hapticFeedbackEnabled: Boolean = true,
     /** On by default, as HyperOS asks for a second bottom swipe in a landscape app. */
     val landscapeConfirmEnabled: Boolean = true,
@@ -100,6 +101,9 @@ data class GestureConfiguration(
     /** Read from the device at runtime and never persisted. */
     val platform: PlatformDefaults = PlatformDefaults(),
 ) {
+    val anyEdgeEnabled: Boolean
+        get() = leftEdgeBackEnabled || rightEdgeBackEnabled || bottomGestureEnabled
+
     val effectiveCircleToSearchHoldMs: Long
         get() = if (circleToSearchFollowsSystemTiming) {
             platform.longPressTimeoutMs
@@ -112,6 +116,7 @@ data class GestureConfiguration(
         edgeWidthDp = source.edgeWidthDp,
         leftEdgeBackEnabled = source.leftEdgeBackEnabled,
         rightEdgeBackEnabled = source.rightEdgeBackEnabled,
+        bottomGestureEnabled = source.bottomGestureEnabled,
         landscapeConfirmEnabled = source.landscapeConfirmEnabled,
         pauseInLandscape = source.pauseInLandscape,
         bottomYieldsToKeyboard = source.bottomYieldsToKeyboard,

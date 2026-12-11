@@ -425,14 +425,15 @@ geometry() {
 # What the app shows, read through uiautomator.
 
 # strips_back_since <marker> - the service reconnected after that log line and its strips went up,
-# or stayed down for a pause. An unbind after a reconnect, as a retried dump causes, starts the wait over.
+# or stayed down for a pause. An unbind after a reconnect starts the wait over.
+# LAST_STRIP names the strip installed last, RIGHT while the bottom edge is off.
 strips_back_since() {
-  "${ADB_BIN}" logcat -d -s HyperGesture:I HyperGestureE2E:I 2>/dev/null | tr -d '\r' | awk -v mark="$1" '
+  "${ADB_BIN}" logcat -d -s HyperGesture:I HyperGestureE2E:I 2>/dev/null | tr -d '\r' | awk -v mark="$1" -v last="${LAST_STRIP:-BOTTOM}" '
     index($0, mark) { seen = 1; next }
     !seen { next }
     /SERVICE_UNBIND|SERVICE_DESTROY/ { connected = 0; up = 0 }
     /SERVICE_CONNECTED/ { connected = 1; up = 0 }
-    connected && /strip BOTTOM installed|STRIPS_PAUSED/ { up = 1 }
+    connected && (index($0, "strip " last " installed") || /STRIPS_PAUSED/) { up = 1 }
     END { exit up ? 0 : 1 }'
 }
 

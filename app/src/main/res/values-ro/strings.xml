@@ -44,6 +44,7 @@
     <string name="status_working_body_left">Înapoi din partea stângă, Acasă și Recente din partea de jos.</string>
     <string name="status_working_body_right">Înapoi din partea dreaptă, „Acasă” și „Recente” din partea de jos.</string>
     <string name="status_working_body_bottom">„Acasă” și „Recente” din partea de jos.</string>
+    <string name="status_working_body_no_bottom">Sunt active doar marginile pe care le-ai lăsat activate.</string>
     <string name="action_turn_on">Pornește</string>
     <string name="action_fix">Remediere</string>
 
@@ -213,6 +214,7 @@
     <string name="label_edge_width">Lățimea muchiei</string>
     <string name="label_left_edge_back">Marginea stângă</string>
     <string name="label_right_edge_back">Marginea din dreapta</string>
+    <string name="label_bottom_edge">Marginea de jos</string>
     <string name="label_landscape_confirm">Confirmă în modul peisaj</string>
     <string name="label_landscape_confirm_body">Glisează de două ori în sus pentru a ieși dintr-o aplicație în modul peisaj</string>
     <string name="label_pause_in_landscape">Pauză în modul peisaj</string>

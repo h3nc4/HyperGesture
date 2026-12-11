@@ -18,6 +18,8 @@
 package com.h3nc4.hypergesture.gesture
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GestureSettingsResetTest {
@@ -35,6 +37,7 @@ class GestureSettingsResetTest {
         appSwitchEnabled = true,
         leftEdgeBackEnabled = false,
         rightEdgeBackEnabled = false,
+        bottomGestureEnabled = false,
         hapticFeedbackEnabled = false,
         landscapeConfirmEnabled = false,
         pauseInLandscape = true,
@@ -58,6 +61,16 @@ class GestureSettingsResetTest {
         )
 
         assertEquals(expected, customised.withGestureSettingsOf(defaults))
+    }
+
+    @Test
+    fun `any edge is enabled until all three are off`() {
+        assertTrue(defaults.anyEdgeEnabled)
+        val bottomOnly = defaults.copy(leftEdgeBackEnabled = false, rightEdgeBackEnabled = false)
+        assertTrue(bottomOnly.anyEdgeEnabled)
+        assertFalse(bottomOnly.copy(bottomGestureEnabled = false).anyEdgeEnabled)
+        val rightOnly = defaults.copy(leftEdgeBackEnabled = false, bottomGestureEnabled = false)
+        assertTrue(rightOnly.anyEdgeEnabled)
     }
 
     @Test

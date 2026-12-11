@@ -68,6 +68,7 @@ class GestureSettingsRepository internal constructor(
             if (overrides.appSwitchEnabled == null) preferences[APP_SWITCH] = updated.appSwitchEnabled
             preferences[LEFT_EDGE_BACK] = updated.leftEdgeBackEnabled
             preferences[RIGHT_EDGE_BACK] = updated.rightEdgeBackEnabled
+            preferences[BOTTOM_GESTURE] = updated.bottomGestureEnabled
             preferences[HAPTIC_FEEDBACK] = updated.hapticFeedbackEnabled
             preferences[LANDSCAPE_CONFIRM] = updated.landscapeConfirmEnabled
             preferences[PAUSE_IN_LANDSCAPE] = updated.pauseInLandscape
@@ -98,6 +99,7 @@ class GestureSettingsRepository internal constructor(
             appSwitchEnabled = overrides.appSwitchEnabled ?: (preferences[APP_SWITCH] ?: defaults.appSwitchEnabled),
             leftEdgeBackEnabled = preferences[LEFT_EDGE_BACK] ?: defaults.leftEdgeBackEnabled,
             rightEdgeBackEnabled = preferences[RIGHT_EDGE_BACK] ?: defaults.rightEdgeBackEnabled,
+            bottomGestureEnabled = preferences[BOTTOM_GESTURE] ?: defaults.bottomGestureEnabled,
             hapticFeedbackEnabled = preferences[HAPTIC_FEEDBACK] ?: defaults.hapticFeedbackEnabled,
             landscapeConfirmEnabled =
                 preferences[LANDSCAPE_CONFIRM] ?: defaults.landscapeConfirmEnabled,
@@ -128,6 +130,7 @@ class GestureSettingsRepository internal constructor(
         val APP_SWITCH = booleanPreferencesKey("app_switch_enabled")
         val LEFT_EDGE_BACK = booleanPreferencesKey("left_edge_back_enabled")
         val RIGHT_EDGE_BACK = booleanPreferencesKey("right_edge_back_enabled")
+        val BOTTOM_GESTURE = booleanPreferencesKey("bottom_gesture_enabled")
         val HAPTIC_FEEDBACK = booleanPreferencesKey("haptic_feedback_enabled")
         val LANDSCAPE_CONFIRM = booleanPreferencesKey("landscape_confirm_enabled")
         val PAUSE_IN_LANDSCAPE = booleanPreferencesKey("pause_in_landscape")

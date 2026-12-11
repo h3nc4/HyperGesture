@@ -141,7 +141,7 @@ jobs:
           - shard: 8
             suites: pause-keeper service-restore
           - shard: 9
-            suites: pause status-refresh
+            suites: pause status-refresh bottom-edge
     steps:
       - name: Run actions/checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
