@@ -69,6 +69,8 @@ class GestureSettingsResetTest {
         val bottomOnly = defaults.copy(leftEdgeBackEnabled = false, rightEdgeBackEnabled = false)
         assertTrue(bottomOnly.anyEdgeEnabled)
         assertFalse(bottomOnly.copy(bottomGestureEnabled = false).anyEdgeEnabled)
+        val rightOnly = defaults.copy(leftEdgeBackEnabled = false, bottomGestureEnabled = false)
+        assertTrue(rightOnly.anyEdgeEnabled)
     }
 
     @Test
