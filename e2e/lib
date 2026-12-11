@@ -231,6 +231,10 @@ open_test_app() {
       grep -qE "mCurrentFocus.*${PKG}"; then
       break
     fi
+    # A launch that lands while the launcher is still animating is dropped, and the wait then times out.
+    if [ $((focus_try % 5)) -eq 0 ]; then
+      "${ADB_BIN}" shell monkey -p "${PKG}" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+    fi
     sleep 1
     focus_try=$((focus_try + 1))
   done
