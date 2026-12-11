@@ -100,6 +100,7 @@
     <string name="outcome_failed">Não foi possível abrir a tela: %1$s</string>
     <string name="label_keep_navigation">Mantenha a barra oculta</string>
     <string name="keep_navigation_body">O HyperOS mostra a barra de novo depois de reiniciar o sistema ou trocar o launcher. Isso a esconde de novo toda vez que o serviço estiver em execução.</string>
+    <string name="keep_navigation_force_stop_body">Depois de forçar o encerramento, o celular fica sem a barra de navegação e sem gestos até você abrir o HyperGesture na lista de aplicativos.</string>
     <string name="keep_navigation_grant_body">O HyperOS mostra a barra de novo depois de reiniciar o aparelho ou trocar o launcher. Para que o HyperGesture a esconda de novo, execute isso uma vez em um computador com a depuração USB ativada. A Xiaomi também precisa ter a depuração USB (Configurações de segurança) ativada.</string>
     <string name="label_restore_service">Reativar os gestos</string>
     <string name="restore_service_body">O HyperOS pode desativar o HyperGesture em “Acessibilidade”, por exemplo, no modo “Ultra Economizador de Bateria”. Isso reativa o recurso. Para desativar os gestos por conta própria, desative essa opção primeiro ou desative o HyperGesture duas vezes em um minuto.</string>
@@ -206,6 +207,10 @@
     <string name="label_sides_yield_to_keyboard">Desativar gestos laterais com o teclado aberto</string>
     <string name="label_sides_yield_to_keyboard_body">As faixas saem do caminho para as teclas das bordas laterais funcionarem normalmente. Desativado, dá para deslizar para fora do teclado, mas as teclas da borda podem atrasar</string>
     <string name="section_edges">Bordas</string>
+    <string name="section_side_position">Posição das bordas laterais</string>
+    <string name="side_position_top">Parte superior da tela</string>
+    <string name="side_position_middle">No meio da tela</string>
+    <string name="side_position_bottom">Parte inferior da tela</string>
     <string name="label_edge_width">Largura da borda</string>
     <string name="label_left_edge_back">Borda esquerda</string>
     <string name="label_right_edge_back">Borda direita</string>
@@ -225,6 +230,18 @@
     <string name="value_ms">%1$d ms</string>
     <string name="action_reset_defaults">Redefinir para os padrões</string>
     <string name="snackbar_reset">Redefinir configurações de gestos</string>
+    <string name="section_backup">Fazer backup das configurações</string>
+    <string name="action_backup_export">Exportar</string>
+    <string name="action_backup_import">Importar</string>
+    <string name="backup_exported">As configurações foram salvas no arquivo que você escolheu.</string>
+    <string name="backup_export_failed">Não foi possível salvar o arquivo de configurações.</string>
+    <string name="backup_imported">Configurações restauradas.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">Configurações restauradas. %1$d valor no arquivo foi ignorado porque não era válido.</item>
+        <item quantity="many">Configurações restauradas. %1$d valores no arquivo foram ignorados porque não eram válidos.</item>
+        <item quantity="other">Configurações restauradas. %1$d valores no arquivo foram ignorados porque não eram válidos.</item>
+    </plurals>
+    <string name="backup_import_invalid">Esse não é um arquivo de configurações do HyperGesture.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Verifique se há atualizações</string>

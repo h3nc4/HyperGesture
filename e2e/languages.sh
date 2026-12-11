@@ -49,6 +49,8 @@ sdk="$("${ADB_BIN}" shell getprop ro.build.version.sdk | tr -d '\r')"
 base_pid=''
 language_dirty=''
 battery_allowed=''
+on_home=''
+ROW_NODES=''
 
 # Home shows the Setup row once the required steps are done, and the battery step is one of them. Exempting
 # the app from battery optimisation is how a device does it without a tap, and the cleanup undoes it.
@@ -58,6 +60,21 @@ allow_battery() {
   fi
   "${ADB_BIN}" shell cmd deviceidle whitelist "+${PKG}" >/dev/null 2>&1 || true
   battery_allowed=1
+}
+
+# Home reads the battery exemption when it resumes, so the first Setup visit of a run would scroll past a row that
+# is not there yet. Waiting for the row here costs one launch, where that visit costs a minute.
+await_setup_row() {
+  setup_try=1
+  while [ "${setup_try}" -le 4 ]; do
+    open_home
+    # shellcheck disable=SC2310 # a row not there yet is the signal to launch again
+    if has_tag "${HOME_NODES}" row_setup; then
+      return 0
+    fi
+    setup_try=$((setup_try + 1))
+  done
+  echo "   no Setup row on home after the battery exemption" >&2
 }
 
 app_locale() {
@@ -143,13 +160,21 @@ drag_menu() {
 # The menu keeps its scroll position and uiautomator lists only the visible items, so the search starts at the top.
 choose_option() {
   pick_try=1
+  menu_wait=0
   while [ "${pick_try}" -le 14 ]; do
     pick_nodes="$(ui_nodes)"
     pick_menu="$(node_with "${pick_nodes}" language_menu)"
     if [ -z "${pick_menu}" ]; then
+      # the first menu of a run can take longer to draw than a dump to read
+      menu_wait=$((menu_wait + 1))
+      if [ "${menu_wait}" -le 3 ]; then
+        sleep 1
+        continue
+      fi
       echo "   the language menu is not open" >&2
       return 1
     fi
+    menu_wait=0
     pick_node="$(node_with "${pick_nodes}" "language_option_$1")"
     if [ -n "${pick_node}" ]; then
       tap_node "${pick_node}"
@@ -191,17 +216,40 @@ await_locale() {
   return 1
 }
 
+# tap_row <tag> - taps a row of the screen in front. A row the last dump of that screen showed clear of the
+# bottom strip is tapped from that dump, since a screen Back returns to is as it was left.
+tap_row() {
+  row_node="$(node_with "${ROW_NODES:-}" "$1")"
+  if [ -n "${row_node}" ]; then
+    row_bounds="$(node_bounds "${row_node}")"
+    row_size="$(screen_size)"
+    # shellcheck disable=SC2086 # the four bounds are meant to split
+    set -- "$1" ${row_bounds}
+    if [ -n "${3:-}" ] && [ $((($3 + $5) / 2)) -lt $((${row_size#*x} - 260)) ]; then
+      tap_node "${row_node}"
+      return 0
+    fi
+  fi
+  # shellcheck disable=SC2310 # a failure is reported by the caller
+  row_node="$(find_id "$1")" || return 1
+  ROW_NODES="$(cat "${LOG_DIR}/found_nodes" 2>/dev/null || true)"
+  tap_node "${row_node}"
+}
+
 select_language() {
   language_dirty=1
+  on_home=''
   # The button sits in the top bar of home, and every locale ends on a screen that went back to home.
   home_bar_nodes="$(ui_nodes)"
   # shellcheck disable=SC2310 # no button in front is the signal to go home
   if ! has_tag "${home_bar_nodes}" language_button; then
     open_home
+    home_bar_nodes="${HOME_NODES}"
   fi
+  ROW_NODES="${home_bar_nodes}"
   # shellcheck disable=SC2310 # a failure is reported by the caller
-  tap_id language_button || return 1
-  sleep 1
+  tap_row language_button || return 1
+  sleep 0.5
   # shellcheck disable=SC2310 # a failure is reported by the caller
   choose_option "$1" || return 1
   await_locale "$1"
@@ -271,26 +319,34 @@ check_alive() {
 visit_screen() {
   visit_try=1
   while [ "${visit_try}" -le 3 ]; do
-    if [ "$3" = '-' ]; then
+    if [ -z "${on_home}" ] || [ "${visit_try}" -gt 1 ]; then
       open_home
       visit_nodes="${HOME_NODES}"
-    else
-      open_screen "$3"
+      ROW_NODES="${HOME_NODES}"
+    fi
+    if [ "$3" != '-' ]; then
+      # shellcheck disable=SC2310 # a missing row is reported by the tag check below
+      tap_row "$3" || echo "   no '$3' row on home" >&2
+      sleep 0.5
       visit_nodes="$(ui_nodes)"
     fi
+    on_home=''
     scroll_try=1
     while [ "${scroll_try}" -le 6 ]; do
       # shellcheck disable=SC2310 # a missing tag sends it to the next try
       if has_any_tag "${visit_nodes}" "$4" && { [ "$3" = '-' ] || has_tag "${visit_nodes}" nav_back; }; then
         check_alive "$1 $2"
         "${ADB_BIN}" shell input keyevent KEYCODE_BACK >/dev/null
+        sleep 0.7
+        on_home=1
         return 0
       fi
-      if [ "$3" = '-' ]; then
+      # shellcheck disable=SC2310 # no back arrow means the tap missed and the screen is still home
+      if [ "$3" = '-' ] || ! has_tag "${visit_nodes}" nav_back; then
         break
       fi
       scroll_app down
-      sleep 1
+      sleep 0.5
       visit_nodes="$(ui_nodes)"
       scroll_try=$((scroll_try + 1))
     done
@@ -378,6 +434,7 @@ fi
 screen_total="$(line_count "${SCREEN_TABLE}")"
 locale_total="$(line_count "${declared}")"
 allow_battery
+await_setup_row
 suite_start="$(date +%s)"
 "${ADB_BIN}" shell log -t HyperGestureE2E "languages ${locale_total} locales" >/dev/null 2>&1 || true
 

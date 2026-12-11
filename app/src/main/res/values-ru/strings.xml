@@ -102,6 +102,7 @@
     <string name="outcome_failed">Не удалось открыть экран: %1$s</string>
     <string name="label_keep_navigation">Держать панель скрытой</string>
     <string name="keep_navigation_body">HyperOS снова показывает панель после перезагрузки или смены лаунчера. HyperGesture прячет её каждый раз, пока работает служба.</string>
+    <string name="keep_navigation_force_stop_body">После принудительной остановки на телефоне нет панели навигации и не работают жесты, пока вы не откроете HyperGesture из списка приложений.</string>
     <string name="keep_navigation_grant_body">HyperOS снова показывает панель после перезагрузки или смены лаунчера. Чтобы HyperGesture мог прятать её снова, один раз выполните эту команду с компьютера при включённой отладке по USB. На Xiaomi нужна ещё «Отладка по USB (Настройки безопасности)».</string>
     <string name="label_restore_service">Снова включать жесты</string>
     <string name="restore_service_body">HyperOS может выключить HyperGesture в специальных возможностях, например в режиме максимального энергосбережения. Эта опция включает службу обратно. Чтобы выключить жесты самостоятельно, сначала отключите эту опцию — или выключите HyperGesture дважды за минуту.</string>
@@ -338,4 +339,21 @@
     <string name="section_credits">Благодарности</string>
     <string name="credit_victor_body">Circle to Search, плитка центра управления</string>
     <string name="credit_cts_body">Как запускается Circle to Search</string>
+    <string name="section_backup">Резервное копирование настроек</string>
+    <string name="action_backup_export">Экспорт</string>
+    <string name="action_backup_import">Импорт</string>
+    <string name="backup_exported">Настройки сохранены в выбранный тобой файл.</string>
+    <string name="backup_export_failed">Не удалось сохранить файл настроек.</string>
+    <string name="backup_imported">Настройки восстановлены.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">Настройки восстановлены. %1$d значение в файле было проигнорировано, так как оно было недопустимым.</item>
+        <item quantity="few">Настройки восстановлены. %1$d значения в файле были проигнорированы, так как они были недопустимы.</item>
+        <item quantity="many">Настройки восстановлены. %1$d значений в файле были проигнорированы, так как они были недопустимы.</item>
+        <item quantity="other">Настройки восстановлены. %1$d значений в файле были проигнорированы, так как они были недопустимы.</item>
+    </plurals>
+    <string name="backup_import_invalid">Это не файл настроек HyperGesture.</string>
+    <string name="section_side_position">Положение боковых кромок</string>
+    <string name="side_position_top">Верхняя часть экрана</string>
+    <string name="side_position_middle">Посередине экрана</string>
+    <string name="side_position_bottom">Внизу экрана</string>
 </resources>

@@ -100,6 +100,7 @@
     <string name="outcome_failed">Impossible d\'ouvrir l\'écran : %1$s</string>
     <string name="label_keep_navigation">Garde la barre cachée</string>
     <string name="keep_navigation_body">HyperOS affiche à nouveau la barre après un redémarrage ou un changement de lanceur. Ça la masque à nouveau à chaque fois, tant que le service est en cours d\'exécution.</string>
+    <string name="keep_navigation_force_stop_body">Après une fermeture forcée, le téléphone n\'affiche plus la barre de navigation ni les gestes tant que tu n\'as pas ouvert HyperGesture depuis la liste des applications.</string>
     <string name="keep_navigation_grant_body">HyperOS affiche à nouveau la barre après un redémarrage ou un changement de lanceur. Pour qu\'HyperGesture la masque à nouveau, lance cette commande une seule fois depuis un ordinateur sur lequel le débogage USB est activé. Xiaomi doit également avoir le débogage USB activé (paramètres de sécurité).</string>
     <string name="label_restore_service">Réactiver les gestes</string>
     <string name="restore_service_body">HyperOS peut désactiver HyperGesture dans les options d\'accessibilité, par exemple en mode « Ultra Battery Saver ». Ça permet de le réactiver. Pour désactiver toi-même les gestes, désactive d\'abord cette option, ou désactive HyperGesture deux fois en moins d\'une minute.</string>
@@ -206,6 +207,10 @@
     <string name="label_sides_yield_to_keyboard">Désactiver les gestes latéraux quand le clavier est ouvert</string>
     <string name="label_sides_yield_to_keyboard_body">Les bandes s\'écartent pour que les touches des bords latéraux fonctionnent normalement. Si l\'option est désactivée, tu peux glisser pour quitter le clavier, mais les touches du bord peuvent réagir avec du retard</string>
     <string name="section_edges">Bords</string>
+    <string name="section_side_position">Position des bords latéraux</string>
+    <string name="side_position_top">En haut de l\'écran</string>
+    <string name="side_position_middle">Au milieu de l\'écran</string>
+    <string name="side_position_bottom">En bas de l\'écran</string>
     <string name="label_edge_width">Largeur du bord</string>
     <string name="label_left_edge_back">Bord gauche</string>
     <string name="label_right_edge_back">Bord droit</string>
@@ -225,6 +230,18 @@
     <string name="value_ms">%1$d ms</string>
     <string name="action_reset_defaults">Rétablir les paramètres par défaut</string>
     <string name="snackbar_reset">Réinitialisation des paramètres des gestes</string>
+    <string name="section_backup">Sauvegarder les paramètres</string>
+    <string name="action_backup_export">Exporter</string>
+    <string name="action_backup_import">Importer</string>
+    <string name="backup_exported">Les paramètres ont été enregistrés dans le fichier que tu as choisi.</string>
+    <string name="backup_export_failed">Impossible d\'enregistrer le fichier de paramètres.</string>
+    <string name="backup_imported">Les paramètres ont été restaurés.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">Les paramètres ont été restaurés. %1$d valeur du fichier a été ignorée car elle n\'était pas valide.</item>
+        <item quantity="many">Les paramètres ont été restaurés. %1$d valeurs du fichier ont été ignorées car elles n\'étaient pas valides.</item>
+        <item quantity="other">Les paramètres ont été restaurés. %1$d valeurs du fichier ont été ignorées car elles n\'étaient pas valides.</item>
+    </plurals>
+    <string name="backup_import_invalid">Ce n\'est pas un fichier de paramètres HyperGesture.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Vérifie s\'il y a des mises à jour</string>

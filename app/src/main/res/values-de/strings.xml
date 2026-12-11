@@ -98,6 +98,7 @@
     <string name="outcome_failed">Der Bildschirm konnte nicht geöffnet werden: %1$s</string>
     <string name="label_keep_navigation">Die Leiste ausgeblendet lassen</string>
     <string name="keep_navigation_body">HyperOS zeigt die Leiste nach einem Neustart oder einem Wechsel des Launchers wieder an. Dadurch wird sie jedes Mal wieder ausgeblendet, solange der Dienst läuft.</string>
+    <string name="keep_navigation_force_stop_body">Nach einem erzwungenen Beenden hat das Handy keine Navigationsleiste und keine Gesten, bis du „HyperGesture“ aus der App-Liste öffnest.</string>
     <string name="keep_navigation_grant_body">HyperOS zeigt die Leiste nach einem Neustart oder einem Wechsel des Launchers wieder an. Damit HyperGesture sie wieder ausblendet, führe diesen Befehl einmal auf einem Computer aus, auf dem das USB-Debugging aktiviert ist. Bei Xiaomi muss das USB-Debugging (Sicherheitseinstellungen) ebenfalls aktiviert sein.</string>
     <string name="label_restore_service">Gesten wieder aktivieren</string>
     <string name="restore_service_body">HyperOS kann HyperGesture in den Barrierefreiheits-Einstellungen deaktivieren, zum Beispiel im Ultra-Akkusparmodus. Damit wird die Funktion wieder aktiviert. Um die Gesten selbst zu deaktivieren, schalte diese Option zuerst aus oder deaktiviere HyperGesture zweimal innerhalb einer Minute.</string>
@@ -203,6 +204,10 @@
     <string name="label_sides_yield_to_keyboard">Seitliche Gesten bei geöffneter Tastatur deaktivieren</string>
     <string name="label_sides_yield_to_keyboard_body">Die Leisten weichen aus, damit Tasten an den seitlichen Rändern normal funktionieren. Ist die Option aus, kannst du aus der Tastatur herauswischen, aber Tasten am Rand reagieren evtl. verzögert</string>
     <string name="section_edges">Kanten</string>
+    <string name="section_side_position">Position der Seitenkanten</string>
+    <string name="side_position_top">Oben auf dem Bildschirm</string>
+    <string name="side_position_middle">In der Mitte des Bildschirms</string>
+    <string name="side_position_bottom">Unten auf dem Bildschirm</string>
     <string name="label_edge_width">Kantenbreite</string>
     <string name="label_left_edge_back">Linker Rand</string>
     <string name="label_right_edge_back">Rechter Rand</string>
@@ -222,6 +227,17 @@
     <string name="value_ms">%1$d ms</string>
     <string name="action_reset_defaults">Auf Standardwerte zurücksetzen</string>
     <string name="snackbar_reset">Gesten-Einstellungen zurücksetzen</string>
+    <string name="section_backup">Einstellungen sichern</string>
+    <string name="action_backup_export">Exportieren</string>
+    <string name="action_backup_import">Importieren</string>
+    <string name="backup_exported">Die Einstellungen wurden in der von dir ausgewählten Datei gespeichert.</string>
+    <string name="backup_export_failed">Die Einstellungsdatei konnte nicht gespeichert werden.</string>
+    <string name="backup_imported">Einstellungen wiederhergestellt.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">Einstellungen wurden wiederhergestellt. Ein Wert in der Datei wurde ignoriert, da er ungültig war.</item>
+        <item quantity="other">Einstellungen wiederhergestellt. %1$d Werte in der Datei wurden ignoriert, da sie ungültig waren.</item>
+    </plurals>
+    <string name="backup_import_invalid">Das ist keine HyperGesture-Einstellungsdatei.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Nach Updates suchen</string>

@@ -237,6 +237,7 @@ internal class EdgeTouchOverlay(
         val yielding = layout.copy(
             bottomYieldsToKeyboard = configuration.bottomYieldsToKeyboard,
             sidesYieldToKeyboard = configuration.sidesYieldToKeyboard,
+            sidePosition = configuration.sidePosition,
         )
         val frame = stripFrame(edge, thicknessPx, geometry, yielding, keyboardTopPx)
         return WindowManager.LayoutParams(

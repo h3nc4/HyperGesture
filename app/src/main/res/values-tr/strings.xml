@@ -98,6 +98,7 @@
     <string name="outcome_failed">Ekran açılamadı: %1$s</string>
     <string name="label_keep_navigation">Çubuğu gizli tutun</string>
     <string name="keep_navigation_body">HyperOS, sistemin yeniden başlatılmasından veya başlatıcı değiştirilmesinden sonra çubuğu tekrar gösterir. Bu işlem, hizmet çalışır durumdayken her seferinde çubuğu tekrar gizler.</string>
+    <string name="keep_navigation_force_stop_body">Zorla kapatma işleminden sonra, uygulama listesinden HyperGesture’ı açana kadar telefonda gezinme çubuğu ve hareketler görünmez.</string>
     <string name="keep_navigation_grant_body">HyperOS, yeniden başlatma veya başlatıcı değişikliğinden sonra çubuğu tekrar gösterir. HyperGesture’ın çubuğu tekrar gizlemesini sağlamak için, USB hata ayıklama özelliğinin açık olduğu bir bilgisayardan bu komutu bir kez çalıştırın. Xiaomi cihazında da USB hata ayıklama özelliğinin (Güvenlik ayarları) açık olması gerekir.</string>
     <string name="label_restore_service">Hareketleri yeniden etkinleştir</string>
     <string name="restore_service_body">HyperOS, Erişilebilirlik bölümünden (örneğin Ultra Pil Tasarrufu modunda) HyperGesture özelliğini devre dışı bırakabilir. Bu işlem, özelliği tekrar etkinleştirir. Hareketleri kendiniz devre dışı bırakmak istiyorsanız, önce bu özelliği kapatın ya da bir dakika içinde HyperGesture özelliğini iki kez devre dışı bırakın.</string>
@@ -203,6 +204,10 @@
     <string name="label_sides_yield_to_keyboard">Klavye açıkken yan hareketleri devre dışı bırak</string>
     <string name="label_sides_yield_to_keyboard_body">Şeritler kenara çekilir ve yan kenarlardaki tuşlar normal çalışır. Kapalıyken klavyeden kaydırarak çıkabilirsin, ancak kenardaki tuşlar geç tepki verebilir</string>
     <string name="section_edges">Kenarlar</string>
+    <string name="section_side_position">Yan kenarların konumu</string>
+    <string name="side_position_top">Ekranın üst kısmı</string>
+    <string name="side_position_middle">Ekranın ortası</string>
+    <string name="side_position_bottom">Ekranın alt kısmı</string>
     <string name="label_edge_width">Kenar genişliği</string>
     <string name="label_left_edge_back">Sol kenar</string>
     <string name="label_right_edge_back">Sağ kenar</string>
@@ -222,6 +227,17 @@
     <string name="value_ms">%1$d ms</string>
     <string name="action_reset_defaults">Varsayılan ayarlara sıfırla</string>
     <string name="snackbar_reset">Hareket ayarları sıfırlandı</string>
+    <string name="section_backup">Ayarları yedekle</string>
+    <string name="action_backup_export">Dışa Aktar</string>
+    <string name="action_backup_import">İthalat</string>
+    <string name="backup_exported">Ayarlar, seçtiğiniz dosyaya kaydedildi.</string>
+    <string name="backup_export_failed">Ayar dosyası kaydedilemedi.</string>
+    <string name="backup_imported">Ayarlar geri yüklendi.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">Ayarlar geri yüklendi. Dosyadaki %1$d değer, geçerli olmadığı için göz ardı edildi.</item>
+        <item quantity="other">Ayarlar geri yüklendi. Dosyadaki %1$d değer, geçerli olmadıkları için göz ardı edildi.</item>
+    </plurals>
+    <string name="backup_import_invalid">Bu bir HyperGesture ayar dosyası değil.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Güncellemeleri kontrol edin</string>

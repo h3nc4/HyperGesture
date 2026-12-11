@@ -96,6 +96,7 @@
     <string name="outcome_failed">Tidak dapat membuka layar: %1$s</string>
     <string name="label_keep_navigation">Sembunyikan bilah tersebut</string>
     <string name="keep_navigation_body">HyperOS menampilkan bilah tersebut kembali setelah reboot atau penggantian peluncur. Hal ini akan menyembunyikannya kembali setiap kali layanan tersebut berjalan.</string>
+    <string name="keep_navigation_force_stop_body">Setelah dihentikan paksa, ponsel tidak menampilkan bilah navigasi dan tidak mendukung gerakan apa pun sampai Anda membuka HyperGesture dari daftar aplikasi.</string>
     <string name="keep_navigation_grant_body">HyperOS akan menampilkan bilah tersebut kembali setelah reboot atau penggantian launcher. Agar HyperGesture dapat menyembunyikannya kembali, jalankan perintah ini sekali dari komputer yang telah mengaktifkan USB debugging. Xiaomi juga harus mengaktifkan USB debugging (di Pengaturan Keamanan).</string>
     <string name="label_restore_service">Aktifkan kembali gerakan</string>
     <string name="restore_service_body">HyperOS dapat menonaktifkan HyperGesture di menu Aksesibilitas, misalnya saat mode Penghemat Baterai Ultra aktif. Opsi ini akan mengaktifkannya kembali. Untuk menonaktifkan gestur secara manual, nonaktifkan opsi ini terlebih dahulu, atau nonaktifkan HyperGesture dua kali dalam waktu satu menit.</string>
@@ -200,6 +201,10 @@
     <string name="label_sides_yield_to_keyboard">Nonaktifkan gestur samping saat keyboard terbuka</string>
     <string name="label_sides_yield_to_keyboard_body">Strip menyingkir agar tombol di tepi samping berfungsi normal. Jika nonaktif, kamu bisa menggeser keluar dari keyboard, tetapi tombol di tepi mungkin lambat merespons</string>
     <string name="section_edges">Tepi</string>
+    <string name="section_side_position">Posisi tepi samping</string>
+    <string name="side_position_top">Bagian atas layar</string>
+    <string name="side_position_middle">Di tengah layar</string>
+    <string name="side_position_bottom">Bagian bawah layar</string>
     <string name="label_edge_width">Lebar tepi</string>
     <string name="label_left_edge_back">Tepi kiri</string>
     <string name="label_right_edge_back">Tepi kanan</string>
@@ -219,6 +224,16 @@
     <string name="value_ms">%1$d milidetik</string>
     <string name="action_reset_defaults">Kembalikan ke pengaturan default</string>
     <string name="snackbar_reset">Pengaturan gerakan diatur ulang</string>
+    <string name="section_backup">Cadangkan pengaturan</string>
+    <string name="action_backup_export">Ekspor</string>
+    <string name="action_backup_import">Impor</string>
+    <string name="backup_exported">Pengaturan telah disimpan ke berkas yang Anda pilih.</string>
+    <string name="backup_export_failed">Tidak dapat menyimpan berkas pengaturan.</string>
+    <string name="backup_imported">Pengaturan telah dikembalikan.</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="other">Pengaturan telah dipulihkan. %1$d nilai dalam berkas tersebut diabaikan karena tidak valid.</item>
+    </plurals>
+    <string name="backup_import_invalid">Itu bukanlah berkas pengaturan HyperGesture.</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Periksa pembaruan</string>

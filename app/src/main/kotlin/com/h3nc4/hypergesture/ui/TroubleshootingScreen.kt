@@ -35,6 +35,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.h3nc4.hypergesture.R
 import com.h3nc4.hypergesture.diagnostics.Diagnostics
+import com.h3nc4.hypergesture.diagnostics.LogReport
 import com.h3nc4.hypergesture.diagnostics.StuckStreamLog
 import com.h3nc4.hypergesture.navigation.GenericAndroidNavigationIntegration
 import com.h3nc4.hypergesture.navigation.HyperOSNavigationIntegration
@@ -112,7 +113,7 @@ internal fun TroubleshootingScreen(model: AppModel) {
     FootNote(stringResource(R.string.diag_local_only))
 }
 
-/** The block shows only the head of the record, so Copy hands over the whole of it. */
+/** The block shows only the head of the record, so Copy hands over the whole of it with the system snapshot. */
 @Composable
 internal fun RecordedFailure(failure: String, onCopied: () -> Unit, onClear: () -> Unit) {
     val context = LocalContext.current
@@ -121,7 +122,7 @@ internal fun RecordedFailure(failure: String, onCopied: () -> Unit, onClear: () 
         title = stringResource(R.string.diag_recorded_failure),
         actions = {
             OutlinedButton(onClick = {
-                copyToClipboard(context, clipLabel, failure)
+                copyToClipboard(context, clipLabel, LogReport.of(context, failure))
                 onCopied()
             }) {
                 Text(stringResource(R.string.action_copy_failure))

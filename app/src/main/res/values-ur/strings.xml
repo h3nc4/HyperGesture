@@ -98,6 +98,7 @@
     <string name="outcome_failed">اسکرین کھول نہیں سکی: %1$s</string>
     <string name="label_keep_navigation">بار کو پوشیدہ رکھیں</string>
     <string name="keep_navigation_body">HyperOS ریبوٹ یا لانچر تبدیل کرنے کے بعد بار دوبارہ دکھاتا ہے۔ یہ ہر بار سروس چلنے کے دوران اسے دوبارہ چھپا دیتا ہے۔</string>
+    <string name="keep_navigation_force_stop_body">جب زبردستی روکا جائے تو فون میں نیویگیشن بار اور کوئی اشارے نہیں ہوتے، جب تک آپ ایپ لسٹ سے HyperGesture نہ کھولیں۔</string>
     <string name="keep_navigation_grant_body">HyperOS ریبوٹ یا لانچر تبدیل کرنے کے بعد دوبارہ بار دکھاتا ہے۔ HyperGesture کو دوبارہ چھپانے کے لیے، USB ڈیبگنگ آن والے کمپیوٹر سے ایک بار یہ کمانڈ چلائیں۔ Xiaomi کو بھی USB ڈیبگنگ (سیکیورٹی سیٹنگز) آن کرنے کی ضرورت ہے۔</string>
     <string name="label_restore_service">حرکات کو دوبارہ آن کریں</string>
     <string name="restore_service_body">HyperOS قابل رسائی میں HyperGesture کو بند کر سکتا ہے، مثال کے طور پر الٹرا بیٹری سیور میں۔ یہ اسے دوبارہ آن کر دیتا ہے۔ اگر آپ خود اشاروں کو بند کرنا چاہتے ہیں تو پہلے اسے بند کریں، یا ایک منٹ کے اندر HyperGesture کو دو بار بند کریں۔</string>
@@ -203,6 +204,10 @@
     <string name="label_sides_yield_to_keyboard">کی بورڈ کھلا ہو تو سائیڈ کے اشارے بند کریں</string>
     <string name="label_sides_yield_to_keyboard_body">پٹیاں ہٹ جاتی ہیں تاکہ سائیڈ کے کناروں کی کیز معمول کے مطابق کام کریں۔ بند ہونے پر آپ سوائپ کر کے کی بورڈ سے باہر نکل سکتے ہیں، لیکن کنارے کی کیز دیر سے جواب دے سکتی ہیں</string>
     <string name="section_edges">کناریں</string>
+    <string name="section_side_position">ضمنی کناروں کی پوزیشن</string>
+    <string name="side_position_top">اسکرین کے اوپر</string>
+    <string name="side_position_middle">اسکرین کے بیچ میں</string>
+    <string name="side_position_bottom">اسکرین کے نچلے حصے</string>
     <string name="label_edge_width">کنارے کی چوڑائی</string>
     <string name="label_left_edge_back">بائیں کنارے</string>
     <string name="label_right_edge_back">دایاں کنارہ</string>
@@ -222,6 +227,17 @@
     <string name="value_ms">%1$d ملی سیکنڈ</string>
     <string name="action_reset_defaults">ڈیفالٹس پر ری سیٹ کریں</string>
     <string name="snackbar_reset"> اشاروں کی ترتیبات ری سیٹ ہو گئیں۔</string>
+    <string name="section_backup">بیک اپ ترتیبات</string>
+    <string name="action_backup_export">برآمد</string>
+    <string name="action_backup_import">درآمد</string>
+    <string name="backup_exported">آپ نے منتخب کردہ فائل میں ترتیبات محفوظ ہو گئیں۔</string>
+    <string name="backup_export_failed">سیٹنگز فائل محفوظ نہیں کی جا سکی۔</string>
+    <string name="backup_imported">سیٹنگز بحال کر دی گئی۔</string>
+    <plurals name="backup_imported_partial">
+        <item quantity="one">سیٹنگز بحال کر دی گئی ہیں۔ فائل میں ایک قدر کو درست نہ ہونے کی وجہ سے نظر انداز کیا گیا۔</item>
+        <item quantity="other">سیٹنگز بحال کر دی گئیں۔ فائل میں %1$d اقدار کو نظر انداز کیا گیا کیونکہ وہ درست نہیں تھیں۔</item>
+    </plurals>
+    <string name="backup_import_invalid">یہ HyperGesture کی ترتیبات کی فائل نہیں ہے۔</string>
 
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">اپ ڈیٹس کے لیے چیک کریں</string>

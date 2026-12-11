@@ -27,7 +27,9 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import com.h3nc4.hypergesture.gesture.GestureConfiguration
+import com.h3nc4.hypergesture.gesture.SidePosition
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -72,6 +74,7 @@ class GestureSettingsRepository internal constructor(
             preferences[PAUSE_IN_LANDSCAPE] = updated.pauseInLandscape
             preferences[BOTTOM_YIELDS_TO_KEYBOARD] = updated.bottomYieldsToKeyboard
             preferences[SIDES_YIELD_TO_KEYBOARD] = updated.sidesYieldToKeyboard
+            preferences[SIDE_POSITION] = updated.sidePosition.name
             preferences[CIRCLE_TO_SEARCH] = updated.circleToSearchEnabled
             preferences[CIRCLE_TO_SEARCH_SYSTEM_TIMING] = updated.circleToSearchFollowsSystemTiming
             preferences[CIRCLE_TO_SEARCH_HOLD_MS] = updated.circleToSearchHoldMs
@@ -105,6 +108,8 @@ class GestureSettingsRepository internal constructor(
                 preferences[BOTTOM_YIELDS_TO_KEYBOARD] ?: defaults.bottomYieldsToKeyboard,
             sidesYieldToKeyboard =
                 preferences[SIDES_YIELD_TO_KEYBOARD] ?: defaults.sidesYieldToKeyboard,
+            sidePosition = SidePosition.entries.firstOrNull { it.name == preferences[SIDE_POSITION] }
+                ?: defaults.sidePosition,
             circleToSearchEnabled =
                 preferences[CIRCLE_TO_SEARCH] ?: defaults.circleToSearchEnabled,
             circleToSearchFollowsSystemTiming = preferences[CIRCLE_TO_SEARCH_SYSTEM_TIMING]
@@ -131,6 +136,7 @@ class GestureSettingsRepository internal constructor(
         val PAUSE_IN_LANDSCAPE = booleanPreferencesKey("pause_in_landscape")
         val BOTTOM_YIELDS_TO_KEYBOARD = booleanPreferencesKey("bottom_yields_to_keyboard")
         val SIDES_YIELD_TO_KEYBOARD = booleanPreferencesKey("sides_yield_to_keyboard")
+        val SIDE_POSITION = stringPreferencesKey("side_position")
         val CIRCLE_TO_SEARCH = booleanPreferencesKey("circle_to_search_enabled")
         val CIRCLE_TO_SEARCH_SYSTEM_TIMING =
             booleanPreferencesKey("circle_to_search_follows_system_timing")
