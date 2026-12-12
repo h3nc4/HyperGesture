@@ -37,11 +37,6 @@ notice_posted() {
     grep "pkg=${PKG} " | grep -q 'channel=gestures_stopped'
 }
 
-service_bound() {
-  "${ADB_BIN}" shell dumpsys accessibility 2>/dev/null | tr -d '\r' |
-    grep -q "Enabled services:.*${PKG}"
-}
-
 # wait_notice <posted|gone> - up to ten seconds, since the notice follows the unbind asynchronously.
 wait_notice() {
   notice_try=1
@@ -193,10 +188,13 @@ else
   fail "the installed APK could not be installed over itself"
 fi
 "${ADB_BIN}" shell rm -f /data/local/tmp/hg-update.apk >/dev/null
-turn_on
-# shellcheck disable=SC2310 # the predicate's answer is the result
-if service_bound; then
+# The install restarts the service itself, and a write to the enabled list during that bind crashes it.
+await_bind_settled
+# shellcheck disable=SC2310 # a false predicate is the signal to bind it by hand
+if service_running && ! service_crashed; then
   pass "the service is bound again after the update"
+elif enable_service; then
+  pass "the service is bound again after the update, by hand"
 else
   fail "the service did not bind after the update"
 fi
