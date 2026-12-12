@@ -100,9 +100,15 @@ internal interface ApkInstaller {
     suspend fun install(file: File): String?
 }
 
+internal fun interface UpdateNotifier {
+    fun available(offer: CheckResult.Available)
+}
+
 internal interface UpdateStore {
     suspend fun enabled(): Boolean
     suspend fun setEnabled(enabled: Boolean)
+    suspend fun notify(): Boolean
+    suspend fun setNotify(notify: Boolean)
     suspend fun lastAttemptMs(): Long?
 
     /** [body] is the last good API answer, so a day without a check still shows its result. */
@@ -133,6 +139,7 @@ internal sealed interface UpdatePhase {
 
 internal data class UpdateState(
     val enabled: Boolean = false,
+    val notify: Boolean = true,
     val phase: UpdatePhase = UpdatePhase.Idle,
     val offer: CheckResult.Available? = null,
     val lastCheckedMs: Long? = null,
@@ -149,6 +156,7 @@ internal class UpdateController(
     private val downloader: ApkDownloader,
     private val installer: ApkInstaller,
     private val store: UpdateStore,
+    private val notifier: UpdateNotifier,
     private val installedVersion: () -> String?,
     private val clock: () -> Long,
 ) {
@@ -161,10 +169,12 @@ internal class UpdateController(
     suspend fun onAppOpen() {
         val started = session
         val enabled = store.enabled()
+        val notify = store.notify()
         val last = store.lastAttemptMs()
         if (session != started) return
         mutableState.value = UpdateState(
             enabled = enabled,
+            notify = notify,
             lastCheckedMs = last,
             installedVersion = installedVersion(),
         )
@@ -175,7 +185,12 @@ internal class UpdateController(
     suspend fun setEnabled(enabled: Boolean) {
         session++
         store.setEnabled(enabled)
-        if (enabled) onAppOpen() else mutableState.value = UpdateState(enabled = false)
+        if (enabled) onAppOpen() else update { UpdateState(enabled = false, notify = it.notify) }
+    }
+
+    suspend fun setNotify(notify: Boolean) {
+        store.setNotify(notify)
+        update { it.copy(notify = notify) }
     }
 
     suspend fun checkNow() {
@@ -212,7 +227,11 @@ internal class UpdateController(
                     fail(CheckFailure.BadResponse(e.message))
                     return
                 }
-                show(CheckResult.decide(installedVersion(), release))
+                val result = CheckResult.decide(installedVersion(), release)
+                show(result)
+                if (result is CheckResult.Available && mutableState.value.notify) {
+                    notifier.available(result)
+                }
             }
             FetchResult.NotFound -> show(CheckResult.NothingPublished)
             is FetchResult.RateLimited -> fail(CheckFailure.RateLimited(fetched.resetEpochSeconds))

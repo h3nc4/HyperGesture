@@ -250,6 +250,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Zkontrolujte, zda jsou k dispozici aktualizace</string>
     <string name="update_switch_body">Při každém spuštění aplikace jednou denně vyžádá od GitHubu nejnovější verzi.</string>
+    <string name="update_notify_switch">Oznamovat nová vydání</string>
+    <string name="update_notify_switch_body">Při nalezení novější verze zobrazí oznámení.</string>
+    <string name="update_notice_channel">Aktualizace aplikace</string>
+    <string name="update_notice_title">Je dostupná aktualizace</string>
     <string name="section_updates">Aktualizace</string>
     <string name="update_summary_up_to_date">Aktuální</string>
     <string name="update_summary_available">K dispozici je aktualizace (%1$s)</string>

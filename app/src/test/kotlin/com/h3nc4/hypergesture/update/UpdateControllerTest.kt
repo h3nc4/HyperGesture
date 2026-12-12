@@ -66,7 +66,19 @@ class UpdateControllerTest {
         }
     }
 
-    private class FakeStore(var on: Boolean, var last: Long? = null, var body: String? = null) : UpdateStore {
+    private class FakeNotifier : UpdateNotifier {
+        val offers = mutableListOf<CheckResult.Available>()
+        override fun available(offer: CheckResult.Available) {
+            offers += offer
+        }
+    }
+
+    private class FakeStore(
+        var on: Boolean,
+        var last: Long? = null,
+        var body: String? = null,
+        var notify: Boolean = true,
+    ) : UpdateStore {
         var whileReadingSwitch: suspend () -> Unit = {}
         var whileReadingCache: suspend () -> Unit = {}
         override suspend fun enabled(): Boolean {
@@ -75,6 +87,10 @@ class UpdateControllerTest {
         }
         override suspend fun setEnabled(enabled: Boolean) {
             on = enabled
+        }
+        override suspend fun notify() = notify
+        override suspend fun setNotify(notify: Boolean) {
+            this.notify = notify
         }
         override suspend fun lastAttemptMs() = last
         override suspend fun recordAttempt(atMs: Long, body: String?) {
@@ -87,6 +103,7 @@ class UpdateControllerTest {
         }
     }
 
+    private val notifier = FakeNotifier()
     private val release = fixture()
     private val tag = ReleaseParser.parse(release).tag
     private val apk = File("hypergesture.apk")
@@ -102,6 +119,7 @@ class UpdateControllerTest {
         downloader = downloader,
         installer = installer,
         store = store,
+        notifier = notifier,
         installedVersion = { installedVersion },
         clock = { now },
     )
@@ -127,6 +145,57 @@ class UpdateControllerTest {
         assertEquals(tag, controller.state.value.offer?.tag)
         assertEquals(now, store.last)
         assertEquals(release, store.body)
+    }
+
+    @Test
+    fun `a found release posts one notice and the notice switch starts on`() = runBlocking {
+        val controller = controller(FakeStore(on = true))
+        controller.onAppOpen()
+        assertTrue(controller.state.value.notify)
+        assertEquals(listOf(tag), notifier.offers.map { it.tag })
+    }
+
+    @Test
+    fun `with the notice switch off the check still runs and posts nothing`() = runBlocking {
+        val controller = controller(FakeStore(on = true, notify = false))
+        controller.onAppOpen()
+        assertEquals(1, source.calls)
+        assertEquals(tag, controller.state.value.offer?.tag)
+        assertTrue(notifier.offers.isEmpty())
+    }
+
+    @Test
+    fun `turning the notice switch off is remembered and the check keeps running`() = runBlocking {
+        val store = FakeStore(on = true, last = now - 1000, body = release)
+        val controller = controller(store)
+        controller.onAppOpen()
+        controller.setNotify(false)
+        assertFalse(store.notify)
+        assertFalse(controller.state.value.notify)
+        assertTrue(controller.state.value.enabled)
+        now += UpdateSchedule.INTERVAL_MS
+        controller.onAppOpen()
+        assertEquals(1, source.calls)
+        assertTrue(notifier.offers.isEmpty())
+    }
+
+    @Test
+    fun `a cached answer posts no notice`() = runBlocking {
+        val controller = controller(FakeStore(on = true, last = now - 1000, body = release))
+        controller.onAppOpen()
+        assertEquals(tag, controller.state.value.offer?.tag)
+        assertTrue(notifier.offers.isEmpty())
+    }
+
+    @Test
+    fun `switching the check off stops it and keeps the notice choice`() = runBlocking {
+        val store = FakeStore(on = true, notify = false)
+        val controller = controller(store)
+        controller.onAppOpen()
+        controller.setEnabled(false)
+        assertFalse(controller.state.value.enabled)
+        assertFalse(controller.state.value.notify)
+        assertFalse(store.notify)
     }
 
     @Test
