@@ -58,7 +58,8 @@ import com.h3nc4.hypergesture.setup.SetupFlag
 import com.h3nc4.hypergesture.setup.SetupRecord
 import com.h3nc4.hypergesture.setup.serviceRestoreSettings
 import com.h3nc4.hypergesture.setup.SetupStateRepository
-import com.h3nc4.hypergesture.setup.ServiceOffPause
+import com.h3nc4.hypergesture.service.serviceOffAvailable
+import com.h3nc4.hypergesture.service.serviceOffPause
 import com.h3nc4.hypergesture.setup.StopNotifier
 import com.h3nc4.hypergesture.setup.setupState
 import kotlinx.coroutines.CoroutineScope
@@ -99,7 +100,7 @@ internal class AppModel(
         private set
     var serviceOffApps: Set<String> by mutableStateOf(emptySet())
         private set
-    var serviceOffGranted by mutableStateOf(ServiceOffPause.available(context))
+    var serviceOffGranted by mutableStateOf(serviceOffAvailable(context))
         private set
     var record by mutableStateOf(SetupRecord())
         private set
@@ -148,7 +149,7 @@ internal class AppModel(
 
     /** Opening this app means the listed app is gone, so a service left out for it goes back. */
     fun onOpened() {
-        scope.launch(Dispatchers.IO) { ServiceOffPause.forDevice(context).end() }
+        scope.launch(Dispatchers.IO) { serviceOffPause(context).end() }
     }
 
     fun refresh(heldMs: Long = 0) {
@@ -157,7 +158,7 @@ internal class AppModel(
         batteryUnrestricted = batteryUnrestricted(context)
         notificationsAllowed = notificationsAllowed(context)
         keeperGranted = integration.keeper?.granted
-        serviceOffGranted = ServiceOffPause.available(context)
+        serviceOffGranted = serviceOffAvailable(context)
         restoreButtonsIfStopped()
         // The collection reads the log files, so it runs off the main thread. A newer refresh cancels an older one.
         collecting?.cancel()

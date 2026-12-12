@@ -20,7 +20,7 @@ package com.h3nc4.hypergesture.diagnostics
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import com.h3nc4.hypergesture.setup.ServiceOffPause
+import com.h3nc4.hypergesture.service.serviceOffPause
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -37,7 +37,7 @@ class PackageReplacedReceiver : BroadcastReceiver() {
         val pending = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
-                ServiceOffPause.forDevice(app).end()
+                serviceOffPause(app).end()
             } finally {
                 pending.finish()
             }

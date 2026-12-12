@@ -68,7 +68,6 @@ import com.h3nc4.hypergesture.pause.windowEventTypes
 import com.h3nc4.hypergesture.settings.GestureSettingsRepository
 import com.h3nc4.hypergesture.settings.excludedApps
 import com.h3nc4.hypergesture.settings.serviceOffApps
-import com.h3nc4.hypergesture.setup.ServiceOffPause
 import com.h3nc4.hypergesture.settings.manualPause
 import com.h3nc4.hypergesture.setup.GestureTileService
 import com.h3nc4.hypergesture.setup.PauseTileService
@@ -320,11 +319,11 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
 
     // The service leaves enabled_accessibility_services, and the watcher puts it back once the app is gone.
     private fun switchOffFor(front: String) {
-        if (!ServiceOffPause.available(this)) return
+        if (!serviceOffAvailable(this)) return
         val app = applicationContext
         // Not the connection scope, which the unbind cancels.
         CoroutineScope(SupervisorJob() + Dispatchers.IO + coroutineFailures).launch {
-            ServiceOffPause.forDevice(app).begin(front) { ServiceOffPause.startWatcher(app) }
+            serviceOffPause(app).begin(front) { startServiceOffWatcher(app) }
         }
     }
 

@@ -17,22 +17,12 @@
 
 package com.h3nc4.hypergesture.setup
 
-import android.content.Context
-import android.content.Intent
 import android.provider.Settings
-import android.util.Log
-import androidx.core.content.ContextCompat
-import com.h3nc4.hypergesture.diagnostics.FailureLog
 import com.h3nc4.hypergesture.diagnostics.isServiceListed
-import com.h3nc4.hypergesture.navigation.AndroidSettingsAccess
 import com.h3nc4.hypergesture.navigation.KeptSetting
 import com.h3nc4.hypergesture.navigation.SettingsAccess
 import com.h3nc4.hypergesture.navigation.SettingsTable
 import com.h3nc4.hypergesture.pause.ServiceOffApps
-import com.h3nc4.hypergesture.service.HyperGestureAccessibilityService
-import com.h3nc4.hypergesture.service.ServiceOffWatcher
-import com.h3nc4.hypergesture.settings.serviceOffApps
-import com.h3nc4.hypergesture.ui.hasUsageAccess
 
 /** Takes the service out of `enabled_accessibility_services` for one app and puts it back after. */
 internal class ServiceOffPause(
@@ -70,24 +60,4 @@ internal class ServiceOffPause(
 
     private fun write(value: String) =
         access.write(KeptSetting(SettingsTable.SECURE, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, value))
-
-    companion object {
-        fun forDevice(context: Context) = ServiceOffPause(
-            AndroidSettingsAccess(context),
-            context.serviceOffApps,
-            context.packageName,
-            HyperGestureAccessibilityService::class.java.name,
-        )
-
-        /** The grants the pause needs, both held. */
-        fun available(context: Context): Boolean = AndroidSettingsAccess(context).granted && hasUsageAccess(context)
-
-        /** False when Android refuses the foreground start, and the caller then ends the pause. */
-        fun startWatcher(context: Context): Boolean = runCatching {
-            ContextCompat.startForegroundService(context, Intent(context, ServiceOffWatcher::class.java))
-        }.onFailure {
-            Log.w("HyperGesture", "SERVICE_OFF_WATCHER_REFUSED ${it.message}")
-            FailureLog.record(context, "service off watcher", it)
-        }.isSuccess
-    }
 }

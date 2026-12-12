@@ -29,12 +29,15 @@ import android.os.IBinder
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
 import com.h3nc4.hypergesture.R
 import com.h3nc4.hypergesture.diagnostics.FailureLog
+import com.h3nc4.hypergesture.navigation.AndroidSettingsAccess
 import com.h3nc4.hypergesture.pause.ServiceOffApps
 import com.h3nc4.hypergesture.pause.pauseOver
 import com.h3nc4.hypergesture.settings.serviceOffApps
 import com.h3nc4.hypergesture.setup.ServiceOffPause
+import com.h3nc4.hypergesture.ui.hasUsageAccess
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -79,7 +82,7 @@ internal class ServiceOffWatcher : Service() {
     }
 
     private suspend fun watch() {
-        val pause = ServiceOffPause.forDevice(this)
+        val pause = serviceOffPause(this)
         val apps = serviceOffApps
         val since = System.currentTimeMillis() - LOOKBACK_MS
         try {
@@ -135,3 +138,21 @@ internal fun Context.isLaunchableApp(name: String): Boolean = runCatching {
         packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)
             .any { it.activityInfo?.packageName == name }
 }.getOrDefault(false)
+
+internal fun serviceOffPause(context: Context) = ServiceOffPause(
+    AndroidSettingsAccess(context),
+    context.serviceOffApps,
+    context.packageName,
+    HyperGestureAccessibilityService::class.java.name,
+)
+
+internal fun serviceOffAvailable(context: Context): Boolean =
+    AndroidSettingsAccess(context).granted && hasUsageAccess(context)
+
+/** False when Android refuses the foreground start, and the caller then ends the pause. */
+internal fun startServiceOffWatcher(context: Context): Boolean = runCatching {
+    ContextCompat.startForegroundService(context, Intent(context, ServiceOffWatcher::class.java))
+}.onFailure {
+    Log.w("HyperGesture", "SERVICE_OFF_WATCHER_REFUSED ${it.message}")
+    FailureLog.record(context, "service off watcher", it)
+}.isSuccess
