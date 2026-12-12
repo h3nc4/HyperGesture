@@ -51,6 +51,7 @@ jobs:
     outputs:
       code: ${{ steps.diff.outputs.code }}
       pinned: ${{ steps.diff.outputs.pinned }}
+      languages: ${{ steps.diff.outputs.languages }}
     steps:
       - name: List the pull request's files
         id: diff
@@ -64,6 +65,7 @@ jobs:
         run: |
           code=true
           pinned=false
+          languages=true
           if [ "${DRAFT}" = true ] && [ "${HEAD_REF}" = deps ]; then
             code=false
           elif [ "${EVENT}" = pull_request ]; then
@@ -71,7 +73,11 @@ jobs:
             if [ -n "${files}" ]; then
               code=false
               pinned=true
+              languages=false
               while IFS= read -r path; do
+                case "${path}" in
+                  app/src/main/res/values*/* | app/src/main/res/xml/locales_config.xml | app/src/main/kotlin/com/h3nc4/hypergesture/ui/* | e2e/languages.sh | e2e/lib) languages=true ;;
+                esac
                 case "${path}" in
                   site/* | *.md | LICENSE | .github/workflows/site.yaml) ;;
                   docker/dev.Dockerfile) code=true pinned=false ;;
@@ -86,10 +92,11 @@ jobs:
               done <<<"${files}"
             fi
           fi
-          echo "code: ${code}, pinned: ${pinned}"
+          echo "code: ${code}, pinned: ${pinned}, languages: ${languages}"
           {
             echo "code=${code}"
             echo "pinned=${pinned}"
+            echo "languages=${languages}"
           } >>"${GITHUB_OUTPUT}"
 
   dev-image:
@@ -199,6 +206,7 @@ jobs:
     needs: [changes, dev-image]
     if: >-
       !cancelled() && github.event_name != 'schedule' && needs.changes.outputs.code != 'false' &&
+      needs.changes.outputs.languages != 'false' &&
       (needs.dev-image.result == 'success' || (needs.dev-image.result == 'skipped' && needs.changes.outputs.pinned == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -317,6 +325,7 @@ jobs:
         env:
           CODE: ${{ needs.changes.outputs.code }}
           PINNED: ${{ needs.changes.outputs.pinned }}
+          LANGUAGE_FILES: ${{ needs.changes.outputs.languages }}
           CHANGES: ${{ needs.changes.result }}
           DEV_IMAGE: ${{ needs.dev-image.result }}
           SHARDS: ${{ needs.shards.result }}
@@ -333,7 +342,13 @@ jobs:
           else
             [ "${DEV_IMAGE}" = success ] || exit 1
           fi
-          [ "${SHARDS}" = success ] && [ "${LANGUAGES}" = success ]
+          [ "${SHARDS}" = success ] || exit 1
+          if [ "${LANGUAGE_FILES}" = false ]; then
+            echo "nothing the language suite reads changed, so its shards did not run"
+            [ "${LANGUAGES}" = skipped ]
+          else
+            [ "${LANGUAGES}" = success ]
+          fi
 
   dev-image-cleanup:
     name: Delete the shared dev image
