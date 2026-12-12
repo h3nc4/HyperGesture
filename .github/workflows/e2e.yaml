@@ -139,7 +139,7 @@ jobs:
           - shard: 7
             suites: exclude-apps navigation
           - shard: 8
-            suites: pause-keeper service-restore
+            suites: pause-keeper service-restore service-off-apps
           - shard: 9
             suites: pause status-refresh bottom-edge
     steps:

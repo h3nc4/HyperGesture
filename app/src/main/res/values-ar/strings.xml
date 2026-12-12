@@ -364,4 +364,10 @@
     <string name="section_credits">قائمة المساهمين</string>
     <string name="credit_victor_body">دائرة البحث، مربع «مركز التحكم»</string>
     <string name="credit_cts_body">كيف يتم تشغيل ميزة «Circle to Search»</string>
+    <string name="section_service_off_apps">تطبيقات بلا الخدمة</string>
+    <string name="service_off_apps_body">يوقف HyperGesture خدمة إمكانية الوصول الخاصة به ما دام تطبيق محدد في المقدمة ويعيد تشغيلها عند مغادرته، لتطبيقات مثل تطبيقات البنوك التي ترفض العمل مع خدمة إمكانية وصول. أثناء إيقاف الخدمة لا توجد إيماءات، وتعود الأزرار إذا كان إبقاء الشريط مخفيًا قيد التشغيل. يقرأ HyperGesture أي تطبيق في المقدمة فقط.</string>
+    <string name="service_off_needs_grants">يلزم الإذنان أدناه. إلى ذلك الحين لا يغيّر التطبيق المحدد شيئًا.</string>
+    <string name="service_off_channel">الخدمة متوقفة لتطبيق</string>
+    <string name="service_off_notice_title">إمكانية الوصول متوقفة لهذا التطبيق</string>
+    <string name="service_off_notice_body">ستعود عند مغادرة التطبيق.</string>
 </resources>

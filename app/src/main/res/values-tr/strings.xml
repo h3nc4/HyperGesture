@@ -348,4 +348,10 @@
     <string name="section_credits">Kaynakça</string>
     <string name="credit_victor_body">Arama için daire, Kontrol Merkezi kutucuğu</string>
     <string name="credit_cts_body">\"Circle to Search\" nasıl başlatılır?</string>
+    <string name="section_service_off_apps">Hizmetsiz uygulamalar</string>
+    <string name="service_off_apps_body">İşaretli bir uygulama öndeyken HyperGesture erişilebilirlik hizmetini kapatır, uygulamadan çıkınca yeniden açar; erişilebilirlik hizmetiyle çalışmayan bankacılık gibi uygulamalar içindir. Hizmet kapalıyken hareket yoktur, Çubuğu gizli tut açıksa düğmeler geri gelir. HyperGesture yalnızca hangi uygulamanın önde olduğunu okur.</string>
+    <string name="service_off_needs_grants">Bunun için aşağıdaki iki izin gerekir. O zamana kadar işaretli uygulama hiçbir şeyi değiştirmez.</string>
+    <string name="service_off_channel">Bir uygulama için hizmet kapalı</string>
+    <string name="service_off_notice_title">Bu uygulama için erişilebilirlik kapalı</string>
+    <string name="service_off_notice_body">Uygulamadan çıkınca geri gelir.</string>
 </resources>

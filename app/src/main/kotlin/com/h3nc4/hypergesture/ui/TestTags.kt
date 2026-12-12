@@ -28,6 +28,7 @@ internal object TestTags {
     const val ROW_UPDATES = "row_updates"
     const val ROW_GESTURE_SETTINGS = "row_gesture_settings"
     const val ROW_EXCLUDED_APPS = "row_excluded_apps"
+    const val ROW_SERVICE_OFF_APPS = "row_service_off_apps"
     const val ROW_TROUBLESHOOTING = "row_troubleshooting"
     const val ROW_ABOUT = "row_about"
     const val SWITCH_APP_SWITCH = "switch_app_switch"
@@ -61,6 +62,8 @@ internal object TestTags {
 
     /** Each app's row on Apps without gestures adds its package name to it. */
     const val EXCLUDED_APP = "excluded_app_"
+    const val SERVICE_OFF_SEARCH = "service_off_search"
+    const val SERVICE_OFF_APP = "service_off_app_"
 
     /** The step's I did it and Undo buttons add _confirm and _undo to it. */
     const val STEP_RECENTS_LOCK = "step_recents_lock"

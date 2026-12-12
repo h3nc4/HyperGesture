@@ -348,4 +348,10 @@
     <string name="section_credits">Danksagungen</string>
     <string name="credit_victor_body">Kreis zum Suchen, Kachel im Kontrollzentrum</string>
     <string name="credit_cts_body">So startest du „Circle to Search“</string>
+    <string name="section_service_off_apps">Apps ohne den Dienst</string>
+    <string name="service_off_apps_body">HyperGesture schaltet seinen Bedienungshilfen-Dienst aus, solange eine markierte App im Vordergrund ist, und danach wieder ein, etwa für Banking-Apps, die neben einem Bedienungshilfen-Dienst nicht laufen. Ohne Dienst gibt es keine Gesten, und die Tasten kehren zurück, wenn Leiste ausgeblendet halten aktiv ist. HyperGesture liest, welche App im Vordergrund ist, sonst nichts auf dem Bildschirm.</string>
+    <string name="service_off_needs_grants">Dafür sind beide Freigaben unten nötig. Bis dahin ändert eine markierte App nichts.</string>
+    <string name="service_off_channel">Dienst für eine App aus</string>
+    <string name="service_off_notice_title">Bedienungshilfen sind für diese App aus</string>
+    <string name="service_off_notice_body">Sie kommen zurück, wenn du die App verlässt.</string>
 </resources>

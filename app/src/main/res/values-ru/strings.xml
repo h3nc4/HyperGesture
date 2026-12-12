@@ -356,4 +356,10 @@
     <string name="side_position_top">Верхняя часть экрана</string>
     <string name="side_position_middle">Посередине экрана</string>
     <string name="side_position_bottom">Внизу экрана</string>
+    <string name="section_service_off_apps">Приложения без службы</string>
+    <string name="service_off_apps_body">HyperGesture выключает свою службу специальных возможностей, пока отмеченное приложение на экране, и включает её, когда вы его покидаете. Это нужно банковским приложениям, которые не работают рядом со службой специальных возможностей. Пока служба выключена, жестов нет, а кнопки возвращаются, если включено «Держать панель скрытой». HyperGesture читает только то, какое приложение на экране.</string>
+    <string name="service_off_needs_grants">Нужны оба разрешения ниже. Пока их нет, отмеченное приложение ничего не меняет.</string>
+    <string name="service_off_channel">Служба выключена для приложения</string>
+    <string name="service_off_notice_title">Специальные возможности выключены для этого приложения</string>
+    <string name="service_off_notice_body">Они вернутся, когда вы выйдете из приложения.</string>
 </resources>

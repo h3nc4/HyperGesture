@@ -28,6 +28,7 @@ import com.h3nc4.hypergesture.navigation.NavigationIntegrationFactory
 import com.h3nc4.hypergesture.navigation.NavigationMode
 import com.h3nc4.hypergesture.service.HyperGestureAccessibilityService
 import com.h3nc4.hypergesture.settings.manualPause
+import com.h3nc4.hypergesture.setup.ServiceOffPause
 import com.h3nc4.hypergesture.setup.StopNotifier
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -52,6 +53,8 @@ class BootCompletedReceiver : BroadcastReceiver() {
         CoroutineScope(SupervisorJob() + Dispatchers.IO + failures).launch {
             // A pause forgotten before a reboot would read as gestures that never came back.
             app.manualPause.clear()
+            // No app is in front after a boot, so a service left out for one goes back.
+            ServiceOffPause.forDevice(app).end()
             StopLog.recordPreviousStop(app)
             StopLog.recordNavigation(app, StopLog.SEEN_AT_BOOT)
             val running = HyperGestureAccessibilityService.isRunning()

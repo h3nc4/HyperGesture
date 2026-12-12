@@ -356,4 +356,10 @@
     <string name="section_credits">קרדיטים</string>
     <string name="credit_victor_body">סמן את התיבה לחיפוש, אריח \'מרכז הבקרה\'</string>
     <string name="credit_cts_body">כיצד מפעילים את \"Circle to Search\"</string>
+    <string name="section_service_off_apps">אפליקציות בלי השירות</string>
+    <string name="service_off_apps_body">HyperGesture מכבה את שירות הנגישות שלו כשאפליקציה מסומנת בחזית ומדליק אותו כשיוצאים ממנה, עבור אפליקציות כמו בנקים שלא פועלות לצד שירות נגישות. כשהשירות כבוי אין מחוות, והכפתורים חוזרים אם שמירת הסרגל מוסתר פעילה. HyperGesture קורא רק איזו אפליקציה בחזית.</string>
+    <string name="service_off_needs_grants">נדרשות שתי ההרשאות שלמטה. עד אז אפליקציה מסומנת לא משנה דבר.</string>
+    <string name="service_off_channel">השירות כבוי לאפליקציה</string>
+    <string name="service_off_notice_title">הנגישות כבויה לאפליקציה זו</string>
+    <string name="service_off_notice_body">היא תחזור כשתצאו מהאפליקציה.</string>
 </resources>

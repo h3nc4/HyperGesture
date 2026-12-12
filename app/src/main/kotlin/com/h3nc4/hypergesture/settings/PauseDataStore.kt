@@ -23,6 +23,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import com.h3nc4.hypergesture.pause.ExcludedApps
 import com.h3nc4.hypergesture.pause.ManualPause
+import com.h3nc4.hypergesture.pause.ServiceOffApps
 
 private val Context.pauseDataStore: DataStore<Preferences> by resettingPreferencesDataStore("pause")
 
@@ -32,3 +33,6 @@ val Context.manualPause: ManualPause
 // The pause file is left out of every backup. The list stays on the phone.
 val Context.excludedApps: ExcludedApps
     get() = ExcludedApps(pauseDataStore)
+
+val Context.serviceOffApps: ServiceOffApps
+    get() = ServiceOffApps(pauseDataStore)

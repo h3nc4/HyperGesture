@@ -348,4 +348,10 @@
     <string name="section_credits">श्रेय</string>
     <string name="credit_victor_body">सर्कल टू सर्च, कंट्रोल सेंटर टाइल</string>
     <string name="credit_cts_body">सर्कल टू सर्च कैसे शुरू किया जाता है</string>
+    <string name="section_service_off_apps">सेवा के बिना ऐप्स</string>
+    <string name="service_off_apps_body">जब कोई चुना हुआ ऐप सामने हो, HyperGesture अपनी एक्सेसिबिलिटी सेवा बंद कर देता है और उसे छोड़ने पर फिर चालू करता है, जैसे बैंकिंग ऐप्स के लिए जो एक्सेसिबिलिटी सेवा के साथ नहीं चलते। सेवा बंद होने पर जेस्चर नहीं चलते, और बार छिपाए रखें चालू हो तो बटन लौट आते हैं। HyperGesture केवल यह पढ़ता है कि कौन सा ऐप सामने है।</string>
+    <string name="service_off_needs_grants">इसके लिए नीचे की दोनों अनुमतियाँ चाहिए। तब तक चुना हुआ ऐप कुछ नहीं बदलता।</string>
+    <string name="service_off_channel">किसी ऐप के लिए सेवा बंद</string>
+    <string name="service_off_notice_title">इस ऐप के लिए एक्सेसिबिलिटी बंद है</string>
+    <string name="service_off_notice_body">ऐप छोड़ने पर यह वापस चालू हो जाएगी।</string>
 </resources>

@@ -352,4 +352,10 @@
     <string name="section_credits">Créditos</string>
     <string name="credit_victor_body">Círculo para buscar, mosaico del Centro de control</string>
     <string name="credit_cts_body">Cómo se inicia «Circle to Search»</string>
+    <string name="section_service_off_apps">Apps sin el servicio</string>
+    <string name="service_off_apps_body">HyperGesture apaga su servicio de accesibilidad mientras una app marcada está al frente y lo enciende al salir, para apps como las bancarias que no funcionan con un servicio de accesibilidad activo. Sin el servicio no hay gestos, y los botones vuelven si Mantener la barra oculta está activado. HyperGesture solo lee qué app está al frente.</string>
+    <string name="service_off_needs_grants">Hacen falta los dos permisos de abajo. Hasta entonces, una app marcada no cambia nada.</string>
+    <string name="service_off_channel">Servicio apagado para una app</string>
+    <string name="service_off_notice_title">La accesibilidad está apagada para esta app</string>
+    <string name="service_off_notice_body">Vuelve al salir de la app.</string>
 </resources>

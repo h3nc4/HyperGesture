@@ -42,6 +42,7 @@ CIRCLE_TO_SEARCH row_circle_to_search switch_circle_to_search
 UPDATES row_updates screen_updates
 GESTURE_SETTINGS row_gesture_settings switch_bottom_yields_to_keyboard
 EXCLUDED_APPS row_excluded_apps excluded_apps_search
+SERVICE_OFF_APPS row_service_off_apps service_off_search
 TROUBLESHOOTING row_troubleshooting grant_state_
 ABOUT row_about nav_back'
 

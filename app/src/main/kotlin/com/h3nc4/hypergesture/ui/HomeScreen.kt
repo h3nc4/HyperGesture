@@ -70,6 +70,11 @@ internal fun HomeScreen(model: AppModel, updates: UpdateViewModel, onOpen: (Scre
         tag = TestTags.ROW_EXCLUDED_APPS,
     ) { onOpen(Screen.EXCLUDED_APPS) }
     NavigationRow(
+        title = stringResource(R.string.section_service_off_apps),
+        supporting = serviceOffAppsSummary(model.serviceOffApps.size),
+        tag = TestTags.ROW_SERVICE_OFF_APPS,
+    ) { onOpen(Screen.SERVICE_OFF_APPS) }
+    NavigationRow(
         title = stringResource(R.string.section_troubleshooting),
         tag = TestTags.ROW_TROUBLESHOOTING,
     ) { onOpen(Screen.TROUBLESHOOTING) }

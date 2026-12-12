@@ -51,12 +51,14 @@ import com.h3nc4.hypergesture.service.HyperGestureAccessibilityService
 import com.h3nc4.hypergesture.settings.GestureSettingsRepository
 import com.h3nc4.hypergesture.settings.SettingsBackupIo
 import com.h3nc4.hypergesture.settings.excludedApps
+import com.h3nc4.hypergesture.settings.serviceOffApps
 import com.h3nc4.hypergesture.setup.SetupChecklist
 import com.h3nc4.hypergesture.setup.SetupFacts
 import com.h3nc4.hypergesture.setup.SetupFlag
 import com.h3nc4.hypergesture.setup.SetupRecord
 import com.h3nc4.hypergesture.setup.serviceRestoreSettings
 import com.h3nc4.hypergesture.setup.SetupStateRepository
+import com.h3nc4.hypergesture.setup.ServiceOffPause
 import com.h3nc4.hypergesture.setup.StopNotifier
 import com.h3nc4.hypergesture.setup.setupState
 import kotlinx.coroutines.CoroutineScope
@@ -80,6 +82,7 @@ internal class AppModel(
     private val keeperSettings = NavigationKeeperSettings(context)
     private val restoreSettings = context.serviceRestoreSettings
     private val excludedAppsStore = context.excludedApps
+    private val serviceOffStore = context.serviceOffApps
     val snackbar = SnackbarHostState()
 
     /** Null where the integration has no keeper, so the screen leaves the row out. */
@@ -93,6 +96,10 @@ internal class AppModel(
     var configuration by mutableStateOf(GestureConfiguration())
         private set
     var excludedApps: Set<String> by mutableStateOf(emptySet())
+        private set
+    var serviceOffApps: Set<String> by mutableStateOf(emptySet())
+        private set
+    var serviceOffGranted by mutableStateOf(ServiceOffPause.available(context))
         private set
     var record by mutableStateOf(SetupRecord())
         private set
@@ -139,12 +146,18 @@ internal class AppModel(
 
     private var collecting: Job? = null
 
+    /** Opening this app means the listed app is gone, so a service left out for it goes back. */
+    fun onOpened() {
+        scope.launch(Dispatchers.IO) { ServiceOffPause.forDevice(context).end() }
+    }
+
     fun refresh(heldMs: Long = 0) {
         usageAccess = hasUsageAccess(context)
         assistant = readAssistant(context)
         batteryUnrestricted = batteryUnrestricted(context)
         notificationsAllowed = notificationsAllowed(context)
         keeperGranted = integration.keeper?.granted
+        serviceOffGranted = ServiceOffPause.available(context)
         restoreButtonsIfStopped()
         // The collection reads the log files, so it runs off the main thread. A newer refresh cancels an older one.
         collecting?.cancel()
@@ -225,6 +238,10 @@ internal class AppModel(
         scope.launch { excludedAppsStore.set(packageName, excluded) }
     }
 
+    fun setServiceOff(packageName: String, listed: Boolean) {
+        scope.launch { serviceOffStore.set(packageName, listed) }
+    }
+
     fun switchKeeper(enabled: Boolean) {
         scope.launch { keeperSettings.setEnabled(enabled) }
     }
@@ -249,6 +266,7 @@ internal class AppModel(
         scope.launch { keeperSettings.enabled.collect { keeperEnabled = it } }
         scope.launch { restoreSettings.enabled.collect { restoreServiceEnabled = it } }
         scope.launch { excludedAppsStore.packages.collect { excludedApps = it } }
+        scope.launch { serviceOffStore.packages.collect { serviceOffApps = it } }
         scope.launch { HyperGestureAccessibilityService.attachedStrips.drop(1).collect { refresh() } }
         scope.launch { HyperGestureAccessibilityService.connectionLost.drop(1).collect { refresh() } }
         scope.launch { HyperGestureAccessibilityService.pauseReasons.drop(1).collect { refresh() } }
@@ -287,6 +305,7 @@ internal fun rememberAppModel(): AppModel {
     LaunchedEffect(model) { model.observe() }
     // Settings changes everything here from another activity, so it is read again on resume.
     LifecycleResumeEffect(model) {
+        model.onOpened()
         model.refresh()
         onPauseOrDispose {}
     }

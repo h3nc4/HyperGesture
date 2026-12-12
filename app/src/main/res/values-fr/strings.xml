@@ -352,4 +352,10 @@
     <string name="section_credits">Générique</string>
     <string name="credit_victor_body">Cercle de recherche, vignette du Centre de contrôle</string>
     <string name="credit_cts_body">Comment lancer « Circle to Search »</string>
+    <string name="section_service_off_apps">Apps sans le service</string>
+    <string name="service_off_apps_body">HyperGesture éteint son service d\'accessibilité tant qu\'une app cochée est au premier plan et le rallume quand vous la quittez, pour les apps comme les apps bancaires qui refusent de tourner avec un service d\'accessibilité actif. Sans le service, il n\'y a pas de gestes, et les boutons reviennent si Garder la barre masquée est activé. HyperGesture lit seulement quelle app est au premier plan.</string>
+    <string name="service_off_needs_grants">Il faut les deux autorisations ci-dessous. D\'ici là, une app cochée ne change rien.</string>
+    <string name="service_off_channel">Service éteint pour une app</string>
+    <string name="service_off_notice_title">L\'accessibilité est éteinte pour cette app</string>
+    <string name="service_off_notice_body">Elle revient quand vous quittez l\'app.</string>
 </resources>

@@ -86,6 +86,7 @@ internal enum class Screen(@param:StringRes val title: Int) {
     UPDATES(R.string.section_updates),
     GESTURE_SETTINGS(R.string.section_gestures),
     EXCLUDED_APPS(R.string.section_excluded_apps),
+    SERVICE_OFF_APPS(R.string.section_service_off_apps),
     TROUBLESHOOTING(R.string.section_troubleshooting),
     ABOUT(R.string.section_about),
 }
@@ -148,6 +149,7 @@ private fun HyperGestureApp() {
                     Screen.UPDATES -> UpdatesScreen(updates)
                     Screen.GESTURE_SETTINGS -> GestureSettingsScreen(model)
                     Screen.EXCLUDED_APPS -> ExcludedAppsScreen(model)
+                    Screen.SERVICE_OFF_APPS -> ServiceOffAppsScreen(model)
                     Screen.TROUBLESHOOTING -> TroubleshootingScreen(model)
                     Screen.ABOUT -> AboutScreen(model)
                 }

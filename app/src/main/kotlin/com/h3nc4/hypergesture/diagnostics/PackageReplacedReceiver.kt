@@ -20,12 +20,27 @@ package com.h3nc4.hypergesture.diagnostics
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import com.h3nc4.hypergesture.setup.ServiceOffPause
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 /** An update kills the service's process without a callback. The new version records the stop here. */
 class PackageReplacedReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
-        StopLog.appUpdated(context.applicationContext)
+        val app = context.applicationContext
+        StopLog.appUpdated(app)
+        // The update killed the watcher, so a service left out for an app goes back.
+        val pending = goAsync()
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            try {
+                ServiceOffPause.forDevice(app).end()
+            } finally {
+                pending.finish()
+            }
+        }
     }
 }

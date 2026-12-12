@@ -22,6 +22,7 @@
 package com.h3nc4.hypergesture.service
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.accessibilityservice.GestureDescription
 import android.app.ActivityManager
 import android.app.KeyguardManager
@@ -66,11 +67,14 @@ import com.h3nc4.hypergesture.pause.keyboardPackages
 import com.h3nc4.hypergesture.pause.windowEventTypes
 import com.h3nc4.hypergesture.settings.GestureSettingsRepository
 import com.h3nc4.hypergesture.settings.excludedApps
+import com.h3nc4.hypergesture.settings.serviceOffApps
+import com.h3nc4.hypergesture.setup.ServiceOffPause
 import com.h3nc4.hypergesture.settings.manualPause
 import com.h3nc4.hypergesture.setup.GestureTileService
 import com.h3nc4.hypergesture.setup.PauseTileService
 import com.h3nc4.hypergesture.setup.StopNotifier
 import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -110,6 +114,7 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
     private var lastGeometry: ScreenGeometry? = null
     private var pause = StripPause()
     private var exclusion = AppExclusion()
+    private var serviceOff: Set<String> = emptySet()
     private val foregroundFilter by lazy { ForegroundFilter(packageName, ::keyboards, ::isApp) }
     private val screenWatch = ScreenWatch(
         onScreenOn = ::repairStrips,
@@ -202,6 +207,7 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         stripsState.value = null
         pause = StripPause()
         exclusion = AppExclusion()
+        serviceOff = emptySet()
         pauseState.value = emptySet()
         connectionLoss.reset()
         connectionLostState.value = false
@@ -284,15 +290,42 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
                 }
                 .collect(::onExcludedApps)
         }
+        scope.launch {
+            applicationContext.serviceOffApps.packages
+                .catch {
+                    FailureLog.record(this@HyperGestureAccessibilityService, "service off apps collector", it)
+                    emit(emptySet())
+                }
+                .collect(::onServiceOffApps)
+        }
     }
 
     // Checked on every connection, since the system can keep a changed service info across a rebind.
     private fun onExcludedApps(packages: Set<String>) {
         exclusion.exclude(packages)
         val info = serviceInfo
-        val types = windowEventTypes(exclusion.watching)
-        if (info != null && info.eventTypes != types) serviceInfo = info.apply { eventTypes = types }
+        applyEventTypes(info)
         holdForExcludedApp()
+    }
+
+    private fun onServiceOffApps(packages: Set<String>) {
+        serviceOff = packages
+        applyEventTypes(serviceInfo)
+    }
+
+    private fun applyEventTypes(info: AccessibilityServiceInfo?) {
+        val types = windowEventTypes(exclusion.watching || serviceOff.isNotEmpty())
+        if (info != null && info.eventTypes != types) serviceInfo = info.apply { eventTypes = types }
+    }
+
+    // The service leaves enabled_accessibility_services, and the watcher puts it back once the app is gone.
+    private fun switchOffFor(front: String) {
+        if (!ServiceOffPause.available(this)) return
+        val app = applicationContext
+        // Not the connection scope, which the unbind cancels.
+        CoroutineScope(SupervisorJob() + Dispatchers.IO + coroutineFailures).launch {
+            ServiceOffPause.forDevice(app).begin(front) { ServiceOffPause.startWatcher(app) }
+        }
     }
 
     private fun holdForExcludedApp() {
@@ -303,11 +336,7 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         runCatching { Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_INPUT_METHODS) }.getOrNull(),
     )
 
-    private fun isApp(name: String): Boolean = runCatching {
-        packageManager.getLaunchIntentForPackage(name) != null ||
-            packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)
-                .any { it.activityInfo?.packageName == name }
-    }.getOrDefault(false)
+    private fun isApp(name: String): Boolean = isLaunchableApp(name)
 
     // Reads the integration again on each change. Without a keeper to run, the observer only writes the stop log.
     private suspend fun watchNavigation(duty: KeeperDuty) {
@@ -367,6 +396,7 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         val front = event?.let { foregroundFilter.foreground(it.eventType, it.packageName) } ?: return
         exclusion.moved(front)
         holdForExcludedApp()
+        if (front in serviceOff) switchOffFor(front)
     }
 
     override fun onInterrupt() = Unit

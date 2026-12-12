@@ -356,4 +356,10 @@
     <string name="section_credits">Podziękowania</string>
     <string name="credit_victor_body">Kółko wyszukiwania, kafelek Centrum sterowania</string>
     <string name="credit_cts_body">Jak uruchomić funkcję „Circle to Search”</string>
+    <string name="section_service_off_apps">Aplikacje bez usługi</string>
+    <string name="service_off_apps_body">HyperGesture wyłącza swoją usługę dostępności, gdy zaznaczona aplikacja jest na wierzchu, i włącza ją po wyjściu, dla aplikacji takich jak bankowe, które nie działają przy włączonej usłudze dostępności. Bez usługi nie ma gestów, a przyciski wracają, jeśli włączono Utrzymuj ukryty pasek. HyperGesture odczytuje tylko to, która aplikacja jest na wierzchu.</string>
+    <string name="service_off_needs_grants">Potrzebne są oba uprawnienia poniżej. Do tego czasu zaznaczona aplikacja nic nie zmienia.</string>
+    <string name="service_off_channel">Usługa wyłączona dla aplikacji</string>
+    <string name="service_off_notice_title">Dostępność jest wyłączona dla tej aplikacji</string>
+    <string name="service_off_notice_body">Wróci po wyjściu z aplikacji.</string>
 </resources>

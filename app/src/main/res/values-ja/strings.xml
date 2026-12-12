@@ -344,4 +344,10 @@
     <string name="section_credits">クレジット</string>
     <string name="credit_victor_body">「サークル・トゥ・サーチ」、コントロールセンターのタイル</string>
     <string name="credit_cts_body">「Circle to Search」の起動方法</string>
+    <string name="section_service_off_apps">サービスなしのアプリ</string>
+    <string name="service_off_apps_body">チェックしたアプリが前面にある間、HyperGesture はユーザー補助サービスを止め、離れると再び有効にします。ユーザー補助サービスと並行して動かない銀行アプリなど向けです。サービスが止まっている間はジェスチャーがなく、「バーを隠したままにする」がオンならボタンが戻ります。HyperGesture が読むのは前面のアプリだけです。</string>
+    <string name="service_off_needs_grants">下の2つの権限が必要です。それまでチェックしたアプリは何も変えません。</string>
+    <string name="service_off_channel">アプリ用にサービス停止中</string>
+    <string name="service_off_notice_title">このアプリではユーザー補助が停止中</string>
+    <string name="service_off_notice_body">アプリを離れると戻ります。</string>
 </resources>

@@ -352,4 +352,10 @@
     <string name="section_credits">Crediti</string>
     <string name="credit_victor_body">Cerchio per la ricerca, riquadro del Centro di controllo</string>
     <string name="credit_cts_body">Come si avvia Circle to Search</string>
+    <string name="section_service_off_apps">App senza il servizio</string>
+    <string name="service_off_apps_body">HyperGesture spegne il suo servizio di accessibilità mentre un\'app spuntata è in primo piano e lo riaccende quando la lasci, per app come quelle bancarie che non funzionano con un servizio di accessibilità attivo. Senza il servizio non ci sono gesti, e i pulsanti tornano se Tieni nascosta la barra è attivo. HyperGesture legge solo quale app è in primo piano.</string>
+    <string name="service_off_needs_grants">Servono entrambe le autorizzazioni qui sotto. Finché mancano, un\'app spuntata non cambia nulla.</string>
+    <string name="service_off_channel">Servizio spento per un\'app</string>
+    <string name="service_off_notice_title">L\'accessibilità è spenta per questa app</string>
+    <string name="service_off_notice_body">Torna quando esci dall\'app.</string>
 </resources>

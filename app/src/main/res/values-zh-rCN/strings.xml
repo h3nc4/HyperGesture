@@ -344,4 +344,10 @@
     <string name="section_credits">鸣谢</string>
     <string name="credit_victor_body">“画圈搜索”、控制中心图块</string>
     <string name="credit_cts_body">“画圈搜索”功能是如何启动的</string>
+    <string name="section_service_off_apps">不用服务的应用</string>
+    <string name="service_off_apps_body">勾选的应用在前台时,HyperGesture 会关闭自己的无障碍服务,离开后再打开,适用于不能与无障碍服务共存的银行类应用。服务关闭期间没有手势,开启“保持导航栏隐藏”时按钮会回来。HyperGesture 只读取哪个应用在前台。</string>
+    <string name="service_off_needs_grants">这需要下面两项授权。在此之前,勾选应用不会改变任何东西。</string>
+    <string name="service_off_channel">为应用关闭服务</string>
+    <string name="service_off_notice_title">此应用的无障碍已关闭</string>
+    <string name="service_off_notice_body">离开应用后会恢复。</string>
 </resources>
