@@ -32,10 +32,12 @@ class ServiceOffPauseTest {
 
     private class FakeSettings(override var granted: Boolean = true) : SettingsAccess {
         val values = mutableMapOf<String, String?>()
+        var failServiceListWrites = false
 
         override fun read(setting: KeptSetting) = values[setting.key]
 
         override fun write(setting: KeptSetting) {
+            check(!(failServiceListWrites && setting.key == "enabled_accessibility_services")) { "denied" }
             values[setting.key] = setting.value
         }
     }
@@ -86,5 +88,26 @@ class ServiceOffPauseTest {
         pause.begin("com.bank") { true }
         assertTrue(pause.listed())
         assertNull(apps.pausedFor())
+    }
+
+    @Test
+    fun `a removal that fails after the watcher started puts the service back`() = runBlocking {
+        settings.failServiceListWrites = true
+        var started = false
+        pause.begin("com.bank") { started = true; true }
+        assertTrue(started)
+        assertNull(apps.pausedFor())
+        assertTrue(pause.listed())
+    }
+
+    @Test
+    fun `begin drops blank entries and tolerates an empty list`() = runBlocking {
+        settings.values["enabled_accessibility_services"] = ":com.other/.Reader::com.h3nc4.hypergesture/com.h3nc4.Service:"
+        pause.begin("com.bank") { true }
+        assertEquals("com.other/.Reader", services)
+        pause.end()
+        settings.values["enabled_accessibility_services"] = null
+        pause.begin("com.bank") { true }
+        assertEquals("", services)
     }
 }
