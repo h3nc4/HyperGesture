@@ -180,6 +180,16 @@ class UpdateControllerTest {
     }
 
     @Test
+    fun `turning the notice switch back on is remembered`() = runBlocking {
+        val store = FakeStore(on = true, notify = false)
+        val controller = controller(store)
+        controller.onAppOpen()
+        controller.setNotify(true)
+        assertTrue(store.notify)
+        assertTrue(controller.state.value.notify)
+    }
+
+    @Test
     fun `a cached answer posts no notice`() = runBlocking {
         val controller = controller(FakeStore(on = true, last = now - 1000, body = release))
         controller.onAppOpen()
