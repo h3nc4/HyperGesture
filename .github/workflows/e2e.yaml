@@ -132,23 +132,21 @@ jobs:
       matrix:
         include:
           - shard: 1
-            suites: keyboard app-switch
+            suites: keyboard-restart
           - shard: 2
-            suites: service-restore-on other-edges
+            suites: keyboard shared-touch
           - shard: 3
-            suites: keyboard-restart pinned-apps
+            suites: pause-keeper service-restore pinned-apps app-switch
           - shard: 4
-            suites: navigation-keeper landscape-confirm shared-touch
+            suites: service-restore-on back-revert landscape-confirm keyguard
           - shard: 5
-            suites: recents-lock back-revert keyguard
+            suites: pause navigation stop-notice other-edges
           - shard: 6
-            suites: circle-to-search stop-notice screen-repair
+            suites: bottom-edge status-refresh screen-repair
           - shard: 7
-            suites: exclude-apps navigation
+            suites: recents-lock navigation-keeper
           - shard: 8
-            suites: pause-keeper service-restore
-          - shard: 9
-            suites: pause status-refresh bottom-edge
+            suites: circle-to-search exclude-apps
     steps:
       - name: Run actions/checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
