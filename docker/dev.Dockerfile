@@ -133,7 +133,7 @@ RUN mkdir -p "${ANDROID_AVD_HOME}" \
 
 ################################################################################
 # Debian main stage
-FROM ghcr.io/h3nc4/dev-base:debian-13@sha256:c040ca0fec4d29b6cde3571d2105e53f0adfc46c148dd89b01f72294befc80ca AS main
+FROM ghcr.io/h3nc4/dev-base:debian-13@sha256:89a7de6109973425c6825b26817888aaba31cabfaba60291e055e055760971ad AS main
 
 # dev-base ends as the dev user, and the steps below need root.
 USER root
@@ -171,7 +171,7 @@ RUN apt-get update -qq && apt-get install --no-install-recommends -y -qq \
 ########################################
 # Gradle. There is no committed wrapper, so the build tool comes from here.
 # Copied from the official image, so Renovate moves its version and digest as one pin.
-COPY --from=docker.io/library/gradle:9.9.3-jdk21@sha256:6ff88c00498d0330eb2b2c23087cbcff90b12a2c5ac07c80ad55c1fe4de0d36a /opt/gradle /opt/gradle
+COPY --from=docker.io/library/gradle:9.9.4-jdk21@sha256:19299915aea1616dbc8d366516f60ca5f7c0d6f150b36146c9ba00bb801e2ed2 /opt/gradle /opt/gradle
 RUN ln -s /opt/gradle/bin/gradle /usr/local/bin/gradle \
   && gradle --version
 
