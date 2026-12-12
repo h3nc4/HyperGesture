@@ -40,18 +40,26 @@ It can't switch on HyperOS's own gesture navigation, since only the system is al
 
 ## Language support
 
-HyperGesture follows your system language, or the per-app language setting, in English and Brazilian Portuguese.
+HyperGesture follows your system language, or the per-app language setting, in English, Brazilian Portuguese and Russian.
 
-It also has Arabic, Bengali, Chinese (Simplified), Czech, Dutch, French, German, Hebrew, Hindi, Indonesian, Italian, Japanese, Polish, Romanian, Spanish, Thai, Turkish, Ukrainian, Urdu and Vietnamese, translated with DeepL. Russian comes from a fork, see Contributors. Native speakers are welcome to review them and contribute fixes to `app/src/main/res/values-<language>/strings.xml`.
+It also has Arabic, Bengali, Chinese (Simplified), Czech, Dutch, French, German, Hebrew, Hindi, Indonesian, Italian, Japanese, Polish, Romanian, Spanish, Thai, Turkish, Ukrainian, Urdu and Vietnamese, translated with DeepL. Native speakers are welcome to review them and contribute fixes to `app/src/main/res/values-<language>/strings.xml`.
 
 ## Contributors
 
 - Henrique Almeida ([@h3nc4](https://github.com/h3nc4)), author and maintainer
 - Victor Eduardo ([@victoresidoro](https://github.com/victoresidoro)), Circle to Search, the Control Center tile, edge to edge, wrapping labels, the settings backup, the side edge position, the creeping press rule, the bottom strip floor and the system snapshot of the Copy log
-- DNikulshin ([@DNikulshin](https://github.com/DNikulshin)), Russian translation, from the HyperGesture-ru fork
+- DNikulshin ([@DNikulshin](https://github.com/DNikulshin)), Russian translation
 
 Circle to Search starts the way [MiCTS](https://github.com/parallelcc/MiCTS) and [CTSLauncher](https://github.com/chenxiaolong/CTSLauncher) do. Everyone who has sent code is on [the contributors page](https://github.com/h3nc4/HyperGesture/graphs/contributors).
 
 ## License
 
-GPL-3.0-or-later, see [LICENSE](LICENSE). Copyright (C) 2026 Henrique Almeida and the contributors above.
+<!-- vale off -->
+HyperGesture is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See [LICENSE](LICENSE).
+
+HyperGesture is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with HyperGesture. If not, see <https://www.gnu.org/licenses/>.
+<!-- vale on -->
+
+Copyright (C) 2026 Henrique Almeida and the contributors above.
