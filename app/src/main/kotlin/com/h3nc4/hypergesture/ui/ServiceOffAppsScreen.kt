@@ -19,7 +19,6 @@ package com.h3nc4.hypergesture.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.h3nc4.hypergesture.R
 
@@ -38,11 +37,3 @@ internal fun ServiceOffAppsScreen(model: AppModel) {
         onToggle = model::setServiceOff,
     )
 }
-
-@Composable
-internal fun serviceOffAppsSummary(count: Int): String =
-    if (count == 0) {
-        stringResource(R.string.excluded_apps_none)
-    } else {
-        pluralStringResource(R.plurals.excluded_apps_summary, count, count)
-    }

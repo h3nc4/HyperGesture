@@ -25,19 +25,17 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
-class ExcludedApps(private val store: DataStore<Preferences>) {
+class ExcludedApps(private val store: DataStore<Preferences>, name: String = "excluded_apps") {
 
-    val packages: Flow<Set<String>> = store.data.map { it[KEY] ?: emptySet() }.distinctUntilChanged()
+    private val key = stringSetPreferencesKey(name)
+
+    val packages: Flow<Set<String>> = store.data.map { it[key] ?: emptySet() }.distinctUntilChanged()
 
     suspend fun set(packageName: String, excluded: Boolean) {
         store.edit { preferences ->
-            val current = preferences[KEY] ?: emptySet()
+            val current = preferences[key] ?: emptySet()
             val updated = if (excluded) current + packageName else current - packageName
-            if (updated.isEmpty()) preferences.remove(KEY) else preferences[KEY] = updated
+            if (updated.isEmpty()) preferences.remove(key) else preferences[key] = updated
         }
-    }
-
-    private companion object {
-        val KEY = stringSetPreferencesKey("excluded_apps")
     }
 }

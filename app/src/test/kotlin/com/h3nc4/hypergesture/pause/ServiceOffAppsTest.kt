@@ -32,14 +32,10 @@ class ServiceOffAppsTest {
     private val apps = ServiceOffApps(store)
 
     @Test
-    fun `ticking adds a package and unticking removes it, and the last untick leaves no key`() = runBlocking {
+    fun `the list is kept apart from the excluded apps`() = runBlocking {
         apps.set("com.bank", true)
-        apps.set("com.other", true)
-        assertEquals(setOf("com.bank", "com.other"), apps.packages.first())
-        apps.set("com.bank", false)
-        apps.set("com.other", false)
-        assertEquals(emptySet<String>(), apps.packages.first())
-        assertEquals(0, store.data.first().asMap().size)
+        ExcludedApps(store).set("com.game", true)
+        assertEquals(setOf("com.bank"), apps.packages.first())
     }
 
     @Test

@@ -21,24 +21,17 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.core.stringSetPreferencesKey
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 
 /** Apps that run with the accessibility service switched off, and the app it is off for right now. */
 class ServiceOffApps(private val store: DataStore<Preferences>) {
 
-    val packages: Flow<Set<String>> = store.data.map { it[APPS] ?: emptySet() }.distinctUntilChanged()
+    private val list = ExcludedApps(store, "service_off_apps")
 
-    suspend fun set(packageName: String, listed: Boolean) {
-        store.edit { preferences ->
-            val current = preferences[APPS] ?: emptySet()
-            val updated = if (listed) current + packageName else current - packageName
-            if (updated.isEmpty()) preferences.remove(APPS) else preferences[APPS] = updated
-        }
-    }
+    val packages: Flow<Set<String>> = list.packages
+
+    suspend fun set(packageName: String, listed: Boolean) = list.set(packageName, listed)
 
     suspend fun pausedFor(): String? = store.data.first()[PAUSED_FOR]
 
@@ -47,7 +40,6 @@ class ServiceOffApps(private val store: DataStore<Preferences>) {
     }
 
     private companion object {
-        val APPS = stringSetPreferencesKey("service_off_apps")
         val PAUSED_FOR = stringPreferencesKey("service_off_for")
     }
 }
