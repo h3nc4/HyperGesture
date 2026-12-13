@@ -242,6 +242,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Kijk of er updates zijn</string>
     <string name="update_switch_body">Vraagt GitHub één keer per dag om de nieuwste versie zodra je de app opent.</string>
+    <string name="update_notify_switch">Op nieuwe versies wijzen</string>
+    <string name="update_notify_switch_body">Toont een melding wanneer een nieuwere versie is gevonden.</string>
+    <string name="update_notice_channel">App-updates</string>
+    <string name="update_notice_title">Update beschikbaar</string>
     <string name="section_updates">Updates</string>
     <string name="update_summary_up_to_date">Up-to-date</string>
     <string name="update_summary_available">Er is een update beschikbaar (%1$s)</string>

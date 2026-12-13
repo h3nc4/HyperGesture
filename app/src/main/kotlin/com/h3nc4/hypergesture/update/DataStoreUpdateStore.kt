@@ -35,6 +35,12 @@ internal class DataStoreUpdateStore(private val store: DataStore<Preferences>) :
         store.edit { it[ENABLED] = enabled }
     }
 
+    override suspend fun notify(): Boolean = preferences()[NOTIFY] ?: true
+
+    override suspend fun setNotify(notify: Boolean) {
+        store.edit { it[NOTIFY] = notify }
+    }
+
     override suspend fun lastAttemptMs(): Long? = preferences()[LAST_ATTEMPT_MS]
 
     override suspend fun recordAttempt(atMs: Long, body: String?) {
@@ -48,6 +54,7 @@ internal class DataStoreUpdateStore(private val store: DataStore<Preferences>) :
 
     private companion object {
         val ENABLED = booleanPreferencesKey("enabled")
+        val NOTIFY = booleanPreferencesKey("notify")
         val LAST_ATTEMPT_MS = longPreferencesKey("last_attempt_ms")
         val LAST_BODY = stringPreferencesKey("last_release_json")
     }

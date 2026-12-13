@@ -238,6 +238,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Kiểm tra xem có bản cập nhật nào không</string>
     <string name="update_switch_body">Mỗi ngày một lần, khi cậu mở ứng dụng, nó sẽ yêu cầu GitHub cung cấp bản phát hành mới nhất.</string>
+    <string name="update_notify_switch">Báo khi có bản phát hành mới</string>
+    <string name="update_notify_switch_body">Hiện một thông báo khi tìm thấy bản phát hành mới hơn.</string>
+    <string name="update_notice_channel">Cập nhật ứng dụng</string>
+    <string name="update_notice_title">Có bản cập nhật</string>
     <string name="section_updates">Cập nhật</string>
     <string name="update_summary_up_to_date">Cập nhật mới nhất</string>
     <string name="update_summary_available">Có bản cập nhật (%1$s)</string>

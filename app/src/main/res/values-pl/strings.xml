@@ -250,6 +250,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Sprawdź, czy są aktualizacje</string>
     <string name="update_switch_body">Raz dziennie, gdy otwierasz aplikację, sprawdza na GitHubie, czy jest najnowsza wersja.</string>
+    <string name="update_notify_switch">Powiadamiaj o nowych wersjach</string>
+    <string name="update_notify_switch_body">Wyświetla powiadomienie, gdy znajdzie nowszą wersję.</string>
+    <string name="update_notice_channel">Aktualizacje aplikacji</string>
+    <string name="update_notice_title">Dostępna aktualizacja</string>
     <string name="section_updates">Aktualizacje</string>
     <string name="update_summary_up_to_date">Aktualne</string>
     <string name="update_summary_available">Dostępna jest aktualizacja (%1$s)</string>

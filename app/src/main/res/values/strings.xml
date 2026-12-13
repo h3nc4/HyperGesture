@@ -248,6 +248,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Check for updates</string>
     <string name="update_switch_body">Asks GitHub for the latest release once a day as you open the app.</string>
+    <string name="update_notify_switch">Notify about new releases</string>
+    <string name="update_notify_switch_body">Posts a notification when a newer release is found.</string>
+    <string name="update_notice_channel">App updates</string>
+    <string name="update_notice_title">Update available</string>
     <string name="section_updates">Updates</string>
     <string name="update_summary_up_to_date">Up to date</string>
     <string name="update_summary_available">Update available (%1$s)</string>

@@ -45,6 +45,15 @@ class DataStoreUpdateStoreTest {
     }
 
     @Test
+    fun `the notice switch starts on and is remembered both ways`() = runBlocking {
+        assertTrue(store.notify())
+        store.setNotify(false)
+        assertFalse(store.notify())
+        store.setNotify(true)
+        assertTrue(store.notify())
+    }
+
+    @Test
     fun `a failed attempt keeps the last good answer`() = runBlocking {
         store.recordAttempt(atMs = 100, body = "first")
         store.recordAttempt(atMs = 200, body = null)

@@ -52,6 +52,7 @@ internal class UpdateViewModel(application: Application) : AndroidViewModel(appl
             ),
             installer = SessionApkInstaller(application),
             store = updateStore(application),
+            notifier = UpdateNoticePoster(application),
             installedVersion = { InstalledVersion.name(application) },
             clock = System::currentTimeMillis,
         )
@@ -64,6 +65,8 @@ internal class UpdateViewModel(application: Application) : AndroidViewModel(appl
         if (!enabled) work.cancelChildren()
         launchWork { controller.setEnabled(enabled) }
     }
+
+    fun setNotify(notify: Boolean) = launchWork { controller.setNotify(notify) }
 
     fun checkNow() = launchWork { controller.checkNow() }
 
