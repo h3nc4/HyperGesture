@@ -51,6 +51,7 @@ jobs:
     outputs:
       code: ${{ steps.diff.outputs.code }}
       pinned: ${{ steps.diff.outputs.pinned }}
+      languages: ${{ steps.diff.outputs.languages }}
     steps:
       - name: List the pull request's files
         id: diff
@@ -64,6 +65,7 @@ jobs:
         run: |
           code=true
           pinned=false
+          languages=true
           if [ "${DRAFT}" = true ] && [ "${HEAD_REF}" = deps ]; then
             code=false
           elif [ "${EVENT}" = pull_request ]; then
@@ -71,7 +73,11 @@ jobs:
             if [ -n "${files}" ]; then
               code=false
               pinned=true
+              languages=false
               while IFS= read -r path; do
+                case "${path}" in
+                  app/src/main/res/values*/* | app/src/main/res/xml/locales_config.xml | app/src/main/kotlin/com/h3nc4/hypergesture/ui/* | e2e/languages.sh | e2e/lib) languages=true ;;
+                esac
                 case "${path}" in
                   site/* | *.md | LICENSE | .github/workflows/site.yaml) ;;
                   docker/dev.Dockerfile) code=true pinned=false ;;
@@ -86,10 +92,11 @@ jobs:
               done <<<"${files}"
             fi
           fi
-          echo "code: ${code}, pinned: ${pinned}"
+          echo "code: ${code}, pinned: ${pinned}, languages: ${languages}"
           {
             echo "code=${code}"
             echo "pinned=${pinned}"
+            echo "languages=${languages}"
           } >>"${GITHUB_OUTPUT}"
 
   dev-image:
@@ -125,23 +132,21 @@ jobs:
       matrix:
         include:
           - shard: 1
-            suites: keyboard app-switch
+            suites: keyboard-restart
           - shard: 2
-            suites: service-restore-on other-edges
+            suites: keyboard shared-touch
           - shard: 3
-            suites: keyboard-restart pinned-apps
+            suites: pause-keeper service-restore pinned-apps app-switch
           - shard: 4
-            suites: navigation-keeper landscape-confirm shared-touch
+            suites: service-restore-on back-revert landscape-confirm keyguard
           - shard: 5
-            suites: recents-lock back-revert keyguard
+            suites: pause navigation stop-notice other-edges
           - shard: 6
-            suites: circle-to-search stop-notice screen-repair
+            suites: bottom-edge status-refresh screen-repair
           - shard: 7
-            suites: exclude-apps navigation
+            suites: recents-lock navigation-keeper
           - shard: 8
-            suites: pause-keeper service-restore
-          - shard: 9
-            suites: pause status-refresh bottom-edge
+            suites: circle-to-search exclude-apps
     steps:
       - name: Run actions/checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -199,6 +204,7 @@ jobs:
     needs: [changes, dev-image]
     if: >-
       !cancelled() && github.event_name != 'schedule' && needs.changes.outputs.code != 'false' &&
+      needs.changes.outputs.languages != 'false' &&
       (needs.dev-image.result == 'success' || (needs.dev-image.result == 'skipped' && needs.changes.outputs.pinned == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -317,6 +323,7 @@ jobs:
         env:
           CODE: ${{ needs.changes.outputs.code }}
           PINNED: ${{ needs.changes.outputs.pinned }}
+          LANGUAGE_FILES: ${{ needs.changes.outputs.languages }}
           CHANGES: ${{ needs.changes.result }}
           DEV_IMAGE: ${{ needs.dev-image.result }}
           SHARDS: ${{ needs.shards.result }}
@@ -333,7 +340,13 @@ jobs:
           else
             [ "${DEV_IMAGE}" = success ] || exit 1
           fi
-          [ "${SHARDS}" = success ] && [ "${LANGUAGES}" = success ]
+          [ "${SHARDS}" = success ] || exit 1
+          if [ "${LANGUAGE_FILES}" = false ]; then
+            echo "nothing the language suite reads changed, so its shards did not run"
+            [ "${LANGUAGES}" = skipped ]
+          else
+            [ "${LANGUAGES}" = success ]
+          fi
 
   dev-image-cleanup:
     name: Delete the shared dev image
