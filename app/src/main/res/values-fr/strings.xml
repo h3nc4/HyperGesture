@@ -246,6 +246,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Vérifie s\'il y a des mises à jour</string>
     <string name="update_switch_body">Demande à GitHub la dernière version une fois par jour, quand tu ouvres l\'appli.</string>
+    <string name="update_notify_switch">Prévenir des nouvelles versions</string>
+    <string name="update_notify_switch_body">Affiche une notification quand une version plus récente est trouvée.</string>
+    <string name="update_notice_channel">Mises à jour de l\'appli</string>
+    <string name="update_notice_title">Mise à jour disponible</string>
     <string name="section_updates">Mises à jour</string>
     <string name="update_summary_up_to_date">À jour</string>
     <string name="update_summary_available">Mise à jour disponible (%1$s)</string>

@@ -17,8 +17,12 @@
 
 package com.h3nc4.hypergesture.ui
 
+import android.Manifest
 import android.content.Intent
+import android.os.Build
 import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -35,15 +39,34 @@ import com.h3nc4.hypergesture.update.UpdateViewModel
 internal fun UpdatesScreen(updates: UpdateViewModel) {
     val context = LocalContext.current
     val state by updates.state.collectAsState()
+    val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    val askIfNeeded = {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !notificationsAllowed(context)) {
+            askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
     Column(modifier = Modifier.testTag(TestTags.SCREEN_UPDATES)) {
         ToggleRow(
             label = stringResource(R.string.update_switch),
             checked = state.enabled,
             tag = TestTags.SWITCH_UPDATE_CHECK,
-            onChange = updates::setEnabled,
+            onChange = {
+                updates.setEnabled(it)
+                if (it && state.notify) askIfNeeded()
+            },
         )
         FootNote(stringResource(R.string.update_switch_body))
         if (!state.enabled) return@Column
+        ToggleRow(
+            label = stringResource(R.string.update_notify_switch),
+            checked = state.notify,
+            tag = TestTags.SWITCH_UPDATE_NOTIFY,
+            onChange = {
+                updates.setNotify(it)
+                if (it) askIfNeeded()
+            },
+        )
+        FootNote(stringResource(R.string.update_notify_switch_body))
         UpdateStatusRow(
             state = state,
             onCheckNow = updates::checkNow,
