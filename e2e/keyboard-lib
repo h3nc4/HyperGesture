@@ -61,6 +61,19 @@ keyboard_up() {
   return 1
 }
 
+# input_shown - the system reports the keyboard shown. The app logs it first, and the system can lag by seconds on a loaded runner.
+input_shown() {
+  shown_try=1
+  while [ "${shown_try}" -le 10 ]; do
+    if "${ADB_BIN}" shell dumpsys input_method 2>/dev/null | grep -q 'mInputShown=true'; then
+      return 0
+    fi
+    sleep 1
+    shown_try=$((shown_try + 1))
+  done
+  return 1
+}
+
 # keyboard_down - the first Back only closes the keyboard.
 keyboard_down() {
   "${ADB_BIN}" shell input keyevent KEYCODE_BACK >/dev/null
@@ -133,7 +146,8 @@ case_with() {
   # shellcheck disable=SC2310 # the failure is reported below
   keyboard_up || fail "the keyboard never showed"
   shown="$(last_sizes SHOWN)"
-  if "${ADB_BIN}" shell dumpsys input_method 2>/dev/null | grep -q 'mInputShown=true'; then
+  # shellcheck disable=SC2310 # a timeout is the failure
+  if input_shown; then
     pass "the system shows a keyboard"
   else
     fail "the system shows no keyboard"
