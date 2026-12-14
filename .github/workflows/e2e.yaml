@@ -115,10 +115,10 @@ jobs:
           fetch-depth: 0 # dev-image diffs against the base to spot image changes
       - name: Run h3nc4/dev-image-action/share
         id: dev
-        uses: h3nc4/dev-image-action/share@f7c620dd589b7ee84c3dcadce0334b43a5ac1ac3 # v3
+        uses: h3nc4/dev-image-action/share@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
 
-  shards:
-    name: Gesture suites ${{ matrix.shard }} (${{ matrix.suites }})
+  build:
+    name: Build the debug APK
     needs: [changes, dev-image]
     if: >-
       !cancelled() && github.event_name != 'schedule' && needs.changes.outputs.code != 'false' &&
@@ -126,7 +126,63 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      DEV_DOCKER_ARGS: --device /dev/kvm -v ${HOME:?}/ci-cache/gradle:/cache/gradle -e GRADLE_USER_HOME=/cache/gradle
+      DEV_DOCKER_ARGS: -v ${HOME:?}/ci-cache/gradle:/cache/gradle -e GRADLE_USER_HOME=/cache/gradle
+    steps:
+      - name: Run actions/checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Pull the dev image while the cache restores
+        if: needs.dev-image.outputs.artifact == ''
+        env:
+          IMAGE: ${{ needs.dev-image.outputs.image }}
+        run: (docker pull -q "${IMAGE:-$(scripts/devcontainer-image.sh)}" >/dev/null 2>&1 &)
+      - name: Run actions/cache/restore
+        id: gradle-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: |
+            ~/ci-cache/gradle
+          key:
+            ${{ runner.os }}-e2e-gradle-${{ hashFiles('build.gradle.kts', 'settings.gradle.kts', 'app/build.gradle.kts',
+            'gradle/libs.versions.toml', 'gradle.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-e2e-gradle-
+      - name: Create the cache directories
+        run: mkdir -p ~/ci-cache/gradle
+      - name: Run h3nc4/dev-image-action
+        uses: h3nc4/dev-image-action@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
+        with:
+          image: ${{ needs.dev-image.outputs.image }}
+          artifact: ${{ needs.dev-image.outputs.artifact }}
+          base-sha: ""
+          docker-args: ${{ env.DEV_DOCKER_ARGS }}
+      - name: Build the debug APK
+        run: $DEV_RUN -c 'gradle --no-daemon assembleDebug'
+      - name: Save the Gradle cache of the debug build
+        if: steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: |
+            ~/ci-cache/gradle
+          key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
+      - name: Run actions/upload-artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 1
+          if-no-files-found: error
+
+  shards:
+    name: Gesture suites ${{ matrix.shard }} (${{ matrix.suites }})
+    needs: [changes, dev-image, build]
+    if: >-
+      !cancelled() && github.event_name != 'schedule' && needs.changes.outputs.code != 'false' &&
+      needs.build.result == 'success' &&
+      (needs.dev-image.result == 'success' || (needs.dev-image.result == 'skipped' && needs.changes.outputs.pinned == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DEV_DOCKER_ARGS: --device /dev/kvm
     strategy:
       fail-fast: false
       matrix:
@@ -150,26 +206,18 @@ jobs:
     steps:
       - name: Run actions/checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Pull the dev image while the cache restores
+      - name: Pull the dev image while the APK downloads
         if: needs.dev-image.outputs.artifact == ''
         env:
           IMAGE: ${{ needs.dev-image.outputs.image }}
         run: (docker pull -q "${IMAGE:-$(scripts/devcontainer-image.sh)}" >/dev/null 2>&1 &)
-      - name: Run actions/cache/restore
-        id: gradle-cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      - name: Run actions/download-artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          path: |
-            ~/ci-cache/gradle
-          key:
-            ${{ runner.os }}-e2e-gradle-${{ hashFiles('build.gradle.kts', 'settings.gradle.kts', 'app/build.gradle.kts',
-            'gradle/libs.versions.toml', 'gradle.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-e2e-gradle-
-      - name: Create the cache directories
-        run: mkdir -p ~/ci-cache/gradle
+          name: debug-apk
+          path: app/build/outputs/apk/debug
       - name: Run h3nc4/dev-image-action
-        uses: h3nc4/dev-image-action@f7c620dd589b7ee84c3dcadce0334b43a5ac1ac3 # v3
+        uses: h3nc4/dev-image-action@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
         with:
           image: ${{ needs.dev-image.outputs.image }}
           artifact: ${{ needs.dev-image.outputs.artifact }}
@@ -182,15 +230,8 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           ls -l /dev/kvm
-      - name: Build the debug APK while the emulator boots, then run the gesture E2E suites
-        run: $DEV_RUN -c './e2e/run.sh -b ${{ matrix.suites }}'
-      - name: Save the Gradle cache of the debug build
-        if: matrix.shard == 4 && steps.gradle-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: |
-            ~/ci-cache/gradle
-          key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
+      - name: Run the gesture E2E suites
+        run: $DEV_RUN -c './e2e/run.sh ${{ matrix.suites }}'
       - name: Upload emulator log on failure
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -201,15 +242,16 @@ jobs:
 
   languages:
     name: Language crash suite ${{ matrix.shard }}
-    needs: [changes, dev-image]
+    needs: [changes, dev-image, build]
     if: >-
       !cancelled() && github.event_name != 'schedule' && needs.changes.outputs.code != 'false' &&
       needs.changes.outputs.languages != 'false' &&
+      needs.build.result == 'success' &&
       (needs.dev-image.result == 'success' || (needs.dev-image.result == 'skipped' && needs.changes.outputs.pinned == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      DEV_DOCKER_ARGS: --device /dev/kvm -v ${HOME:?}/ci-cache/gradle:/cache/gradle -e GRADLE_USER_HOME=/cache/gradle
+      DEV_DOCKER_ARGS: --device /dev/kvm
     strategy:
       fail-fast: false
       matrix:
@@ -217,25 +259,18 @@ jobs:
     steps:
       - name: Run actions/checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Pull the dev image while the cache restores
+      - name: Pull the dev image while the APK downloads
         if: needs.dev-image.outputs.artifact == ''
         env:
           IMAGE: ${{ needs.dev-image.outputs.image }}
         run: (docker pull -q "${IMAGE:-$(scripts/devcontainer-image.sh)}" >/dev/null 2>&1 &)
-      - name: Run actions/cache/restore
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      - name: Run actions/download-artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          path: |
-            ~/ci-cache/gradle
-          key:
-            ${{ runner.os }}-e2e-gradle-${{ hashFiles('build.gradle.kts', 'settings.gradle.kts', 'app/build.gradle.kts',
-            'gradle/libs.versions.toml', 'gradle.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-e2e-gradle-
-      - name: Create the cache directories
-        run: mkdir -p ~/ci-cache/gradle
+          name: debug-apk
+          path: app/build/outputs/apk/debug
       - name: Run h3nc4/dev-image-action
-        uses: h3nc4/dev-image-action@f7c620dd589b7ee84c3dcadce0334b43a5ac1ac3 # v3
+        uses: h3nc4/dev-image-action@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
         with:
           image: ${{ needs.dev-image.outputs.image }}
           artifact: ${{ needs.dev-image.outputs.artifact }}
@@ -248,8 +283,8 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           ls -l /dev/kvm
-      - name: Build the debug APK while the emulator boots, then run this shard of the language suite
-        run: $DEV_RUN -c 'LANGUAGE_SHARD=${{ matrix.shard }}/${{ strategy.job-total }} ./e2e/run.sh -b languages'
+      - name: Run this shard of the language suite
+        run: $DEV_RUN -c 'LANGUAGE_SHARD=${{ matrix.shard }}/${{ strategy.job-total }} ./e2e/run.sh languages'
       - name: Upload emulator log on failure
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -287,7 +322,7 @@ jobs:
       - name: Create the cache directories
         run: mkdir -p ~/ci-cache/gradle
       - name: Run h3nc4/dev-image-action
-        uses: h3nc4/dev-image-action@f7c620dd589b7ee84c3dcadce0334b43a5ac1ac3 # v3
+        uses: h3nc4/dev-image-action@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
         with:
           image: ${{ needs.dev-image.outputs.image }}
           artifact: ${{ needs.dev-image.outputs.artifact }}
@@ -358,6 +393,6 @@ jobs:
       actions: write
     steps:
       - name: Run h3nc4/dev-image-action/cleanup
-        uses: h3nc4/dev-image-action/cleanup@f7c620dd589b7ee84c3dcadce0334b43a5ac1ac3 # v3
+        uses: h3nc4/dev-image-action/cleanup@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
         with:
           artifact: ${{ needs.dev-image.outputs.artifact }}
