@@ -151,4 +151,44 @@ while [ "${back_try}" -le 3 ]; do
 done
 assert_log "a left-edge swipe fires Back once unlocked" 'GESTURE_FIRED LEFT Back'
 
+echo >&2
+echo "== the strips work over an app shown on the lock screen ==" >&2
+settle
+"${ADB_BIN}" shell input keyevent KEYCODE_SLEEP >/dev/null
+sleep 1
+"${ADB_BIN}" shell input keyevent KEYCODE_WAKEUP >/dev/null
+shown=1
+# shellcheck disable=SC2310 # a false predicate is the retry signal, not an error
+while [ "${shown}" -le 10 ] && ! keyguard_showing; do
+  sleep 1
+  shown=$((shown + 1))
+done
+reset_log
+"${ADB_BIN}" shell am start -a android.media.action.STILL_IMAGE_CAMERA_SECURE >/dev/null
+# shellcheck disable=SC2310 # the predicate's answer is the result
+if wait_log 'STRIPS_ARMED'; then
+  pass "the strips arm over the secure camera"
+else
+  fail "no STRIPS_ARMED over the secure camera"
+fi
+# The camera's window can still sit behind the shade a few seconds after the launch.
+sleep 4
+camera_try=1
+while [ "${camera_try}" -le 3 ]; do
+  swipe 2 "${MID_Y}" 300 "${MID_Y}" 120
+  sleep 2
+  # shellcheck disable=SC2310 # a miss is the retry signal, not an error
+  if log_has 'GESTURE_FIRED LEFT Back'; then
+    break
+  fi
+  camera_try=$((camera_try + 1))
+done
+assert_log "a left-edge swipe fires Back over the secure camera" 'GESTURE_FIRED LEFT Back'
+# shellcheck disable=SC2310 # the predicate's answer is the result
+if wait_log 'STRIPS_DISARMED'; then
+  pass "Back from the camera disarms the strips on the lock screen"
+else
+  fail "no STRIPS_DISARMED after Back from the camera"
+fi
+
 report "KEYGUARD"

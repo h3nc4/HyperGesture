@@ -175,4 +175,52 @@ class KeyguardGateTest {
         gate.screenOn()
         assertEquals(listOf(true, false, true), reported)
     }
+
+    @Test
+    fun `an app over the lock screen arms the strips`() {
+        gate.connected(screenOn = true)
+        lockAndWake()
+        gate.windowChanged(app = true)
+        assertTrue(gate.armed)
+        assertEquals(listOf(true, false, true), reported)
+    }
+
+    @Test
+    fun `the lock screen coming back disarms the strips and watches for the unlock`() {
+        gate.connected(screenOn = true)
+        lockAndWake()
+        gate.windowChanged(app = true)
+        gate.windowChanged(app = false)
+        assertFalse(gate.armed)
+        assertNotNull(pending)
+        assertEquals(listOf(true, false, true, false), reported)
+    }
+
+    @Test
+    fun `an unlock from the app over the lock screen leaves the strips armed`() {
+        gate.connected(screenOn = true)
+        lockAndWake()
+        gate.windowChanged(app = true)
+        locked = false
+        gate.userPresent()
+        assertTrue(gate.armed)
+        assertEquals(listOf(true, false, true), reported)
+    }
+
+    @Test
+    fun `window changes are ignored once the keyguard is gone`() {
+        gate.connected(screenOn = true)
+        gate.windowChanged(app = false)
+        assertTrue(gate.armed)
+        assertEquals(listOf(true), reported)
+    }
+
+    @Test
+    fun `a window change with the screen off does not arm the strips`() {
+        gate.connected(screenOn = true)
+        lockAndWake()
+        gate.screenOff()
+        gate.windowChanged(app = true)
+        assertFalse(gate.armed)
+    }
 }
