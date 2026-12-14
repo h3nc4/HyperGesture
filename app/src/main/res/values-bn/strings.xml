@@ -242,6 +242,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">আপডেটের জন্য পরীক্ষা করুন</string>
     <string name="update_switch_body">অ্যাপ খুললেই দিনে একবার GitHub-কে সর্বশেষ রিলিজটি চেক করতে বলে।</string>
+    <string name="update_notify_switch">নতুন রিলিজ সম্পর্কে জানান</string>
+    <string name="update_notify_switch_body">নতুন রিলিজ পাওয়া গেলে একটি বিজ্ঞপ্তি দেখায়।</string>
+    <string name="update_notice_channel">অ্যাপ আপডেট</string>
+    <string name="update_notice_title">আপডেট উপলব্ধ</string>
     <string name="section_updates">আপডেটসমূহ</string>
     <string name="update_summary_up_to_date">আপ টু ডেট</string>
     <string name="update_summary_available">আপডেট উপলব্ধ (%1$s)</string>

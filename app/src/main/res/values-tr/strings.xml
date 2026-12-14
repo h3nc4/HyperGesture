@@ -242,6 +242,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Güncellemeleri kontrol edin</string>
     <string name="update_switch_body">Uygulamayı her açtığınızda GitHub’dan en son sürümü alır.</string>
+    <string name="update_notify_switch">Yeni sürümleri bildir</string>
+    <string name="update_notify_switch_body">Daha yeni bir sürüm bulunduğunda bildirim gösterir.</string>
+    <string name="update_notice_channel">Uygulama güncellemeleri</string>
+    <string name="update_notice_title">Güncelleme mevcut</string>
     <string name="section_updates">Güncellemeler</string>
     <string name="update_summary_up_to_date">Güncel</string>
     <string name="update_summary_available">Güncelleme mevcut (%1$s)</string>

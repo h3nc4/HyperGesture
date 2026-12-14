@@ -238,6 +238,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">ตรวจสอบการอัปเดต</string>
     <string name="update_switch_body">จะขอข้อมูลเวอร์ชันล่าสุดจาก GitHub วันละครั้งเมื่อคุณเปิดแอป</string>
+    <string name="update_notify_switch">แจ้งเตือนเมื่อมีเวอร์ชันใหม่</string>
+    <string name="update_notify_switch_body">แสดงการแจ้งเตือนเมื่อพบเวอร์ชันที่ใหม่กว่า</string>
+    <string name="update_notice_channel">การอัปเดตแอป</string>
+    <string name="update_notice_title">มีอัปเดตใหม่</string>
     <string name="section_updates">ข่าวล่าสุด</string>
     <string name="update_summary_up_to_date">ล่าสุด</string>
     <string name="update_summary_available">มีอัปเดตพร้อมใช้งาน (%1$s)</string>
