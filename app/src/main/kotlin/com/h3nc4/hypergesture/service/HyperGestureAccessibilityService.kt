@@ -166,7 +166,10 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
             if (instance === this) handler.postDelayed(Runnable(check), KEYGUARD_CHECK_TOKEN, delayMs)
         },
         cancel = { handler.removeCallbacksAndMessages(KEYGUARD_CHECK_TOKEN) },
-        onChange = { armed -> overlay?.setArmed(armed) },
+        onChange = { armed ->
+            overlay?.setArmed(armed)
+            updateEventTypes()
+        },
     )
 
     private val screenReceiver = object : BroadcastReceiver() {
@@ -176,6 +179,7 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
                 Intent.ACTION_SCREEN_ON -> keyguardGate.screenOn()
                 Intent.ACTION_USER_PRESENT -> keyguardGate.userPresent()
             }
+            updateEventTypes()
         }
     }
 
@@ -186,7 +190,10 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
             if (displayId != Display.DEFAULT_DISPLAY) return
             // Wake only. A display change mid-unlock can read as not on for a moment.
             val state = getSystemService(DisplayManager::class.java)?.getDisplay(displayId)?.state
-            if (state == Display.STATE_ON) keyguardGate.screenOn()
+            if (state == Display.STATE_ON) {
+                keyguardGate.screenOn()
+                updateEventTypes()
+            }
         }
     }
 
@@ -289,10 +296,15 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
     // Checked on every connection, since the system can keep a changed service info across a rebind.
     private fun onExcludedApps(packages: Set<String>) {
         exclusion.exclude(packages)
-        val info = serviceInfo
-        val types = windowEventTypes(exclusion.watching)
-        if (info != null && info.eventTypes != types) serviceInfo = info.apply { eventTypes = types }
+        updateEventTypes()
         holdForExcludedApp()
+    }
+
+    // The lock screen needs the window changes too, to tell an app over it from the lock screen.
+    private fun updateEventTypes() {
+        val info = serviceInfo ?: return
+        val types = windowEventTypes(exclusion.watching || keyguardLocked())
+        if (info.eventTypes != types) serviceInfo = info.apply { eventTypes = types }
     }
 
     private fun holdForExcludedApp() {
@@ -362,9 +374,12 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         onGeometrySignal("configuration")
     }
 
-    /** Window changes arrive only while an app is excluded, and only their type and package name are read. */
+    /** Window changes arrive while an app is excluded or the keyguard is locked. Only their type and package name are read. */
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
-        val front = event?.let { foregroundFilter.foreground(it.eventType, it.packageName) } ?: return
+        event ?: return
+        if (foregroundFilter.lockScreen(event.eventType, event.packageName)) keyguardGate.windowChanged(app = false)
+        val front = foregroundFilter.foreground(event.eventType, event.packageName) ?: return
+        keyguardGate.windowChanged(app = true)
         exclusion.moved(front)
         holdForExcludedApp()
     }

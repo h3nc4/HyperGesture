@@ -19,7 +19,9 @@ package com.h3nc4.hypergesture.pause
 
 import android.view.accessibility.AccessibilityEvent
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ForegroundFilterTest {
@@ -95,5 +97,17 @@ class ForegroundFilterTest {
         assertEquals(emptySet<String>(), keyboardPackages(null))
         assertEquals(emptySet<String>(), keyboardPackages(""))
         assertEquals(emptySet<String>(), keyboardPackages("::;1:/.Ime"))
+    }
+
+    @Test
+    fun `a system UI window change is the lock screen`() {
+        assertTrue(filter.lockScreen(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED, "com.android.systemui"))
+    }
+
+    @Test
+    fun `no other window or event type is the lock screen`() {
+        assertFalse(filter.lockScreen(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED, "com.example.game"))
+        assertFalse(filter.lockScreen(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED, null))
+        assertFalse(filter.lockScreen(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED, "com.android.systemui"))
     }
 }
