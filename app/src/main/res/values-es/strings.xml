@@ -246,6 +246,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Busca actualizaciones</string>
     <string name="update_switch_body">Le pide a GitHub la última versión una vez al día cuando abres la app.</string>
+    <string name="update_notify_switch">Avisa de nuevas versiones</string>
+    <string name="update_notify_switch_body">Muestra una notificación cuando encuentra una versión más reciente.</string>
+    <string name="update_notice_channel">Actualizaciones de la app</string>
+    <string name="update_notice_title">Actualización disponible</string>
     <string name="section_updates">Actualizaciones</string>
     <string name="update_summary_up_to_date">Actualizado</string>
     <string name="update_summary_available">Hay una actualización disponible (%1$s)</string>

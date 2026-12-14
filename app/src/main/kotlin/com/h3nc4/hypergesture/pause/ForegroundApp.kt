@@ -41,6 +41,10 @@ class ForegroundFilter(
         return name.takeIf(isApp)
     }
 
+    /** Whether the event is a window change of the system UI, which draws the lock screen. */
+    fun lockScreen(eventType: Int, packageName: CharSequence?): Boolean =
+        eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && packageName?.toString() == SYSTEM_UI
+
     private companion object {
         const val SYSTEM_UI = "com.android.systemui"
     }

@@ -172,7 +172,7 @@ choose_option() {
         continue
       fi
       echo "   the language menu is not open" >&2
-      return 1
+      return 2
     fi
     menu_wait=0
     pick_node="$(node_with "${pick_nodes}" "language_option_$1")"
@@ -247,11 +247,21 @@ select_language() {
     home_bar_nodes="${HOME_NODES}"
   fi
   ROW_NODES="${home_bar_nodes}"
-  # shellcheck disable=SC2310 # a failure is reported by the caller
-  tap_row language_button || return 1
-  sleep 0.5
-  # shellcheck disable=SC2310 # a failure is reported by the caller
-  choose_option "$1" || return 1
+  # The first tap of a run can land before the bar is ready and open nothing, so a menu that never opens is tapped for again.
+  open_try=1
+  while :; do
+    # shellcheck disable=SC2310 # a failure is reported by the caller
+    tap_row language_button || return 1
+    sleep 0.5
+    pick_status=0
+    # shellcheck disable=SC2310 # the status tells a menu that never opened from a failed pick
+    choose_option "$1" || pick_status=$?
+    [ "${pick_status}" -eq 0 ] && break
+    if [ "${pick_status}" -ne 2 ] || [ "${open_try}" -ge 3 ]; then
+      return 1
+    fi
+    open_try=$((open_try + 1))
+  done
   await_locale "$1"
 }
 

@@ -71,9 +71,14 @@ class MainActivity : ComponentActivity() {
         // icons on the light theme, so the clock and battery vanish.
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        val opening = if (intent.getBooleanExtra(EXTRA_OPEN_UPDATES, false)) Screen.UPDATES else null
         setContent {
-            HyperGestureTheme { HyperGestureApp() }
+            HyperGestureTheme { HyperGestureApp(opening) }
         }
+    }
+
+    companion object {
+        const val EXTRA_OPEN_UPDATES = "com.h3nc4.hypergesture.OPEN_UPDATES"
     }
 }
 
@@ -92,7 +97,7 @@ internal enum class Screen(@param:StringRes val title: Int) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun HyperGestureApp() {
+private fun HyperGestureApp(opening: Screen?) {
     val model = rememberAppModel()
     // Held here rather than in Updates. The daily check runs on app open and home reads its result.
     val updates: UpdateViewModel = viewModel()
@@ -100,7 +105,7 @@ private fun HyperGestureApp() {
         updates.onResume()
         onPauseOrDispose {}
     }
-    var stack by rememberSaveable(stateSaver = BackStackSaver) { mutableStateOf(listOf(Screen.HOME)) }
+    var stack by rememberSaveable(stateSaver = BackStackSaver) { mutableStateOf(listOfNotNull(Screen.HOME, opening)) }
     val screen = stack.last()
     val back = { stack = stack.dropLast(1) }
     BackHandler(enabled = stack.size > 1, onBack = back)

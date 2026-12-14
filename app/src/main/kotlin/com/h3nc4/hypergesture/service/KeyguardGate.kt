@@ -24,6 +24,9 @@ package com.h3nc4.hypergesture.service
  * On the emulator ACTION_USER_PRESENT lands about two seconds after the keyguard starts going
  * away, so a woken lock screen is also read every [UNLOCK_CHECK_MS] until it goes. The wake is
  * taken from the display state as well, since ACTION_SCREEN_ON can arrive late too.
+ *
+ * An app shown over the lock screen, such as the secure camera, leaves the keyguard locked. Window
+ * changes then report what is in front: an app arms the strips and the lock screen disarms them.
  */
 internal class KeyguardGate(
     private val keyguardLocked: () -> Boolean,
@@ -36,22 +39,26 @@ internal class KeyguardGate(
         private set
 
     private var watching = false
+    private var screenIsOn = true
 
     /** Always reports, because each connection builds a new overlay that starts armed. */
     fun connected(screenOn: Boolean) {
         stop()
+        screenIsOn = screenOn
         armed = !keyguardLocked()
         onChange(armed)
         if (!armed && screenOn) watch()
     }
 
     fun screenOff() {
+        screenIsOn = false
         stop()
         set(false)
     }
 
     // A wake inside the lock delay shows the app itself, and ACTION_USER_PRESENT never follows.
     fun screenOn() {
+        screenIsOn = true
         if (armed || watching) return
         if (keyguardLocked()) watch() else set(true)
     }
@@ -59,6 +66,17 @@ internal class KeyguardGate(
     fun userPresent() {
         stop()
         set(true)
+    }
+
+    /** A window change while the keyguard is locked, from an app or from the lock screen itself. */
+    fun windowChanged(app: Boolean) {
+        if (!screenIsOn || !keyguardLocked()) return
+        if (app) {
+            set(true)
+        } else {
+            set(false)
+            if (!watching) watch()
+        }
     }
 
     // Never restarted while pending, so a burst of wake signals cannot push the read back.
