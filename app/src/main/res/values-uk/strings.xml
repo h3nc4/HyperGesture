@@ -250,6 +250,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Перевірити наявність оновлень</string>
     <string name="update_switch_body">Один раз на день, коли ви відкриваєте додаток, він запитує у GitHub останню версію.</string>
+    <string name="update_notify_switch">Сповіщати про нові версії</string>
+    <string name="update_notify_switch_body">Показує сповіщення, коли знаходить новішу версію.</string>
+    <string name="update_notice_channel">Оновлення застосунку</string>
+    <string name="update_notice_title">Доступне оновлення</string>
     <string name="section_updates">Оновлення</string>
     <string name="update_summary_up_to_date">Актуальна інформація</string>
     <string name="update_summary_available">Доступне оновлення (%1$s)</string>

@@ -238,6 +238,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">更新を確認する</string>
     <string name="update_switch_body">アプリを開くたびに、1日1回GitHubに最新のリリースを問い合わせる。</string>
+    <string name="update_notify_switch">新しいリリースを通知</string>
+    <string name="update_notify_switch_body">新しいリリースが見つかると通知を表示します。</string>
+    <string name="update_notice_channel">アプリの更新</string>
+    <string name="update_notice_title">アップデートがあります</string>
     <string name="section_updates">最新情報</string>
     <string name="update_summary_up_to_date">最新の情報</string>
     <string name="update_summary_available">アップデートが利用可能だ（%1$s）</string>

@@ -233,6 +233,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Проверять обновления</string>
     <string name="update_switch_body">Раз в день при открытии приложения запрашивает у GitHub последний релиз.</string>
+    <string name="update_notify_switch">Уведомлять о новых версиях</string>
+    <string name="update_notify_switch_body">Показывает уведомление, когда находит более новую версию.</string>
+    <string name="update_notice_channel">Обновления приложения</string>
+    <string name="update_notice_title">Доступно обновление</string>
     <string name="section_updates">Обновления</string>
     <string name="update_summary_up_to_date">Версия актуальна</string>
     <string name="update_summary_available">Доступно обновление (%1$s)</string>

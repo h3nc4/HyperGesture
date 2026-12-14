@@ -238,6 +238,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Periksa pembaruan</string>
     <string name="update_switch_body">Meminta GitHub untuk rilis terbaru sekali sehari saat Anda membuka aplikasi.</string>
+    <string name="update_notify_switch">Beri tahu tentang rilis baru</string>
+    <string name="update_notify_switch_body">Menampilkan notifikasi saat rilis yang lebih baru ditemukan.</string>
+    <string name="update_notice_channel">Pembaruan aplikasi</string>
+    <string name="update_notice_title">Pembaruan tersedia</string>
     <string name="section_updates">Pembaruan</string>
     <string name="update_summary_up_to_date">Terbaru</string>
     <string name="update_summary_available">Tersedia pembaruan (%1$s)</string>

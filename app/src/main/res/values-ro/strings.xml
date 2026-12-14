@@ -246,6 +246,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">Verificați dacă există actualizări</string>
     <string name="update_switch_body">Solicită de la GitHub cea mai recentă versiune o dată pe zi, la deschiderea aplicației.</string>
+    <string name="update_notify_switch">Anunță versiunile noi</string>
+    <string name="update_notify_switch_body">Afișează o notificare când găsește o versiune mai nouă.</string>
+    <string name="update_notice_channel">Actualizările aplicației</string>
+    <string name="update_notice_title">Actualizare disponibilă</string>
     <string name="section_updates">Actualizări</string>
     <string name="update_summary_up_to_date">La zi</string>
     <string name="update_summary_available">Este disponibilă o actualizare (%1$s)</string>

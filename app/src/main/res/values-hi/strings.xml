@@ -242,6 +242,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">अपडेट्स के लिए जाँच करें</string>
     <string name="update_switch_body">ऐप खोलते ही दिन में एक बार GitHub से नवीनतम रिलीज़ मांगता है।</string>
+    <string name="update_notify_switch">नए रिलीज़ की सूचना दें</string>
+    <string name="update_notify_switch_body">नया रिलीज़ मिलने पर एक सूचना दिखाता है।</string>
+    <string name="update_notice_channel">ऐप अपडेट</string>
+    <string name="update_notice_title">अपडेट उपलब्ध है</string>
     <string name="section_updates">अपडेट्स</string>
     <string name="update_summary_up_to_date">अद्यतित</string>
     <string name="update_summary_available">अपडेट उपलब्ध है (%1$s)</string>

@@ -44,6 +44,7 @@ internal object TestTags {
     const val DIAG_STUCK_STREAM = "diag_stuck_stream"
     const val SCREEN_UPDATES = "screen_updates"
     const val SWITCH_UPDATE_CHECK = "switch_update_check"
+    const val SWITCH_UPDATE_NOTIFY = "switch_update_notify"
     const val UPDATE_STATUS = "update_status"
     const val UPDATE_CHECK_NOW = "update_check_now"
     const val UPDATE_INSTALL = "update_install"

@@ -258,6 +258,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">تحقق من وجود تحديثات</string>
     <string name="update_switch_body">يستعلم من GitHub عن أحدث إصدار مرة واحدة يوميًا عند فتح التطبيق.</string>
+    <string name="update_notify_switch">الإشعار بالإصدارات الجديدة</string>
+    <string name="update_notify_switch_body">ينشر إشعارًا عند العثور على إصدار أحدث.</string>
+    <string name="update_notice_channel">تحديثات التطبيق</string>
+    <string name="update_notice_title">يتوفر تحديث</string>
     <string name="section_updates">التحديثات</string>
     <string name="update_summary_up_to_date">مُحدَّث</string>
     <string name="update_summary_available">يتوفر تحديث (%1$s)</string>

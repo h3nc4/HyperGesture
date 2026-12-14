@@ -250,6 +250,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">בדוק אם יש עדכונים</string>
     <string name="update_switch_body">מבקש מ-GitHub את הגרסה העדכנית ביותר פעם ביום, עם פתיחת האפליקציה.</string>
+    <string name="update_notify_switch">הודע על גרסאות חדשות</string>
+    <string name="update_notify_switch_body">מציג התראה כשנמצאת גרסה חדשה יותר.</string>
+    <string name="update_notice_channel">עדכוני האפליקציה</string>
+    <string name="update_notice_title">יש עדכון זמין</string>
     <string name="section_updates">עדכונים</string>
     <string name="update_summary_up_to_date">מעודכן</string>
     <string name="update_summary_available">קיים עדכון (%1$s)</string>

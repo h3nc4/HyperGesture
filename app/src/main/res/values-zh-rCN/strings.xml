@@ -238,6 +238,10 @@
     <!-- Update check. Off by default, and the only code that touches the network. -->
     <string name="update_switch">检查是否有更新</string>
     <string name="update_switch_body">每天您打开应用时，会向 GitHub 查询最新版本。</string>
+    <string name="update_notify_switch">通知新版本</string>
+    <string name="update_notify_switch_body">发现更新的版本时发出通知。</string>
+    <string name="update_notice_channel">应用更新</string>
+    <string name="update_notice_title">有可用更新</string>
     <string name="section_updates">更新</string>
     <string name="update_summary_up_to_date">最新</string>
     <string name="update_summary_available">有更新可用（%1$s）</string>

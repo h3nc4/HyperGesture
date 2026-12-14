@@ -61,7 +61,7 @@ while getopts 'a:bp:kh' opt; do
 done
 shift $((OPTIND - 1))
 
-# keyboard stays ahead of other-edges and shared-touch, since the release APK misses a keyboard on an emulator they drove.
+# keyboard stays ahead of other-edges and shared-touch, since a sendevent leaves the emulator's keyboard with no height until a reboot.
 all_suites='navigation app-switch back-revert status-refresh circle-to-search landscape-confirm pause exclude-apps pinned-apps stop-notice navigation-keeper keyguard keyboard keyboard-restart other-edges bottom-edge shared-touch recents-lock screen-repair service-restore service-restore-on service-off-apps pause-keeper languages'
 suites="${all_suites}"
 if [ "$#" -gt 0 ]; then
