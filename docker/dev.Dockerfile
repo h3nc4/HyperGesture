@@ -211,13 +211,14 @@ export HOME=/tmp/snapshot-home
 mkdir -p "${HOME}"
 emulator -avd hypergesture -no-window -no-audio -no-boot-anim -no-metrics \
   -no-snapshot-load -no-snapshot-save -gpu swiftshader_indirect >/tmp/emulator.log 2>&1 &
-timeout 300 adb wait-for-device
-timeout 120 adb shell 'until cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton >/dev/null 2>&1; do sleep 1; done'
-timeout 300 adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'
-timeout 120 adb shell 'until settings put global hide_error_dialogs 1 2>/dev/null; do sleep 1; done'
+trap 'tail -n 40 /tmp/emulator.log >&2' EXIT
+timeout 600 adb wait-for-device
+timeout 600 adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'
+timeout 300 adb shell 'until cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton >/dev/null 2>&1; do sleep 1; done'
+timeout 300 adb shell 'until settings put global hide_error_dialogs 1 2>/dev/null; do sleep 1; done'
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
-timeout 120 adb shell 'until [ "$(settings get secure navigation_mode)" = 0 ]; do sleep 1; done'
+timeout 300 adb shell 'until [ "$(settings get secure navigation_mode)" = 0 ]; do sleep 1; done'
 sleep 30
 adb emu avd snapshot save e2e
 adb emu kill
