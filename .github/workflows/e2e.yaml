@@ -115,7 +115,7 @@ jobs:
           fetch-depth: 0 # dev-image diffs against the base to spot image changes
       - name: Run h3nc4/dev-image-action/share
         id: dev
-        uses: h3nc4/dev-image-action/share@f7c620dd589b7ee84c3dcadce0334b43a5ac1ac3 # v3
+        uses: h3nc4/dev-image-action/share@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
 
   shards:
     name: Gesture suites ${{ matrix.shard }} (${{ matrix.suites }})
@@ -169,7 +169,7 @@ jobs:
       - name: Create the cache directories
         run: mkdir -p ~/ci-cache/gradle
       - name: Run h3nc4/dev-image-action
-        uses: h3nc4/dev-image-action@f7c620dd589b7ee84c3dcadce0334b43a5ac1ac3 # v3
+        uses: h3nc4/dev-image-action@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
         with:
           image: ${{ needs.dev-image.outputs.image }}
           artifact: ${{ needs.dev-image.outputs.artifact }}
@@ -235,7 +235,7 @@ jobs:
       - name: Create the cache directories
         run: mkdir -p ~/ci-cache/gradle
       - name: Run h3nc4/dev-image-action
-        uses: h3nc4/dev-image-action@f7c620dd589b7ee84c3dcadce0334b43a5ac1ac3 # v3
+        uses: h3nc4/dev-image-action@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
         with:
           image: ${{ needs.dev-image.outputs.image }}
           artifact: ${{ needs.dev-image.outputs.artifact }}
@@ -287,7 +287,7 @@ jobs:
       - name: Create the cache directories
         run: mkdir -p ~/ci-cache/gradle
       - name: Run h3nc4/dev-image-action
-        uses: h3nc4/dev-image-action@f7c620dd589b7ee84c3dcadce0334b43a5ac1ac3 # v3
+        uses: h3nc4/dev-image-action@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
         with:
           image: ${{ needs.dev-image.outputs.image }}
           artifact: ${{ needs.dev-image.outputs.artifact }}
@@ -358,6 +358,6 @@ jobs:
       actions: write
     steps:
       - name: Run h3nc4/dev-image-action/cleanup
-        uses: h3nc4/dev-image-action/cleanup@f7c620dd589b7ee84c3dcadce0334b43a5ac1ac3 # v3
+        uses: h3nc4/dev-image-action/cleanup@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
         with:
           artifact: ${{ needs.dev-image.outputs.artifact }}
