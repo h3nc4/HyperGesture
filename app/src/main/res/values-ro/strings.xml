@@ -356,4 +356,10 @@
     <string name="section_credits">Credite</string>
     <string name="credit_victor_body">Cercul de căutare, caseta Centrului de control</string>
     <string name="credit_cts_body">Cum se pornește funcția „Circle to Search”</string>
+    <string name="section_service_off_apps">Aplicații fără serviciu</string>
+    <string name="service_off_apps_body">HyperGesture oprește serviciul de accesibilitate cât timp o aplicație bifată e în față și îl pornește la ieșire, pentru aplicații precum cele bancare care nu rulează cu un serviciu de accesibilitate activ. Fără serviciu nu există gesturi, iar butoanele revin dacă Păstrează bara ascunsă e pornit. HyperGesture citește doar ce aplicație e în față.</string>
+    <string name="service_off_needs_grants">Sunt necesare ambele permisiuni de mai jos. Până atunci, o aplicație bifată nu schimbă nimic.</string>
+    <string name="service_off_channel">Serviciu oprit pentru o aplicație</string>
+    <string name="service_off_notice_title">Accesibilitatea e oprită pentru această aplicație</string>
+    <string name="service_off_notice_body">Revine când ieși din aplicație.</string>
 </resources>

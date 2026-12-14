@@ -157,6 +157,12 @@
         <item quantity="other">%1$d apps</item>
     </plurals>
     <string name="excluded_apps_body">The edge strips step aside while a ticked app is in front, such as a game with controls near the edges. While any app is ticked, HyperGesture reads the package name of each app that comes to the front, and nothing else on the screen.</string>
+    <string name="section_service_off_apps">Apps without the service</string>
+    <string name="service_off_apps_body">HyperGesture switches its accessibility service off while a ticked app is in front and back on when you leave it, for apps such as banking apps that refuse to run beside an accessibility service. While the service is off there are no gestures, and the buttons come back if Keep the bar hidden is on. HyperGesture reads which app is in front, and nothing else on the screen.</string>
+    <string name="service_off_needs_grants">This needs both grants below. Until then a ticked app changes nothing.</string>
+    <string name="service_off_channel">Service off for an app</string>
+    <string name="service_off_notice_title">Accessibility is off for this app</string>
+    <string name="service_off_notice_body">It comes back when you leave the app.</string>
     <string name="excluded_apps_search">Search apps</string>
     <string name="excluded_apps_no_match">No app matches</string>
 

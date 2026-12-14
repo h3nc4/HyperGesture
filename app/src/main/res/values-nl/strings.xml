@@ -352,4 +352,10 @@
     <string name="section_credits">Colofon</string>
     <string name="credit_victor_body">Cirkel om te zoeken, tegel in het Bedieningscentrum</string>
     <string name="credit_cts_body">Hoe je Circle to Search start</string>
+    <string name="section_service_off_apps">Apps zonder de service</string>
+    <string name="service_off_apps_body">HyperGesture zet zijn toegankelijkheidsservice uit zolang een aangevinkte app op de voorgrond staat en weer aan als je die verlaat, voor apps zoals bankapps die niet werken naast een toegankelijkheidsservice. Zonder de service zijn er geen gebaren, en de knoppen komen terug als Balk verborgen houden aan staat. HyperGesture leest alleen welke app op de voorgrond staat.</string>
+    <string name="service_off_needs_grants">Hiervoor zijn beide machtigingen hieronder nodig. Tot dan verandert een aangevinkte app niets.</string>
+    <string name="service_off_channel">Service uit voor een app</string>
+    <string name="service_off_notice_title">Toegankelijkheid is uit voor deze app</string>
+    <string name="service_off_notice_body">Ze komt terug als je de app verlaat.</string>
 </resources>

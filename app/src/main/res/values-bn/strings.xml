@@ -352,4 +352,10 @@
     <string name="section_credits">শ্রেয়</string>
     <string name="credit_victor_body">সার্কেল টু সার্চ, কন্ট্রোল সেন্টার টাইল</string>
     <string name="credit_cts_body">সার্কেল টু সার্চ কীভাবে শুরু হয়</string>
+    <string name="section_service_off_apps">সেবা ছাড়া অ্যাপ</string>
+    <string name="service_off_apps_body">টিক দেওয়া অ্যাপ সামনে থাকলে HyperGesture তার অ্যাক্সেসিবিলিটি সেবা বন্ধ করে এবং আপনি অ্যাপ ছাড়লে আবার চালু করে, ব্যাংকিং অ্যাপের মতো যেগুলো অ্যাক্সেসিবিলিটি সেবার সঙ্গে চলে না। সেবা বন্ধ থাকলে জেসচার নেই, আর বার লুকিয়ে রাখুন চালু থাকলে বোতাম ফিরে আসে। HyperGesture শুধু দেখে কোন অ্যাপ সামনে আছে।</string>
+    <string name="service_off_needs_grants">এর জন্য নিচের দুটি অনুমতিই লাগবে। ততক্ষণ টিক দেওয়া অ্যাপ কিছু বদলায় না।</string>
+    <string name="service_off_channel">অ্যাপের জন্য সেবা বন্ধ</string>
+    <string name="service_off_notice_title">এই অ্যাপের জন্য অ্যাক্সেসিবিলিটি বন্ধ</string>
+    <string name="service_off_notice_body">অ্যাপ ছাড়লে এটি ফিরে আসবে।</string>
 </resources>

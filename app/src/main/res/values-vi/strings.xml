@@ -348,4 +348,10 @@
     <string name="section_credits">Phần cảm ơn</string>
     <string name="credit_victor_body">Vòng tròn Tìm kiếm, ô Trung tâm điều khiển</string>
     <string name="credit_cts_body">Cách khởi động Circle to Search</string>
+    <string name="section_service_off_apps">Ứng dụng không dùng dịch vụ</string>
+    <string name="service_off_apps_body">HyperGesture tắt dịch vụ trợ năng của mình khi một ứng dụng đã chọn ở phía trước và bật lại khi bạn rời đi, dành cho các ứng dụng như ngân hàng không chạy cùng dịch vụ trợ năng. Khi dịch vụ tắt không có cử chỉ, và các nút trở lại nếu Giữ thanh ẩn đang bật. HyperGesture chỉ đọc ứng dụng nào đang ở phía trước.</string>
+    <string name="service_off_needs_grants">Cần cả hai quyền bên dưới. Cho đến khi đó, ứng dụng đã chọn không thay đổi gì.</string>
+    <string name="service_off_channel">Dịch vụ tắt cho một ứng dụng</string>
+    <string name="service_off_notice_title">Trợ năng đã tắt cho ứng dụng này</string>
+    <string name="service_off_notice_body">Nó trở lại khi bạn rời ứng dụng.</string>
 </resources>
