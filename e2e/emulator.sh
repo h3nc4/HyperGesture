@@ -56,10 +56,16 @@ if [ -n "${stop}" ]; then
   exit 0
 fi
 
-echo "== starting emulator '${AVD}' (headless) ==" >&2
+snapshot_args='-no-snapshot'
+if [ -d "${ANDROID_AVD_HOME:-/opt/android-avd}/${AVD}.avd/snapshots/e2e" ]; then
+  snapshot_args='-snapshot e2e -no-snapshot-save'
+fi
+
+echo "== starting emulator '${AVD}' (headless, ${snapshot_args%% *}) ==" >&2
 # CPU rendering is enough: the suites inject input and read state, never pixels.
+# shellcheck disable=SC2086 # snapshot_args is a flag list that has to split
 setsid "${EMULATOR_BIN}" -avd "${AVD}" \
-  -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect \
+  -no-window -no-audio -no-boot-anim ${snapshot_args} -gpu swiftshader_indirect \
   >"${LOG_DIR}/emulator.log" 2>&1 </dev/null &
 
 "${ADB_BIN}" start-server >/dev/null 2>&1 || true

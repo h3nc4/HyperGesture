@@ -199,6 +199,37 @@ RUN apt-get clean && rm -rf /var/lib/apt/lists/* && \
 RUN rm -rf /var/cache/* /var/log/* /tmp/*
 
 ################################################################################
+# Emulator snapshot stage
+FROM main AS snapshot
+ARG USER
+
+# Needs KVM, so the build has to run with the insecure entitlement.
+COPY --chmod=0755 <<'SCRIPT' /usr/local/bin/save-emulator-snapshot
+#!/bin/sh
+set -eu
+export HOME=/tmp/snapshot-home
+mkdir -p "${HOME}"
+emulator -avd hypergesture -no-window -no-audio -no-boot-anim -no-metrics \
+  -no-snapshot-load -no-snapshot-save -gpu swiftshader_indirect >/tmp/emulator.log 2>&1 &
+trap 'tail -n 40 /tmp/emulator.log >&2' EXIT
+timeout 600 adb wait-for-device
+timeout 600 adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'
+timeout 300 adb shell 'until cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton >/dev/null 2>&1; do sleep 1; done'
+timeout 300 adb shell 'until settings put global hide_error_dialogs 1 2>/dev/null; do sleep 1; done'
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+timeout 300 adb shell 'until [ "$(settings get secure navigation_mode)" = 0 ]; do sleep 1; done'
+sleep 30
+adb emu avd snapshot save e2e
+adb emu kill
+wait
+SCRIPT
+
+RUN --security=insecure chmod 0666 /dev/kvm \
+  && runuser -u "${USER}" -- save-emulator-snapshot \
+  && chmod -R a+rwX "${ANDROID_AVD_HOME}"
+
+################################################################################
 # A layer per large part lets a pull unpack one while the rest still download.
 FROM scratch AS final
 ARG USER
@@ -217,7 +248,7 @@ COPY --from=main --exclude=opt/android-sdk/* --exclude=opt/android-avd/* / /
 COPY --from=main --exclude=emulator --exclude=system-images /opt/android-sdk /opt/android-sdk
 COPY --from=main /opt/android-sdk/emulator /opt/android-sdk/emulator
 COPY --from=main /opt/android-sdk/system-images /opt/android-sdk/system-images
-COPY --from=main /opt/android-avd /opt/android-avd
+COPY --from=snapshot /opt/android-avd /opt/android-avd
 
 USER "${USER}"
 
