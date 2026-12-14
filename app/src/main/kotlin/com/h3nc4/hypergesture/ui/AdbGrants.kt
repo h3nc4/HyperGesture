@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.h3nc4.hypergesture.R
+import com.h3nc4.hypergesture.navigation.AndroidSettingsAccess
 import com.h3nc4.hypergesture.navigation.NavigationIntegrationFactory
 
 internal enum class AdbGrant(@StringRes val title: Int, @StringRes val body: Int, @StringRes val command: Int) {
@@ -63,6 +64,12 @@ internal fun readAdbGrants(context: Context): List<GrantState> = buildList {
     NavigationIntegrationFactory.create(context).keeper?.let { add(GrantState(AdbGrant.SECURE_SETTINGS, it.granted)) }
     add(GrantState(AdbGrant.USAGE_ACCESS, hasUsageAccess(context)))
 }
+
+/** Both grants the service-off list needs, whether or not the device has a navigation keeper. */
+internal fun readServiceOffGrants(context: Context): List<GrantState> = listOf(
+    GrantState(AdbGrant.SECURE_SETTINGS, AndroidSettingsAccess(context).granted),
+    GrantState(AdbGrant.USAGE_ACCESS, hasUsageAccess(context)),
+)
 
 /** Read again on each resume. A grant made from a computer lands while the app is in the background. */
 @Composable

@@ -360,4 +360,10 @@
     <string name="section_credits">Подяки</string>
     <string name="credit_victor_body">Кружечок для пошуку, плитка «Центр керування»</string>
     <string name="credit_cts_body">Як запускається функція «Circle to Search»</string>
+    <string name="section_service_off_apps">Застосунки без служби</string>
+    <string name="service_off_apps_body">HyperGesture вимикає свою службу спеціальних можливостей, поки позначений застосунок на екрані, і вмикає її, коли ви його залишаєте, для застосунків на кшталт банківських, що не працюють поруч зі службою спеціальних можливостей. Поки служба вимкнена, жестів немає, а кнопки повертаються, якщо ввімкнено «Тримати панель схованою». HyperGesture читає лише те, який застосунок на екрані.</string>
+    <string name="service_off_needs_grants">Потрібні обидва дозволи нижче. Доти позначений застосунок нічого не змінює.</string>
+    <string name="service_off_channel">Службу вимкнено для застосунку</string>
+    <string name="service_off_notice_title">Спеціальні можливості вимкнено для цього застосунку</string>
+    <string name="service_off_notice_body">Вони повернуться, коли ви вийдете із застосунку.</string>
 </resources>

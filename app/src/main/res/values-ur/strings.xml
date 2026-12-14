@@ -352,4 +352,10 @@
     <string name="section_credits">کریڈٹس</string>
     <string name="credit_victor_body">سرکل ٹو سرچ، کنٹرول سینٹر ٹائل</string>
     <string name="credit_cts_body">سرکل ٹو سرچ کیسے شروع ہوتا ہے</string>
+    <string name="section_service_off_apps">بغیر سروس والی ایپس</string>
+    <string name="service_off_apps_body">نشان زدہ ایپ سامنے ہو تو HyperGesture اپنی ایکسیسبیلٹی سروس بند کر دیتا ہے اور آپ کے نکلنے پر دوبارہ چالو کرتا ہے، بینکنگ جیسی ایپس کے لیے جو ایکسیسبیلٹی سروس کے ساتھ نہیں چلتیں۔ سروس بند ہو تو اشارے نہیں ہوتے، اور بار چھپی رکھیں چالو ہو تو بٹن واپس آ جاتے ہیں۔ HyperGesture صرف یہ پڑھتا ہے کہ کون سی ایپ سامنے ہے۔</string>
+    <string name="service_off_needs_grants">اس کے لیے نیچے دونوں اجازتیں چاہییں۔ تب تک نشان زدہ ایپ کچھ نہیں بدلتی۔</string>
+    <string name="service_off_channel">ایپ کے لیے سروس بند</string>
+    <string name="service_off_notice_title">اس ایپ کے لیے ایکسیسبیلٹی بند ہے</string>
+    <string name="service_off_notice_body">ایپ سے نکلنے پر یہ واپس آ جائے گی۔</string>
 </resources>

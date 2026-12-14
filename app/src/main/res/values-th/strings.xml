@@ -348,4 +348,10 @@
     <string name="section_credits">รายชื่อผู้มีส่วนร่วม</string>
     <string name="credit_victor_body">วงกลมเพื่อค้นหา, ช่อง Control Center</string>
     <string name="credit_cts_body">วิธีเริ่มต้นใช้ Circle to Search</string>
+    <string name="section_service_off_apps">แอปที่ไม่ใช้บริการ</string>
+    <string name="service_off_apps_body">HyperGesture ปิดบริการการเข้าถึงของตัวเองขณะที่แอปที่เลือกอยู่ด้านหน้า และเปิดอีกครั้งเมื่อคุณออก สำหรับแอปอย่างธนาคารที่ไม่ทำงานเมื่อมีบริการการเข้าถึง ขณะบริการปิดจะไม่มีท่าทาง และปุ่มจะกลับมาถ้าเปิดซ่อนแถบไว้ HyperGesture อ่านเพียงว่าแอปใดอยู่ด้านหน้า</string>
+    <string name="service_off_needs_grants">ต้องมีทั้งสองสิทธิ์ด้านล่าง จนกว่าจะถึงตอนนั้น แอปที่เลือกจะไม่เปลี่ยนอะไร</string>
+    <string name="service_off_channel">ปิดบริการสำหรับแอป</string>
+    <string name="service_off_notice_title">การเข้าถึงปิดอยู่สำหรับแอปนี้</string>
+    <string name="service_off_notice_body">จะกลับมาเมื่อคุณออกจากแอป</string>
 </resources>

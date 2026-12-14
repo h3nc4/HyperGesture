@@ -34,6 +34,7 @@ import com.h3nc4.hypergesture.diagnostics.DiagnosticsCollector
 import com.h3nc4.hypergesture.diagnostics.FailureLog
 import com.h3nc4.hypergesture.navigation.AndroidSettingsAccess
 import com.h3nc4.hypergesture.service.HyperGestureAccessibilityService
+import com.h3nc4.hypergesture.settings.serviceOffApps
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -68,6 +69,8 @@ internal object StopNotifier {
     }
 
     private suspend fun apply(context: Context) {
+        // A service taken out for an app is neither a stop to announce nor one to restore.
+        if (context.serviceOffApps.pausedFor() != null) return
         val state = context.setupState
         val record = state.record.first()
         val notifications = NotificationManagerCompat.from(context)

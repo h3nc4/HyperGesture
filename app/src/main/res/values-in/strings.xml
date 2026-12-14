@@ -348,4 +348,10 @@
     <string name="section_credits">Kredit</string>
     <string name="credit_victor_body">Lingkaran untuk Mencari, ubin Pusat Kontrol</string>
     <string name="credit_cts_body">Bagaimana Circle to Search dimulai</string>
+    <string name="section_service_off_apps">Aplikasi tanpa layanan</string>
+    <string name="service_off_apps_body">HyperGesture mematikan layanan aksesibilitasnya saat aplikasi yang dicentang ada di depan dan menyalakannya lagi saat Anda keluar, untuk aplikasi seperti perbankan yang menolak berjalan bersama layanan aksesibilitas. Saat layanan mati tidak ada gestur, dan tombol kembali jika Jaga bilah tetap tersembunyi aktif. HyperGesture hanya membaca aplikasi mana yang ada di depan.</string>
+    <string name="service_off_needs_grants">Ini butuh kedua izin di bawah. Sampai itu, aplikasi yang dicentang tidak mengubah apa pun.</string>
+    <string name="service_off_channel">Layanan mati untuk aplikasi</string>
+    <string name="service_off_notice_title">Aksesibilitas mati untuk aplikasi ini</string>
+    <string name="service_off_notice_body">Layanan kembali saat Anda keluar dari aplikasi.</string>
 </resources>
