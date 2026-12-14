@@ -55,12 +55,29 @@ private class LaunchableApps(val choices: List<AppChoice>, val icons: Map<String
 
 @Composable
 internal fun ExcludedAppsScreen(model: AppModel) {
+    AppPicker(
+        body = stringResource(R.string.excluded_apps_body),
+        selected = model.excludedApps,
+        searchTag = TestTags.EXCLUDED_APPS_SEARCH,
+        rowTag = TestTags.EXCLUDED_APP,
+        onToggle = model::setExcluded,
+    )
+}
+
+@Composable
+internal fun AppPicker(
+    body: String,
+    selected: Set<String>,
+    searchTag: String,
+    rowTag: String,
+    onToggle: (String, Boolean) -> Unit,
+) {
     val context = LocalContext.current
     val apps by produceState<LaunchableApps?>(null) {
         value = withContext(Dispatchers.IO) { launchableApps(context) }
     }
     var query by rememberSaveable { mutableStateOf("") }
-    FootNote(stringResource(R.string.excluded_apps_body))
+    FootNote(body)
     OutlinedTextField(
         value = query,
         onValueChange = { query = it },
@@ -69,13 +86,13 @@ internal fun ExcludedAppsScreen(model: AppModel) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp)
-            .testTag(TestTags.EXCLUDED_APPS_SEARCH),
+            .testTag(searchTag),
     )
     val loaded = apps ?: return
     val shown = loaded.choices.matching(query)
     if (shown.isEmpty()) FootNote(stringResource(R.string.excluded_apps_no_match))
     shown.forEach { app ->
-        val checked = app.packageName in model.excludedApps
+        val checked = app.packageName in selected
         ListItem(
             headlineContent = { Text(app.label) },
             leadingContent = {
@@ -86,8 +103,8 @@ internal fun ExcludedAppsScreen(model: AppModel) {
             trailingContent = { Checkbox(checked = checked, onCheckedChange = null) },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             modifier = Modifier
-                .testTag(TestTags.EXCLUDED_APP + app.packageName)
-                .toggleable(value = checked, role = Role.Checkbox) { model.setExcluded(app.packageName, it) },
+                .testTag(rowTag + app.packageName)
+                .toggleable(value = checked, role = Role.Checkbox) { onToggle(app.packageName, it) },
         )
     }
 }

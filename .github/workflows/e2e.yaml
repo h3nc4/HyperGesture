@@ -146,7 +146,7 @@ jobs:
           - shard: 7
             suites: recents-lock navigation-keeper
           - shard: 8
-            suites: circle-to-search exclude-apps
+            suites: circle-to-search exclude-apps service-off-apps
     steps:
       - name: Run actions/checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

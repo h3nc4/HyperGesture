@@ -151,7 +151,7 @@ jobs:
           - name: 4
             suites: status-refresh back-revert bottom-edge
           - name: 5
-            suites: circle-to-search service-restore
+            suites: circle-to-search service-restore service-off-apps
           - name: 6
             suites: navigation-keeper pinned-apps screen-repair
           - name: 7

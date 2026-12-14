@@ -360,4 +360,10 @@
     <string name="section_credits">Závěrečné titulky</string>
     <string name="credit_victor_body">Kruh pro vyhledávání, dlaždice Ovládacího centra</string>
     <string name="credit_cts_body">Jak se spouští funkce „Circle to Search“</string>
+    <string name="section_service_off_apps">Aplikace bez služby</string>
+    <string name="service_off_apps_body">HyperGesture vypne svou službu usnadnění, dokud je vpředu zaškrtnutá aplikace, a po odchodu ji zase zapne, pro aplikace jako bankovní, které s běžící službou usnadnění nefungují. Bez služby nejsou gesta a tlačítka se vrátí, pokud je zapnuto Držet lištu skrytou. HyperGesture čte jen to, která aplikace je vpředu.</string>
+    <string name="service_off_needs_grants">Je potřeba obě oprávnění níže. Do té doby zaškrtnutá aplikace nic nemění.</string>
+    <string name="service_off_channel">Služba vypnutá pro aplikaci</string>
+    <string name="service_off_notice_title">Usnadnění je pro tuto aplikaci vypnuté</string>
+    <string name="service_off_notice_body">Vrátí se, až aplikaci opustíte.</string>
 </resources>
