@@ -105,9 +105,13 @@ jobs:
     if: needs.changes.outputs.code != 'false' && needs.changes.outputs.pinned != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
     outputs:
       image: ${{ steps.dev.outputs.image }}
       artifact: ${{ steps.dev.outputs.artifact }}
+      registry-image: ${{ steps.dev.outputs.registry-image }}
     steps:
       - name: Run actions/checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -115,7 +119,9 @@ jobs:
           fetch-depth: 0 # dev-image diffs against the base to spot image changes
       - name: Run h3nc4/dev-image-action/share
         id: dev
-        uses: h3nc4/dev-image-action/share@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
+        uses: h3nc4/dev-image-action/share@e83deaa11404399df4bef5a93a0f385fc9b01ce1 # v3
+        with:
+          registry: ghcr.io/h3nc4/hypergesture-dev
 
   build:
     name: Build the debug APK
@@ -149,7 +155,7 @@ jobs:
       - name: Create the cache directories
         run: mkdir -p ~/ci-cache/gradle
       - name: Run h3nc4/dev-image-action
-        uses: h3nc4/dev-image-action@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
+        uses: h3nc4/dev-image-action@e83deaa11404399df4bef5a93a0f385fc9b01ce1 # v3
         with:
           image: ${{ needs.dev-image.outputs.image }}
           artifact: ${{ needs.dev-image.outputs.artifact }}
@@ -217,7 +223,7 @@ jobs:
           name: debug-apk
           path: app/build/outputs/apk/debug
       - name: Run h3nc4/dev-image-action
-        uses: h3nc4/dev-image-action@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
+        uses: h3nc4/dev-image-action@e83deaa11404399df4bef5a93a0f385fc9b01ce1 # v3
         with:
           image: ${{ needs.dev-image.outputs.image }}
           artifact: ${{ needs.dev-image.outputs.artifact }}
@@ -270,7 +276,7 @@ jobs:
           name: debug-apk
           path: app/build/outputs/apk/debug
       - name: Run h3nc4/dev-image-action
-        uses: h3nc4/dev-image-action@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
+        uses: h3nc4/dev-image-action@e83deaa11404399df4bef5a93a0f385fc9b01ce1 # v3
         with:
           image: ${{ needs.dev-image.outputs.image }}
           artifact: ${{ needs.dev-image.outputs.artifact }}
@@ -322,7 +328,7 @@ jobs:
       - name: Create the cache directories
         run: mkdir -p ~/ci-cache/gradle
       - name: Run h3nc4/dev-image-action
-        uses: h3nc4/dev-image-action@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
+        uses: h3nc4/dev-image-action@e83deaa11404399df4bef5a93a0f385fc9b01ce1 # v3
         with:
           image: ${{ needs.dev-image.outputs.image }}
           artifact: ${{ needs.dev-image.outputs.artifact }}
@@ -386,13 +392,15 @@ jobs:
   dev-image-cleanup:
     name: Delete the shared dev image
     needs: [dev-image, shards, languages, release]
-    if: always() && needs.dev-image.outputs.artifact != '' && !contains(needs.*.result, 'failure')
+    if: always() && (needs.dev-image.outputs.artifact != '' || needs.dev-image.outputs.registry-image != '') && !contains(needs.*.result, 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       actions: write
+      packages: write
     steps:
       - name: Run h3nc4/dev-image-action/cleanup
-        uses: h3nc4/dev-image-action/cleanup@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
+        uses: h3nc4/dev-image-action/cleanup@e83deaa11404399df4bef5a93a0f385fc9b01ce1 # v3
         with:
           artifact: ${{ needs.dev-image.outputs.artifact }}
+          registry-image: ${{ needs.dev-image.outputs.registry-image }}
