@@ -352,8 +352,16 @@ visit_screen() {
         on_home=1
         return 0
       fi
+      if [ "$3" = '-' ]; then
+        # home can come up scrolled past its status row, which no tap or back press undoes
+        scroll_app up
+        sleep 0.5
+        visit_nodes="$(ui_nodes)"
+        scroll_try=$((scroll_try + 1))
+        continue
+      fi
       # shellcheck disable=SC2310 # no back arrow means the tap missed and the screen is still home
-      if [ "$3" = '-' ] || ! has_tag "${visit_nodes}" nav_back; then
+      if ! has_tag "${visit_nodes}" nav_back; then
         break
       fi
       scroll_app down
