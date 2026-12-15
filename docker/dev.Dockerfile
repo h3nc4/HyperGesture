@@ -254,4 +254,3 @@ USER "${USER}"
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
 CMD ["/usr/bin/sleep", "infinity"]
-
