@@ -115,7 +115,7 @@ jobs:
           fetch-depth: 0 # dev-image diffs against the base to spot image changes
       - name: Run h3nc4/dev-image-action/share
         id: dev
-        uses: h3nc4/dev-image-action/share@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
+        uses: h3nc4/dev-image-action/share@e83deaa11404399df4bef5a93a0f385fc9b01ce1 # v3
 
   build:
     name: Build the debug APK
@@ -149,7 +149,7 @@ jobs:
       - name: Create the cache directories
         run: mkdir -p ~/ci-cache/gradle
       - name: Run h3nc4/dev-image-action
-        uses: h3nc4/dev-image-action@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
+        uses: h3nc4/dev-image-action@e83deaa11404399df4bef5a93a0f385fc9b01ce1 # v3
         with:
           image: ${{ needs.dev-image.outputs.image }}
           artifact: ${{ needs.dev-image.outputs.artifact }}
@@ -217,7 +217,7 @@ jobs:
           name: debug-apk
           path: app/build/outputs/apk/debug
       - name: Run h3nc4/dev-image-action
-        uses: h3nc4/dev-image-action@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
+        uses: h3nc4/dev-image-action@e83deaa11404399df4bef5a93a0f385fc9b01ce1 # v3
         with:
           image: ${{ needs.dev-image.outputs.image }}
           artifact: ${{ needs.dev-image.outputs.artifact }}
@@ -270,7 +270,7 @@ jobs:
           name: debug-apk
           path: app/build/outputs/apk/debug
       - name: Run h3nc4/dev-image-action
-        uses: h3nc4/dev-image-action@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
+        uses: h3nc4/dev-image-action@e83deaa11404399df4bef5a93a0f385fc9b01ce1 # v3
         with:
           image: ${{ needs.dev-image.outputs.image }}
           artifact: ${{ needs.dev-image.outputs.artifact }}
@@ -322,7 +322,7 @@ jobs:
       - name: Create the cache directories
         run: mkdir -p ~/ci-cache/gradle
       - name: Run h3nc4/dev-image-action
-        uses: h3nc4/dev-image-action@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
+        uses: h3nc4/dev-image-action@e83deaa11404399df4bef5a93a0f385fc9b01ce1 # v3
         with:
           image: ${{ needs.dev-image.outputs.image }}
           artifact: ${{ needs.dev-image.outputs.artifact }}
@@ -393,6 +393,6 @@ jobs:
       actions: write
     steps:
       - name: Run h3nc4/dev-image-action/cleanup
-        uses: h3nc4/dev-image-action/cleanup@0f681ba01c90ef7c97acf1679d455d8919ac4c28 # v3
+        uses: h3nc4/dev-image-action/cleanup@e83deaa11404399df4bef5a93a0f385fc9b01ce1 # v3
         with:
           artifact: ${{ needs.dev-image.outputs.artifact }}
