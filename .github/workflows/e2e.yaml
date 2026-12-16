@@ -180,10 +180,12 @@ jobs:
 
   shards:
     name: Gesture suites ${{ matrix.shard }} (${{ matrix.suites }})
-    needs: [changes, dev-image, build]
+    needs: [changes, dev-image]
+    permissions:
+      contents: read
+      actions: read
     if: >-
       !cancelled() && github.event_name != 'schedule' && needs.changes.outputs.code != 'false' &&
-      needs.build.result == 'success' &&
       (needs.dev-image.result == 'success' || (needs.dev-image.result == 'skipped' && needs.changes.outputs.pinned == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -212,16 +214,11 @@ jobs:
     steps:
       - name: Run actions/checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Pull the dev image while the APK downloads
+      - name: Pull the dev image while the APK builds
         if: needs.dev-image.outputs.artifact == ''
         env:
           IMAGE: ${{ needs.dev-image.outputs.image }}
         run: (docker pull -q "${IMAGE:-$(scripts/devcontainer-image.sh)}" >/dev/null 2>&1 &)
-      - name: Run actions/download-artifact
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          name: debug-apk
-          path: app/build/outputs/apk/debug
       - name: Run h3nc4/dev-image-action
         uses: h3nc4/dev-image-action@e83deaa11404399df4bef5a93a0f385fc9b01ce1 # v3
         with:
@@ -229,6 +226,28 @@ jobs:
           artifact: ${{ needs.dev-image.outputs.artifact }}
           base-sha: ""
           docker-args: ${{ env.DEV_DOCKER_ARGS }}
+      - name: Wait for the debug APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          for _ in $(seq 180); do
+            state="$(gh api "repos/${REPO}/actions/runs/${RUN_ID}/jobs?per_page=100" \
+              --jq '.jobs[] | select(.name == "Build the debug APK") | .conclusion // "pending"')"
+            case "${state}" in
+              success) exit 0 ;;
+              pending | "") sleep 5 ;;
+              *) echo "The APK build ended ${state}" >&2; exit 1 ;;
+            esac
+          done
+          echo "The APK build did not finish in 15 minutes" >&2
+          exit 1
+      - name: Run actions/download-artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: debug-apk
+          path: app/build/outputs/apk/debug
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
@@ -248,11 +267,13 @@ jobs:
 
   languages:
     name: Language crash suite ${{ matrix.shard }}
-    needs: [changes, dev-image, build]
+    needs: [changes, dev-image]
+    permissions:
+      contents: read
+      actions: read
     if: >-
       !cancelled() && github.event_name != 'schedule' && needs.changes.outputs.code != 'false' &&
       needs.changes.outputs.languages != 'false' &&
-      needs.build.result == 'success' &&
       (needs.dev-image.result == 'success' || (needs.dev-image.result == 'skipped' && needs.changes.outputs.pinned == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -265,16 +286,11 @@ jobs:
     steps:
       - name: Run actions/checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Pull the dev image while the APK downloads
+      - name: Pull the dev image while the APK builds
         if: needs.dev-image.outputs.artifact == ''
         env:
           IMAGE: ${{ needs.dev-image.outputs.image }}
         run: (docker pull -q "${IMAGE:-$(scripts/devcontainer-image.sh)}" >/dev/null 2>&1 &)
-      - name: Run actions/download-artifact
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          name: debug-apk
-          path: app/build/outputs/apk/debug
       - name: Run h3nc4/dev-image-action
         uses: h3nc4/dev-image-action@e83deaa11404399df4bef5a93a0f385fc9b01ce1 # v3
         with:
@@ -282,6 +298,28 @@ jobs:
           artifact: ${{ needs.dev-image.outputs.artifact }}
           base-sha: ""
           docker-args: ${{ env.DEV_DOCKER_ARGS }}
+      - name: Wait for the debug APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          for _ in $(seq 180); do
+            state="$(gh api "repos/${REPO}/actions/runs/${RUN_ID}/jobs?per_page=100" \
+              --jq '.jobs[] | select(.name == "Build the debug APK") | .conclusion // "pending"')"
+            case "${state}" in
+              success) exit 0 ;;
+              pending | "") sleep 5 ;;
+              *) echo "The APK build ended ${state}" >&2; exit 1 ;;
+            esac
+          done
+          echo "The APK build did not finish in 15 minutes" >&2
+          exit 1
+      - name: Run actions/download-artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: debug-apk
+          path: app/build/outputs/apk/debug
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
