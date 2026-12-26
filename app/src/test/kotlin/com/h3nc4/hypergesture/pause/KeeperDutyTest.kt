@@ -25,13 +25,27 @@ class KeeperDutyTest {
 
     @Test
     fun `a keeper that is off stays off through a pause`() {
-        assertEquals(KeeperDuty.OFF, KeeperDuty.of(keeperOn = false, paused = false))
-        assertEquals(KeeperDuty.OFF, KeeperDuty.of(keeperOn = false, paused = true))
+        assertEquals(KeeperDuty.OFF, KeeperDuty.of(keeperOn = false, reasons = emptySet()))
+        assertEquals(KeeperDuty.OFF, KeeperDuty.of(keeperOn = false, reasons = setOf(PauseReason.MANUAL)))
+        assertEquals(KeeperDuty.OFF, KeeperDuty.of(keeperOn = false, reasons = setOf(PauseReason.LANDSCAPE)))
     }
 
     @Test
     fun `a keeper that is on hides the bar until a pause hands it back`() {
-        assertEquals(KeeperDuty.KEEP, KeeperDuty.of(keeperOn = true, paused = false))
-        assertEquals(KeeperDuty.RELEASE, KeeperDuty.of(keeperOn = true, paused = true))
+        assertEquals(KeeperDuty.KEEP, KeeperDuty.of(keeperOn = true, reasons = emptySet()))
+        listOf(PauseReason.MANUAL, PauseReason.EXCLUDED_APP, PauseReason.PINNED).forEach {
+            assertEquals(it.name, KeeperDuty.RELEASE, KeeperDuty.of(keeperOn = true, reasons = setOf(it)))
+        }
+    }
+
+    @Test
+    fun `a landscape pause keeps the bar hidden`() {
+        assertEquals(KeeperDuty.KEEP, KeeperDuty.of(keeperOn = true, reasons = setOf(PauseReason.LANDSCAPE)))
+    }
+
+    @Test
+    fun `another pause in landscape still hands the bar back`() {
+        val both = setOf(PauseReason.LANDSCAPE, PauseReason.MANUAL)
+        assertEquals(KeeperDuty.RELEASE, KeeperDuty.of(keeperOn = true, reasons = both))
     }
 }
