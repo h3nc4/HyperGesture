@@ -158,6 +158,21 @@ drag_menu() {
   sleep 1
 }
 
+# option_cut <option> <menu> - up or down when the option is cut off at that edge of the menu. Its bounds then run
+# into the menu's padding, and a tap at their centre may hit that padding and select nothing.
+option_cut() {
+  [ -n "$1" ] || return 0
+  cut_option="$(node_bounds "$1")"
+  cut_menu="$(node_bounds "$2")"
+  # shellcheck disable=SC2086 # the eight bounds are meant to split
+  set -- ${cut_option} ${cut_menu}
+  if [ "$2" -le "$6" ]; then
+    echo up
+  elif [ "$4" -ge "$8" ]; then
+    echo down
+  fi
+}
+
 # The menu keeps its scroll position and uiautomator lists only the visible items, so the search starts at the top.
 choose_option() {
   pick_try=1
@@ -177,11 +192,14 @@ choose_option() {
     fi
     menu_wait=0
     pick_node="$(node_with "${pick_nodes}" "language_option_$1")"
-    if [ -n "${pick_node}" ]; then
+    pick_edge="$(option_cut "${pick_node}" "${pick_menu}")"
+    if [ -n "${pick_node}" ] && [ -z "${pick_edge}" ]; then
       tap_node "${pick_node}"
       return 0
     fi
-    if [ "${pick_try}" -eq 1 ]; then
+    if [ -n "${pick_edge}" ]; then
+      drag_menu "${pick_edge}" "${pick_menu}"
+    elif [ "${pick_try}" -eq 1 ]; then
       drag_menu up "${pick_menu}"
       drag_menu up "${pick_menu}"
       drag_menu up "${pick_menu}"
