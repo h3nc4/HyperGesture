@@ -277,6 +277,7 @@ internal fun ThresholdSlider(
     value: Float,
     range: ClosedFloatingPointRange<Float>,
     formatter: @Composable (Int) -> String,
+    tag: String? = null,
     onCommit: (Float) -> Unit,
 ) {
     var dragging by remember { mutableStateOf(false) }
@@ -302,7 +303,7 @@ internal fun ThresholdSlider(
         }
         Slider(
             value = local,
-            modifier = Modifier.semantics {
+            modifier = Modifier.tagged(tag).semantics {
                 contentDescription = label
                 stateDescription = shown
             },

@@ -143,7 +143,7 @@ jobs:
       matrix:
         include:
           - name: 1
-            suites: pause
+            suites: pause bottom-bar
           - name: 2
             suites: recents-lock keyboard
           - name: 3
