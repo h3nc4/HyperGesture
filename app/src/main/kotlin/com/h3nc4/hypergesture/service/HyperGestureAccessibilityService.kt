@@ -82,7 +82,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 
@@ -284,7 +283,7 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         }
         scope.launch {
             NavigationKeeperSettings(applicationContext).enabled
-                .combine(pauseState.map { it.isNotEmpty() }.distinctUntilChanged(), KeeperDuty::of)
+                .combine(pauseState, KeeperDuty::of)
                 .distinctUntilChanged()
                 .collect { watchNavigation(it) }
         }
