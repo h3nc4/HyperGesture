@@ -38,6 +38,8 @@ internal data class ScreenGeometry(
     val navRightPx: Int,
     val navBottomPx: Int,
     val rotation: Int = Surface.ROTATION_0,
+    /** The bottom rows the system claims for its own swipes, which can reach above the navigation bar. */
+    val gestureBottomPx: Int = 0,
 ) {
 
     /** From the window bounds, which swap on every rotation the display goes through. */
@@ -57,6 +59,7 @@ internal data class ScreenGeometry(
         fun current(context: Context, windowManager: WindowManager): ScreenGeometry {
             val metrics = windowManager.currentWindowMetrics
             val nav = metrics.windowInsets.getInsets(WindowInsets.Type.navigationBars())
+            val gestures = metrics.windowInsets.getInsets(WindowInsets.Type.mandatorySystemGestures())
             val read = ScreenGeometry(
                 widthPx = metrics.bounds.width(),
                 heightPx = metrics.bounds.height(),
@@ -64,6 +67,7 @@ internal data class ScreenGeometry(
                 navLeftPx = nav.left,
                 navRightPx = nav.right,
                 navBottomPx = nav.bottom,
+                gestureBottomPx = gestures.bottom,
             )
             val display = context.getSystemService(DisplayManager::class.java)
                 ?.getDisplay(Display.DEFAULT_DISPLAY) ?: return read

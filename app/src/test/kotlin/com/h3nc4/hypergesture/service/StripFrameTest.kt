@@ -64,11 +64,23 @@ class StripFrameTest {
     }
 
     @Test
-    fun `the bottom strip is never shorter than the system gesture zone`() {
-        val noInset = portrait.copy(navBottomPx = 0)
-        assertEquals(136, frame(ScreenEdge.BOTTOM, null, noInset).heightPx)
-        assertEquals(StripFrame(972, 136, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL), stripFrame(ScreenEdge.BOTTOM, 10, noInset, layout, null))
-        assertEquals(178, frame(ScreenEdge.BOTTOM, null).heightPx)
+    fun `the bottom strip rises only the edge width above the navigation inset`() {
+        assertEquals(73, stripFrame(ScreenEdge.BOTTOM, 21, portrait.copy(navBottomPx = 52), layout, null).heightPx)
+        assertEquals(21, stripFrame(ScreenEdge.BOTTOM, 21, portrait.copy(navBottomPx = 0), layout, null).heightPx)
+    }
+
+    @Test
+    fun `the bottom strip rises the edge width above a taller system gesture zone`() {
+        val gestures = portrait.copy(navBottomPx = 63, gestureBottomPx = 84)
+        assertEquals(136, frame(ScreenEdge.BOTTOM, null, gestures).heightPx)
+        assertEquals(105, stripFrame(ScreenEdge.BOTTOM, 21, gestures, layout, null).heightPx)
+        assertEquals(178, frame(ScreenEdge.BOTTOM, null, portrait.copy(gestureBottomPx = 84)).heightPx)
+    }
+
+    @Test
+    fun `a keyboard leaves the bottom strip the navigation inset alone`() {
+        val gestures = portrait.copy(navBottomPx = 63, gestureBottomPx = 84)
+        assertEquals(63, frame(ScreenEdge.BOTTOM, 1500, gestures).heightPx)
     }
 
     @Test
