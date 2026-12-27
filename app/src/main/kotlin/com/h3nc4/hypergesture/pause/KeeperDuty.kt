@@ -18,7 +18,7 @@
 
 package com.h3nc4.hypergesture.pause
 
-/** What the navigation keeper does with the bar, from its switch and whether any pause holds. */
+/** What the navigation keeper does with the bar, from its switch and the pauses that hold. */
 enum class KeeperDuty {
     OFF,
     KEEP,
@@ -28,9 +28,11 @@ enum class KeeperDuty {
     ;
 
     companion object {
-        fun of(keeperOn: Boolean, paused: Boolean): KeeperDuty = when {
+        // A landscape pause keeps the bar hidden, since buttons written back change the display bounds
+        // a game reads at launch, and turning back to portrait ends the pause anyway.
+        fun of(keeperOn: Boolean, reasons: Set<PauseReason>): KeeperDuty = when {
             !keeperOn -> OFF
-            paused -> RELEASE
+            (reasons - PauseReason.LANDSCAPE).isNotEmpty() -> RELEASE
             else -> KEEP
         }
     }

@@ -25,6 +25,7 @@ import com.h3nc4.hypergesture.gesture.SidePosition
 internal data class StripFrame(val widthPx: Int, val heightPx: Int, val gravity: Int, val y: Int = 0)
 
 // Each strip spans its edge's navigation-bar inset, as the bar passes a swipe on only once it leaves.
+// The bottom one starts above the system's gesture zone instead when that reaches higher, since the system takes a swipe from there.
 // A strip that yields to the keyboard stops short of a shown one, where a held key would wait for its release and replay.
 internal fun stripFrame(
     edge: ScreenEdge,
@@ -55,17 +56,11 @@ internal fun stripFrame(
         }
         ScreenEdge.BOTTOM -> StripFrame(
             (geometry.widthPx * layout.bottomLengthPercent / 100).coerceAtLeast(1),
-            if (keyboardTop == null) bottomHeightPx(thicknessPx, geometry) else geometry.navBottomPx.coerceAtLeast(1),
+            if (keyboardTop == null) thicknessPx + maxOf(geometry.navBottomPx, geometry.gestureBottomPx) else geometry.navBottomPx.coerceAtLeast(1),
             Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL,
         )
     }
 }
-
-// Never under the system's own gesture zone, even when the inset reads zero.
-private fun bottomHeightPx(thicknessPx: Int, geometry: ScreenGeometry): Int =
-    maxOf(thicknessPx + geometry.navBottomPx, (SYSTEM_GESTURE_ZONE_DP * geometry.density).toInt())
-
-private const val SYSTEM_GESTURE_ZONE_DP = 52f
 
 private fun sideGravity(position: SidePosition): Int = when (position) {
     SidePosition.Top -> Gravity.TOP

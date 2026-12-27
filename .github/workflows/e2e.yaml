@@ -208,7 +208,7 @@ jobs:
           - shard: 6
             suites: bottom-edge status-refresh screen-repair
           - shard: 7
-            suites: recents-lock navigation-keeper
+            suites: recents-lock navigation-keeper bottom-bar
           - shard: 8
             suites: circle-to-search exclude-apps service-off-apps
     steps:
