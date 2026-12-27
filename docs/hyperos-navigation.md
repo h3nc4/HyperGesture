@@ -15,6 +15,8 @@ startActivity(
 
 Confirmed working on a Redmi 14 running Android 16 and HyperOS OS3.0. It opens the navigation-mode screen and the user taps the option. `adb shell am start` reaches that screen by the same `ActivityManager.startActivity` path, so no privileged permission is involved.
 
+On a POCO X7 Pro running Android 17 and HyperOS 4 the same screen opens, but with a third-party launcher choosing gesture navigation there changes nothing and the buttons stay.
+
 Choosing gesture navigation there hides the bar and gains screen space. It does not give a third-party launcher working native gestures, so HyperGesture's own recognizer remains the thing that performs navigation.
 
 ## Keeping the bar hidden
