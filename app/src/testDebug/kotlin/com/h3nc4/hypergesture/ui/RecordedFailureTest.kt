@@ -21,6 +21,7 @@ import android.content.ClipboardManager
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import com.h3nc4.hypergesture.diagnostics.LogReport
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -54,6 +55,20 @@ class RecordedFailureTest {
         assertTrue(text.contains("\nSystem snapshot\n- build: "))
         assertEquals(1, copied)
         assertEquals(0, cleared)
+    }
+
+    @Test
+    fun `copy log with no recorded failure still copies the snapshot`() {
+        var copied = 0
+        compose.setContent { CopyLogButton(failure = null, onCopied = { copied++ }) }
+
+        compose.onNodeWithText("Copy log").performClick()
+
+        val clipboard = RuntimeEnvironment.getApplication().getSystemService(ClipboardManager::class.java)
+        val text = clipboard.primaryClip!!.getItemAt(0).text.toString()
+        assertTrue(text.startsWith(LogReport.NO_FAILURE))
+        assertTrue(text.contains("\nSystem snapshot\n- build: "))
+        assertEquals(1, copied)
     }
 
     @Test

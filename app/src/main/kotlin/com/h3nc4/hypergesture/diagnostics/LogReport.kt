@@ -19,16 +19,28 @@ package com.h3nc4.hypergesture.diagnostics
 
 import android.content.Context
 
-/** What Copy log puts on the clipboard, the recorded failure followed by the state of the phone around it. */
+/**
+ * What Copy log puts on the clipboard. A kill doesn't record a failure, so the stops and the process
+ * exits come along whether or not one was recorded.
+ */
 internal object LogReport {
 
-    fun compose(failure: String, snapshot: String, lastExit: String?): String = buildString {
-        append(failure.trimEnd())
+    const val NO_FAILURE = "No recorded failure"
+    private const val COPIED_STOP_LINES = 60
+    private const val COPIED_EXITS = 10
+
+    fun compose(failure: String?, stops: String?, snapshot: String, exits: List<String>): String = buildString {
+        append(failure?.trimEnd() ?: NO_FAILURE)
+        stops?.let { append("\n\nStops and navigation changes\n").append(it) }
         append("\n\nSystem snapshot\n")
         append(snapshot)
-        lastExit?.let { append("\n\n").append(it) }
+        if (exits.isNotEmpty()) append("\n\nRecent process exits\n").append(exits.joinToString("\n") { "- $it" })
     }
 
-    fun of(context: Context, failure: String): String =
-        compose(failure, SystemSnapshot.collect(context), ExitReasons.last(context))
+    fun of(context: Context, failure: String?): String = compose(
+        failure,
+        StopLog.latest(context, COPIED_STOP_LINES),
+        SystemSnapshot.collect(context),
+        ExitReasons.recent(context, COPIED_EXITS),
+    )
 }
