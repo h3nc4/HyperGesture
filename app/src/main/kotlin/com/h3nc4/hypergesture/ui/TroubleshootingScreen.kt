@@ -21,6 +21,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.os.Build
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -97,18 +98,20 @@ internal fun TroubleshootingScreen(model: AppModel) {
         val tail = report.takeLast(MAX_FAILURE_CHARS)
         MonospaceBlock(if (tail.length < report.length) tail.substringAfter('\n') else tail)
     }
-    diagnostics.lastRecordedFailure?.let { failure ->
-        val copied = stringResource(R.string.snackbar_failure_copied)
-        // Android 13 and later confirm a copy themselves, and a snackbar under that would say it twice.
-        val announce = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
-        RecordedFailure(
-            failure = failure,
-            onCopied = { if (announce) model.announce(copied) },
-            onClear = model::clearRecordedFailure,
-        )
+    val copied = stringResource(R.string.snackbar_failure_copied)
+    // Android 13 and later confirm a copy themselves, and a snackbar under that would say it twice.
+    val announce = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+    val onCopied = { if (announce) model.announce(copied) }
+    val failure = diagnostics.lastRecordedFailure
+    if (failure != null) {
+        RecordedFailure(failure = failure, onCopied = onCopied, onClear = model::clearRecordedFailure)
     }
-    TextButton(onClick = model::refresh, modifier = Modifier.padding(horizontal = 4.dp)) {
-        Text(stringResource(R.string.action_refresh_diagnostics))
+    Row(modifier = Modifier.padding(horizontal = 4.dp)) {
+        TextButton(onClick = model::refresh) {
+            Text(stringResource(R.string.action_refresh_diagnostics))
+        }
+        // A kill doesn't record a failure, and its stops and exits are what a report needs.
+        if (failure == null) CopyLogButton(failure = null, onCopied = onCopied)
     }
     FootNote(stringResource(R.string.diag_local_only))
 }
@@ -116,23 +119,28 @@ internal fun TroubleshootingScreen(model: AppModel) {
 /** The block shows only the head of the record, so Copy hands over the whole of it with the system snapshot. */
 @Composable
 internal fun RecordedFailure(failure: String, onCopied: () -> Unit, onClear: () -> Unit) {
-    val context = LocalContext.current
-    val clipLabel = stringResource(R.string.clip_label_failure)
     InfoRow(
         title = stringResource(R.string.diag_recorded_failure),
         actions = {
-            OutlinedButton(onClick = {
-                copyToClipboard(context, clipLabel, LogReport.of(context, failure))
-                onCopied()
-            }) {
-                Text(stringResource(R.string.action_copy_failure))
-            }
+            CopyLogButton(failure = failure, onCopied = onCopied)
             OutlinedButton(onClick = onClear) {
                 Text(stringResource(R.string.action_clear_failure))
             }
         },
     )
     MonospaceBlock(failure.take(MAX_FAILURE_CHARS))
+}
+
+@Composable
+internal fun CopyLogButton(failure: String?, onCopied: () -> Unit) {
+    val context = LocalContext.current
+    val clipLabel = stringResource(R.string.clip_label_failure)
+    OutlinedButton(onClick = {
+        copyToClipboard(context, clipLabel, LogReport.of(context, failure))
+        onCopied()
+    }) {
+        Text(stringResource(R.string.action_copy_failure))
+    }
 }
 
 private fun copyToClipboard(context: Context, label: String, text: String) {

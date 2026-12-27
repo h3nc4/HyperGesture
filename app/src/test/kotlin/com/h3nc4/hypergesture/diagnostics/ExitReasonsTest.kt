@@ -26,13 +26,13 @@ class ExitReasonsTest {
     fun `the reason is named and the description kept`() {
         val text = ExitReasons.describe(3, 9, 400, "11-15 03:10:00", "low on memory")
 
-        assertEquals("last process exit: LOW_MEMORY at 11-15 03:10:00, status 9, importance 400: low on memory", text)
+        assertEquals("LOW_MEMORY at 11-15 03:10:00, status 9, importance 400: low on memory", text)
     }
 
     @Test
     fun `a blank description adds nothing and an unknown reason shows its number`() {
         val text = ExitReasons.describe(99, 0, 100, "11-15 03:10:00", " ")
 
-        assertEquals("last process exit: UNKNOWN(99) at 11-15 03:10:00, status 0, importance 100", text)
+        assertEquals("UNKNOWN(99) at 11-15 03:10:00, status 0, importance 100", text)
     }
 }

@@ -32,10 +32,26 @@ class SystemSnapshotTest {
     }
 
     @Test
-    fun `the report puts the snapshot after the failure and the exit last`() {
-        val report = LogReport.compose("label: back\n---\ntrace\n", "- build: x", "last process exit: CRASH at now")
+    fun `the report puts the stops before the snapshot and the exits last`() {
+        val report = LogReport.compose(
+            "label: back\n---\ntrace\n",
+            "2026-12-26 10:00:00 STOPPED_BY_KILL signal",
+            "- build: x",
+            listOf("SIGNALED at now", "LOW_MEMORY at before"),
+        )
 
-        assertEquals("label: back\n---\ntrace\n\nSystem snapshot\n- build: x\n\nlast process exit: CRASH at now", report)
-        assertTrue(LogReport.compose("f", "- build: x", null).endsWith("- build: x"))
+        assertEquals(
+            "label: back\n---\ntrace\n\nStops and navigation changes\n2026-12-26 10:00:00 STOPPED_BY_KILL signal" +
+                "\n\nSystem snapshot\n- build: x\n\nRecent process exits\n- SIGNALED at now\n- LOW_MEMORY at before",
+            report,
+        )
+    }
+
+    @Test
+    fun `a kill with no recorded failure still yields a report`() {
+        val report = LogReport.compose(null, null, "- build: x", emptyList())
+
+        assertEquals("${LogReport.NO_FAILURE}\n\nSystem snapshot\n- build: x", report)
+        assertTrue(report.endsWith("- build: x"))
     }
 }
