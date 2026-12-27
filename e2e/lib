@@ -278,15 +278,17 @@ warm_input() {
 ################################################################################
 # Fingers, through sendevent because `input` has only one
 
-# Sets TOUCH_DEV, TOUCH_MAX_X and TOUCH_MAX_Y from the first multi-touch screen.
+# Sets TOUCH_DEV, TOUCH_MAX_X and TOUCH_MAX_Y from the default display's touchscreen, else the first
+# multi-touch screen. API 37 lists the virtio screens from 12 down, and 12 feeds no display.
 read_touchscreen() {
   devices="$("${ADB_BIN}" shell getevent -lp 2>/dev/null || true)"
   axes="$(printf '%s\n' "${devices}" | tr -d '\r' | awk '
     function max_of(line) { sub(/.*max /, "", line); sub(/,.*/, "", line); return line }
     /^add device/ { dev = $4 }
-    /ABS_MT_POSITION_X/ && found == "" { found = dev; x = max_of($0) }
-    /ABS_MT_POSITION_Y/ && dev == found && y == "" { y = max_of($0) }
-    END { print found, x, y }')"
+    /^ *name: *"virtio_input_multi_touch_1"$/ { named = dev }
+    /ABS_MT_POSITION_X/ { x[dev] = max_of($0); if (first == "") first = dev }
+    /ABS_MT_POSITION_Y/ { y[dev] = max_of($0) }
+    END { pick = (named in x) ? named : first; print pick, x[pick], y[pick] }')"
   # shellcheck disable=SC2086 # the three fields are meant to split
   set -- ${axes}
   TOUCH_DEV="${1:-}"
