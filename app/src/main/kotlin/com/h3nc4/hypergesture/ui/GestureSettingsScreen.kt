@@ -65,6 +65,7 @@ internal fun GestureSettingsScreen(model: AppModel) {
         value = configuration.edgeWidthDp,
         range = SettingsLimits.EDGE_WIDTH_DP,
         formatter = { stringResource(R.string.value_dp, it) },
+        tag = TestTags.SLIDER_EDGE_WIDTH,
     ) { updated -> model.update { it.copy(edgeWidthDp = updated) } }
     ToggleRow(
         label = stringResource(R.string.label_left_edge_back),
