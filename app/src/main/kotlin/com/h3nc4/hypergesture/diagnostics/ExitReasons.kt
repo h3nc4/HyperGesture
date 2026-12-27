@@ -23,7 +23,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** Why Android says the last process of this app ended, which a kill without a callback leaves out of every other note. */
+/** Why Android says the recent processes of this app ended, which a kill without a callback leaves out of every other note. */
 internal object ExitReasons {
 
     fun name(reason: Int): String = when (reason) {
@@ -47,13 +47,15 @@ internal object ExitReasons {
     }
 
     fun describe(reason: Int, status: Int, importance: Int, at: String, description: String?): String =
-        "last process exit: ${name(reason)} at $at, status $status, importance $importance" +
+        "${name(reason)} at $at, status $status, importance $importance" +
             (description?.takeIf { it.isNotBlank() }?.let { ": $it" } ?: "")
 
-    fun last(context: Context): String? = runCatching {
-        val manager = context.getSystemService(ActivityManager::class.java) ?: return null
-        val info = manager.getHistoricalProcessExitReasons(context.packageName, 0, 1).firstOrNull() ?: return null
-        val at = SimpleDateFormat("MM-dd HH:mm:ss", Locale.US).format(Date(info.timestamp))
-        describe(info.reason, info.status, info.importance, at, info.description)
-    }.getOrNull()
+    /** Newest first. */
+    fun recent(context: Context, max: Int): List<String> = runCatching {
+        val manager = context.getSystemService(ActivityManager::class.java) ?: return emptyList()
+        val format = SimpleDateFormat("MM-dd HH:mm:ss", Locale.US)
+        manager.getHistoricalProcessExitReasons(context.packageName, 0, max).map {
+            describe(it.reason, it.status, it.importance, format.format(Date(it.timestamp)), it.description)
+        }
+    }.getOrDefault(emptyList())
 }

@@ -122,10 +122,10 @@ object StopLog {
         edit.commit()
     }
 
-    fun latest(context: Context): String? = runCatching {
+    fun latest(context: Context, lines: Int = SHOWN_LINES): String? = runCatching {
         val file = file(context)
         if (!file.exists()) return null
-        file.readLines().filter { it.isNotBlank() }.takeLast(SHOWN_LINES).joinToString("\n")
+        file.readLines().filter { it.isNotBlank() }.takeLast(lines).joinToString("\n")
     }.getOrNull()?.ifBlank { null }
 
     private fun append(context: Context, entry: String) {
