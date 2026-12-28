@@ -51,7 +51,7 @@ jobs:
   build:
     name: Build and check the site
     runs-on: ubuntu-latest
-    container: docker.io/library/node:26.14.0-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389
+    container: docker.io/library/node:26.15.1-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
     defaults:
       run:
         working-directory: site
@@ -109,6 +109,6 @@ jobs:
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          wranglerVersion: "4.173.1"
+          wranglerVersion: "4.175.0"
           workingDirectory: site
           command: deploy
