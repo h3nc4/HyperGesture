@@ -27,6 +27,7 @@ import com.h3nc4.hypergesture.diagnostics.isServiceListed
 import com.h3nc4.hypergesture.navigation.KeptSetting
 import com.h3nc4.hypergesture.navigation.SettingsAccess
 import com.h3nc4.hypergesture.navigation.SettingsTable
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -54,8 +55,10 @@ internal object ServiceRestoreRule {
     const val REPEAT_WINDOW_MS = 60_000L
 
     fun decide(facts: RestoreFacts): RestoreDecision = when {
-        facts.running || facts.switchedOn -> RestoreDecision.NONE
-        !facts.optedIn || !facts.granted || !facts.serviceEverEnabled || facts.keptOff -> RestoreDecision.NONE
+        facts.running || !facts.optedIn || !facts.granted || !facts.serviceEverEnabled -> RestoreDecision.NONE
+        // The user's switch takes it off the list, so one still listed was killed and not started again.
+        facts.switchedOn -> RestoreDecision.RESTORE
+        facts.keptOff -> RestoreDecision.NONE
         facts.lastRestoreAtMs != null && facts.nowMs - facts.lastRestoreAtMs in 0 until REPEAT_WINDOW_MS ->
             RestoreDecision.HOLD_OFF
         else -> RestoreDecision.RESTORE
@@ -64,6 +67,11 @@ internal object ServiceRestoreRule {
     /** Appends to the `:` separated list the way AOSP Settings writes it, and drops empty entries. */
     fun withService(enabledServices: String?, component: String): String =
         enabledServices.orEmpty().split(':').filter { it.isNotBlank() }.plus(component).joinToString(":")
+
+    fun withoutService(enabledServices: String?, packageName: String, className: String): String =
+        enabledServices.orEmpty().split(':')
+            .filter { it.isNotBlank() && !isServiceListed(it, packageName, className) }
+            .joinToString(":")
 }
 
 /** Off until the user turns it on, and only offered once the keeper's grant is held. */
@@ -107,7 +115,10 @@ internal sealed interface RestoreOutcome {
     data class Failed(val reason: String) : RestoreOutcome
 }
 
-/** Puts the service back in `enabled_accessibility_services` after something else took it out. */
+/**
+ * Puts the service back in `enabled_accessibility_services` after something else took it out.
+ * One listed but stopped is taken out first, since Android binds a crashed service only once it is listed anew.
+ */
 internal class ServiceRestore(
     private val access: SettingsAccess,
     private val settings: ServiceRestoreSettings,
@@ -149,9 +160,14 @@ internal class ServiceRestore(
 
     private fun listed() = isServiceListed(access.read(services("")), packageName, className)
 
-    private fun write(): RestoreOutcome {
+    private suspend fun write(): RestoreOutcome {
         try {
             access.write(KeptSetting(SettingsTable.SECURE, Settings.Secure.ACCESSIBILITY_ENABLED, "1"))
+            if (listed()) {
+                val others = ServiceRestoreRule.withoutService(access.read(services("")), packageName, className)
+                access.write(services(others))
+                delay(RELIST_GAP_MS)
+            }
             val current = access.read(services(""))
             access.write(services(ServiceRestoreRule.withService(current, "$packageName/$className")))
         } catch (e: SecurityException) {
@@ -163,4 +179,9 @@ internal class ServiceRestore(
     // The value is ignored on a read.
     private fun services(value: String) =
         KeptSetting(SettingsTable.SECURE, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, value)
+
+    private companion object {
+        /** Time for the system to see the service gone, or it reads the two writes as no change. */
+        const val RELIST_GAP_MS = 500L
+    }
 }
