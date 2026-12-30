@@ -382,7 +382,7 @@ internal class EdgeTouchOverlay(
         handler.removeCallbacks(stuckCheck)
         closeOthers()
         applyInteractivity()
-        Log.d(TAG, "stream released ($reason), strips interactive again")
+        Log.i(TAG, "stream released ($reason), strips interactive again")
         journal.add("stream released ($reason)")
     }
 
@@ -596,7 +596,7 @@ internal class EdgeTouchOverlay(
                 MotionEvent.ACTION_CANCEL -> {
                     // Commonly SystemUI when the touch began on the navigation bar, which
                     // sits above us in Z order.
-                    note("$edge CANCELLED stream taken over by another window")
+                    noteInRelease("$edge CANCELLED stream taken over by another window")
                     collapseBelly()
                     cancelHold()
                     tracker.onCancel()
@@ -622,6 +622,12 @@ internal class EdgeTouchOverlay(
 
         private fun note(message: String) {
             Log.d(TAG, message)
+            journal.add(message)
+        }
+
+        // R8 strips Log.d, and without this line a lost swipe leaves a release log empty.
+        private fun noteInRelease(message: String) {
+            Log.i(TAG, message)
             journal.add(message)
         }
 
@@ -670,7 +676,7 @@ internal class EdgeTouchOverlay(
                 is TrackerAction.Reverted -> Log.i(TAG, "GESTURE_REVERTED $edge")
                 is TrackerAction.Unused -> {
                     cancelHold()
-                    note("$edge unused (${action.reason})")
+                    noteInRelease("$edge unused (${action.reason})")
                     if (replayable && !samples.isEmpty()) {
                         onUnused(stream, samples.snapshot(), share)
                         return true
