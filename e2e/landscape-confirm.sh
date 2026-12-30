@@ -62,13 +62,13 @@ open_in_landscape() {
   rotate 1 || echo "   landscape never settled, the swipe below reports what the device did" >&2
 }
 
-# stalled <attempt> - true when the emulator stretched a swipe past the arm window, as it does
-# now and then after a rotation. The case runs again once the strips take touches again.
+# stalled <attempt> - true when the emulator stretched a swipe past the arm window, or past the 100 ms
+# hold a release build keeps, which reads as Recents. The case runs again once the strips take touches.
 stalled() {
   # shellcheck disable=SC2310 # a false predicate is the common outcome
-  log_has "unused (TOO_SLOW_TO_ARM)" || return 1
+  log_has 'unused (TOO_SLOW_TO_ARM)\|GESTURE_CONFIRM_SHOWN BOTTOM Recents\|GESTURE_FIRED BOTTOM Recents' || return 1
   [ "$1" -lt 3 ] || return 1
-  echo "   a swipe arrived too slow to arm, running the case again (attempt $1 of 3)" >&2
+  echo "   a swipe arrived stretched, running the case again (attempt $1 of 3)" >&2
   release_try=1
   # shellcheck disable=SC2310 # a missing line is the retry signal
   while [ "${release_try}" -le 10 ] && ! log_has "strips interactive again"; do
@@ -155,6 +155,7 @@ if [ "${shown}" -eq 2 ]; then
   pass "the late swipe showed the pill again"
 else
   fail "expected two pills, saw ${shown}"
+  printf '%s\n' "${captured}" | sed 's/^/        /' >&2
 fi
 case "$(resumed_activity)" in
   *"${PKG}"*) pass "the app is still in front" ;;

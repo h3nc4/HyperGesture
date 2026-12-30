@@ -70,6 +70,27 @@ strip_moved() {
   return 1
 }
 
+# gesture_zone - the rows at the bottom of the display from which the launcher takes a swipe.
+gesture_zone() {
+  "${ADB_BIN}" shell dumpsys activity service com.android.quickstep.TouchInteractionService 2>/dev/null | tr -d '\r' |
+    sed -n 's/^ *mNavBarGesturalHeight=\([0-9]*\).*/\1/p' | head -1
+}
+
+# restart_launcher - a turn under three buttons leaves the launcher a zone taller than the minimum
+# strip, which it keeps under gesture navigation until it restarts.
+restart_launcher() {
+  launcher="$("${ADB_BIN}" shell cmd role get-role-holders android.app.role.HOME | tr -d '\r' | head -1)"
+  "${ADB_BIN}" shell am force-stop "${launcher}" >/dev/null 2>&1 || true
+  zone_try=1
+  while [ "${zone_try}" -le 20 ]; do
+    sleep 1
+    zone="$(gesture_zone)"
+    [ -n "${zone}" ] && return 0
+    zone_try=$((zone_try + 1))
+  done
+  return 1
+}
+
 # nav_inset - the rows the navigation bar takes at the bottom of the display.
 nav_inset() {
   "${ADB_BIN}" shell dumpsys window 2>/dev/null | tr -d '\r' |
@@ -282,6 +303,13 @@ if [ "${nav_before}" != '2' ]; then
     fail "the strips refit to gesture navigation (still ${frame_before})"
   fi
 fi
+# shellcheck disable=SC2310 # the failure is reported here
+if restart_launcher; then
+  pass "the launcher takes swipes from the bottom ${zone}px"
+else
+  fail "the launcher came back after its restart"
+fi
+open_test_app
 
 echo >&2
 echo "== at the default width the bottom bar takes one tap ==" >&2
