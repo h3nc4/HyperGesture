@@ -80,7 +80,7 @@ stalled() {
 # turned <attempt> - true when the emulator turned the locked display back to portrait mid-case.
 turned() {
   # shellcheck disable=SC2310 # a false predicate is the common outcome
-  log_has "GEOMETRY_SIGNAL [a-z]* read=ScreenGeometry([^)]*rotation=0)" || return 1
+  log_has "GEOMETRY_SIGNAL [a-z]* read=ScreenGeometry([^)]*rotation=0[,)]" || return 1
   [ "$1" -lt 3 ] || return 1
   echo "   the display turned to portrait on its own, running the case again (attempt $1 of 3)" >&2
 }
