@@ -61,9 +61,11 @@ HyperOS takes HyperGesture out of `enabled_accessibility_services` on events suc
 
 A removal by HyperOS and one by the user in Settings are the same write to the same setting, and nothing in either marks who made it. So the restore has its own switch, off by default. A removal within a minute of a restore is taken as the user's. The app leaves it and records it, so neither boot nor an app resume puts it back until the service runs again. The same rule stops a loop with a ROM that keeps removing it.
 
+HyperOS also kills apps as the user clears Recents, unless they are locked there. With Autostart off it then refuses to start the service again (`AutoStartManagerService: Reject RestartService`), and Android lists it under `Crashed services` in `dumpsys accessibility`. The service stays in `enabled_accessibility_services`, but Android won't bind it until the switch goes off and on. The same restore does that when it finds the service listed and not running after three seconds. The user's own switch-off never leaves it listed, so the one-minute rule doesn't apply.
+
 `setup/ServiceRestore.kt` holds the check, which runs on the stop notice's path: as the service unbinds, at boot and on each app resume. A force stop also drops the service from the setting, and a stopped app doesn't get broadcasts until the user opens it. The restore then happens at that app resume. Each restore, and each removal the app leaves alone, goes to the failure record in Diagnostics.
 
-The emulator suite `e2e/service-restore.sh` covers the switch shown off and a removal left alone while it is off. `e2e/service-restore-on.sh` covers a removal put back, a second removal left alone and a removal without the grant.
+The emulator suite `e2e/service-restore.sh` covers the switch shown off and a removal left alone while it is off. `e2e/service-restore-on.sh` covers a removal put back, a second removal left alone, a crashed service started again and a removal without the grant.
 
 ## TODO: apply the overlay directly
 
