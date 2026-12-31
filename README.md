@@ -50,7 +50,8 @@ It also has Arabic, Bengali, Chinese (Simplified), Czech, Dutch, French, German,
 
 - Henrique Almeida ([@h3nc4](https://github.com/h3nc4)), author and maintainer
 - Victor Eduardo ([@victoresidoro](https://github.com/victoresidoro)), Circle to Search, the Control Center tile, edge to edge, wrapping labels, the settings backup, the side edge position, the creeping press rule, the bottom strip floor and the system snapshot of the Copy log
-- DNikulshin ([@DNikulshin](https://github.com/DNikulshin)), monosans ([@monosans](https://github.com/monosans)), Russian translation
+- DNikulshin ([@DNikulshin](https://github.com/DNikulshin)), Russian translation
+- monosans ([@monosans](https://github.com/monosans)), Russian translation, the instant strip move when the keyboard hides and the restart of a listed service that HyperOS killed
 
 Circle to Search starts the way [MiCTS](https://github.com/parallelcc/MiCTS) and [CTSLauncher](https://github.com/chenxiaolong/CTSLauncher) do. Everyone who has sent code is on [the contributors page](https://github.com/h3nc4/HyperGesture/graphs/contributors).
 
