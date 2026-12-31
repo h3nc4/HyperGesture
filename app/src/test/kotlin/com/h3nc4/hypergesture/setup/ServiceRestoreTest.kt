@@ -36,6 +36,7 @@ class ServiceRestoreTest {
 
     private class FakeSettings(override var granted: Boolean = true) : SettingsAccess {
         val values = mutableMapOf<String, String?>()
+        val written = mutableMapOf<String, MutableList<String>>()
         var writes = 0
         var refuseWrites = false
         var refusal: String? = "revoked"
@@ -46,6 +47,7 @@ class ServiceRestoreTest {
         override fun write(setting: KeptSetting) {
             if (refuseWrites) throw SecurityException(refusal)
             writes++
+            written.getOrPut(setting.key, ::mutableListOf) += setting.value
             if (!ignoreWrites) values[setting.key] = setting.value
         }
     }
@@ -79,9 +81,23 @@ class ServiceRestoreTest {
     }
 
     @Test
-    fun `a service still listed or running is left to the framework`() {
-        assertEquals(RestoreDecision.NONE, decide(removed.copy(switchedOn = true)))
+    fun `a running service is left alone`() {
         assertEquals(RestoreDecision.NONE, decide(removed.copy(running = true)))
+        assertEquals(RestoreDecision.NONE, decide(removed.copy(running = true, switchedOn = true)))
+    }
+
+    @Test
+    fun `a service listed but stopped is restored, even soon after a restore`() {
+        val stopped = removed.copy(switchedOn = true)
+        assertEquals(RestoreDecision.RESTORE, decide(stopped))
+        assertEquals(RestoreDecision.RESTORE, decide(stopped.copy(lastRestoreAtMs = stopped.nowMs - 1)))
+    }
+
+    @Test
+    fun `a stopped service needs the switch and the grant too`() {
+        val stopped = removed.copy(switchedOn = true)
+        assertEquals(RestoreDecision.NONE, decide(stopped.copy(optedIn = false)))
+        assertEquals(RestoreDecision.NONE, decide(stopped.copy(granted = false)))
     }
 
     @Test
@@ -155,11 +171,11 @@ class ServiceRestoreTest {
     }
 
     @Test
-    fun `a service listed under its short name is not written again`() = runBlocking {
-        val access = FakeSettings().apply { values[services] = "$pkg/.service.HyperGestureAccessibilityService" }
+    fun `a stopped service listed under its short name is taken out and listed anew`() = runBlocking {
+        val access = FakeSettings().apply { values[services] = "$pkg/.service.HyperGestureAccessibilityService:x/y" }
         val outcome = restore(access, optedIn()).afterStop(running = false, serviceEverEnabled = true, nowMs = 1L)
-        assertEquals(RestoreOutcome.Untouched, outcome)
-        assertEquals(0, access.writes)
+        assertEquals(RestoreOutcome.Restored, outcome)
+        assertEquals(listOf("x/y", "x/y:$pkg/$cls"), access.written[services])
     }
 
     @Test
