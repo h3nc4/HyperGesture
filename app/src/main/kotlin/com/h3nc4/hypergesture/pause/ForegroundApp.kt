@@ -25,7 +25,7 @@ const val NO_EVENT_TYPES = 0
 fun windowEventTypes(watching: Boolean): Int =
     if (watching) AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED else NO_EVENT_TYPES
 
-/** Reads which app came to the front from an event's type and package name, and from nothing else. */
+/** Reads which app came to the front from an event's type, package name and content changes, and from nothing else. */
 class ForegroundFilter(
     private val ownPackage: String,
     private val keyboards: () -> Set<String>,
@@ -41,9 +41,13 @@ class ForegroundFilter(
         return name.takeIf(isApp)
     }
 
-    /** Whether the event is a window change of the system UI, which draws the lock screen. */
-    fun lockScreen(eventType: Int, packageName: CharSequence?): Boolean =
-        eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && packageName?.toString() == SYSTEM_UI
+    /**
+     * Whether the lock screen or the shade has come up, both panes of the system UI. Its other window changes
+     * leave the app in front, such as the lock screen going away or the dot that says the camera is in use.
+     */
+    fun lockScreen(eventType: Int, packageName: CharSequence?, contentChanges: Int): Boolean =
+        eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && packageName?.toString() == SYSTEM_UI &&
+            contentChanges and AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED != 0
 
     private companion object {
         const val SYSTEM_UI = "com.android.systemui"

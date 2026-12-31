@@ -99,15 +99,27 @@ class ForegroundFilterTest {
         assertEquals(emptySet<String>(), keyboardPackages("::;1:/.Ime"))
     }
 
+    private fun lockScreen(
+        packageName: CharSequence?,
+        contentChanges: Int = AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED,
+        eventType: Int = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED,
+    ) = filter.lockScreen(eventType, packageName, contentChanges)
+
     @Test
-    fun `a system UI window change is the lock screen`() {
-        assertTrue(filter.lockScreen(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED, "com.android.systemui"))
+    fun `a system UI pane that appears is the lock screen`() {
+        assertTrue(lockScreen("com.android.systemui"))
+    }
+
+    @Test
+    fun `the lock screen going away and the camera dot are not the lock screen`() {
+        assertFalse(lockScreen("com.android.systemui", AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED))
+        assertFalse(lockScreen("com.android.systemui", AccessibilityEvent.CONTENT_CHANGE_TYPE_UNDEFINED))
     }
 
     @Test
     fun `no other window or event type is the lock screen`() {
-        assertFalse(filter.lockScreen(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED, "com.example.game"))
-        assertFalse(filter.lockScreen(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED, null))
-        assertFalse(filter.lockScreen(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED, "com.android.systemui"))
+        assertFalse(lockScreen("com.example.game"))
+        assertFalse(lockScreen(null))
+        assertFalse(lockScreen("com.android.systemui", eventType = AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED))
     }
 }
