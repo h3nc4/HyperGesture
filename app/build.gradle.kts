@@ -36,7 +36,7 @@ android {
         // edge overlays need to be positioned correctly.
         minSdk = 30
         targetSdk = 37
-        versionCode = 16
+        versionCode = 17
         versionName = "1.0.0"
     }
 
