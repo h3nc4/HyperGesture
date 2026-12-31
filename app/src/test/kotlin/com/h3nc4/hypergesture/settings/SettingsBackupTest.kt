@@ -20,8 +20,10 @@ package com.h3nc4.hypergesture.settings
 import com.h3nc4.hypergesture.gesture.GestureConfiguration
 import com.h3nc4.hypergesture.gesture.SidePosition
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SettingsBackupTest {
@@ -29,7 +31,9 @@ class SettingsBackupTest {
     @Test
     fun `a round trip keeps every setting`() {
         val original = GestureConfiguration(
-            edgeWidthDp = 30f,
+            leftEdgeWidthDp = 30f,
+            rightEdgeWidthDp = 12f,
+            bottomEdgeHeightDp = 44f,
             sideMinimumSwipeDistanceDp = 40f,
             bottomMinimumSwipeDistanceDp = 15f,
             maximumArmDurationMs = 1500L,
@@ -58,6 +62,25 @@ class SettingsBackupTest {
     }
 
     @Test
+    fun `an older file's one width applies to all three edges`() {
+        val decoded = SettingsBackup.decode("format=1\nedge_width_dp=30.0\n")!!
+
+        val expected = GestureConfiguration(leftEdgeWidthDp = 30f, rightEdgeWidthDp = 30f, bottomEdgeHeightDp = 30f)
+        assertEquals(expected, decoded.configuration)
+        assertEquals(0, decoded.ignored)
+    }
+
+    @Test
+    fun `an export holds the three edge sizes and no shared width`() {
+        val lines = SettingsBackup.encode(
+            GestureConfiguration(leftEdgeWidthDp = 30f, rightEdgeWidthDp = 12f, bottomEdgeHeightDp = 44f),
+        ).lines()
+
+        assertTrue(lines.containsAll(listOf("left_edge_width_dp=30.0", "right_edge_width_dp=12.0", "bottom_edge_height_dp=44.0")))
+        assertFalse(lines.any { it.startsWith("edge_width_dp") })
+    }
+
+    @Test
     fun `text that is not a settings file is refused`() {
         assertNull(SettingsBackup.decode("hello world"))
         assertNull(SettingsBackup.decode(""))
@@ -68,7 +91,10 @@ class SettingsBackupTest {
     fun `a value out of range is skipped and counted, the rest still applies`() {
         val decoded = SettingsBackup.decode("format=1\nedge_width_dp=9999\nrecents_hold_ms=200\nleft_edge_back_enabled=false\n")!!
 
-        assertEquals(GestureConfiguration().edgeWidthDp, decoded.configuration.edgeWidthDp, 0f)
+        val defaults = GestureConfiguration()
+        assertEquals(defaults.leftEdgeWidthDp, decoded.configuration.leftEdgeWidthDp, 0f)
+        assertEquals(defaults.rightEdgeWidthDp, decoded.configuration.rightEdgeWidthDp, 0f)
+        assertEquals(defaults.bottomEdgeHeightDp, decoded.configuration.bottomEdgeHeightDp, 0f)
         assertEquals(200L, decoded.configuration.recentsHoldMs)
         assertEquals(false, decoded.configuration.leftEdgeBackEnabled)
         assertEquals(1, decoded.ignored)

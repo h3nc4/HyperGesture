@@ -179,7 +179,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">การตั้งค่าท่าทาง</string>
-    <string name="gesture_settings_summary">ด้านข้าง %1$d dp, ด้านข้าง %2$d dp, ด้านล่าง %3$d dp</string>
+    <string name="gesture_settings_summary">ด้านข้าง %1$d/%2$d/%3$d dp, ด้านข้าง %4$d dp, ด้านล่าง %5$d dp</string>
     <string name="gestures_title">ท่าทางของคุณ</string>
     <string name="gesture_back_name">กลับ</string>
     <string name="gesture_back_how">ปัดเข้ามาจากด้านใดก็ได้</string>
@@ -205,7 +205,9 @@
     <string name="side_position_top">ส่วนบนของหน้าจอ</string>
     <string name="side_position_middle">ตรงกลางหน้าจอ</string>
     <string name="side_position_bottom">ส่วนล่างของหน้าจอ</string>
-    <string name="label_edge_width">ความกว้างของขอบ</string>
+    <string name="label_left_edge_width">ความกว้างของขอบซ้าย</string>
+    <string name="label_right_edge_width">ความกว้างของขอบขวา</string>
+    <string name="label_bottom_edge_height">ความสูงของขอบล่าง</string>
     <string name="label_left_edge_back">ขอบซ้าย</string>
     <string name="label_right_edge_back">ขอบขวา</string>
     <string name="label_bottom_edge">ขอบล่าง</string>

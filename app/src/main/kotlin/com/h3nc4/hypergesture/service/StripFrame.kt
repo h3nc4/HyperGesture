@@ -18,11 +18,22 @@
 package com.h3nc4.hypergesture.service
 
 import android.view.Gravity
+import com.h3nc4.hypergesture.gesture.GestureConfiguration
 import com.h3nc4.hypergesture.gesture.ScreenEdge
 import com.h3nc4.hypergesture.gesture.SidePosition
 
 /** A strip window's size and placement, with [y] measured down from the display top. */
 internal data class StripFrame(val widthPx: Int, val heightPx: Int, val gravity: Int, val y: Int = 0)
+
+/** How far the strip on [edge] reaches past the system bars. */
+internal fun stripThicknessPx(edge: ScreenEdge, configuration: GestureConfiguration, density: Float): Int {
+    val sizeDp = when (edge) {
+        ScreenEdge.LEFT -> configuration.leftEdgeWidthDp
+        ScreenEdge.RIGHT -> configuration.rightEdgeWidthDp
+        ScreenEdge.BOTTOM -> configuration.bottomEdgeHeightDp
+    }
+    return (sizeDp * density).toInt().coerceAtLeast(1)
+}
 
 // Each strip spans its edge's navigation-bar inset, as the bar passes a swipe on only once it leaves.
 // The bottom one starts above the system's gesture zone instead when that reaches higher, since the system takes a swipe from there.

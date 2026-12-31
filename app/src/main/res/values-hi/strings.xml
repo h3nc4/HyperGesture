@@ -182,7 +182,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">इशारा सेटिंग्स</string>
-    <string name="gesture_settings_summary">किनारा %1$d डीपी, साइड %2$d डीपी, नीचे %3$d डीपी</string>
+    <string name="gesture_settings_summary">किनारा %1$d/%2$d/%3$d डीपी, साइड %4$d डीपी, नीचे %5$d डीपी</string>
     <string name="gestures_title">आपके इशारे</string>
     <string name="gesture_back_name">वापस</string>
     <string name="gesture_back_how">किसी भी तरफ से स्वाइप करें</string>
@@ -208,7 +208,9 @@
     <string name="side_position_top">स्क्रीन के शीर्ष पर</string>
     <string name="side_position_middle">स्क्रीन के बीच में</string>
     <string name="side_position_bottom">स्क्रीन का निचला भाग</string>
-    <string name="label_edge_width">किनारे की चौड़ाई</string>
+    <string name="label_left_edge_width">बाएं किनारे की चौड़ाई</string>
+    <string name="label_right_edge_width">दाहिने किनारे की चौड़ाई</string>
+    <string name="label_bottom_edge_height">निचले किनारे की ऊंचाई</string>
     <string name="label_left_edge_back">बायां किनारा</string>
     <string name="label_right_edge_back">दाहिना किनारा</string>
     <string name="label_bottom_edge">निचला किनारा</string>

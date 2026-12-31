@@ -185,7 +185,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">Impostazioni dei gesti</string>
-    <string name="gesture_settings_summary">Bordo %1$d dp, lato %2$d dp, fondo %3$d dp</string>
+    <string name="gesture_settings_summary">Bordo %1$d/%2$d/%3$d dp, lato %4$d dp, fondo %5$d dp</string>
     <string name="gestures_title">I tuoi gesti</string>
     <string name="gesture_back_name">Indietro</string>
     <string name="gesture_back_how">Scorri da uno dei due lati</string>
@@ -211,7 +211,9 @@
     <string name="side_position_top">Inizio della pagina</string>
     <string name="side_position_middle">Al centro dello schermo</string>
     <string name="side_position_bottom">In fondo allo schermo</string>
-    <string name="label_edge_width">Larghezza del bordo</string>
+    <string name="label_left_edge_width">Larghezza del bordo sinistro</string>
+    <string name="label_right_edge_width">Larghezza del bordo destro</string>
+    <string name="label_bottom_edge_height">Altezza del bordo inferiore</string>
     <string name="label_left_edge_back">Bordo sinistro</string>
     <string name="label_right_edge_back">Bordo destro</string>
     <string name="label_bottom_edge">Bordo inferiore</string>

@@ -182,7 +182,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">Hareket ayarları</string>
-    <string name="gesture_settings_summary">Kenar %1$d dp, yan %2$d dp, alt %3$d dp</string>
+    <string name="gesture_settings_summary">Kenar %1$d/%2$d/%3$d dp, yan %4$d dp, alt %5$d dp</string>
     <string name="gestures_title">Hareketlerin</string>
     <string name="gesture_back_name">Geri</string>
     <string name="gesture_back_how">Her iki taraftan da kaydırın</string>
@@ -208,7 +208,9 @@
     <string name="side_position_top">Ekranın üst kısmı</string>
     <string name="side_position_middle">Ekranın ortası</string>
     <string name="side_position_bottom">Ekranın alt kısmı</string>
-    <string name="label_edge_width">Kenar genişliği</string>
+    <string name="label_left_edge_width">Sol kenar genişliği</string>
+    <string name="label_right_edge_width">Sağ kenar genişliği</string>
+    <string name="label_bottom_edge_height">Alt kenar yüksekliği</string>
     <string name="label_left_edge_back">Sol kenar</string>
     <string name="label_right_edge_back">Sağ kenar</string>
     <string name="label_bottom_edge">Alt kenar</string>

@@ -182,7 +182,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">Gesten-Einstellungen</string>
-    <string name="gesture_settings_summary">Rand %1$d dp, Seite %2$d dp, unten %3$d dp</string>
+    <string name="gesture_settings_summary">Rand %1$d/%2$d/%3$d dp, Seite %4$d dp, unten %5$d dp</string>
     <string name="gestures_title">Deine Gesten</string>
     <string name="gesture_back_name">Zurück</string>
     <string name="gesture_back_how">Wische von einer der beiden Seiten nach innen</string>
@@ -208,7 +208,9 @@
     <string name="side_position_top">Oben auf dem Bildschirm</string>
     <string name="side_position_middle">In der Mitte des Bildschirms</string>
     <string name="side_position_bottom">Unten auf dem Bildschirm</string>
-    <string name="label_edge_width">Kantenbreite</string>
+    <string name="label_left_edge_width">Breite des linken Rands</string>
+    <string name="label_right_edge_width">Breite des rechten Rands</string>
+    <string name="label_bottom_edge_height">Höhe des unteren Rands</string>
     <string name="label_left_edge_back">Linker Rand</string>
     <string name="label_right_edge_back">Rechter Rand</string>
     <string name="label_bottom_edge">Unterer Rand</string>

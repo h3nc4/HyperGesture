@@ -182,7 +182,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures"> اشاروں کی ترتیبات</string>
-    <string name="gesture_settings_summary">کنارہ %1$d ڈی پی، پہلو %2$d ڈی پی، نیچے %3$d ڈی پی</string>
+    <string name="gesture_settings_summary">کنارہ %1$d/%2$d/%3$d ڈی پی، پہلو %4$d ڈی پی، نیچے %5$d ڈی پی</string>
     <string name="gestures_title">آپ کے اشارے</string>
     <string name="gesture_back_name">واپس</string>
     <string name="gesture_back_how">یا تو ایک طرف سے یا دوسری طرف سے سوائپ کریں۔</string>
@@ -208,7 +208,9 @@
     <string name="side_position_top">اسکرین کے اوپر</string>
     <string name="side_position_middle">اسکرین کے بیچ میں</string>
     <string name="side_position_bottom">اسکرین کے نچلے حصے</string>
-    <string name="label_edge_width">کنارے کی چوڑائی</string>
+    <string name="label_left_edge_width">بائیں کنارے کی چوڑائی</string>
+    <string name="label_right_edge_width">دائیں کنارے کی چوڑائی</string>
+    <string name="label_bottom_edge_height">نچلے کنارے کی اونچائی</string>
     <string name="label_left_edge_back">بائیں کنارے</string>
     <string name="label_right_edge_back">دایاں کنارہ</string>
     <string name="label_bottom_edge">نچلا کنارہ</string>

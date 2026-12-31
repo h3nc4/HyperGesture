@@ -188,7 +188,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">Ustawienia gestów</string>
-    <string name="gesture_settings_summary">Krawędź %1$d dp, bok %2$d dp, spód %3$d dp</string>
+    <string name="gesture_settings_summary">Krawędź %1$d/%2$d/%3$d dp, bok %4$d dp, spód %5$d dp</string>
     <string name="gestures_title">Twoje gesty</string>
     <string name="gesture_back_name">Powrót</string>
     <string name="gesture_back_how">Przesuń palcem od dowolnej strony</string>
@@ -214,7 +214,9 @@
     <string name="side_position_top">Góra ekranu</string>
     <string name="side_position_middle">Środek ekranu</string>
     <string name="side_position_bottom">Na dole ekranu</string>
-    <string name="label_edge_width">Szerokość krawędzi</string>
+    <string name="label_left_edge_width">Szerokość lewej krawędzi</string>
+    <string name="label_right_edge_width">Szerokość prawej krawędzi</string>
+    <string name="label_bottom_edge_height">Wysokość dolnej krawędzi</string>
     <string name="label_left_edge_back">Lewa krawędź</string>
     <string name="label_right_edge_back">Prawy brzeg</string>
     <string name="label_bottom_edge">Dolny brzeg</string>

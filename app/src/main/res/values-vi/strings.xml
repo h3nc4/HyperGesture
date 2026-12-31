@@ -179,7 +179,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">Cài đặt cử chỉ</string>
-    <string name="gesture_settings_summary">Cạnh %1$d dp, cạnh bên %2$d dp, cạnh dưới %3$d dp</string>
+    <string name="gesture_settings_summary">Cạnh %1$d/%2$d/%3$d dp, cạnh bên %4$d dp, cạnh dưới %5$d dp</string>
     <string name="gestures_title">Những cử chỉ của cậu</string>
     <string name="gesture_back_name">Quay lại</string>
     <string name="gesture_back_how">Vuốt vào từ một trong hai bên</string>
@@ -205,7 +205,9 @@
     <string name="side_position_top">Phần trên cùng của màn hình</string>
     <string name="side_position_middle">Giữa màn hình</string>
     <string name="side_position_bottom">Phần dưới cùng của màn hình</string>
-    <string name="label_edge_width">Chiều rộng mép</string>
+    <string name="label_left_edge_width">Chiều rộng cạnh trái</string>
+    <string name="label_right_edge_width">Chiều rộng cạnh phải</string>
+    <string name="label_bottom_edge_height">Chiều cao cạnh dưới</string>
     <string name="label_left_edge_back">Mép trái</string>
     <string name="label_right_edge_back">Cạnh phải</string>
     <string name="label_bottom_edge">Cạnh dưới</string>

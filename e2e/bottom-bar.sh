@@ -17,8 +17,8 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-# A tap on an app's bottom bar lands once, at the default and the minimum edge width. Gesture
-# navigation leaves a thin inset, so there the strip is the edge width tall and no more. Needs a
+# A tap on an app's bottom bar lands once, at the default and the minimum edge height. Gesture
+# navigation leaves a thin inset, so there the strip is the edge height tall and no more. Needs a
 # device from e2e/device.sh.
 
 set -e
@@ -98,7 +98,7 @@ nav_inset() {
     head -1 | awk '{print $2 - $1}'
 }
 
-# dp_px <dp> - that many dp in pixels, rounded down as the service rounds the edge width.
+# dp_px <dp> - that many dp in pixels, rounded down as the service rounds the edge height.
 dp_px() {
   echo $(($1 * DPI / 160))
 }
@@ -125,24 +125,24 @@ read_strip() {
   return 1
 }
 
-# slider_node - the edge width slider on Gesture settings, with the value it shows in SLIDER_DP.
+# slider_node - the bottom edge height slider on Gesture settings, with the value it shows in SLIDER_DP.
 slider_node() {
-  open_screen row_gesture_settings slider_edge_width
+  open_screen row_gesture_settings slider_bottom_edge_height
   # shellcheck disable=SC2310 # a missing slider is reported by the caller
-  node="$(find_id slider_edge_width)" || return 1
+  node="$(find_id slider_bottom_edge_height)" || return 1
   SLIDER_DP="$(awk '
-    /resource-id="slider_edge_width"/ { print shown; exit }
+    /resource-id="slider_bottom_edge_height"/ { print shown; exit }
     { if (match($0, /text="[0-9]+ dp"/)) { shown = substr($0, RSTART + 6, RLENGTH - 7); sub(/ dp/, "", shown) } }
   ' "${LOG_DIR}/found_nodes")"
   printf '%s\n' "${node}" | sed -n 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/p'
 }
 
-# set_width <dp> - taps the slider where that width should sit, and nudges until it shows it.
-set_width() {
+# set_height <dp> - taps the slider where that height should sit, and nudges until it shows it.
+set_height() {
   # shellcheck disable=SC2310 # a missing slider is reported below
   bounds="$(slider_node)" || bounds=''
   if [ -z "${bounds}" ]; then
-    fail "the edge width slider is on Gesture settings"
+    fail "the bottom edge height slider is on Gesture settings"
     return 1
   fi
   # shellcheck disable=SC2086 # the four bounds are meant to split
@@ -150,8 +150,8 @@ set_width() {
   span=$(($4 - $2))
   slider_y=$((($3 + $5) / 2))
   x=$(($2 + span * ($1 - MIN_DP) / (MAX_DP - MIN_DP)))
-  width_try=1
-  while [ "${width_try}" -le 6 ]; do
+  height_try=1
+  while [ "${height_try}" -le 6 ]; do
     if [ "$1" -le "${MIN_DP}" ]; then
       # The slider ignores a tap on its first few dozen pixels, so the thumb is dragged past them.
       "${ADB_BIN}" shell input swipe $((($2 + $4) / 2)) "${slider_y}" 0 "${slider_y}" 400 >/dev/null
@@ -162,13 +162,13 @@ set_width() {
     # shellcheck disable=SC2310 # a slider gone from the screen shows no value, which the check below reports
     slider_node >/dev/null || true
     if [ "${SLIDER_DP}" = "$1" ]; then
-      pass "the edge width reads $1 dp"
+      pass "the bottom edge height reads $1 dp"
       return 0
     fi
     x=$((x + ($1 - ${SLIDER_DP:-$1}) * span / (MAX_DP - MIN_DP)))
-    width_try=$((width_try + 1))
+    height_try=$((height_try + 1))
   done
-  fail "the edge width reads $1 dp (got ${SLIDER_DP:-nothing})"
+  fail "the bottom edge height reads $1 dp (got ${SLIDER_DP:-nothing})"
   return 1
 }
 
@@ -232,7 +232,7 @@ leave_probe() {
 }
 
 # bar_cases <dp> <strip height> - a tap on the bar just above where a strip of that height ends, and one
-# inside it. A strip taller than its width allows takes the first tap and replays it.
+# inside it. A strip taller than its height setting allows takes the first tap and replays it.
 bar_cases() {
   strip_top=$((HEIGHT - $2))
   [ -n "${probe}" ] || return 0
@@ -273,8 +273,8 @@ fi
 nav_before="$(nav_mode_now)"
 restore_device() {
   leave_probe
-  # shellcheck disable=SC2310 # cleanup carries on whatever the width did
-  set_width "${DEFAULT_DP}" >/dev/null 2>&1 || true
+  # shellcheck disable=SC2310 # cleanup carries on whatever the height did
+  set_height "${DEFAULT_DP}" >/dev/null 2>&1 || true
   if [ "${nav_before}" = '0' ]; then
     gestural_frame="$(bottom_strip_frame)"
     # shellcheck disable=SC2310 # cleanup carries on whatever the mode did
@@ -312,30 +312,30 @@ fi
 open_test_app
 
 echo >&2
-echo "== at the default width the bottom bar takes one tap ==" >&2
+echo "== at the default height the bottom bar takes one tap ==" >&2
 # shellcheck disable=SC2310 # an unsettled strip is read as it stands, and the checks below report it
 read_strip || true
 default_h="${STRIP_H}"
 base=$((default_h - $(dp_px "${DEFAULT_DP}")))
 inset="$(nav_inset)"
 if [ "${base}" -ge "${inset:-0}" ]; then
-  pass "the strip rises its width above a ${base}px base, which covers the ${inset}px navigation bar"
+  pass "the strip rises its height above a ${base}px base, which covers the ${inset}px navigation bar"
 else
-  fail "the strip rises its width above the ${inset}px navigation bar (base ${base}px)"
+  fail "the strip rises its height above the ${inset}px navigation bar (base ${base}px)"
 fi
 bar_cases "${DEFAULT_DP}" "${default_h}"
 
 echo >&2
-echo "== at the minimum width the bottom bar takes one tap ==" >&2
+echo "== at the minimum height the bottom bar takes one tap ==" >&2
 # shellcheck disable=SC2310 # the failure is reported, and the cases below then fail too
-set_width "${MIN_DP}" || true
+set_height "${MIN_DP}" || true
 open_test_app
 want_h=$((default_h - $(dp_px "${DEFAULT_DP}") + $(dp_px "${MIN_DP}")))
 # shellcheck disable=SC2310 # the failure is reported here
 if read_strip "${want_h}"; then
-  pass "the minimum width makes the strip ${STRIP_H}px tall, near the ${want_h}px it allows"
+  pass "the minimum height makes the strip ${STRIP_H}px tall, near the ${want_h}px it allows"
 else
-  fail "the minimum width makes the strip ${want_h}px tall (got ${STRIP_H})"
+  fail "the minimum height makes the strip ${want_h}px tall (got ${STRIP_H})"
 fi
 bar_cases "${MIN_DP}" "${want_h}"
 

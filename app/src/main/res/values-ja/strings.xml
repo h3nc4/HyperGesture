@@ -179,7 +179,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">ジェスチャー設定</string>
-    <string name="gesture_settings_summary">エッジ %1$d dp、側面 %2$d dp、底面 %3$d dp</string>
+    <string name="gesture_settings_summary">エッジ %1$d/%2$d/%3$d dp、側面 %4$d dp、底面 %5$d dp</string>
     <string name="gestures_title">あなたの身振り</string>
     <string name="gesture_back_name">戻る</string>
     <string name="gesture_back_how">どちらかの端からスワイプする</string>
@@ -205,7 +205,9 @@
     <string name="side_position_top">画面の上部</string>
     <string name="side_position_middle">画面の中央</string>
     <string name="side_position_bottom">画面の下部</string>
-    <string name="label_edge_width">エッジの幅</string>
+    <string name="label_left_edge_width">左端の幅</string>
+    <string name="label_right_edge_width">右端の幅</string>
+    <string name="label_bottom_edge_height">下端の高さ</string>
     <string name="label_left_edge_back">左端</string>
     <string name="label_right_edge_back">右端</string>
     <string name="label_bottom_edge">下端</string>
