@@ -190,10 +190,53 @@ class KeyguardGateTest {
         gate.connected(screenOn = true)
         lockAndWake()
         gate.windowChanged(app = true)
-        gate.windowChanged(app = false)
+        gate.paneChanged(shown = true)
         assertFalse(gate.armed)
         assertNotNull(pending)
         assertEquals(listOf(true, false, true, false), reported)
+    }
+
+    @Test
+    fun `the shade closed over an app arms the strips without a window change of the app`() {
+        gate.connected(screenOn = true)
+        lockAndWake()
+        gate.windowChanged(app = true)
+        gate.paneChanged(shown = true)
+        gate.paneChanged(shown = false)
+        assertTrue(gate.armed)
+        assertEquals(listOf(true, false, true, false, true), reported)
+    }
+
+    @Test
+    fun `the shade closed over the lock screen leaves the strips disarmed`() {
+        gate.connected(screenOn = true)
+        lockAndWake()
+        gate.paneChanged(shown = true)
+        gate.paneChanged(shown = false)
+        assertFalse(gate.armed)
+    }
+
+    @Test
+    fun `the home screen behind the lock screen disarms the strips in any order`() {
+        gate.connected(screenOn = true)
+        lockAndWake()
+        gate.windowChanged(app = true)
+        gate.paneChanged(shown = true)
+        gate.windowChanged(app = false)
+        gate.paneChanged(shown = true)
+        gate.paneChanged(shown = false)
+        assertFalse(gate.armed)
+        assertEquals(listOf(true, false, true, false), reported)
+    }
+
+    @Test
+    fun `the screen going off forgets the app over the lock screen`() {
+        gate.connected(screenOn = true)
+        lockAndWake()
+        gate.windowChanged(app = true)
+        lockAndWake()
+        gate.paneChanged(shown = false)
+        assertFalse(gate.armed)
     }
 
     @Test
@@ -211,6 +254,7 @@ class KeyguardGateTest {
     fun `window changes are ignored once the keyguard is gone`() {
         gate.connected(screenOn = true)
         gate.windowChanged(app = false)
+        gate.paneChanged(shown = true)
         assertTrue(gate.armed)
         assertEquals(listOf(true), reported)
     }

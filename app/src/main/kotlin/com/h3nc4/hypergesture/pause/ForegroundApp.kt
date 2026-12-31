@@ -42,12 +42,15 @@ class ForegroundFilter(
     }
 
     /**
-     * Whether the lock screen or the shade has come up, both panes of the system UI. Its other window changes
-     * leave the app in front, such as the lock screen going away or the dot that says the camera is in use.
+     * Whether the lock screen or the shade, both panes of the system UI, has come up or gone. Null for any other
+     * change, such as the dot that says the camera is in use, since that leaves the app in front.
      */
-    fun lockScreen(eventType: Int, packageName: CharSequence?, contentChanges: Int): Boolean =
-        eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && packageName?.toString() == SYSTEM_UI &&
-            contentChanges and AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED != 0
+    fun systemPane(eventType: Int, packageName: CharSequence?, contentChanges: Int): Boolean? = when {
+        eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED || packageName?.toString() != SYSTEM_UI -> null
+        contentChanges and AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED != 0 -> true
+        contentChanges and AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED != 0 -> false
+        else -> null
+    }
 
     private companion object {
         const val SYSTEM_UI = "com.android.systemui"

@@ -19,9 +19,7 @@ package com.h3nc4.hypergesture.pause
 
 import android.view.accessibility.AccessibilityEvent
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ForegroundFilterTest {
@@ -99,27 +97,28 @@ class ForegroundFilterTest {
         assertEquals(emptySet<String>(), keyboardPackages("::;1:/.Ime"))
     }
 
-    private fun lockScreen(
+    private fun systemPane(
         packageName: CharSequence?,
         contentChanges: Int = AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED,
         eventType: Int = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED,
-    ) = filter.lockScreen(eventType, packageName, contentChanges)
+    ) = filter.systemPane(eventType, packageName, contentChanges)
 
     @Test
-    fun `a system UI pane that appears is the lock screen`() {
-        assertTrue(lockScreen("com.android.systemui"))
+    fun `a system UI pane tells when it comes up and when it goes`() {
+        assertEquals(true, systemPane("com.android.systemui"))
+        assertEquals(false, systemPane("com.android.systemui", AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED))
     }
 
     @Test
-    fun `the lock screen going away and the camera dot are not the lock screen`() {
-        assertFalse(lockScreen("com.android.systemui", AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED))
-        assertFalse(lockScreen("com.android.systemui", AccessibilityEvent.CONTENT_CHANGE_TYPE_UNDEFINED))
+    fun `the camera dot and a new pane title are no change of the pane`() {
+        assertNull(systemPane("com.android.systemui", AccessibilityEvent.CONTENT_CHANGE_TYPE_UNDEFINED))
+        assertNull(systemPane("com.android.systemui", AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_TITLE))
     }
 
     @Test
-    fun `no other window or event type is the lock screen`() {
-        assertFalse(lockScreen("com.example.game"))
-        assertFalse(lockScreen(null))
-        assertFalse(lockScreen("com.android.systemui", eventType = AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED))
+    fun `no other window or event type is a system UI pane`() {
+        assertNull(systemPane("com.example.game"))
+        assertNull(systemPane(null))
+        assertNull(systemPane("com.android.systemui", eventType = AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED))
     }
 }

@@ -26,7 +26,8 @@ package com.h3nc4.hypergesture.service
  * taken from the display state as well, since ACTION_SCREEN_ON can arrive late too.
  *
  * An app shown over the lock screen, such as the secure camera, leaves the keyguard locked. Window
- * changes then report what is in front: an app arms the strips and the lock screen disarms them.
+ * changes then report what is in front: an app arms the strips and the home screen, which stays
+ * behind the lock screen, disarms them. So do the lock screen and the shade while they cover the app.
  */
 internal class KeyguardGate(
     private val keyguardLocked: () -> Boolean,
@@ -40,10 +41,12 @@ internal class KeyguardGate(
 
     private var watching = false
     private var screenIsOn = true
+    private var appInFront = false
 
     /** Always reports, because each connection builds a new overlay that starts armed. */
     fun connected(screenOn: Boolean) {
         stop()
+        appInFront = false
         screenIsOn = screenOn
         armed = !keyguardLocked()
         onChange(armed)
@@ -52,6 +55,7 @@ internal class KeyguardGate(
 
     fun screenOff() {
         screenIsOn = false
+        appInFront = false
         stop()
         set(false)
     }
@@ -68,15 +72,22 @@ internal class KeyguardGate(
         set(true)
     }
 
-    /** A window change while the keyguard is locked, from an app or from the lock screen itself. */
+    /** An app or the home screen came to the front, which only counts while the keyguard is locked. */
     fun windowChanged(app: Boolean) {
         if (!screenIsOn || !keyguardLocked()) return
-        if (app) {
-            set(true)
-        } else {
-            set(false)
-            if (!watching) watch()
-        }
+        appInFront = app
+        arm(app)
+    }
+
+    /** The lock screen or the shade came up or went. The app behind it may not report a window change. */
+    fun paneChanged(shown: Boolean) {
+        if (!screenIsOn || !keyguardLocked()) return
+        arm(appInFront && !shown)
+    }
+
+    private fun arm(value: Boolean) {
+        set(value)
+        if (!value && !watching) watch()
     }
 
     // Never restarted while pending, so a burst of wake signals cannot push the read back.
