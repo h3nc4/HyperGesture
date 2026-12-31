@@ -36,7 +36,7 @@ internal class ServiceOffPause(
     suspend fun begin(app: String, startWatcher: () -> Boolean) {
         if (!access.granted) return
         apps.markPaused(app)
-        if (!startWatcher() || runCatching { write(without(read())) }.isFailure) end()
+        if (!startWatcher() || runCatching { write(ServiceRestoreRule.withoutService(read(), packageName, className)) }.isFailure) end()
     }
 
     /** Also the repair after a force stop, an update or a reboot. */
@@ -50,11 +50,6 @@ internal class ServiceOffPause(
     }
 
     fun listed(): Boolean = isServiceListed(read(), packageName, className)
-
-    private fun without(enabled: String?): String =
-        enabled.orEmpty().split(':').filter { it.isNotBlank() && !isOurs(it) }.joinToString(":")
-
-    private fun isOurs(entry: String) = isServiceListed(entry, packageName, className)
 
     private fun read() = access.read(KeptSetting(SettingsTable.SECURE, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, ""))
 

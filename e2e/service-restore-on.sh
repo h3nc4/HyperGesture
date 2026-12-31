@@ -18,7 +18,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 # With the grant and the switch on, the service taken out of enabled_accessibility_services is put back.
-# A second removal within a minute stays, and without the grant nothing is written. Needs a debug build.
+# A second removal within a minute stays, one listed but crashed is started again, and without the grant
+# nothing is written. Needs a debug build.
 
 set -e
 
@@ -54,6 +55,29 @@ remove_service
 expect_off "a second removal is left alone"
 assert_log "the hold is logged" 'SERVICE_KEPT_OFF'
 turn_on
+
+echo >&2
+echo "== listed but crashed, opening the app starts it again ==" >&2
+crash_service
+# shellcheck disable=SC2310 # the predicate's answer is the result
+if listed && service_crashed; then
+  pass "the crashed service is still listed"
+else
+  fail "could not leave the service listed and crashed"
+fi
+reset_log
+open_home
+expect_bound "the crashed service is listed anew"
+assert_log "the restart is logged" 'SERVICE_RESTORED'
+sleep 2
+assert_log "the service is connected again" 'SERVICE_CONNECTED'
+# shellcheck disable=SC2310 # the predicate's answer is the result
+if service_crashed; then
+  fail "the service still counts as crashed"
+else
+  pass "the service no longer counts as crashed"
+fi
+leave_app
 
 echo >&2
 echo "== without the grant, a removal writes nothing ==" >&2

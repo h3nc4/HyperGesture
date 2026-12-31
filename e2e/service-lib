@@ -74,6 +74,24 @@ turn_on() {
   done
 }
 
+# service_bound reads the list of enabled services, which keeps a crashed one.
+service_crashed() {
+  "${ADB_BIN}" shell dumpsys accessibility 2>/dev/null | tr -d '\r' |
+    grep -q "Crashed services:.*${PKG}"
+}
+
+# Leaves the service listed and crashed, as HyperOS does after a kill it lets nothing restart. Disabling
+# the app stops Android from starting it again, and takes it off the list, so it's written back.
+crash_service() {
+  # One shell for both, as Android starts a killed service again within a second.
+  "${ADB_BIN}" shell "run-as ${PKG} kill -9 \$(pidof ${PKG}); pm disable-user --user 0 ${PKG}" >/dev/null
+  sleep 3
+  "${ADB_BIN}" shell pm enable "${PKG}" >/dev/null
+  sleep 1
+  "${ADB_BIN}" shell settings put secure enabled_accessibility_services "${SERVICE}" >/dev/null
+  sleep 3
+}
+
 # expect_bound <description> - up to ten seconds for the app to write the setting and the framework to bind.
 expect_bound() {
   tries=1

@@ -23,6 +23,7 @@ import android.content.Context
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.Rect
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -259,6 +260,8 @@ internal class EdgeTouchOverlay(
             fitInsetsTypes = 0
             // A side strip on the camera side otherwise starts past the cutout, off the true edge.
             layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+            // Otherwise the bottom strip glides back up as the keyboard hides, and touches miss it meanwhile.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) setCanPlayMoveAnimation(false)
         }
     }
 

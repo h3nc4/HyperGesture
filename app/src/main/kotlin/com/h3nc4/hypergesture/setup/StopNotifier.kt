@@ -43,12 +43,14 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** The shade's way back to Accessibility, beside the tile, for when gestures stop. */
 internal object StopNotifier {
 
     private const val CHANNEL_ID = "gestures_stopped"
     private const val NOTIFICATION_ID = 1
+    private const val BIND_TIMEOUT_MS = 3_000L
 
     private val lock = Mutex()
 
@@ -74,7 +76,7 @@ internal object StopNotifier {
         val state = context.setupState
         val record = state.record.first()
         val notifications = NotificationManagerCompat.from(context)
-        val running = HyperGestureAccessibilityService.isRunning()
+        val running = awaitRunning(context)
         val restore = ServiceRestore(
             AndroidSettingsAccess(context),
             context.serviceRestoreSettings,
@@ -108,6 +110,12 @@ internal object StopNotifier {
             StopNoticeAction.KEEP -> Unit
         }
     }
+
+    // A service still listed may be binding, as after a boot, an update or the app's own start.
+    private suspend fun awaitRunning(context: Context): Boolean =
+        HyperGestureAccessibilityService.isRunning() ||
+            DiagnosticsCollector.isAccessibilityServiceSwitchedOn(context) &&
+            withTimeoutOrNull(BIND_TIMEOUT_MS) { HyperGestureAccessibilityService.running.first { it } } == true
 
     private fun post(context: Context, notifications: NotificationManagerCompat): Boolean {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -149,7 +157,7 @@ private fun reportRestore(context: Context, outcome: RestoreOutcome) {
         RestoreOutcome.HeldOff ->
             "SERVICE_KEPT_OFF removed again within a minute of a restore, so it stays off"
         RestoreOutcome.Restored ->
-            "SERVICE_RESTORED put back in enabled_accessibility_services after it was removed"
+            "SERVICE_RESTORED put back in enabled_accessibility_services after it was removed or stopped"
         is RestoreOutcome.Failed -> "SERVICE_NOT_RESTORED ${outcome.reason}"
     }
     Log.w("HyperGesture", message)

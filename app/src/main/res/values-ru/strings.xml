@@ -44,7 +44,7 @@
     <string name="status_working_body_left">«Назад» — от левого края, «Домой» и «Недавние» — снизу.</string>
     <string name="status_working_body_right">«Назад» — от правого края, «Домой» и «Недавние» — снизу.</string>
     <string name="status_working_body_bottom">«Домой» и «Недавние» — снизу.</string>
-    <string name="status_working_body_no_bottom">Работают только те края, которые ты оставил включёнными.</string>
+    <string name="status_working_body_no_bottom">Работают только те края, которые вы оставили включёнными.</string>
     <string name="action_turn_on">Включить</string>
     <string name="action_fix">Исправить</string>
 
@@ -346,7 +346,7 @@
     <string name="section_backup">Резервное копирование настроек</string>
     <string name="action_backup_export">Экспорт</string>
     <string name="action_backup_import">Импорт</string>
-    <string name="backup_exported">Настройки сохранены в выбранный тобой файл.</string>
+    <string name="backup_exported">Настройки сохранены в выбранный вами файл.</string>
     <string name="backup_export_failed">Не удалось сохранить файл настроек.</string>
     <string name="backup_imported">Настройки восстановлены.</string>
     <plurals name="backup_imported_partial">
@@ -356,7 +356,7 @@
         <item quantity="other">Настройки восстановлены. %1$d значений в файле были проигнорированы, так как они были недопустимы.</item>
     </plurals>
     <string name="backup_import_invalid">Это не файл настроек HyperGesture.</string>
-    <string name="section_side_position">Положение боковых кромок</string>
+    <string name="section_side_position">Положение боковых краёв</string>
     <string name="side_position_top">Верхняя часть экрана</string>
     <string name="side_position_middle">Посередине экрана</string>
     <string name="side_position_bottom">Внизу экрана</string>
