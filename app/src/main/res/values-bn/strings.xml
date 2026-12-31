@@ -182,7 +182,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">ইশারা সেটিংস</string>
-    <string name="gesture_settings_summary">এজ %1$d ডিপি, সাইড %2$d ডিপি, বটম %3$d ডিপি</string>
+    <string name="gesture_settings_summary">এজ %1$d/%2$d/%3$d ডিপি, সাইড %4$d ডিপি, বটম %5$d ডিপি</string>
     <string name="gestures_title">আপনার অঙ্গভঙ্গি</string>
     <string name="gesture_back_name">পিছনে</string>
     <string name="gesture_back_how">যে কোনো পাশ থেকে সোয়াইপ করুন</string>
@@ -208,7 +208,9 @@
     <string name="side_position_top">স্ক্রিনের শীর্ষে</string>
     <string name="side_position_middle">স্ক্রিনের মাঝখানে</string>
     <string name="side_position_bottom">স্ক্রিনের নিচের অংশ</string>
-    <string name="label_edge_width">এজ প্রস্থ</string>
+    <string name="label_left_edge_width">বাম প্রান্তের প্রস্থ</string>
+    <string name="label_right_edge_width">ডান প্রান্তের প্রস্থ</string>
+    <string name="label_bottom_edge_height">নীচের প্রান্তের উচ্চতা</string>
     <string name="label_left_edge_back">বাম প্রান্ত</string>
     <string name="label_right_edge_back">ডান প্রান্ত</string>
     <string name="label_bottom_edge">নীচের প্রান্ত</string>

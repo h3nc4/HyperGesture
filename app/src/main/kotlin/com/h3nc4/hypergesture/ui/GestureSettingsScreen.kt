@@ -61,12 +61,26 @@ internal fun GestureSettingsScreen(model: AppModel) {
 
     SectionHeader(stringResource(R.string.section_edges))
     ThresholdSlider(
-        label = stringResource(R.string.label_edge_width),
-        value = configuration.edgeWidthDp,
-        range = SettingsLimits.EDGE_WIDTH_DP,
+        label = stringResource(R.string.label_left_edge_width),
+        value = configuration.leftEdgeWidthDp,
+        range = SettingsLimits.EDGE_SIZE_DP,
         formatter = { stringResource(R.string.value_dp, it) },
-        tag = TestTags.SLIDER_EDGE_WIDTH,
-    ) { updated -> model.update { it.copy(edgeWidthDp = updated) } }
+        tag = TestTags.SLIDER_LEFT_EDGE_WIDTH,
+    ) { updated -> model.update { it.copy(leftEdgeWidthDp = updated) } }
+    ThresholdSlider(
+        label = stringResource(R.string.label_right_edge_width),
+        value = configuration.rightEdgeWidthDp,
+        range = SettingsLimits.EDGE_SIZE_DP,
+        formatter = { stringResource(R.string.value_dp, it) },
+        tag = TestTags.SLIDER_RIGHT_EDGE_WIDTH,
+    ) { updated -> model.update { it.copy(rightEdgeWidthDp = updated) } }
+    ThresholdSlider(
+        label = stringResource(R.string.label_bottom_edge_height),
+        value = configuration.bottomEdgeHeightDp,
+        range = SettingsLimits.EDGE_SIZE_DP,
+        formatter = { stringResource(R.string.value_dp, it) },
+        tag = TestTags.SLIDER_BOTTOM_EDGE_HEIGHT,
+    ) { updated -> model.update { it.copy(bottomEdgeHeightDp = updated) } }
     ToggleRow(
         label = stringResource(R.string.label_left_edge_back),
         checked = configuration.leftEdgeBackEnabled,
@@ -217,7 +231,9 @@ private fun CheatSheet(configuration: GestureConfiguration) {
 @Composable
 internal fun gestureSettingsSummary(configuration: GestureConfiguration): String = stringResource(
     R.string.gesture_settings_summary,
-    configuration.edgeWidthDp.roundToInt(),
+    configuration.leftEdgeWidthDp.roundToInt(),
+    configuration.rightEdgeWidthDp.roundToInt(),
+    configuration.bottomEdgeHeightDp.roundToInt(),
     configuration.sideMinimumSwipeDistanceDp.roundToInt(),
     configuration.bottomMinimumSwipeDistanceDp.roundToInt(),
 )

@@ -188,7 +188,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">Nastavení gest</string>
-    <string name="gesture_settings_summary">Okraj %1$d dp, strana %2$d dp, spodní hrana %3$d dp</string>
+    <string name="gesture_settings_summary">Okraj %1$d/%2$d/%3$d dp, strana %4$d dp, spodní hrana %5$d dp</string>
     <string name="gestures_title">Vaše gesta</string>
     <string name="gesture_back_name">Zpět</string>
     <string name="gesture_back_how">Přejeďte prstem z kterékoli strany</string>
@@ -214,7 +214,9 @@
     <string name="side_position_top">Horní část obrazovky</string>
     <string name="side_position_middle">Uprostřed obrazovky</string>
     <string name="side_position_bottom">Spodní část obrazovky</string>
-    <string name="label_edge_width">Šířka hrany</string>
+    <string name="label_left_edge_width">Šířka levého okraje</string>
+    <string name="label_right_edge_width">Šířka pravého okraje</string>
+    <string name="label_bottom_edge_height">Výška spodního okraje</string>
     <string name="label_left_edge_back">Levý okraj</string>
     <string name="label_right_edge_back">Pravý okraj</string>
     <string name="label_bottom_edge">Spodní okraj</string>

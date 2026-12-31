@@ -188,7 +188,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">הגדרות מחוות</string>
-    <string name="gesture_settings_summary">קצה %1$d dp, צד %2$d dp, תחתית %3$d dp</string>
+    <string name="gesture_settings_summary">קצה %1$d/%2$d/%3$d dp, צד %4$d dp, תחתית %5$d dp</string>
     <string name="gestures_title">המחוות שלך</string>
     <string name="gesture_back_name">חזרה</string>
     <string name="gesture_back_how">החלק פנימה מכל צד</string>
@@ -214,7 +214,9 @@
     <string name="side_position_top">חלקו העליון של המסך</string>
     <string name="side_position_middle">במרכז המסך</string>
     <string name="side_position_bottom">בחלק התחתון של המסך</string>
-    <string name="label_edge_width">רוחב הקצה</string>
+    <string name="label_left_edge_width">רוחב הקצה השמאלי</string>
+    <string name="label_right_edge_width">רוחב הקצה הימני</string>
+    <string name="label_bottom_edge_height">גובה הקצה התחתון</string>
     <string name="label_left_edge_back">הקצה השמאלי</string>
     <string name="label_right_edge_back">הקצה הימני</string>
     <string name="label_bottom_edge">הקצה התחתון</string>

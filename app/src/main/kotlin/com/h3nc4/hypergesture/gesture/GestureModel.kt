@@ -61,7 +61,10 @@ enum class SidePosition { Top, Center, Bottom }
 data class TouchSample(val xPx: Float, val yPx: Float, val timestampMs: Long)
 
 data class GestureConfiguration(
-    val edgeWidthDp: Float = 20f,
+    val leftEdgeWidthDp: Float = 20f,
+    val rightEdgeWidthDp: Float = 20f,
+    /** Added to the navigation bar or the system gesture zone, whichever is taller. */
+    val bottomEdgeHeightDp: Float = 20f,
     val sideMinimumSwipeDistanceDp: Float = 24f,
     /**
      * Lower than the sides on purpose: a swipe starting on the navigation bar only reaches
@@ -113,7 +116,9 @@ data class GestureConfiguration(
 
     /** Takes from [source] only the values the Gesture settings screen shows, for its reset and undo. */
     fun withGestureSettingsOf(source: GestureConfiguration): GestureConfiguration = copy(
-        edgeWidthDp = source.edgeWidthDp,
+        leftEdgeWidthDp = source.leftEdgeWidthDp,
+        rightEdgeWidthDp = source.rightEdgeWidthDp,
+        bottomEdgeHeightDp = source.bottomEdgeHeightDp,
         leftEdgeBackEnabled = source.leftEdgeBackEnabled,
         rightEdgeBackEnabled = source.rightEdgeBackEnabled,
         bottomGestureEnabled = source.bottomGestureEnabled,

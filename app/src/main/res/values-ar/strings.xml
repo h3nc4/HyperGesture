@@ -194,7 +194,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">إعدادات الإيماءات</string>
-    <string name="gesture_settings_summary">الحافة %1$d dp، الجانب %2$d dp، الأسفل %3$d dp</string>
+    <string name="gesture_settings_summary">الحافة %1$d/%2$d/%3$d dp، الجانب %4$d dp، الأسفل %5$d dp</string>
     <string name="gestures_title">إيماءاتك</string>
     <string name="gesture_back_name">العودة</string>
     <string name="gesture_back_how">مرر إصبعك من أي من الجانبين</string>
@@ -220,7 +220,9 @@
     <string name="side_position_top">أعلى الشاشة</string>
     <string name="side_position_middle">وسط الشاشة</string>
     <string name="side_position_bottom">أسفل الشاشة</string>
-    <string name="label_edge_width">عرض الحافة</string>
+    <string name="label_left_edge_width">عرض الحافة اليسرى</string>
+    <string name="label_right_edge_width">عرض الحافة اليمنى</string>
+    <string name="label_bottom_edge_height">ارتفاع الحافة السفلية</string>
     <string name="label_left_edge_back">الحافة اليسرى</string>
     <string name="label_right_edge_back">الحافة اليمنى</string>
     <string name="label_bottom_edge">الحافة السفلية</string>

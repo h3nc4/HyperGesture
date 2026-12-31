@@ -39,7 +39,9 @@ object SettingsBackup {
     fun encode(configuration: GestureConfiguration): String {
         val properties = Properties()
         properties[FORMAT_KEY] = FORMAT
-        properties["edge_width_dp"] = configuration.edgeWidthDp.toString()
+        properties["left_edge_width_dp"] = configuration.leftEdgeWidthDp.toString()
+        properties["right_edge_width_dp"] = configuration.rightEdgeWidthDp.toString()
+        properties["bottom_edge_height_dp"] = configuration.bottomEdgeHeightDp.toString()
         properties["side_minimum_swipe_distance_dp"] = configuration.sideMinimumSwipeDistanceDp.toString()
         properties["bottom_minimum_swipe_distance_dp"] = configuration.bottomMinimumSwipeDistanceDp.toString()
         properties["maximum_arm_duration_ms"] = configuration.maximumArmDurationMs.toString()
@@ -89,7 +91,15 @@ object SettingsBackup {
             }
         }
 
-        read("edge_width_dp", float(SettingsLimits.EDGE_WIDTH_DP)) { result = result.copy(edgeWidthDp = it) }
+        // Older exports have one width for all three edges.
+        read("edge_width_dp", float(SettingsLimits.EDGE_SIZE_DP)) {
+            result = result.copy(leftEdgeWidthDp = it, rightEdgeWidthDp = it, bottomEdgeHeightDp = it)
+        }
+        read("left_edge_width_dp", float(SettingsLimits.EDGE_SIZE_DP)) { result = result.copy(leftEdgeWidthDp = it) }
+        read("right_edge_width_dp", float(SettingsLimits.EDGE_SIZE_DP)) { result = result.copy(rightEdgeWidthDp = it) }
+        read("bottom_edge_height_dp", float(SettingsLimits.EDGE_SIZE_DP)) {
+            result = result.copy(bottomEdgeHeightDp = it)
+        }
         read("side_minimum_swipe_distance_dp", float(SettingsLimits.SIDE_DISTANCE_DP)) {
             result = result.copy(sideMinimumSwipeDistanceDp = it)
         }

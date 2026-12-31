@@ -185,7 +185,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">Setări gesturi</string>
-    <string name="gesture_settings_summary">Margine %1$d dp, laterală %2$d dp, inferioară %3$d dp</string>
+    <string name="gesture_settings_summary">Margine %1$d/%2$d/%3$d dp, laterală %4$d dp, inferioară %5$d dp</string>
     <string name="gestures_title">Gesturile tale</string>
     <string name="gesture_back_name">Înapoi</string>
     <string name="gesture_back_how">Glisează din orice parte</string>
@@ -211,7 +211,9 @@
     <string name="side_position_top">Partea de sus a ecranului</string>
     <string name="side_position_middle">În centrul ecranului</string>
     <string name="side_position_bottom">Partea de jos a ecranului</string>
-    <string name="label_edge_width">Lățimea muchiei</string>
+    <string name="label_left_edge_width">Lățimea marginii stângi</string>
+    <string name="label_right_edge_width">Lățimea marginii drepte</string>
+    <string name="label_bottom_edge_height">Înălțimea marginii de jos</string>
     <string name="label_left_edge_back">Marginea stângă</string>
     <string name="label_right_edge_back">Marginea din dreapta</string>
     <string name="label_bottom_edge">Marginea de jos</string>

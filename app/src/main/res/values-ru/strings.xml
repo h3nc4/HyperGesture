@@ -188,7 +188,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">Настройки жестов</string>
-    <string name="gesture_settings_summary">Край %1$d dp, боковой %2$d dp, нижний %3$d dp</string>
+    <string name="gesture_settings_summary">Край %1$d/%2$d/%3$d dp, боковой %4$d dp, нижний %5$d dp</string>
     <string name="gestures_title">Жесты</string>
     <string name="gesture_back_name">Назад</string>
     <string name="gesture_back_how">Смахните внутрь от любого бокового края</string>
@@ -210,7 +210,9 @@
     <string name="label_sides_yield_to_keyboard">Отключать боковые жесты при открытой клавиатуре</string>
     <string name="label_sides_yield_to_keyboard_body">Полосы убираются, и клавиши у боковых краёв работают как обычно. Если выключено, можно смахнуть и закрыть клавиатуру, но клавиши у краёв могут срабатывать с задержкой</string>
     <string name="section_edges">Края</string>
-    <string name="label_edge_width">Ширина края</string>
+    <string name="label_left_edge_width">Ширина левого края</string>
+    <string name="label_right_edge_width">Ширина правого края</string>
+    <string name="label_bottom_edge_height">Высота нижнего края</string>
     <string name="label_left_edge_back">Левый край</string>
     <string name="label_right_edge_back">Правый край</string>
     <string name="label_bottom_edge">Нижний край</string>

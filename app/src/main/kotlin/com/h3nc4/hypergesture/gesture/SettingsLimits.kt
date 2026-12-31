@@ -19,7 +19,7 @@ package com.h3nc4.hypergesture.gesture
 
 /** The range each adjustable setting may take, read by the sliders and by the settings importer. */
 object SettingsLimits {
-    val EDGE_WIDTH_DP = 8f..64f
+    val EDGE_SIZE_DP = 8f..64f
     val SIDE_DISTANCE_DP = 8f..80f
     val BOTTOM_DISTANCE_DP = 4f..60f
     val RECENTS_HOLD_MS = 50L..500L

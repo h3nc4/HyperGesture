@@ -19,6 +19,7 @@
 package com.h3nc4.hypergesture.service
 
 import android.view.Gravity
+import com.h3nc4.hypergesture.gesture.GestureConfiguration
 import com.h3nc4.hypergesture.gesture.ScreenEdge
 import com.h3nc4.hypergesture.gesture.SidePosition
 import org.junit.Assert.assertEquals
@@ -64,13 +65,31 @@ class StripFrameTest {
     }
 
     @Test
-    fun `the bottom strip rises only the edge width above the navigation inset`() {
+    fun `each strip takes its own size on top of its inset`() {
+        val sizes = GestureConfiguration(leftEdgeWidthDp = 8f, rightEdgeWidthDp = 40f, bottomEdgeHeightDp = 24f)
+        val insets = portrait.copy(navLeftPx = 10, navRightPx = 20, navBottomPx = 63, gestureBottomPx = 84)
+        fun sized(edge: ScreenEdge, keyboardTopPx: Int? = null) =
+            stripFrame(edge, stripThicknessPx(edge, sizes, insets.density), insets, layout, keyboardTopPx)
+
+        assertEquals(10 + 21, sized(ScreenEdge.LEFT).widthPx)
+        assertEquals(20 + 105, sized(ScreenEdge.RIGHT).widthPx)
+        assertEquals(84 + 63, sized(ScreenEdge.BOTTOM).heightPx)
+        assertEquals(63, sized(ScreenEdge.BOTTOM, keyboardTopPx = 1500).heightPx)
+    }
+
+    @Test
+    fun `a size under one pixel still leaves a strip`() {
+        assertEquals(1, stripThicknessPx(ScreenEdge.LEFT, GestureConfiguration(leftEdgeWidthDp = 0.1f), 1f))
+    }
+
+    @Test
+    fun `the bottom strip rises only the edge height above the navigation inset`() {
         assertEquals(73, stripFrame(ScreenEdge.BOTTOM, 21, portrait.copy(navBottomPx = 52), layout, null).heightPx)
         assertEquals(21, stripFrame(ScreenEdge.BOTTOM, 21, portrait.copy(navBottomPx = 0), layout, null).heightPx)
     }
 
     @Test
-    fun `the bottom strip rises the edge width above a taller system gesture zone`() {
+    fun `the bottom strip rises the edge height above a taller system gesture zone`() {
         val gestures = portrait.copy(navBottomPx = 63, gestureBottomPx = 84)
         assertEquals(136, frame(ScreenEdge.BOTTOM, null, gestures).heightPx)
         assertEquals(105, stripFrame(ScreenEdge.BOTTOM, 21, gestures, layout, null).heightPx)

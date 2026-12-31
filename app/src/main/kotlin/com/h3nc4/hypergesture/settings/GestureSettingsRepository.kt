@@ -57,7 +57,10 @@ class GestureSettingsRepository internal constructor(
         store.edit { preferences ->
             val overrides = debugOverrides()
             val updated = transform(toConfiguration(preferences, overrides))
-            preferences[EDGE_WIDTH_DP] = updated.edgeWidthDp
+            preferences[LEFT_EDGE_WIDTH_DP] = updated.leftEdgeWidthDp
+            preferences[RIGHT_EDGE_WIDTH_DP] = updated.rightEdgeWidthDp
+            preferences[BOTTOM_EDGE_HEIGHT_DP] = updated.bottomEdgeHeightDp
+            preferences.remove(SHARED_EDGE_WIDTH_DP)
             preferences[SIDE_MIN_DISTANCE_DP] = updated.sideMinimumSwipeDistanceDp
             preferences[BOTTOM_MIN_DISTANCE_DP] = updated.bottomMinimumSwipeDistanceDp
             preferences[MAX_ARM_DURATION_MS] = updated.maximumArmDurationMs
@@ -83,9 +86,15 @@ class GestureSettingsRepository internal constructor(
 
     private fun toConfiguration(preferences: Preferences, overrides: DebugOverrides): GestureConfiguration {
         val defaults = GestureConfiguration()
+        val sharedEdgeWidthDp = preferences[SHARED_EDGE_WIDTH_DP]
         val storedHoldMs = preferences[RECENTS_HOLD_MS] ?: defaults.recentsHoldMs
         return GestureConfiguration(
-            edgeWidthDp = preferences[EDGE_WIDTH_DP] ?: defaults.edgeWidthDp,
+            leftEdgeWidthDp =
+                preferences[LEFT_EDGE_WIDTH_DP] ?: sharedEdgeWidthDp ?: defaults.leftEdgeWidthDp,
+            rightEdgeWidthDp =
+                preferences[RIGHT_EDGE_WIDTH_DP] ?: sharedEdgeWidthDp ?: defaults.rightEdgeWidthDp,
+            bottomEdgeHeightDp =
+                preferences[BOTTOM_EDGE_HEIGHT_DP] ?: sharedEdgeWidthDp ?: defaults.bottomEdgeHeightDp,
             sideMinimumSwipeDistanceDp =
                 preferences[SIDE_MIN_DISTANCE_DP] ?: defaults.sideMinimumSwipeDistanceDp,
             bottomMinimumSwipeDistanceDp =
@@ -120,7 +129,11 @@ class GestureSettingsRepository internal constructor(
     }
 
     private companion object {
-        val EDGE_WIDTH_DP = floatPreferencesKey("edge_width_dp")
+        /** The one width older versions stored for all three edges, dropped at the first write. */
+        val SHARED_EDGE_WIDTH_DP = floatPreferencesKey("edge_width_dp")
+        val LEFT_EDGE_WIDTH_DP = floatPreferencesKey("left_edge_width_dp")
+        val RIGHT_EDGE_WIDTH_DP = floatPreferencesKey("right_edge_width_dp")
+        val BOTTOM_EDGE_HEIGHT_DP = floatPreferencesKey("bottom_edge_height_dp")
         val SIDE_MIN_DISTANCE_DP = floatPreferencesKey("side_minimum_swipe_distance_dp")
         val BOTTOM_MIN_DISTANCE_DP = floatPreferencesKey("bottom_minimum_swipe_distance_dp")
         val MAX_ARM_DURATION_MS = longPreferencesKey("maximum_arm_duration_ms")

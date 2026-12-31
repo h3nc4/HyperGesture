@@ -18,10 +18,12 @@
 package com.h3nc4.hypergesture.settings
 
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.mutablePreferencesOf
 import com.h3nc4.hypergesture.FilesContext
 import com.h3nc4.hypergesture.MemoryDataStore
+import com.h3nc4.hypergesture.gesture.GestureConfiguration
 import com.h3nc4.hypergesture.gesture.SidePosition
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
@@ -29,6 +31,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -95,16 +98,29 @@ class GestureSettingsRepositoryTest {
     }
 
     @Test
+    fun `the one width an older version stored becomes all three sizes`() = runBlocking {
+        val store = MemoryDataStore(mutablePreferencesOf(SHARED_EDGE_WIDTH_DP to 32f))
+        val repository = GestureSettingsRepository(store) { DebugOverrides() }
+        val upgraded = repository.read()
+        assertEquals(listOf(32f, 32f, 32f), upgraded.edgeSizes())
+
+        repository.update { it.copy(rightEdgeWidthDp = 10f) }
+
+        assertEquals(listOf(32f, 10f, 32f), repository.read().edgeSizes())
+        assertNull(store.data.first()[SHARED_EDGE_WIDTH_DP])
+    }
+
+    @Test
     fun `two concurrent updates of different fields both land`() = runBlocking {
         val repository = GestureSettingsRepository(FilesContext(folder.root), MemoryDataStore())
 
         coroutineScope {
-            launch { repository.update { it.copy(edgeWidthDp = 40f) } }
+            launch { repository.update { it.copy(leftEdgeWidthDp = 40f) } }
             launch { repository.update { it.copy(hapticFeedbackEnabled = false) } }
         }
 
         val stored = repository.read()
-        assertEquals(40f, stored.edgeWidthDp)
+        assertEquals(40f, stored.leftEdgeWidthDp)
         assertFalse(stored.hapticFeedbackEnabled)
     }
 
@@ -113,10 +129,10 @@ class GestureSettingsRepositoryTest {
         val repository = GestureSettingsRepository(FilesContext(folder.root), MemoryDataStore())
 
         coroutineScope {
-            repeat(20) { launch { repository.update { it.copy(edgeWidthDp = it.edgeWidthDp + 1f) } } }
+            repeat(20) { launch { repository.update { it.copy(leftEdgeWidthDp = it.leftEdgeWidthDp + 1f) } } }
         }
 
-        assertEquals(40f, repository.read().edgeWidthDp)
+        assertEquals(40f, repository.read().leftEdgeWidthDp)
     }
 
     @Test
@@ -153,7 +169,10 @@ class GestureSettingsRepositoryTest {
         assertEquals(DebugOverrides(), DebugOverrides.read(FilesContext(folder.root)))
     }
 
+    private fun GestureConfiguration.edgeSizes() = listOf(leftEdgeWidthDp, rightEdgeWidthDp, bottomEdgeHeightDp)
+
     private companion object {
+        val SHARED_EDGE_WIDTH_DP = floatPreferencesKey("edge_width_dp")
         val RECENTS_HOLD_MS = longPreferencesKey("recents_hold_ms")
         val APP_SWITCH = booleanPreferencesKey("app_switch_enabled")
         val HAPTIC_FEEDBACK = booleanPreferencesKey("haptic_feedback_enabled")

@@ -182,7 +182,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">Instellingen voor gebaren</string>
-    <string name="gesture_settings_summary">Rand %1$d dp, zijkant %2$d dp, onderkant %3$d dp</string>
+    <string name="gesture_settings_summary">Rand %1$d/%2$d/%3$d dp, zijkant %4$d dp, onderkant %5$d dp</string>
     <string name="gestures_title">Je gebaren</string>
     <string name="gesture_back_name">Terug</string>
     <string name="gesture_back_how">Veeg vanaf een van beide kanten naar binnen</string>
@@ -208,7 +208,9 @@
     <string name="side_position_top">Bovenaan het scherm</string>
     <string name="side_position_middle">Midden op het scherm</string>
     <string name="side_position_bottom">Onderkant van het scherm</string>
-    <string name="label_edge_width">Randbreedte</string>
+    <string name="label_left_edge_width">Breedte linkerrand</string>
+    <string name="label_right_edge_width">Breedte rechterrand</string>
+    <string name="label_bottom_edge_height">Hoogte onderrand</string>
     <string name="label_left_edge_back">Linkerrand</string>
     <string name="label_right_edge_back">Rechterrand</string>
     <string name="label_bottom_edge">Onderrand</string>

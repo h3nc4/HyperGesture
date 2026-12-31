@@ -179,7 +179,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">手势设置</string>
-    <string name="gesture_settings_summary">边缘%1$ddp，侧面%2$ddp，底部%3$ddp</string>
+    <string name="gesture_settings_summary">边缘%1$d/%2$d/%3$ddp，侧面%4$ddp，底部%5$ddp</string>
     <string name="gestures_title">你的手势</string>
     <string name="gesture_back_name">返回</string>
     <string name="gesture_back_how">从任一侧向内滑动</string>
@@ -205,7 +205,9 @@
     <string name="side_position_top">屏幕顶部</string>
     <string name="side_position_middle">屏幕中央</string>
     <string name="side_position_bottom">屏幕底部</string>
-    <string name="label_edge_width">边缘宽度</string>
+    <string name="label_left_edge_width">左边缘宽度</string>
+    <string name="label_right_edge_width">右边缘宽度</string>
+    <string name="label_bottom_edge_height">下边缘高度</string>
     <string name="label_left_edge_back">左边缘</string>
     <string name="label_right_edge_back">右边缘</string>
     <string name="label_bottom_edge">下边缘</string>

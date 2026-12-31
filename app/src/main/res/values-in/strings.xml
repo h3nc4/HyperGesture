@@ -179,7 +179,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">Pengaturan gerakan</string>
-    <string name="gesture_settings_summary">Tepi %1$d dp, sisi %2$d dp, bagian bawah %3$d dp</string>
+    <string name="gesture_settings_summary">Tepi %1$d/%2$d/%3$d dp, sisi %4$d dp, bagian bawah %5$d dp</string>
     <string name="gestures_title">Gerakan-gerakan Anda</string>
     <string name="gesture_back_name">Kembali</string>
     <string name="gesture_back_how">Geser dari salah satu sisi</string>
@@ -205,7 +205,9 @@
     <string name="side_position_top">Bagian atas layar</string>
     <string name="side_position_middle">Di tengah layar</string>
     <string name="side_position_bottom">Bagian bawah layar</string>
-    <string name="label_edge_width">Lebar tepi</string>
+    <string name="label_left_edge_width">Lebar tepi kiri</string>
+    <string name="label_right_edge_width">Lebar tepi kanan</string>
+    <string name="label_bottom_edge_height">Tinggi tepi bawah</string>
     <string name="label_left_edge_back">Tepi kiri</string>
     <string name="label_right_edge_back">Tepi kanan</string>
     <string name="label_bottom_edge">Tepi bawah</string>

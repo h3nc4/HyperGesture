@@ -185,7 +185,7 @@
 
     <!-- Gesture settings. -->
     <string name="section_gestures">Configuración de gestos</string>
-    <string name="gesture_settings_summary">Borde %1$d dp, lateral %2$d dp, parte inferior %3$d dp</string>
+    <string name="gesture_settings_summary">Borde %1$d/%2$d/%3$d dp, lateral %4$d dp, parte inferior %5$d dp</string>
     <string name="gestures_title">Tus gestos</string>
     <string name="gesture_back_name">Atrás</string>
     <string name="gesture_back_how">Desliza el dedo desde cualquiera de los dos lados</string>
@@ -211,7 +211,9 @@
     <string name="side_position_top">Parte superior de la pantalla</string>
     <string name="side_position_middle">En el centro de la pantalla</string>
     <string name="side_position_bottom">Parte inferior de la pantalla</string>
-    <string name="label_edge_width">Ancho del borde</string>
+    <string name="label_left_edge_width">Ancho del borde izquierdo</string>
+    <string name="label_right_edge_width">Ancho del borde derecho</string>
+    <string name="label_bottom_edge_height">Altura del borde inferior</string>
     <string name="label_left_edge_back">Borde izquierdo</string>
     <string name="label_right_edge_back">Borde derecho</string>
     <string name="label_bottom_edge">Borde inferior</string>
