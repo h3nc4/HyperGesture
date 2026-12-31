@@ -1,5 +1,6 @@
 // Copyright (C) 2026  Henrique Almeida <me@h3nc4.com>
 // Copyright (C) 2026  Victor Eduardo (@victoresidoro)
+// Copyright (C) 2026  stupidgiant (@stupidgiant)
 //
 // This file is part of HyperGesture.
 //
@@ -48,6 +49,7 @@ import com.h3nc4.hypergesture.gesture.TouchRecording
 import com.h3nc4.hypergesture.gesture.TouchSample
 import com.h3nc4.hypergesture.gesture.TouchStarts
 import com.h3nc4.hypergesture.gesture.TrackerAction
+import com.h3nc4.hypergesture.gesture.isPalm
 
 /**
  * Captures raw touches in thin strips along the screen edges and feeds them to a
@@ -561,7 +563,12 @@ internal class EdgeTouchOverlay(
                     share.onDown(event.downTime, axesOf(event))
                     note("$edge DOWN at ${sample.xPx.toInt()},${sample.yPx.toInt()}")
                     stream = onStreamStart()
-                    track(tracker.onDown(sample), sample, replayable = false)
+                    if (isPalm(event.touchMajor, resources.displayMetrics.xdpi)) {
+                        noteInRelease("$edge ABANDONED palm-sized touch of ${event.touchMajor.toInt()} px")
+                        abandon()
+                    } else {
+                        track(tracker.onDown(sample), sample, replayable = false)
+                    }
                     true
                 }
                 MotionEvent.ACTION_MOVE -> {
@@ -574,10 +581,7 @@ internal class EdgeTouchOverlay(
                     // Never a navigation gesture, and replaying a partial pinch would be
                     // worse than dropping it.
                     note("$edge ABANDONED second pointer went down")
-                    abandoned = true
-                    collapseBelly()
-                    cancelHold()
-                    tracker.onCancel()
+                    abandon()
                     true
                 }
                 MotionEvent.ACTION_UP -> {
@@ -612,6 +616,13 @@ internal class EdgeTouchOverlay(
                     false
                 }
             }
+        }
+
+        private fun abandon() {
+            abandoned = true
+            collapseBelly()
+            cancelHold()
+            tracker.onCancel()
         }
 
         private fun axesOf(event: MotionEvent) = PointerAxes(
