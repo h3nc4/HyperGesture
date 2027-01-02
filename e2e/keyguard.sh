@@ -173,6 +173,25 @@ else
 fi
 # The camera's window can still sit behind the shade a few seconds after the launch.
 sleep 4
+reset_log
+"${ADB_BIN}" shell cmd statusbar expand-notifications >/dev/null
+# shellcheck disable=SC2310 # the predicate's answer is the result
+if wait_log 'STRIPS_DISARMED'; then
+  pass "the shade over the camera disarms the strips"
+else
+  fail "no STRIPS_DISARMED with the shade over the camera"
+fi
+# Android ignores a collapse while the shade is still opening.
+sleep 3
+"${ADB_BIN}" shell cmd statusbar collapse >/dev/null
+# shellcheck disable=SC2310 # the predicate's answer is the result
+if wait_log 'STRIPS_ARMED'; then
+  pass "the strips arm again once the shade is gone"
+else
+  fail "no STRIPS_ARMED after the shade over the camera"
+fi
+sleep 1
+reset_log
 camera_try=1
 while [ "${camera_try}" -le 3 ]; do
   swipe 2 "${MID_Y}" 300 "${MID_Y}" 120
@@ -190,5 +209,10 @@ if wait_log 'STRIPS_DISARMED'; then
 else
   fail "no STRIPS_DISARMED after Back from the camera"
 fi
+sleep 2
+reset_log
+"${ADB_BIN}" shell "cmd statusbar expand-notifications; sleep 3; cmd statusbar collapse" >/dev/null
+sleep 2
+assert_no_log "the shade over the lock screen keeps the strips disarmed" 'STRIPS_ARMED'
 
 report "KEYGUARD"

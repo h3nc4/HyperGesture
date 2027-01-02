@@ -19,9 +19,7 @@ package com.h3nc4.hypergesture.pause
 
 import android.view.accessibility.AccessibilityEvent
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ForegroundFilterTest {
@@ -99,15 +97,28 @@ class ForegroundFilterTest {
         assertEquals(emptySet<String>(), keyboardPackages("::;1:/.Ime"))
     }
 
+    private fun systemPane(
+        packageName: CharSequence?,
+        contentChanges: Int = AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED,
+        eventType: Int = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED,
+    ) = filter.systemPane(eventType, packageName, contentChanges)
+
     @Test
-    fun `a system UI window change is the lock screen`() {
-        assertTrue(filter.lockScreen(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED, "com.android.systemui"))
+    fun `a system UI pane tells when it comes up and when it goes`() {
+        assertEquals(true, systemPane("com.android.systemui"))
+        assertEquals(false, systemPane("com.android.systemui", AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED))
     }
 
     @Test
-    fun `no other window or event type is the lock screen`() {
-        assertFalse(filter.lockScreen(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED, "com.example.game"))
-        assertFalse(filter.lockScreen(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED, null))
-        assertFalse(filter.lockScreen(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED, "com.android.systemui"))
+    fun `the camera dot and a new pane title are no change of the pane`() {
+        assertNull(systemPane("com.android.systemui", AccessibilityEvent.CONTENT_CHANGE_TYPE_UNDEFINED))
+        assertNull(systemPane("com.android.systemui", AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_TITLE))
+    }
+
+    @Test
+    fun `no other window or event type is a system UI pane`() {
+        assertNull(systemPane("com.example.game"))
+        assertNull(systemPane(null))
+        assertNull(systemPane("com.android.systemui", eventType = AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED))
     }
 }

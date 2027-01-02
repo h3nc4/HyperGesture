@@ -397,12 +397,13 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
         onGeometrySignal("configuration")
     }
 
-    /** Window changes arrive while an app is excluded or the keyguard is locked. Only their type and package name are read. */
+    /** Window changes arrive while an app is excluded or the keyguard is locked. Only their type, package name and content changes are read. */
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         event ?: return
-        if (foregroundFilter.lockScreen(event.eventType, event.packageName)) keyguardGate.windowChanged(app = false)
+        foregroundFilter.systemPane(event.eventType, event.packageName, event.contentChangeTypes)
+            ?.let(keyguardGate::paneChanged)
         val front = foregroundFilter.foreground(event.eventType, event.packageName) ?: return
-        keyguardGate.windowChanged(app = true)
+        keyguardGate.windowChanged(app = !isHomeApp(front))
         exclusion.moved(front)
         holdForExcludedApp()
         if (front in serviceOff) switchOffFor(front)

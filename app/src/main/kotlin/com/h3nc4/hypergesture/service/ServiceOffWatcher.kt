@@ -134,9 +134,12 @@ internal class ServiceOffWatcher : Service() {
 }
 
 internal fun Context.isLaunchableApp(name: String): Boolean = runCatching {
-    packageManager.getLaunchIntentForPackage(name) != null ||
-        packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)
-            .any { it.activityInfo?.packageName == name }
+    packageManager.getLaunchIntentForPackage(name) != null || isHomeApp(name)
+}.getOrDefault(false)
+
+internal fun Context.isHomeApp(name: String): Boolean = runCatching {
+    packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)
+        .any { it.activityInfo?.packageName == name }
 }.getOrDefault(false)
 
 internal fun serviceOffPause(context: Context) = ServiceOffPause(
